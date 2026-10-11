@@ -14,7 +14,11 @@ Define delivery semantics across source, processing, and sink. Scheduler retries
 
 Specify incremental boundaries, late/out-of-order events, deletes/tombstones, schema evolution, and watermarks. A timestamp cursor can miss equal-timestamp records or late corrections; use suitable tie-breakers or overlapping windows plus deduplication.
 
+Distinguish event deduplication from choosing the current version of a business record. If late updates or deletes arrive, use the source's ordering/version contract so an older event cannot resurrect deleted or superseded state. Advance progress only after the output required by the recovery contract is durable; record how partial multi-sink publication is reconciled.
+
 Backfills need explicit ranges, isolation from live runs, resource limits, rerun semantics, and completion/reconciliation checks. Do not reset checkpoints or overwrite production partitions to debug without establishing scope and recovery. Check concurrent attempts and partial publication to downstream consumers.
+
+For partition replacement or staged publication, define which readers see an incomplete run and how a completed version becomes visible. Use the storage/table format's supported atomic publication mechanism where required; a directory rename or successful upload does not establish that guarantee across arbitrary object stores. Retain enough source and metadata to reproduce the intended recovery window.
 
 ## Performance and evidence
 

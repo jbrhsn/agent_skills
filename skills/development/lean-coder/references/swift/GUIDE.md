@@ -8,7 +8,11 @@ Choose a clear state owner and appropriate actor isolation for mutable state. Ke
 
 Tie tasks to intended lifetimes and prevent stale responses from overwriting newer state. Cancellation is cooperative: propagate it and check it during long work. Account for navigation, backgrounding, termination, restoration, and offline retry; a view task is not a durable background job.
 
+Treat each `await` as a point where actor-owned state may change before the task resumes. Capture operation identity and revalidate relevant state before applying a result; actor isolation prevents data races but does not make a multi-await workflow atomic. See [Apple's actor reentrancy guidance](https://developer.apple.com/videos/play/wwdc2021/10133/). Unstructured or detached tasks need explicit lifetime, cancellation, and error ownership.
+
 Validate HTTP status and response shape before treating decoded data as success. Distinguish network, server, decoding, and cancellation outcomes. Test persistence migrations and recovery from interrupted writes.
+
+For affected escaping closures, delegate references, observers, and subscriptions, check retain cycles and cleanup. Use weak captures when ownership requires them, not as a blanket rule that can drop required work. Do not map cancellation to a user-visible network error or automatically retry cancelled work.
 
 ## Platform and security
 

@@ -2,7 +2,7 @@
 
 Guidance for building and maintaining software whose behavior can be explained, tested, and operated. Supports implementation, review, refactoring, performance work, troubleshooting, and debugging without line-count goals or a fixed architecture.
 
-The agent reads relevant code and contracts, makes a focused change when authorized, and verifies affected behavior. Helpers, dependencies, and tests are selected for their value rather than arbitrary size or mock-count limits. A diagnosis or review stays within that scope unless a fix is requested.
+The agent inspects repository instructions and the working tree, selects the requested mode, defines observable acceptance criteria, makes a focused change when authorized, and verifies affected behavior. Helpers, dependencies, and tests are selected for their value rather than arbitrary size or mock-count limits. A diagnosis or review stays within that scope unless a fix is requested. Refactoring preserves behavior; optimization requires comparable measurements before claiming a benefit.
 
 | Area | Practical focus |
 |---|---|
@@ -16,8 +16,12 @@ The agent reads relevant code and contracts, makes a focused change when authori
 
 For languages without a dedicated guide, inspect the local toolchain, resource and error semantics, concurrency model, and project checks, then apply relevant domain guidance. Changes to durable writes, retries, shared state, unbounded input, or schemas trigger the applicable production sections. New throughput-sensitive paths establish capacity assumptions and resource limits before adding infrastructure.
 
+The reference guides include concrete decisions for commit/retry boundaries, cache ownership, late-data recovery, SQL null and window semantics, async task ownership, lifecycle races, and artifact/runtime compatibility. Verification targets those properties at their owning boundaries; local mocks or successful builds establish only the behavior they actually exercise. Python setup explicitly checks interpreter requirements before creating or repairing an environment.
+
 Lean design means minimum necessary code with clear contracts and failure behavior. Check existing code and standard/platform capabilities before adding dependencies; preserve useful abstractions and avoid speculative ones. [Decision examples](references/lean-decisions/GUIDE.md) clarify these tradeoffs without imposing LOC limits.
 
-For maintainers evaluating skill revisions, use the [behavioral evaluation protocol](references/evaluation/GUIDE.md) with captured real tasks. It compares runs with and without the skill across smaller and larger models. The protocol is not a routine coding step, and its presence does not establish measured effectiveness.
+Maintainer evaluation materials live outside the installed skill at `evaluations/lean-coder/GUIDE.md` in the distribution repository. They cover representative tasks, activation boundaries, scoring, and comparisons with and without the skill. They are not needed during ordinary coding, and their presence does not establish measured effectiveness.
 
-Results include changes or findings, test or measurement evidence, and remaining risks. Python commands use `uv run` with the target project's `.venv`; installing uv requires confirmation if absent. Newly authored executable programs are saved under the target project's `.temp/` before execution.
+Results include changes or findings, verification commands with passed/failed/not-run status, and material limitations. Reproducible fixes should demonstrate failure before repair and success afterward when practical. Completion requires the requested behavior and relevant checks; blocked work reports the precise missing prerequisite. Reviews report substantiated findings with severity and locations. Python commands use `uv run` with the target project's `.venv`; installing uv requires confirmation if absent. Newly authored executable programs are saved under the target project's `.temp/` before execution.
+
+The skill uses portable Markdown and relative reference links, without requiring a particular agent API or delegation facility. Implementation requires file editing and the relevant project toolchain; read-only runtimes can review and diagnose within their available evidence. Network documentation, integration environments, and device tooling are conditional prerequisites. No specific smaller model or measured quality ratio is assumed.

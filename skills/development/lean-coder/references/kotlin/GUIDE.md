@@ -8,11 +8,15 @@ Give screen state a clear owner and collect observable state with lifecycle-awar
 
 Use structured coroutine scopes appropriate to operation lifetime. Propagate cancellation rather than swallowing it in broad exception handlers. Move blocking I/O and CPU work to appropriate dispatchers. Avoid duplicate requests or collectors during recreation and navigation.
 
+Check `runCatching` and broad catches around suspending code: propagate `CancellationException` when cancellation should terminate the operation. Choose regular or supervisor scope according to whether a child's failure should cancel siblings, and give failures an observer. Shared mutable state still needs suitable synchronization or atomic update semantics; launching coroutines alone does not serialize it. See [Kotlin's coroutine exception guidance](https://kotlinlang.org/docs/exception-handling.html).
+
 Distinguish configuration recreation, process death, and durable work. Use saved state for appropriate UI state and persistent storage/schedulers for work that must survive process loss. Define offline retries, duplicate prevention, permission denial, and restoration behavior. Test database migrations and concurrent updates.
+
+Distinguish replayable state from transient events. Specify whether an event must survive a missing collector or recreation, then select the existing Flow/channel/persistence mechanism accordingly; a replayed event can repeat navigation or a durable action. Prevent older request completions from replacing current state after input or account changes.
 
 ## Security and UX
 
-Keep secrets out of APK resources and build constants. Use a maintained secure-storage approach and Android Keystore for key protection where appropriate; plaintext preferences/DataStore are not encrypted secret storage. The old security-crypto APIs are deprecated; check supported replacements and migration needs rather than introducing EncryptedSharedPreferences by default. See [Android cryptography guidance](https://developer.android.com/privacy-and-security/cryptography).
+Keep secrets out of APK resources and build constants. Use a maintained secure-storage approach and Android Keystore for key protection where appropriate; plaintext preferences/DataStore are not encrypted secret storage. AndroidX security-crypto APIs are deprecated in favor of platform APIs and direct Android Keystore use; check [release guidance](https://developer.android.com/jetpack/androidx/releases/security) and migration needs rather than introducing EncryptedSharedPreferences by default. Existing encrypted data still needs a compatible read/migration and key-loss recovery plan. See [Android cryptography guidance](https://developer.android.com/privacy-and-security/cryptography).
 
 Limit exported components, validate intents/deep links, scope PendingIntent capabilities, and keep TLS validation enabled. Pinning needs an operational rotation/recovery plan; consult [network security configuration](https://developer.android.com/privacy-and-security/security-config).
 

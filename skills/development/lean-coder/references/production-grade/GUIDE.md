@@ -12,6 +12,10 @@ Use deadlines, bounded concurrency, queue limits, and cancellation where work ca
 
 Protect invariants with datastore constraints, transactions, conditional updates, or synchronization. An in-process lock does not coordinate separate workers. Atomic file replacement depends on filesystem guarantees; durability may require additional sync and recovery handling.
 
+When one operation commits local data and calls another system, identify the failure window between those effects. A local transaction cannot atomically cover an unrelated service. Use an existing durable publication/reconciliation mechanism, or justify an outbox and idempotent consumer when the contract needs them. Test commit-before-acknowledgment and repeated delivery; compensating actions need their own failure and replay semantics.
+
+Place retry ownership at a defined layer and respect the total operation deadline; nested retries can multiply attempts and overload a failing dependency. Do not retry validation or authorization failures. Cancellation stops local work where supported but does not prove a remote write was undone; reconcile ambiguous outcomes before restarting.
+
 For new throughput-sensitive paths, establish expected input size, arrival rate, concurrency, latency target, and memory/connection limits before choosing an implementation. Use available requirements or measurements; label unknowns and assumptions. Choose bounded work and a way to measure capacity before adding caches, queues, or distributed infrastructure. State what happens when a limit is reached: reject, defer, or apply backpressure according to the contract.
 
 ## Operability and recovery
@@ -21,6 +25,8 @@ Choose useful signals: error rate, tail latency, queue age, data freshness, job 
 For long-running processes, plan bounded shutdown and recovery of interrupted work. Distinguish readiness from liveness; avoid restarting every instance because a shared dependency is down. Document safe configuration examples and validate required settings at the point their lifecycle requires.
 
 For durable data changes, cover schema compatibility, concurrent old/new versions, migration locks/runtime, resumability, backup/restore, and reconciliation. Use expand/migrate/contract where rolling upgrades require it. Rolling back code may not undo data changes; describe roll-forward recovery when rollback is unsafe.
+
+If adding a cache, distinguish an expendable optimization from an authoritative store. Define key isolation, expiry/invalidation, capacity, concurrent misses, and behavior when the cache is unavailable. A cache failure should follow the service contract rather than silently serving unauthorized or indefinitely stale data.
 
 ## Supply chain and release
 

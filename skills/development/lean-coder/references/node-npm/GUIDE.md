@@ -6,4 +6,16 @@ Before executing newly authored Node or TypeScript automation, save it under the
 
 Use project-local tools and pinned dependencies. Do not rely on a globally installed binary or let `npx`/`npm exec` fetch an undeclared package for routine work. `npm exec --no -- <tool>` is suitable when the tool is already installed locally. Use `npm ci` only for a deliberate clean install with a compatible lockfile; it removes `node_modules` and fails when the manifest and lockfile disagree. Use the existing install command for intentional dependency changes or first-time setup.
 
+In a monorepo, identify the owning package and run its scripts with the declared workspace mechanism; success in a neighboring package does not verify the changed one. Check ESM/CommonJS mode, package exports, and runtime support before changing imports. Type checking alone does not prove that the emitted package can load in its target runtime.
+
 For scripts that call Python, launch Python with `uv run --python PROJECT/.venv/bin/python python SCRIPT.py`; do not call a configured interpreter directly as a fallback. Pass process arguments as arrays rather than composing shell strings, keep the target working directory explicit, and propagate nonzero exit status.
+
+## Async work and resources
+
+Await or deliberately supervise promises so failures have an owner; `forEach(async ...)` does not wait for its callbacks. Bound parallel work rather than launching an unbounded `Promise.all`. A timeout implemented with `Promise.race` does not cancel the losing operation: propagate a supported abort signal and reconcile ambiguous writes. Avoid synchronous CPU or filesystem work on request paths when it blocks the event loop.
+
+For large streams, preserve backpressure and observe completion/errors at every boundary. Prefer the project's supported pipeline API over unmanaged chains of `pipe` calls; close resources on abort and error. Check the installed Node version against [stream documentation](https://nodejs.org/api/stream.html).
+
+## Verification
+
+Use the owning package's configured lint, typing, tests, and build where relevant. For import/export or packaging changes, exercise loading the emitted artifact under supported module modes. For async or streaming changes, include rejection, abort, slow-consumer, and cleanup cases that prove the affected contract.

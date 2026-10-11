@@ -14,9 +14,13 @@ Distinguish prepared, awaiting signature, rejected, submitted, pending, included
 
 Coordinate nonce/sequence management under concurrency. Handle account/network switching and stale estimates. Use integer/base-unit arithmetic with explicit decimals and rounding for balances and financial calculations.
 
+For EVM transactions, track replacement identity by chain, sender, and nonce as well as hash; the replacement may execute different calldata. Confirm receipt status and intended contract effects before reporting success; consult the installed client's replacement/receipt semantics, such as [ethers provider guidance](https://docs.ethers.org/v6/api/providers/). Other chains need their own expiry/replacement rules. Persist enough operation identity to recover after client restart rather than blindly creating another transfer.
+
 ## External state
 
 Track chain identity, block height/hash, event identity, and finality assumptions. Detect reorgs and reconcile affected derived state with idempotent ingestion and bounded replay. Handle RPC limits, lag, pagination, reconnect gaps, and malformed responses.
+
+When a decision uses several reads, pin a coherent block/state snapshot where the RPC supports it and record its finality. Revalidate transaction-critical assumptions before signing; a simulated state can change before inclusion. When ingesting events, retain canonical block identity and a rollback/replay policy so removed events cannot remain counted after a reorg.
 
 Consider oracle freshness/decimals/manipulation, MEV, slippage/deadlines, fees, and external token/program semantics where relevant. A healthy RPC does not prove indexed data is current.
 

@@ -10,6 +10,8 @@ Use Result for expected failure and preserve context without leaking secrets. Do
 
 For async tasks, define cancellation, join/error ownership, bounded channels, and shutdown. Avoid blocking the executor or holding synchronization guards across await when it can deadlock or serialize work. Separate CPU work when measurements justify it.
 
+Before using `select!`, timeout, or task abort around a stateful operation, check its cancellation safety: dropping a future may leave partial protocol work or an already committed external effect. Dropping a task handle may detach rather than stop its task; for Tokio, consult the matching [JoinHandle semantics](https://docs.rs/tokio/latest/tokio/task/struct.JoinHandle.html). Join or supervise tasks and arrange explicit async shutdown where required; ordinary `Drop` is not an awaited cleanup boundary.
+
 Keep unsafe code as small as practical and document each safety invariant, including aliasing, lifetimes, initialization, and concurrency. A safety comment alone is not proof; inspect callers and use suitable dynamic checks where applicable.
 
 ## Security and verification
@@ -17,5 +19,7 @@ Keep unsafe code as small as practical and document each safety invariant, inclu
 Bound parsing, allocation, decompression, and recursion for untrusted data. Use maintained cryptographic primitives and appropriate secret handling; do not invent protocols. Deserialization strictness must fit compatibility requirements rather than rejecting unknown fields universally.
 
 Use unit and public-API integration tests, property/fuzz tests for parsers/state machines when useful, and repository fmt/clippy/test/security checks as configured. Build relevant feature combinations and targets.
+
+For reusable libraries, verify relevant no-default-feature and supported feature combinations without assuming every possible combination is valid. Public API or serialization changes need compatibility checks for downstream callers. Unsafe changes require evidence for the affected invariant and supported tooling such as Miri when applicable; a successful normal test run does not cover all undefined behavior.
 
 For on-chain programs, also use [Web3](../web3/GUIDE.md) and chain-specific documentation: validate signer/owner relationships, account derivation, permitted cross-program calls, arithmetic, and resource limits. Rust memory safety does not establish contract authorization or economic safety.

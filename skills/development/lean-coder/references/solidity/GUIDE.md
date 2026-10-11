@@ -12,6 +12,10 @@ For signatures, check domain/chain binding, nonces, expiry, and replay. Never us
 
 Bound user-driven loops and gas growth. Preserve events needed for accounting, governance, debugging, and indexing even when no current consumer is known.
 
+For balance/share conversions, specify units, rounding direction, zero-supply behavior, and who benefits from rounding. Test tiny amounts and repeated operations as well as large values. If supporting fee-on-transfer or rebasing assets, account for observed balance changes according to the protocol contract; safe token-call wrappers alone do not establish correct accounting.
+
+Do not use `private` storage to hold a secret; on-chain data remains observable. For refunds or payouts, determine whether one recipient's revert can block unrelated users. Prefer an established pull/claim mechanism when it fits the contract, with replay and reentrancy protection; do not silently change payment semantics. Check the compiler-matched [Solidity security guidance](https://docs.soliditylang.org/en/latest/security-considerations.html).
+
 ## Changes and upgrades
 
 Do not introduce proxies by default. For existing upgradeable contracts, verify storage compatibility, initializer/reinitializer behavior, implementation locking, and upgrade authority. Do not reorder deployed storage to save gas. Use the applicable validation tooling and [OpenZeppelin upgrade guidance](https://docs.openzeppelin.com/upgrades-plugins/writing-upgradeable); do not bypass storage checks.
@@ -21,5 +25,7 @@ Optimize gas using measurements under the project's compiler settings. Use unche
 ## Verification
 
 Test unauthorized administration and legitimate permissionless access, reverts, adversarial callbacks, boundary values, rounding, and state transitions. Use fuzz/property and invariant tests for asset/accounting properties, with harnesses exposing internal behavior as needed. Use pinned-block fork tests for external integration and deterministic fakes for adversarial failures.
+
+Make invariants operational: identify which sequences may move assets, change roles, pause, or upgrade, and compare accounting against an independent expected model where practical. Verify the harness reaches those sequences and does not discard every interesting input through assumptions. Include failed calls and adversarial actors when they affect the invariant.
 
 Record compiler/optimizer versions, test evidence, gas changes when relevant, and security-review limitations. Passing tests is not an audit, and preparation does not authorize broadcasting deployments or upgrades.

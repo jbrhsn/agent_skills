@@ -13,5 +13,10 @@ Use when a design or verification choice is ambiguous. These examples illustrate
 | Existing code uses a maintained HTTP client | Reuse it when suitable; replacing it with a standard-library client solely to remove a dependency may discard configured authentication, pooling, deadlines, or retry behavior. |
 | Duplicate records arise from concurrent requests | Exercise the real datastore constraint or transaction with concurrent attempts. A mocked repository that always succeeds cannot establish the guarantee. |
 | A pure formatter mishandles an empty value | Add a focused input/output regression check and run relevant project checks. A load test or new end-to-end harness adds no evidence for this defect. |
+| A review request exposes a bug that is easy to fix | Report the triggering input, consequence, severity, and location. Ease of repair does not expand a review-only request into editing. |
+| A refactor removes a branch that appears unused | Check callers, supported configurations, and compatibility obligations first. Absence from current tests does not establish that behavior is disposable. |
+| A proposed cache speeds a repeated lookup | First establish workload, visibility scope, invalidation, capacity, and fallback behavior. Keep direct lookup if measured benefit does not justify the new state. |
+| A required integration check cannot run locally | Complete independent work and report the exact missing environment and unverified property. A mock can exercise orchestration but cannot certify the unavailable boundary. |
+| A one-line label or style change affects no contract | Use the existing relevant build or direct UI check. Add a regression test only if it protects meaningful behavior. |
 
 Before retaining a new abstraction or dependency, be able to name the current behavior, contract, or operational need it serves. Prefer the clearer implementation when alternatives meet the same requirements; fewer lines are useful only if they also reduce maintenance work.

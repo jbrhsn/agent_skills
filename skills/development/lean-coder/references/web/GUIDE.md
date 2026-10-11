@@ -10,11 +10,15 @@ For browser sessions, use secure cookie attributes and CSRF protection appropria
 
 Define API errors/statuses, stable pagination/sorting, concurrency conflicts, and retry semantics. Preserve consumers or plan migration. Return explicit response fields rather than exposing persistence objects wholesale.
 
+For update endpoints, decide how stale clients are detected: a version/precondition or transaction must enforce the intended conflict behavior at persistence. Allowlist writable fields to avoid mass assignment of ownership or privileged properties. If work continues asynchronously, persist its owner and recheck access for status/results; knowing a job ID is not permission.
+
 ## State and performance
 
 Represent meaningful loading, empty, error, success, and retry states without erasing usable prior data unnecessarily. Handle stale responses, double submission, optimistic update rollback, and expired sessions. Use semantic controls, labels, keyboard navigation, focus management, and accessible error feedback; check narrow layouts and text scaling.
 
 Scope caches by inputs affecting visibility, including user/tenant, permissions, locale, and query. Define invalidation/staleness and test cross-user isolation. Server rendering does not automatically make personalized cache entries safe.
+
+On logout or account/tenant change, clear or segregate private client state and prevent earlier requests from repopulating it. Preserve server-side enforcement even when requests are cancelled. For pagination or infinite scrolling, bind cursors to the intended query and stable ordering; define behavior when underlying records change.
 
 Measure browser load/interaction, waterfalls, server latency, query counts, and payload size where relevant. Fix demonstrated N+1 access, serialization, or render costs before adding caches or memoization. Do not indiscriminately lazy-load primary content or critical imagery.
 

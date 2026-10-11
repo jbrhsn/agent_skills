@@ -8,7 +8,11 @@ Define result grain and expected join cardinality. Test duplicate keys, nulls, m
 
 Prefer set-based operations when appropriate, while preserving outer-join and filter semantics. Parameterize values; identifiers generally need validated allowlists or dialect-aware quoting. Select explicit columns for stable interfaces. Enforce tenant boundaries and least-privilege access.
 
+For anti-joins, define null semantics explicitly: a nullable `NOT IN` input can yield unknown instead of true. Use a correctly correlated `NOT EXISTS` or explicit null handling when it matches the contract. A filter on the nullable side of an outer join can discard unmatched rows; test that outcome. For running totals and latest-row logic, choose the intended window frame and tie policy rather than relying on dialect defaults. See [PostgreSQL's subquery semantics](https://www.postgresql.org/docs/current/functions-subquery.html) when PostgreSQL is the target.
+
 Read-then-write operations need suitable constraints, transactions, locking, or conditional writes; a transaction alone may not prevent a race at the chosen isolation level. Check conflict handling, affected row counts, deadlocks, and retry semantics. Verify the engine's MERGE/upsert behavior under concurrency.
+
+On a retryable transaction failure, restart the complete logical transaction from a valid state according to the driver's and engine's rules; retrying only its last statement can use invalid or stale state. Keep irreversible external effects out of a transaction that may replay, or coordinate them through the applicable [production failure semantics](../production-grade/GUIDE.md).
 
 ## Performance and migrations
 

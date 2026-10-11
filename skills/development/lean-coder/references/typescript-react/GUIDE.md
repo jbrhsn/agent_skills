@@ -8,11 +8,15 @@ Use runtime validation for external data and narrow unknown values. Model meanin
 
 Derive values from current props/state when practical. Effects synchronize external systems and need dependency, cleanup, and race handling. Use framework data loading or established cache libraries when they fit; account for cache keys, invalidation, cancellation, stale responses, and mutation rollback.
 
+Keep rendering free of external side effects. Put user-triggered mutations in the event/action boundary rather than an effect that can rerun. If Strict Mode exposes duplicate subscriptions or requests, repair setup/cleanup and stale-result handling instead of disabling its checks; see [React's Strict Mode guidance](https://react.dev/reference/react/StrictMode). Preserve complete dependencies rather than suppressing lint to hide stale closures.
+
 Extract components/hooks to clarify ownership or isolate behavior, including single-use ones. Memoization should address a demonstrated cost or required identity contract, not a quota. Stable list keys represent identity rather than current array position when items can move.
 
 ## Rendering and security
 
 Place client/server boundaries according to required interactivity and data ownership. Check hydration consistency, serialization, error boundaries, and framework-specific cache behavior. Keep secrets server-side and authorize server handlers/actions independently of rendered controls.
+
+Treat serialized values as a public transport contract: verify dates, big integers, optional fields, and errors in the framework's supported format. Reset or segregate state when account/resource identity changes, and prevent old async completions from overwriting the new identity's state. Catch errors where recovery is owned; render error boundaries do not replace explicit handling of rejected event-handler promises.
 
 Validate external inputs before using them. Sanitize rich HTML when needed, parameterize database access, and return only intended fields. TypeScript does not enforce authorization or sanitize data.
 
