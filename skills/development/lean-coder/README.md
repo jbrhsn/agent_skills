@@ -20,6 +20,8 @@ For languages without a dedicated guide, inspect the local toolchain, resource a
 
 The reference guides include concrete decisions for commit/retry boundaries, cache ownership, late-data recovery, SQL null and window semantics, async task ownership, lifecycle races, and artifact/runtime compatibility. Verification targets those properties at their owning boundaries; local mocks or successful builds establish only the behavior they actually exercise. Python setup explicitly checks interpreter requirements before creating or repairing an environment.
 
+The Python, Kotlin, React Native and Solidity guides also link official sources for boundary/ownership, observable state, platform recovery and contract encoding/accounting decisions. Their conditional rules pair implementation choices with discriminating checks and version/compatibility limits; they do not require dependencies, architecture migrations or newer runtimes merely to follow a best-practices list.
+
 Lean design means minimum necessary code with clear contracts and failure behavior. Check existing code and standard/platform capabilities before adding dependencies; preserve useful abstractions and avoid speculative ones. [Decision examples](references/lean-decisions/GUIDE.md) clarify these tradeoffs without imposing LOC limits.
 
 Maintainer evaluation materials live outside the installed skill at `evaluations/lean-coder/GUIDE.md` in the distribution repository. They cover representative tasks, activation boundaries, scoring, and comparisons with and without the skill. They are not needed during ordinary coding, and their presence does not establish measured effectiveness.

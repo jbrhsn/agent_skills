@@ -24,11 +24,27 @@ For balance/share conversions, specify units, rounding direction, zero-supply be
 
 Do not use `private` storage to hold a secret; on-chain data remains observable. For refunds or payouts, determine whether one recipient's revert can block unrelated users. Prefer an established pull/claim mechanism when it fits the contract, with replay and reentrancy protection; do not silently change payment semantics. Check the compiler-matched [Solidity security guidance](https://docs.soliditylang.org/en/latest/security-considerations.html).
 
+## Encoding, arithmetic, and authority decisions
+
+Use the pinned compiler/EVM and installed library major version. Linked latest/5.x references explain mechanisms; choose matching documentation before copying APIs. Existing digest formats, supported signer types, accounting/reset semantics and governance are compatibility contracts, not local refactoring choices.
+
+| Trigger | Implementation decision | Discriminating check |
+|---|---|---|
+| Authorization/commitment digest combines dynamic values | Use unambiguous typed encoding or the protocol's established format. Hashing cannot repair ambiguous packed input; do not ban intentional standardized packed formats or silently change an existing digest. See [packed ABI encoding](https://docs.soliditylang.org/en/latest/abi-spec.html#non-standard-packed-mode). | Distinct application inputs such as `("a", "bc")` and `("ab", "c")` must not produce the same commitment under the selected contract; include compatibility vectors. |
+| Supported signers include contract wallets | Use the installed ERC-1271-aware verification path rather than ECDSA recovery alone; verify validity at the defined consumption point because contract approval can change. Do not silently widen an EOA-only protocol. See [SignatureChecker](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography). | Valid EOA/contract signer, rejected signature, and revoked contract approval before use; rejection preserves the contract's nonce/asset invariants. |
+| Administrative roles or ownership change | Map operation → required role → role admin, including grant/revoke/upgrade/recovery authority. Preserve approved governance; in a two-step handoff, nomination is not acceptance. Do not introduce timelocks or renounce roles as incidental cleanup. See [access-control administration](https://docs.openzeppelin.com/contracts/5.x/access-control). | Unauthorized grant, revoked actor, pending/accepted transfer and completed handoff: intended new authority works, former authority no longer does where the policy requires revocation. |
+| Reset/reuse of storage containing a mapping | `delete`/`pop` of containing records does not clear nested mapping entries. Define reset semantics and use the established generation, tracked-key cleanup or non-reused identity design within gas bounds; never introduce unbounded clearing. See [clearing mappings](https://docs.soliditylang.org/en/latest/security-considerations.html#clearing-mappings). | Write, remove/reset, recreate the same slot, then read: old allowances/votes/balances cannot reactivate unless intentionally retained by contract. |
+| Multiply then divide large integers | Prove the intermediate product fits or use a compatible full-precision helper such as the installed `mulDiv` with explicit economic rounding. Dividing first can lose precision; a helper still has denominator/final-result limits. See [OpenZeppelin Math](https://docs.openzeppelin.com/contracts/5.x/api/utils#Math). | Tiny values, zero denominator, final overflow, and a product exceeding uint256 whose quotient fits; compare with an independent exact-integer model and the declared rounding. |
+
+**Worked encoding repair:** Two adjacent dynamic strings can share packed bytes even when their tuple differs. First establish the protocol's typed digest/domain and compatibility requirements; then encode without that ambiguity and test both tuple splits plus existing valid signatures. Changing an authorization digest may invalidate existing approvals, so it requires an explicit migration/compatibility decision rather than a cosmetic hash replacement.
+
 ## Changes and upgrades
 
 Do not introduce proxies by default. For existing upgradeable contracts, verify storage compatibility, initializer/reinitializer behavior, implementation locking, and upgrade authority. Do not reorder deployed storage to save gas. Use the applicable validation tooling and [OpenZeppelin upgrade guidance](https://docs.openzeppelin.com/upgrades-plugins/writing-upgradeable); do not bypass storage checks.
 
 Optimize gas using measurements under the project's compiler settings. Use unchecked arithmetic only with a demonstrated bound and invariant; brevity is not a proof. Identify governance and recovery limitations for irreversible changes.
+
+When compiler, optimizer, IR pipeline or EVM target changes, inspect applicable [compiler known bugs](https://docs.soliditylang.org/en/latest/bugs.html) against the exact version and settings. Reproduce builds with the pinned configuration and supported chain/fork, then review changed bytecode, gas-sensitive behavior, existing tests and deployed storage compatibility where affected. Do not upgrade to the newest compiler or change settings simply to silence an unexplained warning; record which bug conditions apply and what evidence permits the change.
 
 ## Verification
 

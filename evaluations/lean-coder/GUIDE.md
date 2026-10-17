@@ -140,3 +140,18 @@ The frozen fixtures and reference checks validate evaluator discrimination and l
 | Installed sync | Filtered skill-only dry run then sync with verification passed on OpenCode, Bob, Antigravity, Claude and Codex/ChatGPT: 20 files per destination with SHA-256/file-set parity. |
 | Diff whitespace | `git diff --check` passed. |
 | Target-model/platform evidence | No model trials or native/language platform tests were run. Worked corrections are guidance, not executed cross-platform application examples. |
+
+## Primary-source reference expansion — October 17, 2026
+
+Three research subagents reviewed official sources for Kotlin/Android, Python, React Native/Expo, and Solidity/OpenZeppelin. The maintainer cross-checked the selected documentation and integrated conditional decisions and discriminating checks into the four existing guides. Direct source links live beside the corresponding instructions. No new runtime guide or dependency is needed; installed-version and existing-contract compatibility remain explicit constraints.
+
+| Guide | Added behavior probes for future target-model trials |
+|---|---|
+| Kotlin | Java fake returns null; nested state update preserves old snapshots and emits meaningful new state; inactive UI stops collection; Compose identity/callback changes clean up correctly; lazy StateFlow tests actually activate upstream. |
+| Python | Bounded producer stops at capacity and worker failure terminates owned work; invalid typed/JSON input has no effects; partial acquisition/early stream exit closes owned resources; domain-error translation preserves unexpected failures; defaults stay independent and async doubles detect a missing await. |
+| React Native | Row selection survives virtualization/reordering; cold/warm links follow one router owner; denied/Settings permission branches gate native actions; accessible state matches interaction; invalidated secure credentials follow supported recovery rather than blind deletion. |
+| Solidity | Typed commitments distinguish ambiguous packed inputs; contract signature revocation is honored at use; role handoff checks actual administration; reused mapping storage cannot reactivate old state; full-precision arithmetic matches an independent integer model; compiler changes check relevant known-bug conditions. |
+
+These are new evaluation probes, not completed model trials or platform test results. Research does not establish that the skill improves a particular executor; native behavior, compiler integrations and target-model effectiveness still require their corresponding environments and paired trials.
+
+Validation passed for metadata, all 36 local links, direct routing of all 18 guides, frozen regression-fixture checks, diff whitespace, the master sync dry run and isolated packaging on all five platforms. The four expanded guides remain 50–55 lines each. Filtered installed sync with verification then passed on OpenCode, Bob, Antigravity, Claude and Codex/ChatGPT: all 20 runtime files matched by SHA-256 and file set. Native/device, Solidity compiler integration and target-model trials were not run.
