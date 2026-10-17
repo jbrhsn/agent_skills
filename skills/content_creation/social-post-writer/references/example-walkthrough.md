@@ -1,6 +1,6 @@
 # Calibration Walkthrough: Raw Dump to Delivered Post
 
-End-to-end trace demonstrating how an unstructured brain dump progresses through the pipeline into a completed, validated LinkedIn post.
+End-to-end trace demonstrating how an unstructured brain dump progresses through the pipeline into a completed, validated LinkedIn post (§1–6), then how the same approved claim changes from Stage 4 onward when the run targets X (§7) or Medium (§8). Each platform is a separate run; §7–8 show only what differs. All content is illustrative calibration; never copy it into a user's post.
 
 ## 1. Raw Input (User voice memo transcript)
 
@@ -10,7 +10,7 @@ So I've been thinking about why our client onboarding is breaking. Last month we
 
 ## 2. Mode Selection (Step 0)
 
-Mode: **Autonomous**. The agent logs assumptions and runs through all stages to produce the complete deliverable.
+Platform: **LinkedIn** (the user said "for LinkedIn"); profile `platforms/linkedin.md` loaded. Mode: **Autonomous**. The agent logs assumptions and runs through all stages to produce the complete deliverable.
 
 ## 3. Working State: post-brief
 
@@ -99,9 +99,73 @@ CONSTRAINTS: No stock photo clichés, no glowing brains, no handshakes, no logos
 
 ## 6. Edit, Anti-Slop, and Deterministic Check (Stage 7)
 
-Execution of `python3 scripts/validate_post.py`:
-- Total characters: 982 / 3,000 max (Pass).
-- Mobile fold preview: First 2 lines fit within 135 characters before the cut (Pass).
-- Anti-slop check: 0 banned phrases detected (Pass).
+Execution of `uv run scripts/validate_post.py --platform linkedin --file post.txt` on the final post (hook #2 + body):
+- Total characters: 1181 / 3000 max (Pass).
+- Mobile fold preview: line 1 is fully visible; line 2 is cut at "It's the exact reason those..." (cutoff: character limit). Judgement: line 1 opens the gap on its own (a repeated 15-minute mistake), so the hook is accepted; the user is reminded to check a mobile preview.
+- Hashtags 0, placeholders replaced, anti-slop check 0 patterns (Pass).
 - Bounded retry check: Pipeline completed in pass 1 without triggering an escalation loop.
+
+## 7. Same claim, X run (delta from Stage 4)
+
+Platform **X** (Premium assumed), profile `platforms/x.md`. Stages 1–3 produce the same claim; Stage 1 picks the **thread** format (Authority content, a case study with several specifics).
+
+- **Stage 4, branch B:** each case-study slot becomes one post; each post names its subject so it stands alone; posts separated by `---`; post 4 (the agenda rule) is marked for media.
+- **Stage 5:** the hook unit is post 1. The LinkedIn hook is rewritten to make the gap explicit in the first post instead of relying on "see more". The X tells are avoided: no "A thread 🧵" opener.
+- **Stage 6:** 16:9 image (1200×675) on post 4 with alt text: "Split illustration: a person buried in software manuals on the left, the same person pressing one glowing button on the right. Text: ACTION > TRAINING."
+- **Stage 7:** link-free; CTA asks for a reply.
+
+```text
+We audited 40 onboarding calls. 31 spent the first 15 minutes on a dashboard tour.
+
+Those accounts had near-zero usage 60 days later.
+---
+The tour felt thorough: every setting, every toggle, every menu.
+
+Customers left the call knowing where everything was and having done nothing with it.
+---
+Most SaaS onboarding is built like a lecture. Cover everything, then hope the customer remembers it tomorrow.
+---
+We scrapped the walkthrough and kept one rule: the customer finishes one high-value task in their own account in the first 10 minutes.
+---
+60-day activation went from 24% to 68%.
+
+Customers don't churn for lack of instructions. They churn for lack of momentum.
+---
+Open your onboarding agenda. What's the single action that gets your customer their first win?
+```
+
+Validator (`--platform x`): 6 posts, weighted 133 / 151 / 109 / 134 / 121 / 94 (all Pass at 25,000; all would also pass the free 280 limit); fold preview shows all of post 1; hashtags 0; 0 anti-slop patterns.
+
+## 8. Same claim, Medium run (delta from Stage 4)
+
+Platform **Medium**, profile `platforms/medium.md`. Stage 1 picks the **case study** format; reader and claim are unchanged.
+
+- **Stage 4, branch C:** outline first. Each `##` heading states a point; each lists its specific. The section without a specific gets `[ADD: ...]`.
+- **Stage 5, §6b:** three title + subtitle pairs; the recommended one passes the context / not-sensational / not-generic / not-mysterious tests at 49 characters.
+- **Stage 6:** cover is optional; the strongest visual is a real activation chart, so the output asks for `[ADD: real screenshot of 60-day activation chart]` instead of an AI prompt.
+- **Stage 7:** G4 includes the profile §8 AI-disclosure reminder.
+
+Partial draft at the end of the outline step (intro written, sections outlined):
+
+```markdown
+# Feature Walkthroughs Are Why Your Customers Churn
+
+We audited 40 onboarding calls. Cutting the tour lifted 60-day activation from 24% to 68%.
+
+Last quarter, my team audited 40 client onboarding calls across 4 customer success managers. In 31 of them, the first 15 minutes went to clicking through dashboard settings. Sixty days later, those accounts had near-zero usage.
+
+Most SaaS teams believe onboarding is a training problem: show customers every feature and they will stay. Our audit says the opposite. Customers don't leave for lack of instructions. They leave for lack of momentum.
+
+## Walkthroughs teach features, not outcomes
+
+[ADD: one call excerpt or CSM quote showing a customer lost in settings]
+
+## One task in ten minutes beats a full tour
+
+## The agenda change that took activation to 68%
+
+## Audit your own onboarding agenda this week
+```
+
+Validator (`--platform medium`) on this partial draft: title and subtitle found, 4 sections, 113 words with a `[WARN]` for the 600–3,000 guideline (expected mid-draft; it must clear before delivery), 0 anti-slop patterns, 1 pending `[ADD]`.
 

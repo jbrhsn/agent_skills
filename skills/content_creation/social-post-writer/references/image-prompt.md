@@ -16,7 +16,7 @@ Turn an approved visual concept into a prompt that works in any modern image gen
 |---|---|---|
 | Purpose | Platform, format, the claim it supports, the hook it pairs with | "A LinkedIn portrait image supporting the claim that posting daily stalls growth." |
 | Subject | One specific subject, doing something | "A tired content creator surrounded by a tall stack of identical paper posts." |
-| Composition | Aspect ratio, subject position, empty space for text | "4:5 vertical. Subject in the lower two-thirds. Top third plain for a headline." |
+| Composition | Aspect ratio and size from profile §7, subject position, empty space for text | "4:5 vertical. Subject in the lower two-thirds. Top third plain for a headline." |
 | Style | One medium + one mood word | "Bold flat vector illustration, slightly humorous." |
 | Lighting & colour | Lighting + 2–3 named colours/hex | "Soft even lighting. Palette: deep navy, warm coral, off-white." |
 | Text | Exact string, font style, placement, or "no text" | "Exactly 'POST LESS' in bold sans-serif, centred at the top." |
@@ -45,9 +45,11 @@ No logos, no brand marks, no watermark, no signature, no extra text, no real or 
 3. Check at phone size.
 4. Record the final prompt and style in the output so the user can reuse it.
 
-## Carousel prompts
+Ratios by platform (details in profile §7): LinkedIn 4:5 (1080×1350), X 16:9 (1200×675), Medium cover ~16:9 (1200×680, subject centred because Medium crops it).
 
-For carousels, write one **style block** (style, palette, lighting, constraints) and reuse it verbatim in every slide's prompt so slides stay consistent. Vary only subject and text per slide.
+## Carousel and multi-image prompts
+
+For LinkedIn carousels, X thread images and Medium inline image sets, write one **style block** (style, palette, lighting, constraints) and reuse it verbatim in every slide's prompt so slides stay consistent. Vary only subject and text per slide.
 
 ## Tool notes (optional)
 

@@ -46,11 +46,11 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 
 ### [Content Creation](./skills/content_creation/)
 
-> Turn raw ideas, brain dumps, transcripts, or drafts into publish-ready LinkedIn posts through a staged pipeline.
+> Turn raw ideas, brain dumps, transcripts, or drafts into publish-ready LinkedIn posts, X posts and threads, or Medium articles through a staged pipeline.
 
 | Skill | What it does |
 |---|---|
-| [**linkedin-post-writer**](./skills/content_creation/linkedin-post-writer/README.md) | Turn raw ideas, brain dumps, transcripts or drafts into finished LinkedIn posts through a staged 7-stage pipeline (plan, draft, claim, structure, hook, visual + prompt, edit) |
+| [**social-post-writer**](./skills/content_creation/social-post-writer/README.md) | Turn raw ideas, brain dumps, transcripts or drafts into a finished post for one platform (LinkedIn post, X post/thread/Article, or Medium article) through a 7-stage pipeline (plan, draft, claim, structure, hook or title, visual + prompt, edit) driven by per-platform profiles and a deterministic validator |
 
 ---
 

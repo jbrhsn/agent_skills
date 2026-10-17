@@ -4,7 +4,7 @@ Skills that support high-impact writing, structured editorial pipelines, and aud
 
 | Skill | Use for | Typical output |
 |---|---|---|
-| [linkedin-post-writer](linkedin-post-writer/README.md) | Turning raw thoughts, notes, or drafts into high-performing LinkedIn posts | A formatted LinkedIn post with hook alternatives, mobile-fold verification, and an AI image prompt |
+| [social-post-writer](social-post-writer/README.md) | Turning raw thoughts, notes, or drafts into posts for LinkedIn, X, or Medium | A paste-ready post, thread, or article with hook or title alternatives, platform validation, and an AI image prompt |
 
 ## Installation
 

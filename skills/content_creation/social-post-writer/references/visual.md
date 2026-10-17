@@ -1,17 +1,17 @@
 # Stage 6: Visual (choose and concept)
 
-Decide what the eye sees and whether it's real or AI-generated. For the prompt itself, go to [image-prompt](image-prompt.md).
+Decide what the eye sees and whether it's real or AI-generated. For the prompt itself, go to [image-prompt](image-prompt.md). Formats, sizes and ratios come from the platform profile ([linkedin](platforms/linkedin.md) · [x](platforms/x.md) · [medium](platforms/medium.md)) §2 and §7.
 
 ## 1. Choose the format
 
-| Format | Choose when | Notes |
-|---|---|---|
-| Text only | The words carry it (story, hot take) | Fine. Don't add a visual for its own sake |
-| Single image | One idea, one visual (contrast, proof, metaphor) | Portrait 4:5 fills the mobile feed |
-| Carousel (PDF) | Framework, steps, breakdown, data | Highest reading time format; one idea per slide |
-| Video | User on camera, demo | Captions burnt in; hook in first 2 seconds |
+Pick from the visual options the profile lists. General rules:
 
-Specs: [platform-specs](platform-specs.md).
+| Choice | When |
+|---|---|
+| No visual | The words carry it (story, hot take). Fine; don't add a visual for its own sake. Medium: no cover beats a poor cover |
+| Single image | One idea, one visual (contrast, proof, metaphor) |
+| Multi-image (LinkedIn carousel, X thread media, Medium inline images) | Framework, steps, breakdown, data. LinkedIn carousel planning is in [linkedin](platforms/linkedin.md) §7 |
+| Video | User on camera, demo; captions burnt in; hook in first 2 seconds |
 
 ## 2. Real vs AI-generated
 
@@ -22,16 +22,17 @@ Specs: [platform-specs](platform-specs.md).
 | Name/credibility jacking (quote cards, real photos the user has rights to) | Backgrounds for text overlays |
 | Anything implying a real event happened | Contrast scenes and visual puns |
 
-**Hard rules:**
+**Hard rules (every platform):**
 - Never AI-generate screenshots, metrics, testimonials, dashboards, certificates, or photos implying events that didn't happen.
 - Never generate images of real, identifiable people.
 - Never reproduce brand logos, copyrighted characters or artworks.
+- Follow the profile §8 rules on labelling AI images (Medium requires a caption).
 
 ## 3. Concept the visual
 
 1. Restate the hook type and claim from the brief.
 2. Generate 3 concepts using the mapping below.
-3. For each, write: what's in the frame, how it works with the hook text, why it stands out from a typical feed.
+3. For each, write: what's in the frame, how it works with the hook text (long-form: the title), why it stands out from a typical feed.
 4. Prefer a **distinct, consistent style** over glossy realism. Generic AI imagery is easy to spot and can make the post feel like slop.
 
 | Hook type | Visual concept pattern |
@@ -45,14 +46,11 @@ Specs: [platform-specs](platform-specs.md).
 | Controversial | Bold typographic statement, crossed-out common belief |
 | Emotional agreement | Quiet, simple scene with space for one line of text |
 
-## 4. Carousel planning
+## 4. Accessibility
 
-1. Slide 1 = hook: big headline, reason to swipe (arrow or promise).
-2. One idea per slide; under ~50 words; large text (~30pt+ at 1080 width).
-3. Middle slides follow the body's structure.
-4. Last slide: summary worth saving + CTA.
-5. Typical length 5–12 slides. Same dimensions on every page.
-6. Output a slide-by-slide outline (headline + body text + visual note per slide).
+- X: write alt text for every image (profile §7).
+- Medium: write a one-line caption for every image.
+- LinkedIn: write alt text when the image carries information the post text doesn't.
 
 ## Gate G3
 

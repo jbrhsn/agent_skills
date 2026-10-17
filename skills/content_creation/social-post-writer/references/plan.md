@@ -17,24 +17,26 @@ Decide why the post exists before writing anything. Output goes into the Plan se
 
 2. **Pick the topic lane.** The post should fit one of the user's 2–3 recurring topics. If the user hasn't defined lanes, ask once; if they don't know, note the topic and move on.
 
-3. **If Growth:** load [reach-formats](reach-formats.md) and pick one.
+3. **Pick the platform format** from profile §2 ([linkedin](platforms/linkedin.md) · [x](platforms/x.md) · [medium](platforms/medium.md)): e.g. LinkedIn text/image/carousel post; X single post, long post, thread or Article; Medium essay, story, how-to or case study.
 
-4. **Name one reader.** Role + situation + what they currently believe.
+4. **If Growth:** on LinkedIn or X, load [reach-formats](reach-formats.md) and pick one. On Medium, growth comes from a searchable topic, specific tags (profile §6) and, optionally, a publication; use a jacking format only if the insight outlives the news cycle.
+
+5. **Name one reader.** Role + situation + what they currently believe.
    - Weak: "marketers"
    - Strong: "B2B marketing leads at seed-stage startups who think posting daily is the way to grow"
 
-5. **Name one action.** What should the reader do after reading?
+6. **Name one action.** What should the reader do after reading? Use the platform's verbs from profile §5.
 
    | Action | Fits bucket |
    |---|---|
-   | Save | Authority |
-   | Comment with their own experience | Growth, personal |
+   | Save / bookmark | Authority |
+   | Comment / reply with their own experience | Growth, personal |
    | Visit profile / follow | Growth |
    | DM / book / click | Conversion |
 
 ## Gate
 
-Don't proceed until the reader and action are specific. In interactive mode, ask if either is missing. In autonomous mode, infer and log as an assumption.
+Don't proceed until the format, reader and action are specific. In interactive mode, ask if either is missing. In autonomous mode, infer and log as an assumption.
 
 ## Idea sources (if the user has no idea yet)
 

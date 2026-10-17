@@ -1,6 +1,6 @@
 # Reach Formats (Growth posts)
 
-Used in Stage 1 when the bucket is Growth. Each format borrows an existing audience and attaches the user's expertise to it. Cadence guideline: 1–2 growth posts a week, mixed with authority content.
+Used in Stage 1 when the bucket is Growth on LinkedIn or X (Medium: see [plan](plan.md) step 4). Each format borrows an existing audience and attaches the user's expertise to it. Cadence guideline: 1–2 growth posts a week, mixed with authority content.
 
 ## Choose
 

@@ -187,7 +187,7 @@ uv run scripts/sync_antigravity_agents.py --dry-run # Preview
 
 All 5 skills from the repository are discovered from `skills/**/SKILL.md` and synced to OpenCode, Bob, Antigravity, Claude Code, and Codex/ChatGPT:
 - **2 Agent Session Management**: end-session, init-session
-- **1 Content Creation**: linkedin-post-writer
+- **1 Content Creation**: social-post-writer
 - **2 Learning**: author-chapter, create-learning-repo
 
 ### Agents

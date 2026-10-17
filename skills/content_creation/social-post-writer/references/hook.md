@@ -1,6 +1,6 @@
 # Stage 5: Hook
 
-The hook earns the "see more" click. Write it **after** the body; pull it from the body.
+The hook earns the click ("see more", "Show more", opening the thread, or opening the article). Write it **after** the body; pull it from the body.
 
 ## Contents
 1. What counts as the hook
@@ -9,19 +9,13 @@ The hook earns the "see more" click. Write it **after** the body; pull it from t
 4. Hook formats (how it's laid out)
 5. Combos
 6. Tests
+6b. Title + subtitle (long-form)
 7. Common failures
 8. Gate G2
 
 ## 1. What counts as the hook
 
-Everything the reader sees before "see more":
-
-| Post type | Hook = |
-|---|---|
-| Text only | Opening text up to the fold |
-| Single image | Opening text (~2–3 lines) + the image |
-| Carousel | First ~2 lines + the entire first slide |
-| Video | First ~3 caption lines + spoken opening + first frames |
+Everything the reader sees before the click. The exact unit (fold length, first post, title + subtitle + first paragraph) is defined in the platform profile ([linkedin](platforms/linkedin.md) · [x](platforms/x.md) · [medium](platforms/medium.md)) §4.
 
 The visual is often half the hook. Coordinate with Stage 6.
 
@@ -33,9 +27,10 @@ The visual is often half the hook. Coordinate with Stage 6.
 2. If none is worth leading with, the post is weak. Go back to Stage 3. Don't polish a hook onto a weak post.
 3. Pick 1–2 **types** (§3) that fit the claim's emotion.
 4. Write **3–5 options** across different **formats** (§4).
-5. Fit each to the mobile fold (~140 characters before the first cut; line-based). See [platform-specs](platform-specs.md).
+5. Fit each to the platform's hook unit (profile §1 and §4): LinkedIn ~140-character mobile fold; X first ~280 weighted characters or post 1; Medium first paragraph.
 6. Run the tests (§6). Drop failures.
-7. Recommend one, with a one-line reason.
+7. Long-form (Medium, X Article): also write title + subtitle pairs (§6b).
+8. Recommend one, with a one-line reason.
 
 ## 3. Hook types (psychology)
 
@@ -109,11 +104,35 @@ Stacking types makes a stronger pattern interrupt. Start with one type; add a se
 - [ ] **Clear** on first read by the target reader
 - [ ] **Opens a gap** without giving the answer away
 - [ ] **Doesn't summarize**, explain, or hedge
-- [ ] **Fits the mobile fold** (~140 chars before the cut; check line breaks)
+- [ ] **Fits the platform's fold** (profile §4; check line breaks)
 - [ ] **True**: every number and receipt comes from the user
 - [ ] **Delivered**: the body actually pays off the promise
 - [ ] **No AI tells**: no "it's not X, it's Y", no "Here's the thing", no emoji-led opener (see [edit](edit.md) anti-slop list)
 - [ ] **Works with the visual** as one unit (if there is one)
+
+## 6b. Title + subtitle (long-form)
+
+For Medium and X Articles, the title and subtitle are the hook's first line. Write them after the body, from the claim and the sharpest specific.
+
+1. Write **3–5 title + subtitle pairs**. Vary the hook type (§3) across pairs.
+2. The title states the claim or the result; the subtitle adds the context that lets the reader decide (who it's for, the receipt, the stakes).
+3. Tests, every pair:
+   - [ ] **Context:** a reader knows what they'll get before clicking
+   - [ ] **Not sensational:** no promise the article doesn't keep, no all-caps, no "you won't believe"
+   - [ ] **Not generic:** couldn't head a hundred other articles ("Lessons on Onboarding")
+   - [ ] **Not mysterious:** no withheld subject ("The One Thing Nobody Tells You")
+   - [ ] **Not formulaic:** not a bare "N Ways To…" with nothing specific
+   - [ ] **Length:** title ≤60 characters; subtitle one sentence
+   - [ ] **True:** every number comes from the user
+
+Example shape (illustrative; content must come from the user):
+
+```
+Title:    Feature Walkthroughs Are Why Your Customers Churn
+Subtitle: We audited 40 onboarding calls. Cutting the tour lifted 60-day activation from 24% to 68%.
+```
+
+The first paragraph of the article then uses a hook format from §4.
 
 ## 7. Common failures
 
@@ -127,5 +146,5 @@ Stacking types makes a stronger pattern interrupt. Start with one type; add a se
 
 ## 8. Gate G2
 
-- **Interactive:** present 3–5 options labelled `[type + format]`, with the recommended one first and a one-line reason. Invite mixing lines across options. Wait for the pick.
+- **Interactive:** present 3–5 options labelled `[type + format]` (long-form: title + subtitle pairs, each with the first-paragraph hook), with the recommended one first and a one-line reason. Invite mixing lines across options. Wait for the pick.
 - **Autonomous:** use the recommended hook; include the others as alternatives in the output.
