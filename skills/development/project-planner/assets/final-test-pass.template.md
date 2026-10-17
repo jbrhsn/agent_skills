@@ -12,9 +12,11 @@ Select checks relevant to release risk. Reference existing tests rather than cop
 
 ## Coverage and evidence
 
-| Outcome / requirement | Check or test reference | Result | Evidence / limitation |
-|---|---|---|---|
-| <ID / named behavior> | <link or command> | Not run / Pass / Fail | <run, log, measurement> |
+| Outcome / requirement | Check or test reference | Expected versus observed | Result | Evidence / limitation and owner |
+|---|---|---|---|---|
+| <ID / named behavior> | <authoritative case and real/proposed command> | <expected output/effects; actual observation or not run> | Not run / Pass / Fail | <revision/environment and evidence link; missing access or next owner> |
+
+For example, an authorization check expects no foreign-account data and no stored changes; a replay check expects the declared durable invariant. Record actual observations against those expectations, not only an exit code. These are check-selection examples, not prefilled pass results; remove this instruction from the finished document.
 
 ## Integrated journeys and recovery
 
@@ -40,5 +42,7 @@ Select checks relevant to release risk. Reference existing tests rather than cop
 **Remaining gaps:** <untested behavior, missing access, or unsupported environment>
 
 **Release / recovery criteria:** <what permits rollout, what stops it, and rollback or roll-forward action>
+
+**Required evidence still missing or failed:** <affected behavior, why release is blocked, resolver/next action; any authorized exception and its owner>
 
 **Decision:** <pending or actual authorized decision; do not infer approval from test success>

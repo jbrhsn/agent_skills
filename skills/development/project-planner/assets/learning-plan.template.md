@@ -14,10 +14,14 @@
 
 **Practice steps:** <decisions and actions that build toward the outcome>
 
+**Understanding evidence:** <prediction, varied input, or fault diagnosis plus explicit pass criteria; do not infer mastery from a green build>
+
 **Common traps:** <task-specific misunderstandings or failure modes>
 
 **Verification:** <checks, environment, commands where known; distinguish proposed from runnable>
 
 **Reflection:** <explain the tradeoff, diagnose a failure, or vary the implementation to demonstrate understanding>
+
+**If understanding or execution is blocked:** <teach the prerequisite or vary the exercise; name missing environment/contract evidence and affected build work; keep conceptual checks separate from implementation verification>
 
 <Repeat for relevant units. Avoid duplicating acceptance tables unless the exercise must stand alone.>

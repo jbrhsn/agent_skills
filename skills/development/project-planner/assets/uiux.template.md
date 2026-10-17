@@ -20,13 +20,15 @@ Select applicable sections for visual, conversational, and/or headless systems. 
 
 **Purpose and entry/exit:** <user goal, navigation, requirement references>
 
+**State and authority:** <durable source of truth, local draft/pending state, permitted actor, behavior after account/resource change>
+
 **Layout and behavior:** <existing design system, hierarchy, responsive/platform behavior; diagram or wireframe if useful>
 
 | State | Trigger / condition | What the user sees | Available actions / next state |
 |---|---|---|---|
 | <meaningful state> | <…> | <…> | <…> |
 
-<Relevant validation, focus/accessibility, double submission, stale data, session expiry, offline and permission behavior.>
+<For encountered conditions, give exact validation feedback, focus/accessibility, duplicate submission, stale result, session expiry, offline and permission behavior. For each failure state, say what changed and how the user can recover; mark unresolved behavior as blocked.>
 
 ## Commands or conversations (if applicable)
 
@@ -50,10 +52,13 @@ Select applicable sections for visual, conversational, and/or headless systems. 
 
 **Side effects:** <what changes and when it becomes visible>
 
+**Commit uncertainty:** <how to discover whether an interrupted request committed; replay contract or named blocker before retries are designed>
+
 | Condition | Result / error | Committed effects | Recovery / retry |
 |---|---|---|---|
 | <success or failure> | <…> | <…> | <…> |
 
+<Cover accepted input, invalid input, forbidden actor, and encountered interruption/replay/conflict conditions. Mark an omitted condition inapplicable with a reason or covered by an authoritative shared contract; do not invent protocol guarantees.>
 <Relevant ordering, pagination, idempotency, concurrency, deadlines, compatibility, data grain/keys, freshness/finality, and partial-success semantics.>
 
 ## Integrated flows

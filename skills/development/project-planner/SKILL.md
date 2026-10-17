@@ -7,6 +7,19 @@ description: Turn a project idea or substantial feature into actionable requirem
 
 Produce enough shared understanding to implement and verify the requested outcome. Planning should remove uncertainty and expose costly decisions, not create ceremony. Match the document set and depth to the project; a bounded feature may need one concise plan rather than a full PRD and phase tree.
 
+## Planning workflow
+
+Follow this dependency order; these are completion checks, not separate approval stages.
+
+1. Inspect the request and project evidence. Done when the requested outcome, existing constraints, and missing evidence are recorded.
+2. Classify consequential unknowns. Done when each has a supported decision, a labeled reversible assumption, or a named resolver and affected blocked work.
+3. Choose the smallest useful document set using the table below. Done when output locations and applicable references are identified; preserve existing conventions.
+4. Specify the affected behavior and shared contracts. Done when success, meaningful failures, ownership, and acceptance evidence are explicit, or their unresolved decisions block dependent units.
+5. Sequence implementation units. Done when each has an outcome, dependencies, design boundaries, and a completion check; mark readiness using execution guidance, not confidence.
+6. Validate the documents and rehearse a representative handoff when applicable. Done when checks pass or remaining failures are reported with affected work and the next required action. Then hand off or continue authorized implementation.
+
+For examples of choosing scope and handling blocked work, read [planning examples](references/planning-examples.md). Ordinary coding without a planning request or substantial unresolved design does not require this workflow.
+
 ## Start from evidence
 
 Read existing product docs, repository guidance, relevant implementation, deployment configuration, and tests. Distinguish a new project from an extension, migration, or repair. Preserve existing decisions and IDs unless the request changes them. Do not infer that a missing PRD requires a planning exercise before ordinary coding.
@@ -22,7 +35,7 @@ Use existing documentation locations or the user's chosen paths. The following a
 | Deliverable | Guidance | Starting template |
 |---|---|---|
 | Goals, scope, requirements, constraints | [PRD](references/prd-spec.md) | [PRD template](assets/prd.template.md) |
-| UI behavior, API/event/data contracts | [Interface specification](references/uiux-spec.md), [surface questions](references/uiux-interview.md) | [Interface variants](assets/uiux.template.md) |
+| UI behavior, API/event/data contracts | [Interface specification](references/uiux-spec.md); use [discovery](references/interview.md#select-questions-by-surface) for unanswered surface decisions | [Interface variants](assets/uiux.template.md) |
 | Dependencies, implementation units, rollout | [Plan](references/plan-spec.md), [execution](references/execution-spec.md) | [Plan template](assets/plan.template.md) |
 | Acceptance and release verification | [Testing](references/testing-spec.md) | [Release test pass](assets/final-test-pass.template.md) |
 | Optional build-aligned curriculum | [Learning mode](references/learning-mode.md) | [Topics](assets/topics.template.md), [learning plan](assets/learning-plan.template.md) |
@@ -41,4 +54,4 @@ Use concrete existing file paths, schemas, diagrams, examples, and commands when
 
 Planning alone produces documentation, not application changes, installations, Git initialization, deployment, or external actions. When the user has also authorized implementation, finish the necessary planning and continue building in the same session; this skill creates no extra approval gate. Do not stop after each unit unless the user's workflow requires it.
 
-Before handing off, check [document quality](references/quality-gates.md). Summarize the artifacts, important decisions/assumptions, actual validation, and next executable work or blocker. Do not call a proposed plan approved or its tests passed.
+Before handing off, check [document quality](references/quality-gates.md), including the read-only [structural checker](scripts/validate_plan.py) where its supported conventions apply. Summarize the artifacts, important decisions/assumptions, actual validation, and next executable work or blocker. Do not call a proposed plan approved or its tests passed.

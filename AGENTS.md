@@ -56,6 +56,7 @@ See `agents/README.md` for the full safety model and permission rules.
 
 ## 5. Working Rules
 
+- When writing, reviewing, or revising agent skills, read and follow [WRITING_GUIDE.md](WRITING_GUIDE.md) for authoring, executor reliability, validation, and evaluation practices.
 - Edit canonical sources in this repository only: skills under `skills/`, base agents under `agents/`, and plugin manifests, runtimes, or overlays under `plugins/`. Never edit synced files in user config directories as a repository change.
 - Treat paths as case-sensitive and repository-relative from `/Users/jbrhsn/Documents/Projects/agent_skills`; confirm a path with file search or directory listing before reading it, and do not infer file contents after a read failure.
 - Keep Markdown unwrapped: one physical line per prose paragraph, list-item continuation, and blockquote paragraph. Preserve YAML frontmatter, tables, and code fences.

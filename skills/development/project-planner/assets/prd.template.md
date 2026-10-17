@@ -16,10 +16,12 @@ Use relevant sections; replace placeholders and omit instructions from the finis
 
 ## Requirements
 
-| ID | Behavior or property | Acceptance evidence | Basis |
-|---|---|---|---|
-| FR-01 | <observable outcome> | <input/action/result> | <request / existing contract / proposal> |
-| NFR-01 | <relevant reliability/performance/security property> | <workload, environment, metric, target> | <confirmed or assumed> |
+| ID | Actor / condition and observable behavior | Acceptance evidence | Basis / source | Missing decision / affected work |
+|---|---|---|---|---|
+| FR-01 | <who does what to which data, under what conditions> | <setup, action, expected output and effects> | <confirmed / observed / proposed / assumed; source> | <none or resolver and blocked work> |
+| NFR-01 | <measurable property> | <workload, environment, warmup/duration, metric and threshold> | <target basis; measured results kept separate> | <unknown measurement or target decision; owner> |
+
+Reject an entry that says only “fast,” “secure,” or “works.” Use the worked repairs in requirements guidance to expose missing decisions; never fill a target or policy merely to complete a row.
 
 ## Constraints and decisions
 
