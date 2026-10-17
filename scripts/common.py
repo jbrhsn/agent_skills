@@ -1,5 +1,7 @@
 """Shared utilities and constants for agent_skills sync scripts."""
 
+from __future__ import annotations
+
 import argparse
 import fnmatch
 import hashlib

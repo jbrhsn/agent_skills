@@ -34,6 +34,7 @@ Run before delivering. Any unchecked item is either fixed or reported in the out
 - [ ] Main element readable at phone size
 
 ## Platform
+- [ ] Deterministic checks passed via `python3 scripts/validate_post.py` (length, fold preview, slop patterns)
 - [ ] 0–3 hashtags
 - [ ] Post delivers full value without any link
 - [ ] Tags only for relevant people

@@ -44,6 +44,14 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 | [**create-learning-repo**](./skills/learning/create-learning-repo/README.md) | Turn a learning goal into a folder structure of briefed stubs — interviews, researches gaps, drafts a plan (sections → modules → chapters), shows the tree for approval, then scaffolds six files per chapter on a domain-matched tier ladder. Structure and assignment only, no content |
 | [**author-chapter**](./skills/learning/author-chapter/README.md) | Populate one Markdown file that teaches a topic to expert level — takeaway first, the vital 20% marked, cut into self-contained ~5-minute units, with evidence standards and a tier ladder matched to the domain rather than forced into one format |
 
+### [Content Creation](./skills/content_creation/)
+
+> Turn raw ideas, brain dumps, transcripts, or drafts into publish-ready LinkedIn posts through a staged pipeline.
+
+| Skill | What it does |
+|---|---|
+| [**linkedin-post-writer**](./skills/content_creation/linkedin-post-writer/README.md) | Turn raw ideas, brain dumps, transcripts or drafts into finished LinkedIn posts through a staged 7-stage pipeline (plan, draft, claim, structure, hook, visual + prompt, edit) |
+
 ---
 
 ## Agents

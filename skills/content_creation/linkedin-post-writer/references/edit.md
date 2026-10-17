@@ -42,6 +42,7 @@ Also applies to comments the user drafts with AI.
 
 ## Pass 4: Format and mobile
 
+- [ ] Run `python3 scripts/validate_post.py` to deterministically verify characters, mobile fold cut, and anti-slop patterns
 - [ ] Hook fits the mobile fold; line breaks placed deliberately
 - [ ] Hook + visual read as one unit
 - [ ] Blank lines between paragraphs

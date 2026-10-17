@@ -12,6 +12,7 @@ no per-command bash permission map, so the granular allow/ask/deny gates on
 `executor.md` can't be represented there; a plain-language equivalent is
 appended to the body instead.
 """
+from __future__ import annotations
 
 import sys
 

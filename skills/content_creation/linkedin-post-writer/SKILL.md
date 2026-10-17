@@ -26,7 +26,7 @@ If the input is too thin to find a claim (Stage 3 fails), stop and ask in either
 
 ## The pipeline
 
-Load each reference only when its stage starts. Fill [post-brief](assets/post-brief.md) as you go; it carries outputs between stages.
+Load each reference only when its stage starts. Fill [post-brief](assets/post-brief.md) as you go; it carries outputs between stages. For a complete calibration demonstration tracing raw input to delivered output, see [example-walkthrough](references/example-walkthrough.md).
 
 | # | Stage | Load | Output | Gate |
 |---|---|---|---|---|
@@ -36,14 +36,14 @@ Load each reference only when its stage starts. Fill [post-brief](assets/post-br
 | 4 | Structure | [structure](references/structure.md) | Full body with CTA | — |
 | 5 | Hook | [hook](references/hook.md) + [platform-specs](references/platform-specs.md) | 3–5 hooks, one recommended | **G2** pick hook |
 | 6 | Visual | [visual](references/visual.md) → [image-prompt](references/image-prompt.md) | Format + visual concept + prompt | **G3** approve concept |
-| 7 | Edit | [edit](references/edit.md) + [qa-checklist](assets/qa-checklist.md) | Final post | **G4** final review |
+| 7 | Edit | [edit](references/edit.md) + [qa-checklist](assets/qa-checklist.md) + run [validate_post](scripts/validate_post.py) | Final post | **G4** final review |
 
 **Order matters:** write the body (4) before the hook (5). The hook is pulled from the body.
 
-**Loops back:**
-- Stage 3 can't produce a claim → back to 2 (ask user for more material).
-- Stage 5 finds nothing hookable in the body → back to 3 (the idea is weak, not the wording).
-- Stage 7 finds the claim unsupported → back to 2.
+**Loops back (bounded to max 1 retry):**
+- Stage 3 can't produce a claim → back to 2 (ask user for more material). If Stage 2 still yields no claim, stop and ask the user directly for their core take.
+- Stage 5 finds nothing hookable in the body → back to 3 (the idea is weak, not the wording). Limit: 1 retry. If still unhookable, report the weak premise to the user rather than looping indefinitely.
+- Stage 7 finds the claim unsupported → back to 2. Limit: 1 retry. If supporting evidence remains missing, keep the claim conditional, mark gaps as `[ADD: ...]`, and proceed to delivery.
 
 ## Entry points
 
@@ -66,8 +66,9 @@ Deliver using [output-template](assets/output-template.md). Always include: fina
 
 ```
 references/  principles · plan · reach-formats · draft · claim · structure
-             hook · visual · image-prompt · edit · platform-specs
+             hook · visual · image-prompt · edit · platform-specs · example-walkthrough
 assets/      post-brief · image-prompt-template · qa-checklist · output-template
+scripts/     validate_post.py (deterministic mobile fold, character & slop checker)
 ```
 
 All paths are relative to this file. If your environment can't open files on demand, load every file above at the start instead.
