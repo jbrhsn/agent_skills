@@ -4,7 +4,7 @@
 
 ## Project Snapshot
 
-agent_skills distributes 6 canonical skills under skills/ (agent_session_management, learning, development), 3 base agents under agents/, and the opt-in OpenCode search-internet plugin under plugins/. Targets: OpenCode, IBM Bob, Antigravity, Claude Code, Codex/ChatGPT. Authoritative instructions: AGENTS.md and WRITING_GUIDE.md; public details: root/category READMEs and scripts/README.md. Edit canonical sources, then sync outward. Run Python through uv run with a project-local environment: the existing .venv uses Python 3.9; sync tooling requires 3.11+, available with PyYAML at .temp/lean-coder-validation/.venv. The handoff is already tracked although .agent_docs/ is ignored; newly generated archives remain local.
+agent_skills distributes 4 canonical skills under skills/ (agent_session_management, learning), 3 base agents under agents/, and the opt-in OpenCode search-internet plugin under plugins/. Targets: OpenCode, IBM Bob, Antigravity, Claude Code, Codex/ChatGPT. Authoritative instructions: AGENTS.md and WRITING_GUIDE.md; public details: root/category READMEs and scripts/README.md. Edit canonical sources, then sync outward. Run Python through uv run with a project-local environment: the existing .venv uses Python 3.9; sync tooling requires 3.11+, available with PyYAML at .temp/lean-coder-validation/.venv. The handoff is already tracked although .agent_docs/ is ignored; newly generated archives remain local.
 
 ## Cumulative Learnings
 

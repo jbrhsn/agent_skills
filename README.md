@@ -6,7 +6,7 @@
 
 Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Google Antigravity, and IBM Bob. One repo is the source of truth; sync scripts push it to every platform.
 
-**6 skills** · **3 base agents** · **1 opt-in plugin**
+**4 skills** · **3 base agents** · **1 opt-in plugin**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -43,15 +43,6 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 |---|---|
 | [**create-learning-repo**](./skills/learning/create-learning-repo/README.md) | Turn a learning goal into a folder structure of briefed stubs — interviews, researches gaps, drafts a plan (sections → modules → chapters), shows the tree for approval, then scaffolds six files per chapter on a domain-matched tier ladder. Structure and assignment only, no content |
 | [**author-chapter**](./skills/learning/author-chapter/README.md) | Populate one Markdown file that teaches a topic to expert level — takeaway first, the vital 20% marked, cut into self-contained ~5-minute units, with evidence standards and a tier ladder matched to the domain rather than forced into one format |
-
-### [Development](./skills/development/)
-
-> Write, review, and plan software.
-
-| Skill | What it does |
-|---|---|
-| [**lean-coder**](./skills/development/lean-coder/README.md) | Implement, review, optimize, and debug production software with focused language and domain guidance for web, data, Web3, and mobile |
-| [**project-planner**](./skills/development/project-planner/README.md) | Turn project or feature requirements into adaptable interface contracts, implementation plans, and verification/release guidance |
 
 ---
 
@@ -120,10 +111,10 @@ Bob gets skills only — its custom-agent config format isn't publicly documente
 Any skill folder works as-is in any of the five platforms — same `SKILL.md` layout everywhere.
 
 ```bash
-cp -r skills/development/lean-coder ~/.config/opencode/skills/   # or ~/.claude/skills/,
+cp -r skills/learning/author-chapter ~/.config/opencode/skills/   # or ~/.claude/skills/,
                                                                  # ~/.agents/skills/,
                                                                  # ~/.gemini/config/skills/, ~/.bob/skills/
-cp -r skills/development/lean-coder .opencode/skills/            # per-project (OpenCode)
+cp -r skills/learning/author-chapter .opencode/skills/            # per-project (OpenCode)
 ```
 
 Agents are one level deeper, under `agents/orchestrator_mode_agents/` and `agents/ask_mode_agents/`:

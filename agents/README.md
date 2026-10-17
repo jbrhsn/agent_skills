@@ -27,8 +27,6 @@ Each has `steps: 20` (`ask`: 10).
 
 Neither ever reports "done" without an executor having actually checked. An executor approaching its step limit reports honest partial progress instead.
 
-Coding work is gated on the [`lean-coder`](../skills/development/lean-coder/) skill: `executor.md` mandates loading it before writing, editing, reviewing, or debugging code. Skills are referenced **by name**, never by repo path — the path doesn't exist once the agent file is synced elsewhere.
-
 ## Cross-platform
 
 | Platform | What it gets |

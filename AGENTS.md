@@ -12,7 +12,7 @@ Working guide for agents operating in this repo. Committed — keep it accurate.
 
 ## 2. Architecture
 
-- **6 skills** in 3 categories: agent_session_management (2), learning (2), development (2)
+- **4 skills** in 2 categories: agent_session_management (2), learning (2)
 - **3 base agent definitions**: `agents/orchestrator_mode_agents/` holds `orchestrator.md` (primary, plans & delegates) and `executor.md` (subagent, implements & verifies); `agents/ask_mode_agents/` holds `ask.md` (primary, read-only)
 - **1 optional plugin** in `plugins/`: `search-internet` (OpenCode only, opt-in via `--plugins`)
 - **Sync scripts** in `scripts/`: master `sync_all.py`, per-platform scripts, plus `plugins.py` (composition engine) and `common.py` (shared helpers)
@@ -27,7 +27,7 @@ All skills live under `skills/{category}/{skill-name}/`:
 - `README.md` — human-readable guide (optional but recommended)
 - `references/`, `assets/`, `scripts/` — optional: guides the skill loads on demand, templates it writes from, stdlib-only Python it runs
 
-Example: `skills/development/lean-coder/SKILL.md`
+Example: `skills/learning/create-learning-repo/SKILL.md`
 
 ---
 
@@ -44,7 +44,6 @@ Example: `skills/development/lean-coder/SKILL.md`
 - Has edit + bash access; gates dangerous commands (`rm -rf`, `git push`, etc.) behind `ask`
 - Implements, runs tests/builds, verifies itself, reports terse summary
 - Never pastes raw logs; only structured result (files changed, verification type, pass/fail)
-- Mandated to load the `lean-coder` skill before writing, editing, reviewing, or debugging code
 
 **Ask** (`agents/ask_mode_agents/ask.md`):
 - Mode: `primary` (read-only entry point)
@@ -162,7 +161,7 @@ Where synced files land on each platform:
 - Issues welcome; see `CONTRIBUTING.md`
 
 **Skills are referenced by name, never by path:**
-- Anything that gets synced out (agent files, `ANTIGRAVITY_AGENTS.md`) must say "load the `lean-coder` skill", not `skills/development/lean-coder/SKILL.md`.
+- Anything that gets synced out (agent files, `ANTIGRAVITY_AGENTS.md`) must say "load the `author-chapter` skill", not `skills/learning/author-chapter/SKILL.md`.
 - Skills flatten to `skills/{name}/` at every destination — the category subfolder is gone, and the destination tree is unrelated to whatever project the agent runs in.
 
 **Local-only files** (in `.gitignore`):
