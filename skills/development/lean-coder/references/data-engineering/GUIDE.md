@@ -2,6 +2,18 @@
 
 Use for ETL/ELT, batch, streaming, orchestration, warehouse models, and platform changes; add SQL, Python, or Spark guidance as relevant.
 
+## Select recovery and publication behavior
+
+Trace source identity/order → transformation → sink publication → progress acknowledgment. Record the existing grain, precedence and durability guarantees before editing; unknown business precedence or replay semantics block dependent writes. Implement the invariant at its owning boundary and compare stored results, not scheduler status.
+
+| Trigger | Required decision and implementation boundary | Completion evidence / blocker |
+|---|---|---|
+| Duplicate/late updates or deletes | Distinguish delivery identity from current business version; use source precedence and delete contract | Reordered/repeated/tied fixtures produce the exact agreed records and totals; unknown tie policy blocks survivor selection |
+| Incremental cursor or checkpoint change | Define complete progress boundary and publication-before-acknowledgment/recovery contract | Equal timestamps, interruption after output and restart preserve required records without extra effects |
+| Backfill, schema change or multiple sinks | Bound range/capacity and live-run isolation; define compatible publication and reconciliation owner | Repeat bounded work and reconcile consumers/sinks; unavailable integration evidence remains not run |
+
+**Worked change:** An incremental job skips equal-timestamp rows. Inspect source ordering and available stable tie-breaker or overlap contract. Use that established rule for progress and sink deduplication; do not invent version precedence. A fixture includes tied keys, a late correction, and a restart after sink commit. Compare exact keys/versions and business totals. If no source rule exists, implement only independent work and report the blocked cursor/replay decision; never reset a production checkpoint to obtain a green run.
+
 ## Data contracts
 
 Establish row/event grain, business key, schema/nullability, units, timezone, event versus processing time, ordering, and ownership. Identify source of truth, expected volume/freshness, retention, and downstream consumers. Avoid silently inferring production schemas or turning malformed values into valid-looking defaults.

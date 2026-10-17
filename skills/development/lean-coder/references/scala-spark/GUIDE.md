@@ -4,6 +4,14 @@ Read the job, schemas, Spark/Scala versions, cluster configuration, and sink con
 
 ## Transformations
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Latest version per business key is required | `dropDuplicates(key)` chooses a survivor | Use the source's explicit version ordering and tie policy; preserve delete semantics | Shuffle tied/late fixture input and compare exact surviving values and deleted keys |
+| A partition makes external writes | Assume each task executes once | Use the sink's durable replay identity and lifecycle; task retry/speculation must not duplicate the promised effect | Repeat a controlled partition attempt against the local sink and inspect persisted keys/totals |
+| A diagnostic action reruns lazy work | Call another action and assume it only inspects cached results | Trace whether lineage and external effects execute again; use supported bounded inspection | Count controlled sink effects across actions; do not infer production safety from a transformation-only fixture |
+
 Prefer built-in SQL/DataFrame expressions when they express the semantics and allow optimizer visibility. Use UDFs or lower-level APIs when justified; test their null, serialization, and performance behavior. Keep transformations separable from reads/writes but test all three boundaries.
 
 Choose explicit schemas and deterministic tie-breakers for deduplication/latest-event logic. Verify join cardinality, null behavior, timezone conversions, and decimals. Do not treat success of a Spark action as proof of data correctness.

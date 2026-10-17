@@ -6,6 +6,14 @@ Before running newly authored Python, write a reusable `.py` file under `/absolu
 
 ## Design and resource use
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Only `None` means missing | `value or fallback` replaces zero/false/empty text | Test identity with `None`; preserve all contract-valid falsy values | Assert exact results for `None`, `0`, `False`, `""`, and ordinary input |
+| Input may be a generator | Traverse it to count, then traverse again for output | Use a single pass, or materialize once only when the size bound permits it | Feed a one-shot generator and compare complete output, not just count |
+| A task can be cancelled during I/O | Broadly catch failure and retry, or leave child tasks unobserved | Preserve cancellation and own child completion/cleanup; remote effects follow their replay contract | Cancel at a controlled await; assert cleanup and no unintended local retry, then resolve any ambiguous remote effect separately |
+
 Prefer straightforward functions, dataclasses, and context managers when they fit. Preserve useful types and abstractions; validate runtime data at trust boundaries. Keep I/O separable from transformations without requiring every function to be pure.
 
 Use streaming/chunked reads for unbounded inputs and bound concurrent requests. Async code must not block the event loop with synchronous I/O or CPU-heavy work; choose threads, processes, batching, or async clients based on the workload. Set network deadlines and connection limits; close clients and propagate cancellation.

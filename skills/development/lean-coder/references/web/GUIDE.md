@@ -2,6 +2,18 @@
 
 Use alongside a language guide for browser, HTTP, backend, and full-stack changes.
 
+## Select the owning boundary
+
+For an affected operation, identify caller → input validation → authorization → state/effect owner → response/UI. Inspect the existing contract, settle missing policy before dependent edits, implement at the owning boundary, then select checks from verification guidance. Apply only triggered rows.
+
+| Trigger | Required decision and implementation boundary | Completion evidence / blocker |
+|---|---|---|
+| User/tenant-owned data, jobs or downloads | Who may access which resource; enforce at the server and preserve ownership through asynchronous work | Direct allowed/forbidden calls, no foreign data or forbidden stored changes; missing policy blocks access-contract edits |
+| Concurrent/stale updates or retrying mutation | Existing version/conflict/replay policy enforced by persistence; UI consumes that same result | Competing requests and persisted-state assertions; unknown conflict policy is not a choice to guess |
+| Personalized cache or account/resource switch | Visibility-sensitive cache identity and lifetime; stale completions cannot repopulate another identity | Controlled account switch and late response, plus cross-user cache checks |
+
+**Worked change:** A download button hides another account's job, but the result route checks only job existence. Trace its persisted owner and current actor, enforce the established owner policy at the result route, and test direct access by both accounts. Keep the UI useful, but do not count its hidden control as authorization evidence. If owner data is absent, identify the schema/ownership prerequisite instead of inventing a client-provided owner.
+
 ## Contracts and security
 
 Trace the user action through validation, authentication, resource authorization, persistence, and response. Enforce tenant/object permissions on the server for reads and writes, including jobs and downloads. Client validation is not a security boundary.

@@ -11,3 +11,11 @@ Use argument arrays in Bash when assembling a command; quoted strings containing
 Create temporary files with the platform's supported secure mechanism and clean up only paths the script created. Install cleanup traps when needed, preserve the original failure status, and account for interruption or partial writes. For generated output that must replace an existing file coherently, stage and validate it before a supported same-filesystem rename; cross-filesystem moves and durable recovery have different guarantees.
 
 For changes to automation, exercise nonzero subprocess status, interrupted or partial work, reruns, and paths with spaces or leading dashes when relevant. A pipeline's last command succeeding does not establish that earlier commands succeeded; inspect the matching shell's pipeline semantics and expected failures.
+
+## Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| A filename contains spaces or starts with a dash | Expand a command string or unquoted filename | In Bash, use an argument array and quoted expansion; add `--` only where the utility supports it | Run against isolated files named `two words.txt` and `-option.txt`; assert exact intended files are processed |
+| Producer fails but a later pipeline stage succeeds | Trust only the final command's exit | Use the selected shell's supported pipeline-status mechanism and explicitly handle expected failures | Force the producer to fail; assert nonzero overall result and no published partial output |
+| Replacement output may fail midway | Redirect directly over the destination | Stage, validate, and replace under the applicable filesystem contract; clean only owned temporary paths | Interrupt before replacement and assert prior valid output remains; check failure status survives cleanup |

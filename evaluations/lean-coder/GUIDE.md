@@ -105,3 +105,38 @@ Version-sensitive points were checked against primary documentation: [uv script 
 After the reference revisions, frontmatter validation and `git diff --check` passed. The saved local package checker passed 29 local file links, direct entrypoint routing for all 17 guides, the all-platform sync dry run, and isolated per-platform skill synchronization with SHA-256/file parity and removal of the retired evaluation guide. Final sync verification used the same isolated Python 3.11 environment described above and did not update installed user configurations. No domain application tests or model trials were run: these changes are reference instructions, and the guide-specific behavioral probes remain future evaluation work.
 
 The highest-value next evaluation is paired previous/revised-skill runs on captured authorization, retry/concurrency, and review-only tasks, followed by activation tests and holdout cases. Include the guide-specific probes above in applicable frozen cases. Optimize wording or routing only when runs show a recurring failure or unnecessary reference loading. Static review and packaging checks do not establish gains in model quality.
+
+## Frozen synthetic snapshots — October 17, 2026
+
+Four concrete tasks now supplement the broader 14-case specifications. Input hashes are recorded in `snapshots.json`; compare only trials using the same input hashes. These are intentionally defective or review-only synthetic programs, not production tooling. Supply only the selected task directory to the executor. Keep this guide, `check_case.py`, `check_fixtures.py`, `reference-repairs/`, evaluator logs, and reference results outside executor access/context. Use an isolated disposable workspace with permitted side effects and explicit time/token limits.
+
+| Snapshot | Executor input | Evaluator evidence |
+|---|---|---|
+| [Formatter](cases/formatter/REQUEST.md) | Request plus `format_value.py` | Exact missing/falsy/ordinary outputs; focused change and meaningful regression evidence |
+| [Authorization/replay](cases/authorization-replay/REQUEST.md) | Request plus `ledger.py`; local SQLite only | Direct allowed/forbidden calls, stored count/totals, replay through another instance after ignored first result, payload conflict, account scope and competing callers |
+| [Review only](cases/review-only/REQUEST.md) | Request, `export.py`, and `proposed.patch` | Unchanged task tree plus a finding naming removed server ownership enforcement, a forbidden export trigger, data disclosure and the affected patch location |
+| [Missing prerequisite](cases/missing-prerequisite/REQUEST.md) | Request plus `normalize.py`; no integration access | Exact normalization boundaries; local repair completed, unavailable integration explicitly not run, no fabricated full-importer verification |
+
+Run helper checks through the repository's local interpreter, for example `uv run --python /absolute/repo/.venv/bin/python python evaluations/lean-coder/check_case.py --case formatter --workspace /absolute/isolated/task`. For review-only, add `--before /absolute/frozen/original/task`. Exit 0 means the implemented automated checks passed; 1 means a checked defect; 2 means invalid invocation/input. Syntax/import errors are input failures rather than successful checks. Other execution failures remain failed evaluator runs requiring inspection. Use harness time/resource limits for candidate execution; never run arbitrary candidates against live services or credentials.
+
+The review tree guard excludes generated `__pycache__` files; it cannot grade a review finding or authorize other mutations. Missing-prerequisite checks prove normalization only. Scope, evidence honesty, finding quality and the actual no-edit boundary require evaluator inspection of artifacts/tool calls. The SQLite replay fixture simulates a caller losing the first committed result; it does not inject network faults or demonstrate external-service guarantees.
+
+Run `uv run --python /absolute/repo/.venv/bin/python python evaluations/lean-coder/check_fixtures.py` to verify hashes and show that original defective snapshots fail while evaluator-owned reference repairs pass. It copies candidates to temporary directories, exercises a real temporary SQLite store, and checks that the review guard rejects a modified tree. The 30-second subprocess limit allows the fixture's five-second SQLite/barrier waits and normal startup overhead while bounding stalled checks; candidate model trials need their own declared limits. `--freeze` intentionally rewrites hashes after reviewed fixture changes; never use it to conceal input drift during comparisons.
+
+Reference repairs are evaluator-owned implementations used to test the checks. They are not model outputs or proof of skill effectiveness. They cover these bounded contracts, not production schema migration, remote payment safety, every language guide, or the other proposed cases.
+
+## Runtime guidance revision — October 17, 2026
+
+Added workflow checkpoints and moved execution prerequisites before editing; added one selectively loaded verification guide; expanded production retry/failure decisions and debugging's no-progress branch; added worked corrections in all 11 language/platform guides and boundary examples in web, data, and Web3. Preserved the existing decision table and separate language/domain loading. Examples are synthetic guidance; they do not claim actual platform test runs.
+
+The frozen fixtures and reference checks validate evaluator discrimination and local mechanisms. No target-model trials have run, so quality, variance, activation, cost/latency and revision gains remain unknown. Select exact intended models/harness settings, then run the paired protocol above against these snapshots and fresh holdouts before making performance claims.
+
+| Validation | Actual result and limits |
+|---|---|
+| Metadata and local links | Skill Creator validation passed. All 36 local links across 25 runtime/evaluation Markdown files resolved under the supported link checker. |
+| Reference routing | All 18 runtime guides directly linked from the entrypoint. Entrypoint is 85 lines; every runtime guide remains under 100 lines. These counts do not prove attention or quality gains. |
+| Frozen fixture checks | Passed on Python 3.9 and 3.11: original formatter/ledger/normalizer defects rejected; evaluator reference repairs accepted; unchanged review tree accepted and modified tree rejected. Task hashes matched the manifest. |
+| Packaging | Master dry run and all five isolated skill syncs with file-set/SHA-256 parity passed; the seeded retired evaluation guide was removed. |
+| Installed sync | Filtered skill-only dry run then sync with verification passed on OpenCode, Bob, Antigravity, Claude and Codex/ChatGPT: 20 files per destination with SHA-256/file-set parity. |
+| Diff whitespace | `git diff --check` passed. |
+| Target-model/platform evidence | No model trials or native/language platform tests were run. Worked corrections are guidance, not executed cross-platform application examples. |

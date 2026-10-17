@@ -4,6 +4,14 @@ Use [TypeScript / React](../typescript-react/GUIDE.md) for shared language/state
 
 ## Boundaries and lifecycle
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Native event callback survives remount/account change | Add a listener on every mount without ownership | Remove owned listeners and validate current operation/account before applying callbacks | Mount/unmount/remount, deliver stale and current callbacks; assert one current effect and cleanup |
+| New native dependency is added | Ship only a JavaScript over-the-air update by assumption | Check installed runtime/native capabilities and release policy; select the required native build when incompatible | Exercise the actual supported build/runtime matrix; a Jest module mock cannot establish linking compatibility |
+| Secret-storage behavior changes | Mock storage and call protection verified | Inspect native-backed storage, backup/logout semantics and supported targets | Native boundary checks for persistence, cleanup and access conditions; report missing device evidence |
+
 Reuse the established native and JavaScript libraries where suitable. Cross-platform code does not imply identical behavior: specify platform differences in permissions, background execution, navigation/back handling, links, keyboards, safe areas, and storage.
 
 Handle app suspension, termination, offline state, reconnection, and account changes. Separate pending optimistic state from server-confirmed state. Durable background work requires a supported platform mechanism, not an assumed long-lived JS timer.

@@ -4,6 +4,14 @@ Identify the engine/version, isolation level, schema, constraints, row counts, a
 
 ## Correctness
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Exclusion input may contain null | Use `NOT IN` without deciding null behavior | For the intended anti-match contract, use correlated `NOT EXISTS` or explicit null handling; define outer-null behavior separately | Fixture contains matching, unmatched and null keys on both sides; assert the exact result set |
+| Multiple rows tie for latest timestamp | Add `DISTINCT` or order only by timestamp | Define grain and a contract-backed tie-breaker; unknown precedence is a decision to resolve | Duplicate/tied rows with different values yield the agreed surviving record, independent of input order |
+| Two writers perform read-then-insert | Assume any transaction prevents duplication | Inspect engine isolation and enforce the invariant at the shared store with suitable constraints/atomic operations | Synchronize two connections at the contested point; assert stored invariant and conflict outcomes |
+
 Define result grain and expected join cardinality. Test duplicate keys, nulls, missing relations, ties, timezone boundaries, and decimal rounding. Do not use DISTINCT to conceal unexplained fan-out. Use deterministic ordering with a stable tie-breaker when pagination, latest-row selection, or top-N depends on order.
 
 Prefer set-based operations when appropriate, while preserving outer-join and filter semantics. Parameterize values; identifiers generally need validated allowlists or dialect-aware quoting. Select explicit columns for stable interfaces. Enforce tenant boundaries and least-privilege access.

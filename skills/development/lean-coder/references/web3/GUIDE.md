@@ -2,6 +2,18 @@
 
 Use for wallets, RPC, submission, signing, indexing, and on-chain/off-chain workflows. Add Solidity for EVM contracts or Rust plus chain-specific official guidance for Rust programs. Do not transfer one chain's account, finality, or execution assumptions to another.
 
+## Construct the affected lifecycle
+
+Trace intended chain/account/action → authorization/signing → submission identity → inclusion/effects → required finality/derived state. Inspect chain/client/protocol contracts and persist the identity needed for recovery. Missing chain policy or transaction intent blocks dependent implementation; simulations do not expand authorization.
+
+| Trigger | Required decision and implementation boundary | Completion evidence / blocker |
+|---|---|---|
+| Timeout, duplicate submission or restart | Resolve the existing operation using chain-specific identity and replay rules before constructing another | Controlled accepted-before-timeout/restart scenario; unknown submission outcome stays unknown |
+| Replacement or changed account/network | Determine which operation actually executed and whether its effects match the intended action | Replacement receipt/effect and stale-identity checks; never equate any successful receipt with intended success |
+| Indexing, reorgs or multi-read decisions | Canonical block/event identity, coherent snapshot, finality and rollback/replay policy | Reorg/reconnect fixtures reconcile derived state; absent policy blocks finality/correctness claims |
+
+**Worked change:** An EVM UI shows success as soon as it receives a hash. Follow the existing transaction identity through pending, replacement and receipt status, then confirm the intended contract effects under the product's finality policy. Test a replacement with changed calldata as well as a reverted receipt. If finality policy is missing, ask its owner rather than choosing an arbitrary confirmation count. Keep broadcasts within explicit authorization and use isolated local/fork fixtures for checks.
+
 ## Identity and authorization
 
 Bind requests to intended chain, account, contract/program, asset, and units. Wallet connection is not authentication. Signed challenges need domain separation, nonce, expiry, intended action, and replay protection; support the chain's verification paths, including contract wallets where applicable.

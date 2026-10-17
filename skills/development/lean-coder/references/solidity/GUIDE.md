@@ -4,6 +4,14 @@ Start with assets at risk, invariants, roles, compiler/EVM target, deployed stor
 
 ## Security and semantics
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Deposit token can charge a transfer fee | Credit the requested amount unconditionally | Follow the protocol's supported-asset/accounting contract; observed receipt may differ from requested amount | Adversarial token fixture charges a fee; compare credited shares/liabilities and actual balances against an independent expected model |
+| One recipient can revert during payout | Assume a loop always reaches later recipients | Establish required payment semantics, then isolate failure using the existing approved pattern; do not silently redesign payouts | Reverting recipient plus legitimate recipient; assert the intended progress and replay/reentrancy invariants |
+| Invariant fuzzing reports success | Reject all interesting sequences with assumptions | Verify actors/actions reach asset, role and failure transitions under the harness | Inspect exercised sequences and compare accounting after both successful and reverted actions; an unreachable invariant is not evidence |
+
 Differentiate permissionless entry points from privileged administration. Enforce the intended authorization and accounting on each operation; do not add owner-only restrictions to public token transfers or deposits.
 
 Analyze reentrancy across functions/contracts, including callbacks and observable intermediate state. Apply checks-effects-interactions and suitable guards where they uphold the invariant. Validate external-call results and account for token behavior such as missing return values, transfer fees, rebasing, and callbacks.

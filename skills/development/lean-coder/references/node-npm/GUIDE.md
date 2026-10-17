@@ -12,6 +12,14 @@ For scripts that call Python, launch Python with `uv run --python PROJECT/.venv/
 
 ## Async work and resources
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Caller needs all async results | `items.forEach(async ...)` followed by success | Await every operation, sequentially or with a justified concurrency bound; observe rejection | Hold one promise pending and reject another; assert caller cannot report successful completion early |
+| Timeout around a mutation | `Promise.race` followed by a new write identity | Propagate supported abort; a timeout still follows the service's established replay/status contract | Simulate commit before timeout and inspect durable state after recovery |
+| Package export/module-mode changes | Type-check source and declare packaging valid | Build and load the emitted entrypoint using the supported runtime and consumer mode | Import/require actual built output in the intended consumer fixture; missing exports fail the check |
+
 Await or deliberately supervise promises so failures have an owner; `forEach(async ...)` does not wait for its callbacks. Bound parallel work rather than launching an unbounded `Promise.all`. A timeout implemented with `Promise.race` does not cancel the losing operation: propagate a supported abort signal and reconcile ambiguous writes. Avoid synchronous CPU or filesystem work on request paths when it blocks the event loop.
 
 For large streams, preserve backpressure and observe completion/errors at every boundary. Prefer the project's supported pipeline API over unmanaged chains of `pipe` calls; close resources on abort and error. Check the installed Node version against [stream documentation](https://nodejs.org/api/stream.html).

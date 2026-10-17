@@ -9,6 +9,15 @@ Optimize for correct behavior, understandable code, and dependable operation. Si
 
 Resolve tradeoffs in this order: authorization and explicit constraints, required behavior and compatibility, clarity and maintainability, measured efficiency, then cosmetic preferences. Do not trade a required invariant for fewer lines or a faster benchmark.
 
+## Workflow and checkpoints
+
+1. Establish the requested mode and authorization. Done when the permitted outcome and any review-only, diagnosis-only, or external-action limits are clear.
+2. Inspect the affected path and working tree. Done when the entry point, callers, owned state/effects, existing behavior, and relevant tests/configuration are located, or missing evidence is named.
+3. Load only the matching references from the routing table below and establish prerequisites for planned execution. Done when supported versions, commands, and required fixtures are known or unavailable evidence is named; do this before editing or running generated programs. A read-only review does not require provisioning an execution environment.
+4. Define acceptance and verification. Done when the expected result, important failure conditions, and checks that distinguish an incorrect implementation are explicit. Use [verification selection](references/verification/GUIDE.md); unresolved contract decisions block dependent edits, not independent work.
+5. Perform the authorized work. Done when the coherent change is implemented, review findings are substantiated, or diagnosis has produced distinguishing evidence. Keep each mode's scope below.
+6. Verify and report. Done when relevant checks and gates pass, or the result explicitly names failed/not-run checks, affected properties, and the next required action. Never turn unavailable evidence into a pass.
+
 ## Establish the task
 
 Read repository instructions and inspect the working tree before editing. Trace the affected entry point, callers, state or effects, and relevant tests/configuration. Identify the observable outcome, compatibility constraints, and existing verification commands. For new code, establish its public contract and execution environment. Reuse established libraries and patterns unless there is a concrete reason to change them.
@@ -29,6 +38,10 @@ Inspect installed versions and deployment targets before using version-sensitive
 
 For a language without a guide here, inspect its toolchain/version, package manifest, resource ownership and cleanup, error handling, concurrency model, and existing checks. Follow repository idioms and relevant domain guides; resolve unfamiliar semantics using version-matched official documentation rather than transferring assumptions from another language.
 
+## Establish execution prerequisites
+
+For Python commands use `uv run` with the target project's `.venv`, for example `uv run --python /absolute/project/.venv/bin/python python /path/to/helper.py`. Use the project's existing package manager, manifest, lockfile, and local dependencies for Node, TypeScript, and other ecosystems; `npm run` is preferred for an established package script. Before executing a newly authored program, save it under `/absolute/project/.temp/` with an appropriate extension and invoke the saved file. Do not submit program source with interpreter `-c`/`-e`/`--eval`, stdin, executable heredocs, or `bash -c`/`sh -c`. Reuse a suitable existing script first and promote maintained tooling into the project's `scripts/` directory. If uv is missing, ask for confirmation before installing it and verify availability afterward; continue independent inspection meanwhile.
+
 ## Make the change
 
 - Choose the smallest coherent change that satisfies the requirement, including necessary failure behavior. Minimize unnecessary code without compressing away clarity or checks. Retain single-use helpers, interfaces, and named variables when they explain intent, isolate effects, or establish a useful boundary. Avoid forwarding-only layers and speculative extension points without a concrete contract; extract shared behavior when callers share semantics, not merely similar syntax.
@@ -42,8 +55,6 @@ For a language without a guide here, inspect its toolchain/version, package mani
 
 Use existing project checks relevant to the change and any required CI gates. For a reproducible bug, establish that a regression check fails on the original behavior and passes after the fix when practical. Test the changed contract and meaningful failure cases; use integration tests when a boundary cannot be proved by isolated tests. Avoid tests that merely restate implementation. A reversible, low-impact edit may need only the existing build, lint, or direct behavior check. Reuse valid results and expand verification when a failure or remaining risk justifies it; distinguish pre-existing failures from regressions with evidence.
 
-For Python commands use `uv run` with the target project's `.venv`, for example `uv run --python /absolute/project/.venv/bin/python python /path/to/helper.py`. Use the project's existing package manager, manifest, lockfile, and local dependencies for Node, TypeScript, and other ecosystems; `npm run` is preferred for an established package script. Before executing a newly authored program, save it under `/absolute/project/.temp/` with an appropriate extension and invoke the saved file. Do not submit program source with interpreter `-c`/`-e`/`--eval`, stdin, executable heredocs, or `bash -c`/`sh -c`. Reuse a suitable existing script first and promote maintained tooling into the project's `scripts/` directory. If uv is missing, ask for confirmation before installing it and verify availability afterward; continue independent inspection meanwhile.
-
 Review the final diff for unintended behavior and sensitive data. Finish when the requested outcome is met, relevant checks and required gates pass, and no known issue in the changed contract remains unresolved. If completion is blocked, report completed work and the blocker instead of declaring success. Do not extend a finished task into speculative cleanup.
 
 Report the outcome, affected files or findings, verification commands and their passed/failed/not-run status, and material limitations. For diagnosis, distinguish observations, hypotheses, and established cause; for optimization, include baseline and comparison conditions. Never equate a green unit suite with production readiness. Report line counts only if useful or requested.
@@ -55,6 +66,7 @@ Select references before substantive work for the language and boundary being ch
 | Context | Reference |
 |---|---|
 | Uncertain helper, dependency, reuse, or verification decision | [Decision examples](references/lean-decisions/GUIDE.md) |
+| Selecting checks, interpreting failures, or reporting incomplete verification | [Verification](references/verification/GUIDE.md) |
 | Failure, incident, flaky test, performance regression | [Debugging](references/debugging/GUIDE.md) |
 | Reliability, release, migrations, service boundaries | [Production readiness](references/production-grade/GUIDE.md) |
 | Browser, API, backend | [Web](references/web/GUIDE.md) |

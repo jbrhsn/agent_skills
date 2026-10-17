@@ -4,6 +4,14 @@ Inspect minimum/target SDK, Kotlin/toolchain versions, and the project's Compose
 
 ## State and lifecycle
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Suspending work uses `runCatching` or a broad catch | Convert cancellation to an ordinary failure/retry | Propagate `CancellationException` when cancellation terminates the operation; preserve cleanup | Cancel with a test dispatcher at a controlled suspension; assert no unintended retry and final cleanup |
+| A navigation event is collected after recreation | Treat every event as replayable state | Decide whether it must survive no collector/process loss, then use the established appropriate mechanism | Recreate collector/screen and verify the intended number of navigations without losing required durable work |
+| Work must survive process death | Rely on a screen scope or saved UI value alone | Use the existing persistent work/storage boundary with defined restart/replay semantics | Restart with pending and committed fixtures; assert required progress and no duplicate durable effect |
+
 Give screen state a clear owner and collect observable state with lifecycle-aware APIs. Hoist state where shared ownership helps; do not remove ViewModels or interfaces based on size alone.
 
 Use structured coroutine scopes appropriate to operation lifetime. Propagate cancellation rather than swallowing it in broad exception handlers. Move blocking I/O and CPU work to appropriate dispatchers. Avoid duplicate requests or collectors during recreation and navigation.

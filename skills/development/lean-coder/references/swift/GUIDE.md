@@ -4,6 +4,14 @@ Inspect the deployment target, Swift version, existing SwiftUI/UIKit architectur
 
 ## State and lifecycle
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Actor-owned account changes across `await` | Apply the result because execution is actor-isolated | Capture operation identity and revalidate after suspension; actor isolation alone does not settle logical freshness | Suspend A, switch to B, resume A; assert B's state is not replaced |
+| Navigation cancels a load | Catch every error as network failure and retry | Preserve cancellation semantics and tie work/cleanup to its intended lifetime | Cancel at a controlled suspension; no spurious retry/error presentation and subscriptions are released |
+| Storage/background behavior changes | Treat a warm simulator run as complete evidence | Inspect supported OS/device/security settings and test the affected native boundary | Exercise required locked/background/restart scenarios on suitable targets; disclose unavailable device evidence |
+
 Choose a clear state owner and appropriate actor isolation for mutable state. Keep UI updates on the required actor and expensive work off the main thread. Match observation APIs to supported OS versions; avoid introducing availability failures.
 
 Tie tasks to intended lifetimes and prevent stale responses from overwriting newer state. Cancellation is cooperative: propagate it and check it during long work. Account for navigation, backgrounding, termination, restoration, and offline retry; a view task is not a durable background job.

@@ -4,6 +4,14 @@ Use the repository's edition, minimum supported Rust version, features, runtime,
 
 ## Design and concurrency
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| A timeout drops a stateful future | Assume the operation rolled back | Inspect cancellation safety and external commit semantics; preserve identity for recovery | Pause after the external effect but before completion, cancel, then recover and inspect durable state |
+| Spawned task outlives request/shutdown | Drop its handle and assume it stopped | Use the actual runtime's join/abort/supervision semantics; define bounded shutdown and observe errors | Hold the task active during shutdown; assert the intended stop/join result and resource cleanup |
+| Feature/export change passes default build | Declare all consumers compatible | Exercise the supported feature/target combinations and downstream public entrypoint | Build a minimal supported consumer without accidental default-feature assumptions |
+
 Borrow where lifetimes remain understandable; owned values and clones are appropriate at task boundaries or when they simplify correct ownership at acceptable cost. Use enums/newtypes for real domain distinctions. Retain traits for meaningful contracts and substitution even with one production implementation.
 
 Use Result for expected failure and preserve context without leaking secrets. Do not turn malformed input into panics; a proven internal invariant may justify an assertion. Select checked arithmetic or documented saturation according to domain semantics; overflow behavior depends on build settings.

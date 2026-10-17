@@ -4,6 +4,14 @@ Follow the installed framework/router/runtime and existing data, form, state, an
 
 ## Types and state
 
+### Worked corrections
+
+| Trigger | Incorrect approach | Correction criteria | Discriminating check |
+|---|---|---|---|
+| Resource A loads, then identity changes to B | Accept whichever promise completes last | Bind result application to current operation/resource identity; use existing loader/cache conventions | Resolve B first and A last; B's data and pending/error state remain authoritative |
+| User click performs a mutation | Put it in a rerunnable effect | Perform it at the action boundary; define duplicate-submission handling and failure recovery | Rerender/remount without another click; no unintended mutation. Test a deliberate second click per contract |
+| External JSON is cast to an interface | `payload as Expected` treated as validation | Validate the receiving boundary and handle invalid shape before use | Malformed/null payload produces the intended error without entering success state |
+
 Use runtime validation for external data and narrow unknown values. Model meaningful states with types that prevent invalid combinations; avoid assertions that merely hide errors. Keep explicit public contracts where helpful and infer local types when clear.
 
 Derive values from current props/state when practical. Effects synchronize external systems and need dependency, cleanup, and race handling. Use framework data loading or established cache libraries when they fit; account for cache keys, invalidation, cancellation, stale responses, and mutation rollback.
