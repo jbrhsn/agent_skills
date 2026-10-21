@@ -1,0 +1,39 @@
+{
+  "repo_name": "spreadsheet-basics",
+  "goal": "Build small budgeting spreadsheets whose formulas stay correct when copied or extended.",
+  "goal_check": "Build a monthly budget sheet from scratch whose totals and percentages stay correct after adding a new row and copying formulas across.",
+  "profile": "technical",
+  "tier_count": 1,
+  "sections": [
+    {
+      "name": "Formulas",
+      "arc": "From typing one formula to formulas that survive copying.",
+      "modules": [
+        {
+          "name": "References",
+          "arc": "How a formula points at other cells.",
+          "chapters": [
+            {
+              "name": "Cell References",
+              "purpose": "Formulas are only useful once you know how they point at other cells and what happens when they are copied.",
+              "depth": "Relative references and fill-down behaviour; enough to predict a copied formula before pasting it.",
+              "serves": "Every formula in the budget.",
+              "completion_check": "Given a copied formula, predict the references it will contain in a new cell and check the prediction in a spreadsheet.",
+              "enables": ["Absolute References"],
+              "topics": [{"name": "Relative references", "covers": ["A1 notation", "ranges such as B2:B6"]}, {"name": "Copying formulas", "covers": ["fill down", "how references shift"]}]
+            },
+            {
+              "name": "Absolute References",
+              "purpose": "Some formulas must keep pointing at one fixed cell when copied.",
+              "depth": "Dollar-sign anchoring for rows, columns, or both.",
+              "serves": "Percent-of-total columns.",
+              "completion_check": "Write a percent-of-total column that stays correct when copied down.",
+              "builds_on": ["Cell References"],
+              "topics": ["Anchoring with $", "Mixed references"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "repo_name": "git-basics",
+  "goal": "Use Git confidently for solo projects: record work, try ideas on branches, and combine them safely.",
+  "goal_check": "Starting from an empty folder, build a small project history with two branches and merge them, explaining each command's effect.",
+  "profile": "technical",
+  "assumptions": ["Learner is comfortable with a terminal but has never used version control."],
+  "sections": [
+    {
+      "name": "Everyday Git",
+      "arc": "From saving one change to combining parallel work.",
+      "modules": [
+        {
+          "name": "Core Workflow",
+          "arc": "The three operations used every day.",
+          "chapters": [
+            {
+              "name": "Commits",
+              "purpose": "A commit is the unit of history; everything else builds on it.",
+              "depth": "Explain what a commit records and inspect history with git log.",
+              "serves": "Every later chapter.",
+              "completion_check": "Make three commits in a new repository and explain what each one recorded using git log and git show.",
+              "effort": "1 hour",
+              "enables": ["Branches"],
+              "topics": [{"name": "Recording changes", "covers": ["git init", "git commit", "commit messages"]}, "Reading history"]
+            },
+            {
+              "name": "Branches",
+              "purpose": "Branches let you try an idea without disturbing working code.",
+              "depth": "Create, switch, and list branches; explain that a branch is a movable pointer.",
+              "serves": "Safe experimentation.",
+              "completion_check": "Create a feature branch, commit on it, switch back, and explain why main is unchanged.",
+              "effort": "1 hour",
+              "builds_on": ["Commits"],
+              "enables": ["Merging"],
+              "topics": ["Creating branches", "Switching branches"]
+            },
+            {
+              "name": "Merging",
+              "purpose": "Merging brings finished work back together.",
+              "depth": "Fast-forward and three-way merges; recognise when each happens.",
+              "serves": "Finishing a feature.",
+              "completion_check": "Produce one fast-forward and one three-way merge and explain the difference in git log --graph.",
+              "effort": "1.5 hours",
+              "builds_on": ["Branches"],
+              "topics": ["Fast-forward merges", "Three-way merges"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

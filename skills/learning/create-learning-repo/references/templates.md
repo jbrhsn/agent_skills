@@ -4,6 +4,14 @@ This describes the standard output of `scripts/scaffold.py`. Match its metadata 
 
 Three files per chapter by default (`learning.md`, `examples.md`, `practice.md`); `chapter_files` selects from six supported files. Only `learning.md` is bespoke; activity files share one renderer with different labels.
 
+## Contents
+
+- Shared by selected files: frontmatter, header, nav footer
+- `learning.md`
+- The five slot files
+- Root files
+- Maintaining the output
+
 ## Shared by selected files
 
 **Frontmatter — identical key set everywhere**, so nothing has to be special-cased by tooling:
@@ -155,6 +163,6 @@ Default labels (the `technical` baseline; see `profiles.md` for per-profile over
 ## Maintaining the output
 
 - Prompts are HTML comments so rendered Markdown stays clean. Brief content is visible text — it is instruction the learner needs to see.
-- Keep metadata and links consistent when adapting headings or layout.
+- Keep metadata and links consistent when adapting headings or layout. After a plan change, `scaffold.py --update` refreshes `position`, `prev`, `next`, the breadcrumb line, and the nav footer; it identifies them by the formats shown above, so keep learner content above the footer's `---` rule.
 - Fresh stubs start at `status: todo` and `tier_reached: none`. Drafted content may use `drafted`; do not invent mastery or reset existing learner progress.
 - Separate the assignment from teaching content. If authoring is requested, populate the appropriate material and put model answers apart from personal attempt and reflection fields.

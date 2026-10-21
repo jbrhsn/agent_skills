@@ -6,7 +6,7 @@ Choose techniques according to the learner, topic, and task. These are useful op
 
 An early takeaway helps readers organize an explanation. A motivating problem can make a mechanism meaningful. For guided discovery or assessment, allowing the reader to try before revealing the conclusion may be more appropriate.
 
-Use the skill's 80/20 prioritization to distinguish essential concepts from optional extensions. Allocate depth according to the requested outcome and its dependencies, not a fixed percentage of topics or words. A rare boundary case still belongs when omitting it would teach a misleading rule; an extra example earns its space when it explains a new difficulty or supports transfer.
+The 80/20 rule in `SKILL.md` decides what is essential and what is optional. Applying it: a rare boundary case still belongs when omitting it would teach a misleading rule; an extra example earns its space when it explains a new difficulty or supports transfer.
 
 ## Cognitive load and pacing
 

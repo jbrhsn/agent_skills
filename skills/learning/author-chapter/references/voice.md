@@ -1,6 +1,6 @@
 # Voice
 
-Default to clear, direct, respectful teaching accessible to a curious 15-year-old new to the topic. Match an explicitly supplied audience, language, or tone instead. Familiar situations help; childish language and assumed adult experience do not. Preserve the subject's depth while explaining the knowledge it depends on.
+Write clear, direct, respectful teaching for the default audience defined in `SKILL.md`, or for an explicitly supplied audience, language, or tone. Preserve the subject's depth while explaining the knowledge it depends on.
 
 Use familiar words where they preserve meaning, and introduce technical vocabulary when it helps precision. Define unfamiliar terms for this audience without repeatedly explaining knowledge the assignment assumes.
 

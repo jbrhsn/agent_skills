@@ -4,35 +4,30 @@ Design or review a learning path, organize a syllabus, or create a repository wi
 
 ## Approach
 
-Use the learner's goal, starting level, and constraints to choose scope and depth. Build the smallest useful path, covering essential capabilities and prerequisites while deferring enrichment. Each chapter gets coverage, a depth boundary, a connection to the goal, and an observable completion check; the plan also defines how to demonstrate the overall goal. Infer reasonable defaults, ask only consequential unanswered questions, and research where verification or gap-filling helps. A broad exploratory goal is enough to begin.
+`SKILL.md` first routes the request to a deliverable (plan, review, repository, or repository plus content; a plain explanation goes elsewhere), then runs seven numbered steps with done-conditions: establish the goal, review an existing plan, build the plan, write the plan file, generate the repository, check the result, and continue to the requested outcome.
 
-The skill usually scaffolds briefs. If teaching content is also requested, the agent continues authoring, optionally using `author-chapter`. There is no mandatory handoff that leaves the requested work incomplete.
+Plans take the smallest path to the goal. Each chapter gets coverage, a depth boundary, a connection to the goal, and an observable completion check; the plan also states how to demonstrate the overall goal. Effort is checked against any time budget. A broad exploratory goal is enough to begin.
 
 ## Bundled helper
 
-The helper generates sections → modules → chapters with three files per chapter by default: `learning.md`, `examples.md`, and `practice.md`. Set `chapter_files` to select from these plus `interview`, `thought_leadership`, and `quizzies`, always retaining `learning`. It also creates `README.md`, a linked `PLAN.md` roadmap with chapter coverage and completion checks, and `progress.md`. Activity stubs carry their purpose and completion check and direct the author to the full chapter brief before filling them.
+`scripts/scaffold.py` turns `plan.json` (preferred) or `plan.yaml` into sections → modules → chapters, plus `README.md`, a linked `PLAN.md` roadmap, and `progress.md`. It rejects invalid plans and dependency order with field-level errors, and warns about missing depth or completion checks. Exact commands and environment setup are in `SKILL.md` step 5.
 
-Profiles select tier labels and study prompts: `technical`, `craft`, `practice`, `exam`, or `custom`. Presets default to two progression levels; custom profiles use their declared ladder. `tier_count` selects one to four levels. Activity defaults are small (two examples and two practice tasks, or three exam drills); `counts` adjusts them. Navigation and tracking include only selected files. Create a custom layout directly when another directory structure fits better.
+| Mode | Behavior |
+|---|---|
+| default | Creates missing files; skips existing ones |
+| `--dry-run` | Prints what would happen; writes nothing |
+| `--update` | For a changed plan: creates new chapters, regenerates `README.md` and `PLAN.md`, merges `progress.md` keeping learner status and checkboxes, and refreshes navigation in existing chapter files. Files whose generated markers were edited are listed for manual update. |
+| `--force` | Overwrites every file, including learner work |
 
-Resolve the helper from this skill's installed directory, then run it through the target learning project's `.venv`:
+No mode deletes files. The plan file is the helper's input; `PLAN.md` is a generated summary, so edit the plan file and rerun with `--update` rather than editing `PLAN.md` by hand.
 
-```bash
-uv run --python /path/to/repo/.venv/bin/python python /absolute/path/to/create-learning-repo/scripts/scaffold.py /path/to/plan.yaml --out /path/to/repo --dry-run
-uv run --python /path/to/repo/.venv/bin/python python /absolute/path/to/create-learning-repo/scripts/scaffold.py /path/to/plan.yaml --out /path/to/repo
-```
-
-YAML requires PyYAML in the target `.venv`; create that environment with `uv venv` when absent and install the dependency with `uv pip install --python /path/to/repo/.venv/bin/python pyyaml`. Existing files are skipped unless `--force` is supplied; inspect before replacing content and prefer targeted edits where learning has already begun.
-
-Keep `plan.yaml` or `plan.json`: it is the helper's actual input. `PLAN.md` is a generated human-readable summary, so editing it alone cannot change a later scaffold run. Keep the plan, summary, links, and progress tracker consistent when scope changes. Regeneration with `--force` replaces authored files and resets generated progress.
-
-Existing plans without file or tier settings now use the smaller defaults. To reproduce the former technical layout, explicitly select all six files, set `tier_count: 4`, and set `counts` to `examples: 3`, `practice: 4`, `interview: 12`, `thought_leadership: 4`, and `quizzies: 10`. Deselected files are never deleted; update existing repositories with targeted edits to preserve learner work and avoid stale navigation.
-
-The helper rejects invalid chapter references and prerequisite ordering, and warns when chapter depth, goal connection, or completion checks are absent. Older plans remain loadable without the new `goal_check` and chapter `completion_check` fields. The agent reviews coverage, scope, effort, and generated output before delivery; script success alone does not establish educational completeness.
+Run `scaffold.py --help` for flags. Script success alone does not establish educational completeness; the agent still reviews coverage, scope, and effort.
 
 ## References
 
 | Reference | Use |
 |---|---|
+| [Examples](references/examples.md) | Representative requests: normal, plan change, review-only, out of scope |
 | [Interview](references/interview.md) | Optional questions for missing context |
 | [Gap analysis](references/gap-analysis.md) | Review an existing plan |
 | [Research](references/research.md) | Verify expectations and improve depth notes |

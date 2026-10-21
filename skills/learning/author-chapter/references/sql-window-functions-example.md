@@ -4,6 +4,21 @@ Use this calibration example for technical modules with runnable examples and su
 
 Verification: the setup and all ten subsequent SQL queries were executed in SQLite 3.51.0 and compared with complete expected results, including ties, frame boundaries, missing previous rows, and the practice answer. The filtered-total example was also checked. Other database engines were not tested.
 
+## Contents
+
+- Input stub
+- Author's coverage choices
+- Finished chapter
+  - Seven sessions you can inspect by hand
+  - A total without losing the sessions
+  - How far had each reader got at this point?
+  - Who gets first place when two sessions tie?
+  - Comparing a session with the one before it
+  - A moving average needs a smaller frame
+  - Keeping only the rows you calculated
+  - Build a report that answers a new question
+- Why these choices serve the goal
+
 ## Input stub
 
 ```markdown

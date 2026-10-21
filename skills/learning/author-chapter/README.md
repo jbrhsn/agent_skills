@@ -4,15 +4,16 @@ Turn a small note or stub into a complete learning chapter, or revise teaching m
 
 ## Approach
 
-The agent reads an existing stub before outlining or drafting. If it is missing, empty, or only placeholders, it uses direction already supplied in the conversation or brief. If the topic or learning goal is still missing, it asks for only that information before drafting.
+`SKILL.md` separates a short list of completion requirements from adaptable defaults, then runs six numbered steps, each with a done-condition:
 
-Unless another audience is specified, the chapter should be accessible to a curious 15-year-old new to the topic, with unfamiliar language and essential prerequisites explained. A compact internal coverage map connects the learning goal to core concepts, necessary adjacent topics, application, and limits. Completeness means meeting that goal, not covering every related subject.
+1. **Establish the assignment.** Read the stub and brief; ask only for a missing topic or learning goal.
+2. **Map the coverage.** Build an internal map of capability, starting knowledge, core concepts, prerequisites, application, and limits, prioritized with an 80/20 rule.
+3. **Check facts.** Verify changing or consequential claims, or qualify and report them.
+4. **Draft.** Use blog-post flow by default; practical modules include a demonstrated application, a different case to attempt, and a way to assess it.
+5. **Review and repair.** Check the requirements and learner path, then cut material that adds no learning value; at most two passes.
+6. **Deliver and report.** Report what changed and any unverified, deferred, or unresolved items, or a blocked result.
 
-The skill uses 80/20 as a prioritization heuristic: concentrate on concepts and practical patterns that contribute most to the learning goal, while teaching their prerequisites fully. It does not impose a numerical split or sacrifice requested coverage. Final review cuts or shortens material that adds no meaningful understanding, application, or judgment.
-
-The default reading experience is a well-written explanatory blog post with connected reasoning and topic-specific headings. Complete modules with practical goals include a demonstrated application, a meaningfully different case to attempt, and a way to assess the result. These are teaching outcomes, not required fields in every section, and no chapter length triggers an automatic halt.
-
-The agent can draft in one pass, build incrementally, or revise existing passages. It can use another layout, omit an unnecessary analogy or glossary, provide requested solutions, and write at an advanced level without reteaching all foundations. Research follows the task's needs and environment requirements rather than a fixed number of searches.
+The default audience is a curious 15-year-old new to the topic. The audience and 80/20 rules are defined once in `SKILL.md`; references point back to them.
 
 ## Existing learning repositories
 

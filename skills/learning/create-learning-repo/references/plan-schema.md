@@ -2,7 +2,21 @@
 
 `scaffold.py` reads `plan.yaml` or `plan.json`. Same shape either way. The machine-readable plan is the helper input: it carries the structure and chapter briefs. Keep it consistent with the generated `PLAN.md` summary. The requirements below apply when using this helper; a custom layout can be authored directly.
 
+## Contents
+
+- Schema
+- YAML pitfalls
+- Required vs optional
+- The cohesion fields
+- Naming produced by the script
+- Completion and effort
+- Sizing heuristics
+- Section design
+- Older plans
+
 ## Schema
+
+The example is YAML for readability; `plan.json` uses the same keys and is the default.
 
 ```yaml
 repo_name: python-senior-data-engineer      # slug; becomes the root folder if --out omitted
@@ -53,6 +67,10 @@ sections:
               junior: Pick the right collection for a stated requirement.
               senior: Predict the memory cost before you measure it.
 ```
+
+## YAML pitfalls
+
+YAML reads some bare words as non-text: `NULL` and `~` become null, `yes`/`no`/`on`/`off` become booleans, and `3.10` becomes the number 3.1. Quote them (`"NULL"`, `"3.10"`) or use JSON. The helper names the affected field and the coercion when this happens.
 
 ## Required vs optional
 
@@ -108,3 +126,7 @@ Treat these ranges as rough planning cues, not limits. Estimate effort from the 
 ## Section design
 
 Order sections so each is usable on its own and earlier ones unblock later ones — then make that ordering explicit with `builds_on`/`enables` rather than leaving it implied by position. For interview-driven goals, a dedicated assessment section can help, while integrated practice may fit other plans better.
+
+## Older plans
+
+Plans without `chapter_files`, `tier_count`, or `counts` get the current smaller defaults. To reproduce the former technical layout, select all six files, set `tier_count: 4`, and set `counts` to `examples: 3`, `practice: 4`, `interview: 12`, `thought_leadership: 4`, and `quizzies: 10`. Plans without `goal_check` or chapter `completion_check` still load, with warnings.

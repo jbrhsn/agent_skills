@@ -7,7 +7,7 @@ Use the checks relevant to the deliverable. Scale review to the size and stakes 
 - Does the material deliver the requested outcome at the learner's level?
 - Are requested topics and depths covered, with prerequisites taught or referenced?
 - Does the coverage map include the adjacent concepts needed to understand and apply the topic, while keeping optional enrichment distinguishable?
-- Does the allocation of depth prioritize concepts and practical patterns that contribute most to the goal, without cutting necessary prerequisites or requested coverage to meet an arbitrary 80/20 split?
+- Does the allocation of depth follow the 80/20 rule in `SKILL.md`?
 - Are relevant brief, tier, navigation, and metadata relationships consistent?
 - Are unfinished instructional placeholders removed while learner response fields remain usable?
 - Are existing notes and progress preserved, and any completion claims accurate?
@@ -16,7 +16,7 @@ Use the checks relevant to the deliverable. Scale review to the size and stakes 
 
 - Can the reader follow the reasoning and identify the important ideas?
 - Are unfamiliar terms introduced with enough context for this audience?
-- Are notation, background assumptions, and examples accessible to the stated learner, defaulting to a curious 15-year-old?
+- Are notation, background assumptions, and examples accessible to the stated learner or the default audience in `SKILL.md`?
 - Do examples expose the important steps rather than merely restate an abstraction?
 - Are simplifications bounded where a literal reading would mislead?
 - Do exercises assess what was taught, with suitable support and answer placement?

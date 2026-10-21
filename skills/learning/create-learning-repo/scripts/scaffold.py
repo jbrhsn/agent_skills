@@ -5,7 +5,7 @@
 """Scaffold a goal-based learning repository from a plan file.
 
 Usage:
-    uv run --python /path/to/repo/.venv/bin/python python scaffold.py plan.yaml [--out ./repo] [--dry-run] [--force]
+    uv run --python /path/to/repo/.venv/bin/python python scaffold.py plan.json [--out ./repo] [--dry-run] [--update | --force]
 
 Every chapter gets the selected files (learning, examples, practice by default).
 The profile decides the tier ladder and activity labels. Creates stubs only: the brief tells
@@ -207,6 +207,17 @@ def parse_topics(raw):
     return out
 
 
+def coerced(v):
+    """Explain a YAML scalar that arrived as null, a boolean, or a number instead of text."""
+    if v is None:
+        return " (YAML read it as null; quote words such as NULL or ~)"
+    if isinstance(v, bool):
+        return " (YAML read it as a boolean; quote words such as yes, no, on, off)"
+    if isinstance(v, (int, float)):
+        return " (YAML read it as a number; quote values such as 3.10)"
+    return ""
+
+
 def validate(plan):
     errs, warns = [], []
     if not isinstance(plan, dict):
@@ -214,7 +225,13 @@ def validate(plan):
 
     def required_string(obj, key, loc):
         if not isinstance(obj.get(key), str) or not obj[key].strip():
-            errs.append(f"{loc}: `{key}` must be a nonempty string")
+            hint = coerced(obj[key]) if key in obj else ""
+            errs.append(f"{loc}: `{key}` must be a nonempty string{hint}")
+
+    def string_list(obj, key, loc):
+        if key in obj and obj[key] is not None and (
+                not isinstance(obj[key], list) or any(not isinstance(x, str) for x in obj[key])):
+            errs.append(f"{loc}: `{key}` must be a list of strings")
 
     def children(obj, key, loc):
         items = obj.get(key)
@@ -227,6 +244,13 @@ def validate(plan):
         required_string(plan, key, "plan")
     if not text(plan.get("goal_check")):
         warns.append("plan: no `goal_check` - define how the learner will demonstrate the overall goal")
+    for key in ("excluded", "assumptions", "research_notes"):
+        string_list(plan, key, "plan")
+    counts = plan.get("counts")
+    if counts is not None:
+        stems = {f["stem"] for f in FILES} - {"learning"}
+        if not isinstance(counts, dict) or any(k not in stems for k in counts):
+            errs.append(f"plan: `counts` must be a mapping of file stem to number; stems: {', '.join(sorted(stems))}")
     chapters = []
     for si, sec in enumerate(children(plan, "sections", "plan"), 1):
         loc = f"section {si}"
@@ -255,7 +279,10 @@ def validate(plan):
                             if not isinstance(covers, list) or any(not isinstance(x, str) for x in covers):
                                 errs.append(f"{cloc}/topic: `covers` must be a list of strings")
                         elif not isinstance(topic, str) or not topic.strip():
-                            errs.append(f"{cloc}: each topic must be a name or mapping with a name")
+                            errs.append(f"{cloc}: each topic must be a name or mapping with a name"
+                                        f"{coerced(topic)}")
+                if ch.get("tiers") is not None and not isinstance(ch["tiers"], dict):
+                    errs.append(f"{cloc}: `tiers` must be a mapping of lowercase rung name to scope")
                 for field in ("depth", "serves", "completion_check"):
                     if not text(ch.get(field)):
                         warns.append(f"{cloc} ({nm or '?'}): no `{field}`")
@@ -514,7 +541,7 @@ Every file carries the same frontmatter: `status` (`todo` → `learning` → `dr
 
 ## Files
 
-- `PLAN.md` — linked roadmap with chapter assignments and completion checks. Keep it consistent with the input plan.yaml or plan.json when changing scope. Prefer targeted edits once files contain learner work; `--force` replaces files and resets generated progress. Changing the selected files does not delete old files.
+- `PLAN.md` — linked roadmap with chapter assignments and completion checks. Generated from the input plan.json or plan.yaml: to change scope, edit that file and rerun the scaffolder with `--update`, which keeps learner work and progress. `--force` replaces every file and resets progress. Removed chapters and deselected files are never deleted.
 - `progress.md` — tracker.
 {bullets("Out of scope", plan.get("excluded"))}
 ## Structure
@@ -613,25 +640,91 @@ Status: `todo` → `learning` → `drafted` → `mastered`. Mark mastery from th
 
 # ---------- writing ----------
 
+NAV_KEYS = ("position", "prev", "next")
+CRUMB = re.compile(r"^> .* · chapter \d+ of \d+$", re.M)
+FOOTER_STARTS = ("**This chapter:**", "**Previous:**", "**Next:**")
+CHECKLIST = "\n## Chapter checklist\n"
+
+
+def refresh_nav(old, new):
+    """Rewrite derived position and navigation only; None when a generated marker is missing."""
+    out = old
+    for key in NAV_KEYS:
+        pat = re.compile(rf"^{key}: .*$", re.M)
+        line = pat.search(new).group(0)
+        out, n = pat.subn(lambda _: line, out, count=1)
+        if not n:
+            return None
+    crumb = CRUMB.search(new).group(0)
+    out, n = CRUMB.subn(lambda _: crumb, out, count=1)
+    head, sep, foot = out.rpartition("\n---\n")
+    if not n or not sep or any(line.strip() and not line.startswith(FOOTER_STARTS)
+                               for line in foot.splitlines()):
+        return None
+    return head + sep + new.rpartition("\n---\n")[2]
+
+
+def progress_row(line):
+    """Cells of a chapter row in the progress table, or None for any other line."""
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    return cells if line.startswith("|") and len(cells) == 6 and cells[3].isdigit() else None
+
+
+def merge_progress(old, new):
+    """Keep learner status, tier, and checklist state; add new chapters; drop chapters that left the plan."""
+    kept = {tuple(c[:3]): c for c in map(progress_row, old.splitlines()) if c}
+    lines = []
+    for line in new.splitlines():
+        cells = progress_row(line)
+        if cells and tuple(cells[:3]) in kept:
+            line = "| " + " | ".join(cells[:4] + kept[tuple(cells[:3])][4:]) + " |"
+        lines.append(line)
+    merged = "\n".join(lines) + "\n"
+    head, sep, body = merged.partition(CHECKLIST)
+    _, old_sep, old_body = old.partition(CHECKLIST)
+    if sep and old_sep:
+        old_blocks = {b.split("\n", 1)[0]: b for b in old_body.split("\n### ")[1:]}
+        parts = body.split("\n### ")
+        body = "\n### ".join([parts[0]] + [old_blocks.get(b.split("\n", 1)[0], b) for b in parts[1:]])
+        merged = head + sep + body
+    return merged.rstrip("\n") + "\n"
+
+
 class Writer:
-    def __init__(self, dry_run, force):
-        self.dry_run, self.force = dry_run, force
+    def __init__(self, dry_run, force, update=False):
+        self.dry_run, self.force, self.update = dry_run, force, update
         self.files = self.dirs = 0
-        self.skipped = []
+        self.skipped, self.refreshed, self.manual = [], [], []
 
     def mkdir(self, path):
         self.dirs += 1
         if not self.dry_run:
             os.makedirs(path, exist_ok=True)
 
-    def write(self, path, content):
+    def write(self, path, content, refresher=None):
         if os.path.exists(path) and not self.force:
-            self.skipped.append(path)
+            if self.update and refresher:
+                self.refresh(path, content, refresher)
+            else:
+                self.skipped.append(path)
             return
         self.files += 1
         if not self.dry_run:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(content)
+
+    def refresh(self, path, content, refresher):
+        """--update: rewrite only the generated parts of an existing file."""
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+        new = refresher(old, content)
+        if new is None:
+            self.manual.append(path)
+        elif new != old:
+            self.refreshed.append(path)
+            if not self.dry_run:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(new)
 
 
 def chapter_files(profile, plan):
@@ -721,14 +814,18 @@ def build(plan, out, writer, profile_name, profile, files):
         })
 
         writer.mkdir(c["path"])
-        writer.write(os.path.join(c["path"], "learning.md"), learning_stub(ctx))
+        writer.write(os.path.join(c["path"], "learning.md"), learning_stub(ctx), refresh_nav)
         for spec in files[1:]:
-            writer.write(os.path.join(c["path"], f"{spec['stem']}.md"), slot_stub(ctx, spec))
+            writer.write(os.path.join(c["path"], f"{spec['stem']}.md"), slot_stub(ctx, spec), refresh_nav)
+
+    def regenerate(_old, new):
+        return new
 
     writer.write(os.path.join(out, "README.md"),
-                 readme(plan, profile_name, tiers, files, tree))
-    writer.write(os.path.join(out, "PLAN.md"), plan_md(plan, profile_name, tiers, tree, chapters, out))
-    writer.write(os.path.join(out, "progress.md"), progress_md(chapters, files))
+                 readme(plan, profile_name, tiers, files, tree), regenerate)
+    writer.write(os.path.join(out, "PLAN.md"),
+                 plan_md(plan, profile_name, tiers, tree, chapters, out), regenerate)
+    writer.write(os.path.join(out, "progress.md"), progress_md(chapters, files), merge_progress)
     return tree, chapters
 
 
@@ -737,7 +834,11 @@ def main():
     ap.add_argument("plan", help="path to plan.yaml or plan.json")
     ap.add_argument("--out", help="output directory (default: ./<repo_name>)")
     ap.add_argument("--dry-run", action="store_true", help="print the tree, write nothing")
-    ap.add_argument("--force", action="store_true", help="overwrite existing files")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--force", action="store_true", help="overwrite existing files, including learner work")
+    mode.add_argument("--update", action="store_true",
+                      help="for an existing repo: create new chapters, regenerate README.md and PLAN.md, "
+                           "merge progress.md, and refresh navigation in existing chapter files")
     args = ap.parse_args()
 
     plan = load_plan(args.plan)
@@ -746,7 +847,7 @@ def main():
     files = chapter_files(profile, plan)
     out = args.out or os.path.join(".", slug(plan["repo_name"]))
 
-    writer = Writer(args.dry_run, args.force)
+    writer = Writer(args.dry_run, args.force, args.update)
     tree, chapters = build(plan, out, writer, profile_name, profile, files)
 
     print(tree)
@@ -763,8 +864,19 @@ def main():
         if len(warns) > 10:
             print(f"  ... and {len(warns) - 10} more")
     if writer.skipped:
-        print(f"\nskipped {len(writer.skipped)} existing file(s); use --force to overwrite:")
+        print(f"\nskipped {len(writer.skipped)} existing file(s). If the plan changed, rerun with --update "
+              "to refresh PLAN.md, README.md, progress.md, and navigation without touching learner content:")
         for p in writer.skipped[:10]:
+            print(f"  {p}")
+    if writer.refreshed:
+        verb = "would refresh" if args.dry_run else "refreshed"
+        print(f"\n{verb} generated parts of {len(writer.refreshed)} existing file(s):")
+        for p in writer.refreshed[:10]:
+            print(f"  {p}")
+    if writer.manual:
+        print(f"\nneeds manual update - generated markers were edited, file left unchanged "
+              f"({len(writer.manual)}):")
+        for p in writer.manual:
             print(f"  {p}")
 
 
