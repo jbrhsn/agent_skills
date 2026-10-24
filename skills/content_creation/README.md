@@ -1,10 +1,10 @@
 # Content Creation Skills
 
-Skills that support high-impact writing, structured editorial pipelines, and audience-focused distribution across professional platforms.
+Skills that turn a finished draft into platform-native writing for professional audiences.
 
 | Skill | Use for | Typical output |
 |---|---|---|
-| [social-post-writer](social-post-writer/README.md) | Turning raw thoughts, notes, or drafts into posts for LinkedIn, X, or Medium | A paste-ready post, thread, or article with hook or title alternatives, platform validation, and an AI image prompt |
+| [article-crafter](article-crafter/README.md) | Adapting a `draft.md` into a LinkedIn post, Medium article, or X long post in the author's voice | `linkedin_post.md`, `medium_post.md`, or `x_post.md` next to the draft, with unsupported claims and gaps reported in chat |
 
 ## Installation
 
@@ -15,5 +15,5 @@ uv run scripts/sync_all.py --dry-run
 uv run scripts/sync_all.py
 ```
 
-The skills operate directly in the user's workspace. Bundled reference guides, assets, and validation scripts resolve relative to the skill directory.
+The skills operate directly in the user's workspace. Bundled reference guides and the voice profile resolve relative to the skill directory.
 
