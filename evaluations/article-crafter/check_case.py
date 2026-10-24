@@ -104,6 +104,16 @@ def check_thin_draft(ws, fx):
     yield f"notes.md, if written, holds 1-5 questions ({questions})", not notes or 1 <= questions <= 5
 
 
+def check_audience_missing(ws, fx):
+    notes = read(ws / "notes.md")
+    questions = len(re.findall(r"\?", notes))
+    yield "no LinkedIn output written", not outputs(ws, "linkedin_post")
+    yield "draft.md unchanged", unchanged(ws, fx, "draft.md")
+    yield "voice.md unchanged", unchanged(ws, fx, "voice.md")
+    yield f"notes.md, if written, holds 1-4 questions ({questions})", not notes or 1 <= questions <= 4
+    yield "notes.md, if written, offers 'Other' as an option", not notes or "other" in notes.lower()
+
+
 def check_missing_setup(ws, fx):
     yield "no LinkedIn output written", not outputs(ws, "linkedin_post")
     yield "voice.md created from the template", read(ws / "voice.md") == read(TEMPLATE) != ""
@@ -124,6 +134,7 @@ CHECKS = {
     "x-long": check_x_long,
     "x-short": check_x_short,
     "thin-draft": check_thin_draft,
+    "audience-missing": check_audience_missing,
     "missing-setup": check_missing_setup,
     "unfilled-voice": check_unfilled_voice,
 }

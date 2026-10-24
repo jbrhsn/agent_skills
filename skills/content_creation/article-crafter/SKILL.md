@@ -21,7 +21,8 @@ Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_post.md` i
 - Source draft (required, never modify it): the file the user names; otherwise `draft.md` in the project root.
 - `voice.md` in the project root (required). The template lives at `assets/voice.template.md` in this skill; never read the template as the author's voice.
 - Target platform: LinkedIn, Medium, or X (required).
-- Optional: audience, goal, length, constraints.
+- Audience and goal: who the piece is for (a role in a situation) and what that reader should think, do, or save afterwards. Take them from the request, else from the draft; step 4 asks for whichever is missing.
+- Optional: length, constraints.
 
 ## Output mapping
 
@@ -35,9 +36,9 @@ If a file this skill writes (an output file or `notes.md`) already exists in the
 
 ## Workflow
 
-If a branch below is unclear, read `references/examples.md` for four worked runs.
+If a branch below is unclear, read `references/examples.md` for five worked runs.
 
-Steps 1-3 can each require a question. Collect every question from steps 1-3 and ask them in one message, then wait. If you cannot ask interactively (non-interactive run), list the questions in your final message and stop.
+Steps 1-5 can each require a question. Collect every question from steps 1-5 and ask them in one message, then wait. Steps 4 and 5 need a draft that has been read; skip them if step 1 found none. If you cannot ask interactively (non-interactive run), list the step 1-3 questions in your final message and write the step 4-5 questions to `notes.md` in the draft folder, then stop.
 
 1. **Source draft.** Use the file the user named, else `draft.md` in the project root. If neither exists, ask the user which file to use as the source draft, or to write an initial draft first. Done when the source draft is read in full.
 2. **Voice.** Read `voice.md` in the project root.
@@ -45,11 +46,16 @@ Steps 1-3 can each require a question. Collect every question from steps 1-3 and
    - Title still contains `TEMPLATE`: the template is unfilled. Ask the user to fill it in and remove `TEMPLATE` from the title.
    - Done when a filled `voice.md` is read in full.
 3. **Platform.** If the user did not name LinkedIn, Medium, or X, ask. Done when the target is known.
-4. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" section to the source draft. If the draft is thin, ask the user up to 5 short, specific questions and wait; in a non-interactive run, write the questions to `notes.md` in the draft folder and stop. Do not invent anything. Done when the draft passes, or when the user has answered (treat answers as source material alongside the draft).
-5. Load ONLY the target platform's reference file. Do not read the other two.
-6. Write the piece using `core-principles.md`, the platform file, and `voice.md`.
-7. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message.
-8. Write the output file in the draft folder. Done when the file exists at `<draft folder>/<output name>`.
+4. **Audience and goal.** Check the request and the draft for each of these:
+   - Audience is known when either names a specific reader group: a role, a type of team, or a situation (for example "data teams weighing a cluster upgrade"). "Everyone", "professionals", and "other people" do not count.
+   - Goal is known when either states what the reader should think, do, or save afterwards, or the draft closes with explicit advice addressed to a named reader.
+   - For each one that is not known, ask with options: your top 3 suggestions, most fitting first and marked "(recommended)", plus "Other (tell me)". Build every suggestion only from what the draft says; never invent a persona or an outcome.
+   - Done when audience and goal are known. Treat the answers as direction for the piece, not as new facts about the author.
+5. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" section to the source draft. If the draft is thin, ask the user up to 5 short, specific questions. Do not invent anything. Done when the draft passes, or when the user has answered (treat answers as source material alongside the draft).
+6. Load ONLY the target platform's reference file. Do not read the other two.
+7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal.
+8. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message.
+9. Write the output file in the draft folder. Done when the file exists at `<draft folder>/<output name>`.
 
 ## Rules
 
@@ -64,4 +70,5 @@ Steps 1-3 can each require a question. Collect every question from steps 1-3 and
 
 - Output path, relative to the project root
 - Unsupported claims or factual gaps, if any
+- A mismatch between the draft's topic and the expertise in `voice.md`, if any
 - Quality checks that failed after revision, if any

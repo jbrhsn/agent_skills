@@ -11,14 +11,16 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 ## Quality checks
 
 4. **Shareability:** You can finish this sentence from the text alone, using only the draft's own material: "Someone would share this because ____." If not, sharpen the hook or bring a stronger specific from the draft forward. Do not ask the user at this stage; if it still fails after revision, report it.
-5. **Hook:** The first 1-2 lines work without any context, are specific, and are paid off in the body.
-6. **Promise:** The reader knows what they will gain within the opening, and gets it.
-7. **Specifics:** No paragraph is made only of generic advice. Each section has a concrete example, number, or scenario from the draft.
-8. **Structure:** One thesis. Each section serves it. No repeated points. Subheads (if any) read as a story.
-9. **Voice:** Reads like the author per `voice.md`. Check against its "never" list and sentence rhythm. No stock AI phrasing ("delve", "game-changer", "unlock", "In conclusion", "It's not X, it's Y" patterns used repeatedly).
-10. **Platform fit:** Matches the length, format, and "Do not" list in the platform reference.
-11. **Ending:** One clear takeaway or real question. Not a recap.
-12. **Readability:** Short paragraphs, no sentence the reader must reread, no filler words that can be deleted.
+5. **Audience fit:** You can name the one reader (role and situation) and the one person they would forward it to, and the piece serves the agreed goal. Examples, vocabulary, and depth fit that reader.
+6. **Hook:** The first 1-2 lines work without any context, are a specific claim or scene (not a topic label, not a question), and are paid off in the body.
+7. **Promise:** The reader knows what they will gain within the opening, and gets it.
+8. **Specifics:** No paragraph is made only of generic advice. The piece contains at least one concrete detail and one thing that actually happened, both from the draft, and each section has a concrete example, number, or scenario.
+9. **Structure:** One thesis. Each section serves it. No repeated points. Subheads (if any) read as a story.
+10. **Tension:** Any contrarian or strong claim is backed by the draft and acknowledges its cost or the other side. No outrage or manufactured emotion.
+11. **Voice:** Reads like the author per `voice.md`. Check against its "never" list and sentence rhythm. No stock AI phrasing ("delve", "game-changer", "unlock", "In conclusion"), and no repeated "It's not X, it's Y" contrasts or reflexive lists of three.
+12. **Platform fit:** Matches the length, format, and "Do not" list in the platform reference, and passes the checklist at the end of that file if it has one.
+13. **Ending:** One clear takeaway or a real question the reader can answer from experience. Not a recap, and no bait ("comment X", "Agree?").
+14. **Readability:** Short paragraphs, no sentence the reader must reread, no filler words that can be deleted.
 
 ## Report format (final chat message only)
 

@@ -7,8 +7,8 @@ WORK="${1:?usage: calibrate.sh <empty-work-dir>}"
 check() { uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" "$1" "$2" | tail -1; }
 fresh() { rm -rf "$WORK/$2"; cp -R "$CASES/$1" "$WORK/$2"; rm -f "$WORK/$2/REQUEST.md"; }
 
-echo "== Untouched fixtures (output cases and missing-setup should fail; thin-draft and unfilled-voice should pass)"
-for c in linkedin-normal nested-draft medium-existing x-long x-short thin-draft missing-setup unfilled-voice; do
+echo "== Untouched fixtures (output cases and missing-setup should fail; thin-draft, audience-missing and unfilled-voice should pass)"
+for c in linkedin-normal nested-draft medium-existing x-long x-short thin-draft audience-missing missing-setup unfilled-voice; do
   fresh "$c" "raw-$c"; printf '%-16s ' "$c"; check "$c" "$WORK/raw-$c"
 done
 
