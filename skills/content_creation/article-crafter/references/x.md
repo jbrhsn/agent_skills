@@ -2,18 +2,20 @@
 
 Output: `x_post.md`. Publishable text only.
 
-X Premium supports long posts and articles. Choose a format first, based on the draft:
+Choose the format from the user's request, not from the draft:
 
-| Draft has | Format | Target length |
-|-----------|--------|---------------|
-| One sharp insight | Long post | 150-600 words |
-| Multi-part argument or guide | Article | 800-1,500 words |
+| User asked for | Format | Target length | Hard max |
+|----------------|--------|---------------|----------|
+| Nothing specific (default) | Long post | 150-600 words | 25,000 characters |
+| An X article, explicitly | Article | 800-1,500 words | — |
+| A short post or tweet, explicitly | Short post | One idea | 280 characters |
 
-If unclear which the user wants, ask. State the chosen format in the final chat message only.
+Never ask which format to use, and never switch away from the long post unless the user explicitly asked. If the draft has more material than a long post can hold, keep the long post and cut to the strongest thread of the argument. State the chosen format in the final chat message only.
 
 ## Long post
 
 - First line is the whole game. It must work as a standalone post and be visible before the fold. Max ~20 words.
+- Assume only about the first 280 characters show before "Show more". The hook and the reason to keep reading must fit there.
 - Strong, specific claim or surprising observation. No throat-clearing.
 - Dense: every sentence adds information. Short lines, blank line between ideas.
 - Plain text. Light formatting only (line breaks, a short list if parallel items).
@@ -26,6 +28,12 @@ If unclear which the user wants, ask. State the chosen format in the final chat 
 - `##` subheads, short sections, one idea each.
 - Heavier on opinion and clarity than Medium; lighter on background. Cut caveats that do not change the conclusion.
 - End with one memorable line or takeaway, not a recap.
+
+## Short post
+
+- One sentence or two: the single sharpest claim from the draft, complete without context.
+- Count characters before saving; 280 is a hard limit, including spaces and line breaks.
+- No link unless the draft requires one.
 
 ## Quotability
 

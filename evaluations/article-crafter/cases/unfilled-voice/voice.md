@@ -1,7 +1,8 @@
 # Voice Guide (TEMPLATE: fill this in)
 
-The agent reads this before writing. The more specific it is, the less the output sounds like generic AI.
-Replace every example below with your own. Delete this line when done.
+The agent reads this file from your project root before writing. The more specific it is, the less the output sounds like generic AI.
+
+Replace every example below with your own. When done, delete this paragraph and remove "(TEMPLATE: fill this in)" from the title; the agent will not write until you do.
 
 ## Who I am (1-2 lines)
 
@@ -44,8 +45,7 @@ Example:
 
 ## Writing samples (the most useful part)
 
-Paste 2-3 pieces you actually wrote (a post, an email, a message), 100-300 words each. Real, unedited, and ideally ones you liked.
-The agent should match their rhythm, vocabulary, and attitude, not copy their content.
+Paste 2-3 pieces you actually wrote (a post, an email, a message), 100-300 words each. Real, unedited, and ideally ones you liked. The agent should match their rhythm, vocabulary, and attitude, not copy their content.
 
 ### Sample 1
 

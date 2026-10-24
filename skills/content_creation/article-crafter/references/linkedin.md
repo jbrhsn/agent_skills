@@ -4,14 +4,15 @@ Output: `linkedin_post.md`. Publishable text only.
 
 ## Length and shape
 
-- Target 150-300 words. Hard max 1,300 characters unless the draft clearly needs more.
+- Target 150-300 words (roughly 900-1,900 characters). Longer only if the draft has the substance to earn it.
+- Hard max 3,000 characters, counting spaces, line breaks, emojis, and hashtags. Premium does not raise this limit.
 - One idea per post.
 - One sentence per line, or two short ones. Blank line between thoughts.
 - No headers, no bold walls, no more than one list.
 
 ## Hook (the first 2 lines decide everything)
 
-- Only ~2 lines show before "see more". They must stand alone and create a reason to click.
+- The feed truncates at "see more" after about 140 characters on mobile and about 210 on desktop, and line breaks pull the fold earlier. The hook must land within the first 140 characters, stand alone, and create a reason to click.
 - Max ~15 words per line. Put the tension or the surprising specific here.
 - No greeting, no setup, no "I'm excited to share".
 

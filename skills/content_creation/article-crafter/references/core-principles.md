@@ -25,6 +25,7 @@ If thin, ask the user. Good questions are specific:
 - "What was the actual number/result?"
 - "Is there a moment where this went wrong or surprised you?"
 - "Who is this for, and what should they do after reading?"
+
 Max 5 questions. Never fill gaps with plausible-sounding fiction.
 
 ## 1. Thesis and promise
