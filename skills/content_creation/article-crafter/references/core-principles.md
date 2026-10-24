@@ -40,6 +40,8 @@ Max 5 questions. Never fill gaps with plausible-sounding fiction. Audience and g
 - State the one point in a single sentence. Everything else serves it.
 - The opening must promise something concrete the reader will gain, and the piece must deliver it.
 - Cut anything that does not support the thesis, even if it is good.
+- Early credibility: within the opening, give one line of proof that this author can say this, from lived experience or from evidence the draft cites. Never invent either.
+- Promise match: a headline or hook that promises more than the body delivers is penalised twice, by readers who leave and by readers who feel misled. Match the promise to what the draft proves.
 
 ## 3. Hook
 

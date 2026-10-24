@@ -72,3 +72,4 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - Unsupported claims or factual gaps, if any
 - A mismatch between the draft's topic and the expertise in `voice.md`, if any
 - Quality checks that failed after revision, if any
+- Medium only: the extra items its reference lists for the final message (game chosen, visual suggestion, publish settings)
