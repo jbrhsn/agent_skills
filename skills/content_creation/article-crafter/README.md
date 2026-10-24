@@ -10,8 +10,9 @@ Turns a finished source draft into a platform-native piece in the author's own v
 4. Runs a gap check: if the draft lacks a clear thesis, concrete specifics, or a real story or example, it asks up to 5 short questions instead of inventing content. All questions go out in one message; non-interactive runs write the audience and gap questions to `notes.md` and stop.
 5. Loads only the target platform's reference, then writes using `core-principles.md`, that reference, `voice.md`, and the audience and goal.
 6. Runs `quality-control.md` checks with at most two revision passes, then writes the file.
+7. Only if you asked for images: writes `image_prompts.md` next to the post, one prompt per image, built from the finished post. If you mention images without a number, it asks how many (with options per platform). Prompts target ChatGPT/GPT Image and Gemini; name FLUX or Stable Diffusion in the request to get a version for that model too. Prompts favour stylised illustrations and metaphors over photoreal people or events, and charts with numbers are flagged to build in a real chart tool, since image models often get data wrong. If you did not ask, the final message offers it in one line.
 
-Every file the skill writes (the output, `_v2` copies, and `notes.md`) goes in the folder that holds the source draft, however deeply nested; for `posts/2026/launch/draft.md`, outputs land in `posts/2026/launch/`. `voice.md` is the one exception and always lives at the project root.
+Every file the skill writes (the output, `_v2` copies, `image_prompts.md`, and `notes.md`) goes in the folder that holds the source draft, however deeply nested; for `posts/2026/launch/draft.md`, outputs land in `posts/2026/launch/`. `voice.md` is the one exception and always lives at the project root.
 
 An existing output or `notes.md` file is never overwritten; a `_v2`, `_v3` copy is saved instead. The output contains publishable text only, and caveats go in the final chat message.
 
@@ -44,7 +45,8 @@ No method guarantees a detector pass. What protects you best:
 | `references/core-principles.md` | Shared writing principles and the gap check |
 | `references/linkedin.md`, `medium.md`, `x.md` | One profile per platform, loaded one at a time |
 | `references/quality-control.md` | Pass/fail checks run before delivery |
-| `references/examples.md` | Five worked runs: normal, thin draft, missing setup, X format choice, audience missing |
+| `references/images.md` | Image-prompt rules and file layout, loaded only when images are requested |
+| `references/examples.md` | Six worked runs: normal, thin draft, missing setup, X format choice, audience missing, images without a count |
 
 Maintainer evaluation fixtures live outside the skill in `evaluations/article-crafter/`.
 
@@ -55,3 +57,5 @@ Maintainer evaluation fixtures live outside the skill in `evaluations/article-cr
 > Turn `notes/launch-retro.md` into a Medium article.
 
 > Write a short tweet from `draft.md`.
+
+> Adapt `draft.md` for LinkedIn with 2 images.

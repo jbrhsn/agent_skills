@@ -1,6 +1,6 @@
 # Worked Examples
 
-Five runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+Six runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -59,3 +59,13 @@ Neither request triggers a format question. The final message states the format 
 2. What should they do afterwards? (a) Check whether their own jobs redo work they already did (recommended), (b) Save the overlap-window fix for their own loads, (c) Reply with how they handled late-arriving rows, (d) Other (tell me)
 
 Once answered, the run continues at step 6. The answers steer the hook and ending only; they add no facts about the author.
+
+## 6. Images requested without a count
+
+**Request:** "Turn `draft.md` into a Medium article, with images."
+
+**State:** `draft.md` is a teacher on replacing weekly quizzes with one-minute exit tickets: failing grades fell from 11 to 4 students in one term, with a story about a student who finally asked for help. It names other secondary-school teachers as readers and says they should try one exit ticket next week. `voice.md` is filled.
+
+**Branches taken:** Step 3 sees images mentioned with no number, so it reads only the "Image count" table in `references/images.md` and asks: "How many images? (a) 1 cover (recommended), (b) cover + 1 inline, (c) cover + 2 inline, (d) None, (e) Other (tell me)". Audience, goal, and the gap check pass, so that is the only question. The user picks (b).
+
+**Result:** Writes `medium_post.md`, then step 10 writes `image_prompts.md` in the same folder with two prompts from the finished article: a 16:9 cover showing a single paper slip on an empty desk (a metaphor for "one minute is enough"), and an inline 3:2 illustration after the subhead about the student who asked for help, with no face detail. No on-image numbers, since the 11-to-4 change is clearer in the text. Had the request been "with a cover image", the count is 1 and nothing is asked. Had it not mentioned images, no question and no `image_prompts.md`, only the final-message offer line.

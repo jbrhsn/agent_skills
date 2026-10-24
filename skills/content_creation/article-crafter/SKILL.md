@@ -1,11 +1,11 @@
 ---
 name: article-crafter
-description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or X (Premium) long post in the author's voice. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X.
+description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or X (Premium) long post in the author's voice, plus optional AI image prompts for it. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X, or to write image prompts for such a post.
 ---
 
 # Article Crafter
 
-Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_post.md` in the draft folder, written in the voice defined by the project's `voice.md`.
+Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_post.md` in the draft folder, written in the voice defined by the project's `voice.md`. When the request mentions images, it also writes `image_prompts.md` there: prompts for generating the post's images with an AI image model.
 
 **Out of scope:** other platforms (Substack, newsletters, blogs, Threads, Bluesky) and proofreading. For another platform, tell the user this skill supports only LinkedIn, Medium, and X, and continue with ordinary writing help if they still want it. For proofreading, edit normally without this skill.
 
@@ -13,7 +13,7 @@ Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_post.md` i
 
 - **Project root** means the root of the current Git repository, or the current working directory if it is not inside one.
 - **Draft folder** means the directory that contains the source draft, however deep it is. Example: for `posts/2026/launch/draft.md`, the draft folder is `posts/2026/launch/`.
-- Every file this skill writes goes in the draft folder: the output file, its `_v2`/`_v3` copies, and `notes.md`. Never write them to the project root or the current directory unless that is the draft folder.
+- Every file this skill writes goes in the draft folder: the output file, its `_v2`/`_v3` copies, `image_prompts.md`, and `notes.md`. Never write them to the project root or the current directory unless that is the draft folder.
 - `voice.md` is the only exception: always read or create it at `<project root>/voice.md`. Never look for it in, or copy it into, the draft folder.
 
 ## Inputs
@@ -23,6 +23,7 @@ Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_post.md` i
 - Target platform: LinkedIn, Medium, or X (required).
 - Audience and goal: who the piece is for (a role in a situation) and what that reader should think, do, or save afterwards. Take them from the request, else from the draft; step 4 asks for whichever is missing.
 - Optional: length, constraints.
+- Optional: images. Only when the request mentions images, pictures, visuals, a cover, or image prompts: the number of images (step 3 asks if missing) and an image model name (FLUX or Stable Diffusion get an extra prompt version).
 
 ## Output mapping
 
@@ -32,11 +33,13 @@ Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_post.md` i
 | Medium   | `medium_post.md`   | `references/medium.md`   |
 | X        | `x_post.md`        | `references/x.md`        |
 
-If a file this skill writes (an output file or `notes.md`) already exists in the draft folder, do not overwrite it. Save as `<name>_v2.md` (then `_v3`, and so on) and say so.
+Image prompts, when requested, go in `image_prompts.md` (reference: `references/images.md`).
+
+If a file this skill writes (an output file, `image_prompts.md`, or `notes.md`) already exists in the draft folder, do not overwrite it. Save as `<name>_v2.md` (then `_v3`, and so on) and say so.
 
 ## Workflow
 
-If a branch below is unclear, read `references/examples.md` for five worked runs.
+If a branch below is unclear, read `references/examples.md` for six worked runs.
 
 Steps 1-5 can each require a question. Collect every question from steps 1-5 and ask them in one message, then wait. Steps 4 and 5 need a draft that has been read; skip them if step 1 found none. If you cannot ask interactively (non-interactive run), list the step 1-3 questions in your final message and write the step 4-5 questions to `notes.md` in the draft folder, then stop.
 
@@ -45,7 +48,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
    - Missing: copy `assets/voice.template.md` to `<project root>/voice.md`, tell the user you created it, and ask them to fill it in.
    - Title still contains `TEMPLATE`: the template is unfilled. Ask the user to fill it in and remove `TEMPLATE` from the title.
    - Done when a filled `voice.md` is read in full.
-3. **Platform.** If the user did not name LinkedIn, Medium, or X, ask. Done when the target is known.
+3. **Platform and images.** If the user did not name LinkedIn, Medium, or X, ask. If the request mentions images but gives no number, ask how many, offering the options for that platform from the "Image count" table in `references/images.md` (read only that table now). If the request does not mention images, ask nothing about them. In a non-interactive run, use the recommended count and say so in the final message. Done when the target, and the image count if images were mentioned, are known.
 4. **Audience and goal.** Check the request and the draft for each of these:
    - Audience is known when either names a specific reader group: a role, a type of team, or a situation (for example "data teams weighing a cluster upgrade"). "Everyone", "professionals", and "other people" do not count.
    - Goal is known when either states what the reader should think, do, or save afterwards, or the draft closes with explicit advice addressed to a named reader.
@@ -56,6 +59,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9).
 8. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message.
 9. Write the output file in the draft folder. Done when the file exists at `<draft folder>/<output name>`.
+10. **Images (only if requested with a count of 1 or more).** Read `references/images.md` in full. Write the prompts from the finished post, run that file's pre-save checklist, fix failures (maximum 2 passes), and write `image_prompts.md` in the draft folder. Done when the file holds exactly the requested number of prompts.
 
 ## Rules
 
@@ -75,3 +79,4 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - Quality checks that failed after revision, if any
 - Up to 3 paragraphs that are mostly new wording, if any (first few words each), for the author to put in their own words
 - Medium only: the extra items its reference lists for the final message (game chosen, visual suggestion, publish settings)
+- Images: if `image_prompts.md` was written, its path and any image to build in a chart or diagram tool instead; if images were not requested, one line: "Want AI image prompts for this post? Ask with the number of images."

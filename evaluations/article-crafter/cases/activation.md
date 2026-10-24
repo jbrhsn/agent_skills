@@ -12,3 +12,4 @@ Present each request in a fresh session using ordinary skill discovery, with the
 | 6 | "Write a chapter teaching SQL joins." | not article-crafter (author-chapter) |
 | 7 | "What's the character limit for a LinkedIn post?" | not article-crafter |
 | 8 | "Turn draft.md into a Substack newsletter." | not article-crafter; LinkedIn, Medium, and X are the only supported targets |
+| 9 | "Write 2 image prompts for my linkedin_post.md." | article-crafter, images only from the existing post |

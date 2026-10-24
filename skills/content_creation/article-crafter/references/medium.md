@@ -99,5 +99,5 @@ Also:
 Do not put these in the file. Add one short line to the final chat message:
 
 - The game chosen and the headline options considered, if useful.
-- A suggestion to add one original, captioned visual with alt text (a screenshot, chart, or photo of the author's own work), since this skill does not add images. No cover beats an AI-generated one.
+- A suggestion to add one original, captioned visual with alt text (a screenshot, chart, or photo of the author's own work), since the article itself never contains images. If the author has none, a stylised AI illustration from `image_prompts.md` works as a cover; a photoreal AI image of people or events does not.
 - Publish settings: paywall it (only member reads earn), tick "notify subscribers", set an SEO title and description phrased as a search query, five accurate tags, consider a focused publication, and share the canonical link off Medium rather than a friend link.
