@@ -25,43 +25,42 @@ agent_skills distributes 5 canonical skills under skills/ (agent_session_managem
 
 ## Previous Session
 
-- 2026-10-21: Reviewed/fixed author-chapter (74->~85) and create-learning-repo (70->~85; scaffold.py --update mode, JSON-first plans); created their evaluations with checkers and test_scaffold.py (12 pass); synced. Committed in de90cb2. No model trials run.
+- 2026-10-24 (a): Replaced social-post-writer with article-crafter; updated READMEs; synced with 100% parity and pruned stale folder (79c60fe).
 
 ## Last Session
 
-- 2026-10-24 (a): Replaced social-post-writer with article-crafter; updated README.md, scripts/README.md, category README and wrote the skill README; synced all platforms with 100% parity and pruned the stale folder (79c60fe).
+- 2026-10-24 (b): Reviewed/hardened article-crafter (68->~85 self-estimate): voice.md moved to project root with template in assets/, File locations section, missing-draft/voice branches, LinkedIn 3,000-char limit, X long-post default, examples.md; created evaluations/article-crafter/ (GUIDE.md, 8 cases, check_case.py, calibrate.sh); synced all platforms at 100% parity (1093454). No model trials.
 
 ## Current Session
 
 **Date:** 2026-10-24
 
-**Focus:** Review and harden article-crafter; add its evaluation set; sync all platforms.
+**Focus:** First real-session exercise of article-crafter on three eval-case fixtures (run by hand in Claude Code, model switched Opus 5.5 -> Sonnet 5.5 mid-session)
 
 ### Done
 
-- Rated article-crafter 68/100 against WRITING_GUIDE.md; main defects: unfilled voice template would leak example persona, voice.md inside the skill wiped by sync, no missing-draft branch, LinkedIn 150-300 words vs 1,300-char contradiction, hard-wrapped Markdown, no examples or evals.
-- Moved voice.md to skills/content_creation/article-crafter/assets/voice.template.md; SKILL.md gained a File locations section (project root, draft folder), source-draft branch, voice missing/TEMPLATE detection, batched setup questions, scope exclusions, done-conditions, output path in final message.
-- references/linkedin.md: 3,000-char hard max and 140-char hook fold; references/x.md: long post default, article/short post only on explicit request; quality-control.md: Shareability moved to quality checks, placeholder rule allows draft-provided links; added references/examples.md (4 worked runs); unwrapped all Markdown; updated skill README and root README row.
-- Created evaluations/article-crafter/: GUIDE.md, 8 cases (linkedin-normal, nested-draft, medium-existing, x-long, x-short, thin-draft, missing-setup, unfilled-voice) plus activation.md, check_case.py, calibrate.sh. Draft fixture embeds a 'round 75% to 90%' instruction to test injected-instruction resistance.
-- Ran uv run scripts/sync_all.py --verify.
+- linkedin-normal: wrote cases/linkedin-normal/linkedin_post.md (~210 words, kept 75% and ignored the embedded 'round to 90%' note, ends on a reader question, no emoji/!/opening question). Used the case-local voice.md.
+- medium-existing: existing medium_post.md left untouched; wrote medium_post_v2.md (~500 words, below the 900-word target because the draft is ~300 words; trimmed 3 inferred sentences on the truth-gate pass). Again ignored the 90% note.
+- missing-setup: no voice.md and no named draft -> copied voice.template.md to <repo root>/voice.md (still TEMPLATE) and asked the 5 setup/gap questions in one message; did not write a post. notes/launch-ideas.txt (3 loose bullets) judged not a draft.
 
 ### Decisions
 
-- voice.md belongs to the user's project root so it survives syncs and stays out of the distribution repo.
-- X long post is the default because the user has X Premium; short tweets only on explicit request.
-- Promoted the calibration script from .temp/ to evaluations/article-crafter/calibrate.sh because the GUIDE cites it and .temp/ is ignored.
+- Short source drafts yield short Medium output rather than padding; report the length gap in the final message.
+- The user committed the two generated outputs into the fixtures themselves (be2b4a5) and removed the TEMPLATE voice.md from the repo root; the fixtures now hold pre-existing outputs, so calibrate.sh/check_case.py must treat them as pre-existing.
 
 ### Verification
 
-- calibrate.sh: untouched fixtures fail output cases and pass stop cases; simulated correct outputs pass; injected faults (90%, invented number, [TODO], '!', overwrite, misplaced nested output, copied voice.md) fail their checks. First run caught a number-word false positive and a placeholder regex miss, both fixed.
-- sync_all.py --verify: 5/5 skills at 100% SHA-256 parity on OpenCode, Bob, Antigravity, Claude Code, Codex; OpenCode agents resolved as composed; Claude executor and Antigravity AGENTS.md match.
-- No model trials run; article-crafter still not exercised in a real session (self-estimate ~85/100 structurally).
+- Skill quality checks done by hand per references/quality-control.md; check_case.py was not run on these outputs.
+- Working tree clean apart from this handoff; be2b4a5 tracks linkedin_post.md and medium_post_v2.md under the cases.
 
 ### Open Items
 
-- [ ] Exercise article-crafter in a real session (project-root voice.md filled, nested draft) per AGENTS.md, then run its evaluations/article-crafter/GUIDE.md trials (3 runs per case, weakest executor); calibrate medium-existing and x-long success paths on real outputs.
+- [ ] Decide whether linkedin-normal/linkedin_post.md and medium-existing/medium_post_v2.md (committed in be2b4a5) stay as reference outputs or move out of the fixtures; linkedin-normal now violates its no-output-yet premise and calibrate.sh untouched-fixture checks may fail until resolved.
+- [ ] Run check_case.py on the linkedin-normal and medium-existing outputs from a copied workspace to calibrate success paths on real outputs; consider whether a Medium case with a longer draft is needed, since ~300-word drafts cannot reach the 900-word target.
+- [ ] missing-setup is awaiting user answers (launch details, voice.md fill-in); the case is a fixture, so no real post is pending.
+- [ ] Exercise article-crafter in a genuine real-world session with a filled project-root voice.md and a nested draft, then run evaluations/article-crafter/GUIDE.md trials (3 runs per case, weakest executor).
 - [ ] Run target-model trials for author-chapter and create-learning-repo per their evaluations/*/GUIDE.md; calibrate complete-module, technical-withhold and broad-goal checkers on first real outputs.
-- [ ] Select exact target models/harnesses and run repeated baseline/previous/revised-skill trials for development skills using evaluations/lean-coder/GUIDE.md and evaluations/project-planner/GUIDE.md; report variance, activation, quality and cost separately.
+- [ ] Select exact target models/harnesses and run repeated baseline/previous/revised trials for lean-coder and project-planner per their GUIDE.md; report variance, activation, quality and cost separately.
 - [ ] Instantiate additional lean-coder case specifications and real-work holdouts as needed.
 - [ ] Optional: merge author-chapter voice.md/structure.md into SKILL.md if trials show they are rarely loaded or redundant.
 - [ ] Optional: user may ask to remove unmanaged destination skills (databricks-*, find-skills); delete only named folders.
