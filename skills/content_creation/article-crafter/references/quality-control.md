@@ -5,7 +5,7 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 ## Hard gates (any fail = must fix)
 
 1. **Truth:** Every fact, number, quote, name, and experience appears in the source draft or was given by the user in answers. Nothing invented.
-2. **Meaning:** The author's thesis and claims are unchanged or sharper, never stronger than the draft supports.
+2. **Meaning:** The author's thesis and claims are unchanged or sharper, never stronger or weaker than the draft supports. Numbers, names, and quotes match the draft exactly.
 3. **Clean output:** The file has no notes, scores, placeholders (such as `[TODO]` or `[insert example]`), or commentary. Markdown links to URLs the source draft provides are allowed.
 
 ## Quality checks
@@ -17,7 +17,7 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 8. **Specifics:** No paragraph is made only of generic advice. The piece contains at least one concrete detail and one thing that actually happened, both from the draft, and each section has a concrete example, number, or scenario.
 9. **Structure:** One thesis. Each section serves it. No repeated points. Subheads (if any) read as a story.
 10. **Tension:** Any contrarian or strong claim is backed by the draft and acknowledges its cost or the other side. No outrage or manufactured emotion.
-11. **Voice:** Reads like the author per `voice.md`. Check against its "never" list and sentence rhythm. No stock AI phrasing ("delve", "game-changer", "unlock", "In conclusion"), and no repeated "It's not X, it's Y" contrasts or reflexive lists of three.
+11. **Voice and author's words:** Reads like the author per `voice.md`; check its "never" list and sentence rhythm. Passes `core-principles.md` section 9: draft sentences reused wherever they already worked, every rewritten sentence has a named reason, nothing added, no punctuation the author does not use, no pattern from its AI list unless the author uses it, and no evasion trick.
 12. **Platform fit:** Matches the length, format, and "Do not" list in the platform reference, and passes the checklist at the end of that file if it has one.
 13. **Ending:** One clear takeaway or a real question the reader can answer from experience. Not a recap, and no bait ("comment X", "Agree?").
 14. **Readability:** Short paragraphs, no sentence the reader must reread, no filler words that can be deleted.
@@ -26,3 +26,4 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 
 - Failed checks, by number, with one line each
 - Claims you could not verify from the draft
+- Up to 3 paragraphs that are mostly new wording rather than the draft's (quote their first few words), so the author can put them in their own words before publishing

@@ -76,6 +76,10 @@ fresh x-long bad-xl
 { printf '**Here'"'"'s the thing:** we cut runtime.\n\n'; cat "$WORK/good-xl/x_post.md"; printf '\nThoughts? #dataengineering\n'; } > "$WORK/bad-xl/x_post.md"
 uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" x-long "$WORK/bad-xl" | grep FAIL
 
+fresh linkedin-normal bad-ai
+{ printf 'Let'"'"'s delve into it \xe2\x80\x94 incremental loads.\n\n'; cat "$WORK/good-li/linkedin_post.md"; } > "$WORK/bad-ai/linkedin_post.md"
+uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" linkedin-normal "$WORK/bad-ai" | grep FAIL
+
 fresh medium-existing bad-md
 printf '# Overwritten\n' > "$WORK/bad-md/medium_post.md"
 uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" medium-existing "$WORK/bad-md" | grep -c FAIL | sed 's/^/bad-md FAIL count: /'

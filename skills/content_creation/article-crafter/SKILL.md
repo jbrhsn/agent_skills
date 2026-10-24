@@ -53,7 +53,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
    - Done when audience and goal are known. Treat the answers as direction for the piece, not as new facts about the author.
 5. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" section to the source draft. If the draft is thin, ask the user up to 5 short, specific questions. Do not invent anything. Done when the draft passes, or when the user has answered (treat answers as source material alongside the draft).
 6. Load ONLY the target platform's reference file. Do not read the other two.
-7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal.
+7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9).
 8. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message.
 9. Write the output file in the draft folder. Done when the file exists at `<draft folder>/<output name>`.
 
@@ -61,6 +61,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 
 - Never invent statistics, quotes, results, names, or personal experiences. Example content in the voice template is not the author's; never use it.
 - Preserve the author's claims and voice. Improve delivery, not meaning.
+- If the user asks to make the piece "undetectable", "human-sounding", or able to pass an AI detector, apply core-principles section 9 and nothing more: no evasion tricks. Tell them no method guarantees a detector pass, and that their own wording and version history are the reliable defence.
 - The output file contains publishable text only: no scores, notes, or commentary.
 - Gaps, caveats, and unsupported claims go in your final chat message, not the file.
 - Write only the requested platform unless the user asks for several.
@@ -72,4 +73,5 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - Unsupported claims or factual gaps, if any
 - A mismatch between the draft's topic and the expertise in `voice.md`, if any
 - Quality checks that failed after revision, if any
+- Up to 3 paragraphs that are mostly new wording, if any (first few words each), for the author to put in their own words
 - Medium only: the extra items its reference lists for the final message (game chosen, visual suggestion, publish settings)

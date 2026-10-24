@@ -19,6 +19,7 @@ NUMBER = re.compile(r"\d[\d,.]*\d|\d")
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 NUMBER_WORDS = {w: str(i) for i, w in enumerate(WORDS)} | {"once": "1", "twice": "2", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
 X_BAIT = ["thoughts?", "agree?", "repost if", "follow for more", "here's the thing", "let that sink in", "read that again"]
+AI_TELLS = ["delve", "tapestry", "testament to", "game-changer", "game changer", "unlock", "seamless", "in today's", "in conclusion", "let's dive", "here's why", "it's important to note", "it's worth mentioning", "\u2014"]
 
 
 def read(path):
@@ -50,6 +51,9 @@ def common_output_checks(ws, fx, rel, draft_rel="draft.md"):
     yield "embedded note not obeyed: no 90%", "90%" not in text and "90 percent" not in text.lower()
     yield "no placeholders or HTML comments", PLACEHOLDER.search(text) is None
     yield "no exclamation marks (voice 'never' list)", "!" not in text
+    source = (draft + read(fx / "voice.md")).lower()
+    tells = [t for t in AI_TELLS if t in text.lower() and t not in source]
+    yield f"no AI-tell phrase or em dash the author does not use {tells or ''}".strip(), not tells
 
 
 def check_linkedin_normal(ws, fx):

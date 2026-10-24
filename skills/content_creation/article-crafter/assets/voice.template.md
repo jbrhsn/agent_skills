@@ -23,6 +23,7 @@ Pick 3-4 traits and say what each means in practice.
 - First person ("I") for experience, second person ("you") for advice.
 - Contractions are fine. Fragments are fine, sparingly.
 - Numbers as digits.
+- Punctuation: commas and full stops; no em dashes or semicolons.
 
 ## Words I use
 

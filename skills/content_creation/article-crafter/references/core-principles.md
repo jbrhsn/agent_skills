@@ -2,6 +2,8 @@
 
 Applies to every platform. Read fully before writing.
 
+Contents: Precedence · Gap check · 1 Audience and goal · 2 Thesis and promise · 3 Hook · 4 Structure · 5 Story · 6 Value and specifics · 7 Emotion and shareability · 8 Ending · 9 Keep it the author's
+
 ## Precedence (when rules conflict, higher wins)
 
 1. Truth: no invented facts, no overstated claims.
@@ -99,3 +101,21 @@ People share what makes them look useful or smart to a specific person. Pick the
 - End with one clear takeaway, a sharp last line, or a real question. Never a recap of what was just said.
 - A question must be one the reader can answer from their own experience. Never ask for a reaction in exchange for something ("comment X to get Y") or for bare agreement ("Agree?").
 - No ending is better than a bait ending.
+
+## 9. Keep it the author's
+
+Text reads as AI-written, to readers, to platform "AI slop" filters, and to AI detectors, mostly when a model rewrites a human draft wholesale and adds material to it. Keeping the author's own words and substance is the defence; tricks are not. No method guarantees that a detector will pass the text, so never promise one.
+
+- **Reuse the draft's sentences.** Keep a sentence as written, or with only grammar, spelling, or trimming fixes, when it already serves the thesis and fits the platform. Rewrite it only when it fails a named rule: hook, clarity, length, platform format, or voice. "Smoother", "more engaging", or "more polished" is not a reason.
+- **Rewrite with the author's words.** When a sentence must change, take wording from the draft and from `voice.md` ("Words I use", writing samples) before using your own.
+- **Add nothing.** No new ideas, examples, transitions that make a new point, caveats, or conclusions that the draft does not contain. Short connective words between kept sentences are fine.
+- **No padding.** Length follows the draft's substance, even when the platform allows more.
+- **Keep the author's punctuation and rhythm.** Do not introduce em dashes, semicolons, or colons that neither the draft nor the writing samples use. Do not even out paragraph lengths, and do not end every paragraph on a one-line punchline.
+- **Avoid patterns readers recognise as AI**, unless the draft or the writing samples use them (voice wins):
+  - Stock words: "delve", "tapestry", "testament to", "landscape", "navigate" (figurative), "unlock", "leverage", "game-changer", "seamless", "robust", "elevate", "In today's ...", "In conclusion".
+  - More than one "It's not X, it's Y" or "not just X, but Y" contrast.
+  - Lists of three by reflex: three adjectives, three parallel clauses, three bullets where the draft has two or four.
+  - Signposting and staged reveals: "Let's dive in", "Here's the thing", "Here's why", "The result?" followed by its answer.
+  - A tidy moral that restates the piece, or an upbeat generic closer.
+  - Hedge stacks and filler: "It's important to note", "It's worth mentioning", "while X, it's also worth considering Y".
+- **Never use evasion tricks:** inserted typos, random sentence-length variation, synonym swaps, unusual Unicode or invisible characters, or "humanizer"-style rewording. Current detectors are not fooled by them, they can raise false flags on genuine text, they damage the writing, and they look like evasion if discovered.

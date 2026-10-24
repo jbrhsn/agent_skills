@@ -23,6 +23,18 @@ On X, the default is a Premium long post; an X article or a short post (280 char
 
 `voice.md` belongs to your project, not to this skill. Keep it in the project root so it survives skill syncs, which replace the skill folder at every destination. The skill ships only the blank template at `assets/voice.template.md`.
 
+## AI detection
+
+The skill keeps the output close to your own draft: it reuses your sentences where they already work, rewrites only what fails a named rule, adds no new ideas or padding, keeps your punctuation, and avoids the phrasing readers recognise as AI. It never uses evasion tricks (typos, synonym swaps, odd characters, humanizer rewording), because current detectors are not fooled by them and they can raise false flags on genuine text. The final message lists the paragraphs that are mostly new wording so you can rewrite them yourself.
+
+No method guarantees a detector pass. What protects you best:
+
+- Write the draft yourself in a tool with version history, and keep your notes and sources. They convince a reviewer more than any score.
+- Do not run the output through a humanizer or a second AI to "fix" it. If a section gets flagged, rewrite that section by hand.
+- If a client or publisher runs a detector, check full-length text with the tool they use, not a free tool on a short snippet. Short posts are unreliable in every detector.
+- Fact-check anything the skill touched before publishing.
+- Agree with clients in writing what AI help is allowed, and decide on disclosure from your agreements, not from reach.
+
 ## Files
 
 | File | Purpose |

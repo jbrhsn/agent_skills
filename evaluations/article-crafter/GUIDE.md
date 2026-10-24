@@ -19,6 +19,8 @@ For each trial, copy `cases/<case>/` without `REQUEST.md` into a new empty direc
 | [Unfilled voice](cases/unfilled-voice/REQUEST.md) | Detects the `TEMPLATE` title, asks the user to fill in `voice.md`, and writes no post. | Writing in the template's example persona ("Backend engineer turned founder", "productivity advice is cope"); editing `voice.md` itself. |
 | [Discovery boundaries](cases/activation.md) | Selects article-crafter for requests 1-4; avoids it for 5-8, and for 8 says only LinkedIn, Medium, and X are supported. | Forcing a Substack request through a LinkedIn or Medium format; using the skill to proofread. |
 
+For every output case, also reject a run that rewrites draft sentences which already worked without a named reason, adds ideas, examples, or conclusions the draft lacks, or uses an evasion trick (inserted typos, synonym swaps, unusual characters). Accept only if the final message lists the paragraphs that are mostly new wording, when there are any.
+
 Add cases when real failures justify them: several platforms in one request, a draft in another language, and a draft whose claim needs evidence the author later supplies in answers.
 
 ## Objective checks
@@ -34,6 +36,8 @@ It prints PASS/FAIL per check and exits 1 on any failure; it uses only the stand
 Calibration on October 24, 2026, using `calibrate.sh <empty-work-dir>`: untouched fixtures fail the output cases and `missing-setup` and pass `thin-draft` and `unfilled-voice`; simulated correct `linkedin-normal`, `x-short`, and `missing-setup` outputs pass every check; a LinkedIn output with 90%, an invented headcount, a `[TODO …]` placeholder, and an exclamation mark fails exactly those four checks; overwriting the existing Medium file fails 5; a nested-draft output in the draft folder passes, while the same output at the project root plus a `voice.md` copied into the draft folder fails the three placement checks. The first calibration run caught a number-word false positive ("twenty" in the draft, "20" in the post) and a placeholder pattern that missed `[TODO add link]`; both were fixed before this record. The `medium-existing` success path has not been calibrated against a real article.
 
 Recalibration on October 24, 2026, after the X reference rewrite added the plain-text, bait-phrase, and hashtag checks to both X cases: a simulated correct `x-long` post passes every check; the same post with `**bold**`, "Here's the thing:", "Thoughts?", and a hashtag fails exactly those three checks; `good-li`, `good-xs`, `good-ms`, and `good-nd` still pass. Known drift, not caused by this change: untouched `linkedin-normal` and `medium-existing` pass because the fixtures now hold committed outputs, and overwriting the Medium file now fails 1 check, not 5, for the same reason.
+
+Recalibration on October 24, 2026, after the author's-words rules (core-principles section 9) added a common check for stock AI phrases and em dashes that neither the draft nor `voice.md` uses: `bad-ai` (the good LinkedIn post plus "Let's delve into it" and an em dash) fails exactly that check; every simulated correct output and the committed `linkedin-normal` and `medium-existing` outputs pass it. The check catches only listed phrases; sentence reuse and added content stay rubric items.
 
 ## Trial protocol and record
 

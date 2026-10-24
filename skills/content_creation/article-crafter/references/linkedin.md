@@ -8,7 +8,7 @@ Reviewed October 2026. LinkedIn's ranking rules changed twice in 2026, so prefer
 
 - The feed matches a post's topic to each reader's interests and reads the author's profile as an input, so a post inside the author's stated expertise starts ahead.
 - Posts with a concrete detail and a lived experience reach more than the author's average; posts with neither reach less. Substance is the biggest lever you control.
-- Comment bait, recycled posts, and generic AI-sounding text are demoted or reported as low quality.
+- Comment bait, recycled posts, and generic AI-sounding text are demoted. Since September 2026, classifiers limit the reach of "AI slop" (low-effort, generic, recycled posts with no point of view) and members can flag a post as slop. The target is missing substance, not AI assistance: a post with the author's own specifics and opinion is not what they look for.
 
 ## Length and shape
 
@@ -49,7 +49,7 @@ Reviewed October 2026. LinkedIn's ranking rules changed twice in 2026, so prefer
 - Use emojis as bullets, hashtag walls, or engagement bait.
 - Use humble-brag framing or fake vulnerability.
 - Invent a parable or composite story.
-- Write a generic template post (stock opener, empty "not X but Y" contrasts, reflexive lists of three).
+- Write a generic template post: a stock opener, or any AI pattern listed in `core-principles.md` section 9.
 
 ## Pre-save checklist
 
