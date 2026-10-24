@@ -39,7 +39,7 @@ Five runs that show how the workflow branches. The topics are illustrative; lear
 
 ## 4. X format choice
 
-**Request A:** "Make an X post from `draft.md`." The user named no format, so write a long post (150-600 words) to `x_post.md`.
+**Request A:** "Make an X post from `draft.md`." The user named no format, so write a long post (1,200-3,500 characters, plain text, with the first ~280 characters working as a standalone post) to `x_post.md`.
 
 **Request B:** "Give me a short tweet from `draft.md`." The user explicitly asked for a short post, so write at most 280 characters to `x_post.md`.
 

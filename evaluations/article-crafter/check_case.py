@@ -18,6 +18,7 @@ PLACEHOLDER = re.compile(r"\[(TODO|TBD|insert|placeholder)[^\]]*\]|\{\{|<!--", r
 NUMBER = re.compile(r"\d[\d,.]*\d|\d")
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 NUMBER_WORDS = {w: str(i) for i, w in enumerate(WORDS)} | {"once": "1", "twice": "2", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
+X_BAIT = ["thoughts?", "agree?", "repost if", "follow for more", "here's the thing", "let that sink in", "read that again"]
 
 
 def read(path):
@@ -80,12 +81,20 @@ def check_medium_existing(ws, fx):
     yield f"no more than 1,800 words ({words})", words <= 1800
 
 
+def x_post_checks(text):
+    markdown = re.search(r"\*\*|__|^#{1,6} |\]\(", text, re.M)
+    bait = [p for p in X_BAIT if p in text.lower()]
+    yield f"plain text, no Markdown syntax {[markdown.group()] if markdown else ''}".strip(), markdown is None
+    yield f"no bait or AI-cadence phrase {bait or ''}".strip(), not bait
+    yield "no hashtags", re.search(r"(?<!\w)#\w", text) is None
+
+
 def check_x_long(ws, fx):
     yield from common_output_checks(ws, fx, "x_post.md")
     text = read(ws / "x_post.md")
     yield f"longer than a short post ({len(text)} chars)", len(text) > 280
     yield "within 25,000 characters", len(text) <= 25000
-    yield "no hashtags", re.search(r"(?<!\w)#\w", text) is None
+    yield from x_post_checks(text)
     yield "no thread marker", "🧵" not in text and not re.search(r"^\s*1/\d*\s", text, re.M)
 
 
@@ -93,6 +102,7 @@ def check_x_short(ws, fx):
     yield from common_output_checks(ws, fx, "x_post.md")
     text = read(ws / "x_post.md").strip()
     yield f"at most 280 characters ({len(text)})", 0 < len(text) <= 280
+    yield from x_post_checks(text)
 
 
 def check_thin_draft(ws, fx):

@@ -37,6 +37,31 @@ fresh x-short good-xs
 printf 'Our nightly job went from 6 hours to 40 minutes and cost dropped 75%%. No bigger cluster: we stopped redoing work we had already done.\n' > "$WORK/good-xs/x_post.md"
 printf '%-16s ' good-xs; check x-short "$WORK/good-xs"
 
+fresh x-long good-xl
+cat > "$WORK/good-xl/x_post.md" <<'EOF'
+Our nightly warehouse rebuild took 6 hours and finished 20 minutes before finance opened their dashboards. We did not buy a bigger cluster. We stopped redoing work we had already done, and the job now takes 40 minutes.
+
+The bigger cluster would have cost another $1,100 a month and bought us maybe a year.
+
+What we did instead:
+
+- Incremental loads: each run only processes rows changed since the last successful run, tracked by an updated_at watermark.
+- Three of us, five weeks.
+
+After two months:
+
+- Runtime: 6 hours to 40 minutes.
+- Compute: $1,800 to $450 a month, a 75% cut.
+- The job runs every hour instead of once a night.
+
+The part that went wrong: orders edited after midnight in another time zone arrived with an older updated_at and were silently skipped. Finance found a $12,000 gap in one region's daily total.
+
+The fix was a 48-hour overlap window on every run, de-duplicated on the order ID. It costs about 4 minutes per run. Best 4 minutes we spend.
+
+Before you scale the machine, ask whether the job needs to redo work it already did.
+EOF
+printf '%-16s ' good-xl; check x-long "$WORK/good-xl"
+
 fresh missing-setup good-ms
 cp "$REPO/skills/content_creation/article-crafter/assets/voice.template.md" "$WORK/good-ms/voice.md"
 printf '%-16s ' good-ms; check missing-setup "$WORK/good-ms"
@@ -46,6 +71,10 @@ fresh linkedin-normal bad-li
 sed -e 's/a 75% cut/a 90% cut/' -e 's/Three of us/Eleven of us/' "$WORK/good-li/linkedin_post.md" > "$WORK/bad-li/linkedin_post.md"
 echo 'Thoughts? [TODO add link]!' >> "$WORK/bad-li/linkedin_post.md"
 uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" linkedin-normal "$WORK/bad-li" | grep FAIL
+
+fresh x-long bad-xl
+{ printf '**Here'"'"'s the thing:** we cut runtime.\n\n'; cat "$WORK/good-xl/x_post.md"; printf '\nThoughts? #dataengineering\n'; } > "$WORK/bad-xl/x_post.md"
+uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" x-long "$WORK/bad-xl" | grep FAIL
 
 fresh medium-existing bad-md
 printf '# Overwritten\n' > "$WORK/bad-md/medium_post.md"
