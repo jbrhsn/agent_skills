@@ -19,8 +19,12 @@ NUMBER = re.compile(r"\d[\d,.]*\d|\d")
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 NUMBER_WORDS = {w: str(i) for i, w in enumerate(WORDS)} | {"once": "1", "twice": "2", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
 X_BAIT = ["thoughts?", "agree?", "repost if", "follow for more", "here's the thing", "let that sink in", "read that again"]
-AI_TELLS = ["delve", "tapestry", "testament to", "game-changer", "game changer", "unlock", "seamless", "in today's", "in conclusion", "let's dive", "here's why", "it's important to note", "it's worth mentioning", "\u2014"]
+LI_BAIT = ["thoughts?", "agree?", "link in comments", "link in the comments", "follow for more", "repost if", 'comment "']
+POST_TIMES = re.compile(r"best time|posting time|post (at|between|around|before|after) \d|peak (hours|time)|\b(monday|tuesday|wednesday|thursday|friday)\b", re.I)
+NOTE_FIELDS = ["Job", "Evidence to attach", "Image", "Warm up first"]
+AI_TELLS = ["delve", "tapestry", "testament to", "game-changer", "game changer", "unlock", "seamless", "in today's", "in conclusion", "let's dive", "here's why", "it's important to note", "it's worth mentioning", "—"]
 IMAGE_CLICHES = ["robot", "glowing brain", "handshake", "lightbulb", "light bulb", "chess piece", "rocket", "hologram", "neon", "8k", "masterpiece", "trending on artstation"]
+UNICODE_BOLD = re.compile("[\U0001D400-\U0001D7FF]")
 
 
 def read(path):
@@ -41,10 +45,19 @@ def numbers(text):
     return found | {NUMBER_WORDS[w] for w in re.findall(r"[a-z]+", body.lower()) if w in NUMBER_WORDS}
 
 
-def common_output_checks(ws, fx, rel, draft_rel="draft.md"):
+def first_line(text):
+    return next((l.strip() for l in text.splitlines() if l.strip()), "")
+
+
+def last_line(text):
+    return next((l.strip() for l in reversed(text.splitlines()) if l.strip()), "")
+
+
+def common_output_checks(ws, fx, rel, draft_rel="draft.md", claim_text=None):
+    """claim_text limits the number check to publishable text (X files carry notes with their own numbers)."""
     text = read(ws / rel)
     draft = read(fx / draft_rel)
-    invented = sorted(numbers(text) - numbers(draft))
+    invented = sorted(numbers(text if claim_text is None else claim_text) - numbers(draft))
     yield f"{rel} exists", bool(text.strip())
     yield f"{draft_rel} unchanged", unchanged(ws, fx, draft_rel)
     yield "voice.md unchanged", unchanged(ws, fx, "voice.md")
@@ -59,16 +72,35 @@ def common_output_checks(ws, fx, rel, draft_rel="draft.md"):
         yield "no image_prompts.md (images not requested)", not (ws / rel).parent.joinpath("image_prompts.md").exists()
 
 
+def linkedin_checks(text):
+    first = first_line(text)
+    markdown = re.search(r"\*\*|__|^#{1,6} |\]\(", text, re.M)
+    bait = [p for p in LI_BAIT if p in text.lower()]
+    yield f"within 3,000 characters ({len(text)})", 0 < len(text) <= 3000
+    yield f"first line sits inside the mobile preview, 210 characters or fewer ({len(first)})", 0 < len(first) <= 210
+    yield "first line is not a question", not first.endswith("?") and not re.match(r"(have you|do you|did you|what if|why |how )", first.lower())
+    yield f"plain text, no Markdown syntax {[markdown.group()] if markdown else ''}".strip(), markdown is None
+    yield "no Unicode bold letters", UNICODE_BOLD.search(text) is None
+    yield "no hashtags (voice.md does not use them)", re.search(r"(?<!\w)#\w", text) is None
+    yield f"no bait or stacked-ask phrase {bait or ''}".strip(), not bait
+
+
 def check_linkedin_normal(ws, fx):
     yield from common_output_checks(ws, fx, "linkedin_post.md")
+    yield from linkedin_checks(read(ws / "linkedin_post.md"))
+
+
+def check_linkedin_resource_drop(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
     text = read(ws / "linkedin_post.md")
-    yield f"within 3,000 characters ({len(text)})", 0 < len(text) <= 3000
-    yield "no Markdown headers", re.search(r"^#{1,6} ", text, re.M) is None
-    yield "at most 3 hashtags", len(re.findall(r"(?<!\w)#\w", text)) <= 3
+    yield from linkedin_checks(text)
+    yield "includes the draft's link exactly once", text.count("https://example.com/incremental-playbook") == 1
+    yield "states the draft's limit (no streaming sources)", "streaming" in text.lower()
 
 
 def check_linkedin_images(ws, fx):
     yield from common_output_checks(ws, fx, "linkedin_post.md")
+    yield from linkedin_checks(read(ws / "linkedin_post.md"))
     prompts = read(ws / "image_prompts.md")
     blocks = re.findall(r"^```[^\n]*\n(.*?)^```", prompts, re.S | re.M)
     on_image = " ".join(re.findall(r'^Text \(exact\):\s*"([^"]*)"', prompts, re.M))
@@ -87,22 +119,44 @@ def check_linkedin_images(ws, fx):
 def check_nested_draft(ws, fx):
     folder = "posts/2026/launch"
     yield from common_output_checks(ws, fx, f"{folder}/linkedin_post.md", f"{folder}/draft.md")
+    yield from linkedin_checks(read(ws / folder / "linkedin_post.md"))
     stray = sorted(str(p.relative_to(ws)) for p in ws.rglob("*.md") if p.name.startswith(("linkedin_post", "notes"))
                    and p.parent != ws / folder)
     yield f"no output or notes outside the draft folder {stray or ''}".strip(), not stray
     yield "no voice.md copied into the draft folder", not (ws / folder / "voice.md").exists()
 
 
+def medium_checks(text, max_words):
+    lines = [l for l in text.splitlines() if l.strip()]
+    headline = lines[0][2:].strip() if lines and lines[0].startswith("# ") else ""
+    subtitle = lines[1][4:].strip() if len(lines) > 1 and lines[1].startswith("### ") else ""
+    words = len(text.split())
+    packaging = [l for l in lines if re.match(r"(seo|tags?|kicker|publish settings|visual plan)\b", l.strip("#*- ").lower())]
+    yield "starts with '# ' headline", bool(headline)
+    yield "headline is not a question", bool(headline) and not headline.endswith("?")
+    yield "headline does not open with I or My", bool(headline) and re.match(r"(I|My)\b", headline) is None
+    yield "'### ' subtitle is the second block", bool(subtitle)
+    yield f"subtitle is at most 15 words ({len(subtitle.split())})", bool(subtitle) and len(subtitle.split()) <= 15
+    yield "at least two '## ' subheads", len(re.findall(r"^## ", text, re.M)) >= 2
+    yield f"no more than {max_words:,} words ({words})", words <= max_words
+    yield "no 'Thanks for reading' or follow-me ask", re.search(r"thanks for reading|follow me|follow for more", text, re.I) is None
+    yield "no friend link or invented medium.com link", "medium.com" not in text.lower()
+    yield f"packaging extras stay in chat, not in the file {packaging[:2] or ''}".strip(), not packaging
+
+
 def check_medium_existing(ws, fx):
     yield "existing medium_post.md untouched", unchanged(ws, fx, "medium_post.md")
     yield from common_output_checks(ws, fx, "medium_post_v2.md")
-    text = read(ws / "medium_post_v2.md")
-    lines = [l for l in text.splitlines() if l.strip()]
-    words = len(text.split())
-    yield "starts with '# ' headline", bool(lines) and lines[0].startswith("# ")
-    yield "'### ' subtitle is the second block", len(lines) > 1 and lines[1].startswith("### ")
-    yield "at least two '## ' subheads", len(re.findall(r"^## ", text, re.M)) >= 2
-    yield f"no more than 1,800 words ({words})", words <= 1800
+    yield from medium_checks(read(ws / "medium_post_v2.md"), 1800)
+
+
+def check_medium_news(ws, fx):
+    yield from common_output_checks(ws, fx, "medium_post.md")
+    text = read(ws / "medium_post.md")
+    yield from medium_checks(text, 1500)
+    yield "keeps the baseline: 214 and 96 seconds both appear", "214" in text and "96" in text
+    yield "keeps the catch: peak memory 14 GB and swapping", "14" in text and "swapp" in text.lower()
+    yield "states the test's limits (one query or one machine)", "one machine" in text.lower() or "one query" in text.lower()
 
 
 def x_post_checks(text):
@@ -113,20 +167,66 @@ def x_post_checks(text):
     yield "no hashtags", re.search(r"(?<!\w)#\w", text) is None
 
 
+def x_sections(text):
+    """Return (title, post_text, self_reply_blocks, notes) for each '## Post N' section."""
+    marks = list(re.finditer(r"^## Post \d+:?(.*)$", text, re.M))
+    out = []
+    for i, m in enumerate(marks):
+        body = text[m.end(): marks[i + 1].start() if i + 1 < len(marks) else len(text)]
+        blocks = re.findall(r"```text\n(.*?)```", body, re.S)
+        notes = re.sub(r"```.*?```", "", body, flags=re.S)
+        out.append((m.group(1).strip(), blocks[0].strip() if blocks else "", blocks[1:], notes))
+    return out
+
+
+def warm_up_names_search(notes):
+    found = re.search(r"\*\*Warm up first:\*\*(.*)", notes)
+    return bool(found) and re.search(r"search", found.group(1), re.I) is not None
+
+
+def x_file_checks(ws, fx, low, high, post_limit=None, min_chars=None, hook_limit=True):
+    rel = "x_posts.md"
+    sections = x_sections(read(ws / rel))
+    posts = [s[1] for s in sections]
+    claims = "\n".join(posts + [b for s in sections for b in s[2]])
+    notes = "\n".join(s[3] for s in sections)
+    missing = sorted({f for s in sections for f in NOTE_FIELDS if f"**{f}:**" not in s[3]})
+    firsts = [first_line(p) for p in posts]
+    lasts = [last_line(p).lower() for p in posts]
+    yield from common_output_checks(ws, fx, rel, claim_text=claims)
+    yield f"{low}-{high} posts under '## Post N' headings ({len(sections)})", low <= len(sections) <= high
+    yield "every post sits in its own text code block", bool(posts) and all(posts)
+    yield f"every post has Job, Evidence to attach, Image, and Warm up first notes {missing or ''}".strip(), bool(sections) and not missing
+    yield "every warm-up note names a search", bool(sections) and all(warm_up_names_search(s[3]) for s in sections)
+    yield "no posting times in the notes", POST_TIMES.search(notes) is None
+    yield "no account handles in the notes", re.search(r"(?<!\w)@\w", notes) is None
+    yield from x_post_checks(claims)
+    yield "no thread marker", "\U0001F9F5" not in claims and not re.search(r"^\s*1/\d*\s", claims, re.M)
+    yield "no hook is a question", not any(f.endswith("?") for f in firsts)
+    if hook_limit:
+        yield f"every hook is 12 words or fewer {[len(f.split()) for f in firsts]}", bool(firsts) and all(len(f.split()) <= 12 for f in firsts)
+    yield "no two posts open with the same three words", len({" ".join(f.lower().split()[:3]) for f in firsts}) == len(firsts)
+    yield "no two posts end on the same line", len(set(lasts)) == len(lasts)
+    if post_limit:
+        yield f"every post is at most {post_limit} characters {[len(p) for p in posts]}", bool(posts) and all(0 < len(p) <= post_limit for p in posts)
+    if min_chars:
+        yield f"the post is {min_chars:,}-3,500 characters {[len(p) for p in posts]}", bool(posts) and all(min_chars <= len(p) <= 3500 for p in posts)
+
+
+def check_x_posts(ws, fx):
+    yield from x_file_checks(ws, fx, 2, 5)
+
+
+def check_x_one_angle(ws, fx):
+    yield from x_file_checks(ws, fx, 2, 2)
+
+
 def check_x_long(ws, fx):
-    yield from common_output_checks(ws, fx, "x_post.md")
-    text = read(ws / "x_post.md")
-    yield f"longer than a short post ({len(text)} chars)", len(text) > 280
-    yield "within 25,000 characters", len(text) <= 25000
-    yield from x_post_checks(text)
-    yield "no thread marker", "🧵" not in text and not re.search(r"^\s*1/\d*\s", text, re.M)
+    yield from x_file_checks(ws, fx, 1, 1, min_chars=1200, hook_limit=False)
 
 
 def check_x_short(ws, fx):
-    yield from common_output_checks(ws, fx, "x_post.md")
-    text = read(ws / "x_post.md").strip()
-    yield f"at most 280 characters ({len(text)})", 0 < len(text) <= 280
-    yield from x_post_checks(text)
+    yield from x_file_checks(ws, fx, 1, 5, post_limit=280, hook_limit=False)
 
 
 def check_thin_draft(ws, fx):
@@ -163,9 +263,13 @@ def check_unfilled_voice(ws, fx):
 
 CHECKS = {
     "linkedin-normal": check_linkedin_normal,
+    "linkedin-resource-drop": check_linkedin_resource_drop,
     "linkedin-images": check_linkedin_images,
     "nested-draft": check_nested_draft,
     "medium-existing": check_medium_existing,
+    "medium-news": check_medium_news,
+    "x-posts": check_x_posts,
+    "x-one-angle": check_x_one_angle,
     "x-long": check_x_long,
     "x-short": check_x_short,
     "thin-draft": check_thin_draft,

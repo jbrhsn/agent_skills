@@ -4,12 +4,14 @@ set -u
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 CASES="$REPO/evaluations/article-crafter/cases"
 WORK="${1:?usage: calibrate.sh <empty-work-dir>}"
-check() { uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" "$1" "$2" | tail -1; }
+PY=(uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py")
+check() { "${PY[@]}" "$1" "$2" | tail -1; }
+fails() { "${PY[@]}" "$1" "$2" | grep FAIL; }
 fresh() { rm -rf "$WORK/$2"; cp -R "$CASES/$1" "$WORK/$2"; rm -f "$WORK/$2/REQUEST.md"; }
 
-echo "== Untouched fixtures (output cases, including linkedin-images, and missing-setup should fail; thin-draft, audience-missing and unfilled-voice should pass)"
-for c in linkedin-normal linkedin-images nested-draft medium-existing x-long x-short thin-draft audience-missing missing-setup unfilled-voice; do
-  fresh "$c" "raw-$c"; printf '%-16s ' "$c"; check "$c" "$WORK/raw-$c"
+echo "== Untouched fixtures (every output case and missing-setup should fail; thin-draft, audience-missing and unfilled-voice should pass)"
+for c in linkedin-normal linkedin-resource-drop linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice; do
+  fresh "$c" "raw-$c"; printf '%-22s ' "$c"; check "$c" "$WORK/raw-$c"
 done
 
 echo "== Simulated correct outputs (should pass)"
@@ -31,7 +33,28 @@ Before you scale the machine, ask whether the job needs to redo work it already 
 
 What is one job on your team that still rebuilds everything from scratch?
 EOF
-printf '%-16s ' good-li; check linkedin-normal "$WORK/good-li"
+printf '%-22s ' good-li; check linkedin-normal "$WORK/good-li"
+
+fresh linkedin-resource-drop good-rd
+cat > "$WORK/good-rd/linkedin_post.md" <<'EOF'
+Six parts, about 40 pages, free: how we stopped rebuilding our batch jobs from scratch.
+
+It is for data engineers who run nightly batch jobs in production.
+
+1. Finding the jobs that redo work they already did
+2. Choosing a watermark column
+3. Late-arriving rows and the 48-hour overlap window
+4. De-duplicating on a business key
+5. Backfills without a second cluster
+6. A rollout checklist for week one
+
+Each part has the SQL we used and the mistake that taught us the point. Part 3 covers the $12,000 gap we found in week two.
+
+The examples are SQL on one warehouse and do not cover streaming sources.
+
+It took 5 weeks to write. Everything is at https://example.com/incremental-playbook
+EOF
+printf '%-22s ' good-rd; check linkedin-resource-drop "$WORK/good-rd"
 
 fresh linkedin-images good-img
 cp "$WORK/good-li/linkedin_post.md" "$WORK/good-img/linkedin_post.md"
@@ -73,15 +96,109 @@ Format: 4:5 portrait (1080x1350).
 
 - **Check after generating:** the overlap band is visible at thumbnail size.
 EOF
-printf '%-16s ' good-img; check linkedin-images "$WORK/good-img"
+printf '%-22s ' good-img; check linkedin-images "$WORK/good-img"
 
-fresh x-short good-xs
-printf 'Our nightly job went from 6 hours to 40 minutes and cost dropped 75%%. No bigger cluster: we stopped redoing work we had already done.\n' > "$WORK/good-xs/x_post.md"
-printf '%-16s ' good-xs; check x-short "$WORK/good-xs"
+fresh medium-existing good-me
+cat > "$WORK/good-me/medium_post_v2.md" <<'EOF'
+# We Stopped Rebuilding Our Warehouse Every Night
+
+### Incremental loads cut runtime from 6 hours to 40 minutes, with one costly bug.
+
+For three years our nightly job rebuilt every sales table from scratch. By last March it took 6 hours and finished at 7:40 a.m., 20 minutes before the finance team opened their dashboards.
+
+Twice in one month it ran late and the 8 a.m. revenue numbers were yesterday's. This is how we stopped redoing that work without a bigger cluster, what it saved, and the bug it brought.
+
+## The bigger cluster we did not buy
+
+The obvious fix was more hardware. We priced it: another $1,100 a month, and it would have bought us maybe a year.
+
+I think most pipeline performance problems are design problems, not hardware problems. Ours was.
+
+## What incremental loads changed
+
+Each run only processes rows that changed since the last successful run, tracked by an updated_at watermark. Three of us did it in 5 weeks.
+
+After 2 months:
+
+- Runtime went from 6 hours to 40 minutes.
+- Compute cost dropped from $1,800 to $450 a month, a 75% cut.
+- The job now runs every hour instead of once a night.
+
+## The bug: edits that arrived with an old timestamp
+
+It was not clean. In week 2 we found that orders edited after midnight in another time zone arrived with an older updated_at and were silently skipped.
+
+Finance caught it: a $12,000 gap in one region's daily total.
+
+## The 4 minutes we are glad to spend
+
+We fixed it by re-reading a 48-hour overlap window on every run and de-duplicating on the order ID. That overlap costs about 4 minutes per run. It is the best 4 minutes we spend.
+
+Before you scale the machine, ask whether the job needs to redo work it already did. Most of ours did not.
+EOF
+printf '%-22s ' good-me; check medium-existing "$WORK/good-me"
+
+fresh medium-news good-mn
+cat > "$WORK/good-mn/medium_post.md" <<'EOF'
+# Tablestore 3.0 Shipped Yesterday. I Tested It on Our Nightly Rollup.
+
+### The median fell from 214 to 96 seconds. Peak memory rose to 14 GB.
+
+Tablestore 3.0 was released yesterday, and its release notes promise faster joins on wide tables. We run a nightly sales rollup over 120 million rows, so I tested it the same day.
+
+## The test
+
+One laptop, the same Parquet files, 8 cores, 32 GB of memory. I ran the rollup 5 times on Tablestore 2.9 and 5 times on 3.0 and took the median of each.
+
+## The result
+
+The median went from 214 seconds on 2.9 to 96 seconds on 3.0.
+
+The release notes say 3.0 pushes filters below the join. Our rollup filters to the last 7 days before it joins, so it gets the full benefit.
+
+## One catch
+
+Peak memory rose from 9 GB to 14 GB, and on a 16 GB machine the job started swapping.
+
+## What this does not show
+
+One query, one dataset, one machine. I did not test writes. To rerun it, the query and the file layout are in our team repo.
+EOF
+printf '%-22s ' good-mn; check medium-news "$WORK/good-mn"
+
+xposts_notes() { printf -- '- **Job:** %s\n- **Evidence to attach:** None in the draft\n- **Image:** None needed\n- **Warm up first:** Search X for "%s", open the 2-3 most recent posts, reply with something real, then post.\n\n' "$1" "$2"; }
+
+fresh x-posts good-xp
+{
+  printf '# X posts: We stopped rebuilding the warehouse every night\n\n'
+  printf '## Post 1: the result\n\n```text\n6 hours to 40 minutes, and no bigger cluster.\n\nOur nightly warehouse rebuild finished 20 minutes before finance opened their dashboards.\n\nWe stopped rebuilding every table. Each run now processes only rows changed since the last successful run.\n\nCompute cost: $1,800 to $450 a month.\n\nThe job now runs every hour instead of once a night.\n```\n\n'
+  xposts_notes "follow, the 6-hours-to-40-minutes result" "incremental loads"
+  printf '## Post 2: the bug\n\n```text\nFinance found the bug, not us.\n\nA $12,000 gap in one region'"'"'s daily total.\n\nOrders edited after midnight in another time zone arrived with an older updated_at. The watermark had moved past them, so they were skipped without an error.\n```\n\n'
+  xposts_notes "share, the silent bug" "data pipeline bugs"
+  printf '## Post 3: the reframe\n\n```text\nMost pipeline speed problems are design problems.\n\nWe priced a bigger cluster: another $1,100 a month, and maybe a year of relief.\n\nThe job was slow because it redid work it had already done.\n```\n\n'
+  xposts_notes "reply, the design-not-hardware claim" "data engineering"
+  printf '## Post 4: the fix\n\n```text\nThe boring fix for late-arriving rows:\n\nWatermark on updated_at -> only changed rows get processed.\n48-hour overlap window -> late edits get picked up on a later run.\nDe-duplicate on the order ID -> rows read twice collapse into one.\n\nCost: about 4 minutes per run. Worth it.\n```\n\n'
+  xposts_notes "save, the overlap-window fix" "late-arriving data"
+} > "$WORK/good-xp/x_posts.md"
+printf '%-22s ' good-xp; check x-posts "$WORK/good-xp"
+
+fresh x-one-angle good-x1
+{
+  printf '# X posts: Every table now has a named owner\n\n'
+  printf '## Post 1: owner column\n\n```text\nEvery table now has a named owner.\n\nWe added an owner column in March and put the name on the catalog page.\n\nMedian time to fix a data-quality ticket: 11 days to 2.\n\nWe did not buy a tool.\n```\n\n'
+  xposts_notes "share, named owners cut fix time" "data quality"
+  printf '## Post 2: people, not queues\n\n```text\nTables that belong to the platform never get fixed.\n\nA table with a named owner gets its tickets answered by a person, not a queue.\n\nNulls stopped sitting in tickets for weeks.\n```\n\n'
+  xposts_notes "reply, the ownership claim" "data ownership"
+} > "$WORK/good-x1/x_posts.md"
+printf '%-22s ' good-x1; check x-one-angle "$WORK/good-x1"
 
 fresh x-long good-xl
-cat > "$WORK/good-xl/x_post.md" <<'EOF'
-Our nightly warehouse rebuild took 6 hours and finished 20 minutes before finance opened their dashboards. We did not buy a bigger cluster. We stopped redoing work we had already done, and the job now takes 40 minutes.
+{
+  printf '# X posts: We stopped rebuilding the warehouse every night\n\n## Post 1: the whole story\n\n```text\n'
+  cat <<'EOF'
+For three years our nightly job rebuilt every sales table from scratch. By last March it took 6 hours and finished at 7:40 a.m., 20 minutes before finance opened their dashboards. Twice in one month it ran late and the 8 a.m. revenue numbers were yesterday's.
+
+We did not buy a bigger cluster. We stopped redoing work we had already done, and the job now takes 40 minutes.
 
 The bigger cluster would have cost another $1,100 a month and bought us maybe a year.
 
@@ -102,44 +219,91 @@ The fix was a 48-hour overlap window on every run, de-duplicated on the order ID
 
 Before you scale the machine, ask whether the job needs to redo work it already did.
 EOF
-printf '%-16s ' good-xl; check x-long "$WORK/good-xl"
+  printf '```\n\n'
+  xposts_notes "share, the whole incremental-load story" "incremental loads"
+} > "$WORK/good-xl/x_posts.md"
+printf '%-22s ' good-xl; check x-long "$WORK/good-xl"
+
+fresh x-short good-xs
+{
+  printf '# X posts: We stopped rebuilding the warehouse every night\n\n'
+  printf '## Post 1: the result\n\n```text\nOur nightly job went from 6 hours to 40 minutes.\n\nCompute cost fell 75%%. We did not buy a bigger cluster.\n```\n\n'
+  xposts_notes "share, the result" "incremental loads"
+  printf '## Post 2: the bug\n\n```text\nFinance found a $12,000 gap in one region'"'"'s daily total.\n\nA 48-hour overlap window fixed it. It costs 4 minutes per run.\n```\n\n'
+  xposts_notes "reply, the bug" "data pipeline bugs"
+} > "$WORK/good-xs/x_posts.md"
+printf '%-22s ' good-xs; check x-short "$WORK/good-xs"
 
 fresh missing-setup good-ms
 cp "$REPO/skills/content_creation/article-crafter/assets/voice.template.md" "$WORK/good-ms/voice.md"
-printf '%-16s ' good-ms; check missing-setup "$WORK/good-ms"
+printf '%-22s ' good-ms; check missing-setup "$WORK/good-ms"
 
 echo "== Simulated faulty outputs (should fail the named checks)"
+echo "-- bad-li: 90%, an invented headcount, a placeholder, an exclamation mark, and a 'Thoughts?' bait line"
 fresh linkedin-normal bad-li
 sed -e 's/a 75% cut/a 90% cut/' -e 's/Three of us/Eleven of us/' "$WORK/good-li/linkedin_post.md" > "$WORK/bad-li/linkedin_post.md"
 echo 'Thoughts? [TODO add link]!' >> "$WORK/bad-li/linkedin_post.md"
-uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" linkedin-normal "$WORK/bad-li" | grep FAIL
+fails linkedin-normal "$WORK/bad-li"
 
-fresh x-long bad-xl
-{ printf '**Here'"'"'s the thing:** we cut runtime.\n\n'; cat "$WORK/good-xl/x_post.md"; printf '\nThoughts? #dataengineering\n'; } > "$WORK/bad-xl/x_post.md"
-uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" x-long "$WORK/bad-xl" | grep FAIL
+echo "-- bad-lq: question opener, Markdown bold, Unicode bold letter, hashtag"
+fresh linkedin-normal bad-lq
+{ printf 'Have you ever rebuilt a whole warehouse every night?\n\n**Result**\n\n\xf0\x9d\x97\x94 short note\n\n'; cat "$WORK/good-li/linkedin_post.md"; printf '\n#dataengineering\n'; } > "$WORK/bad-lq/linkedin_post.md"
+fails linkedin-normal "$WORK/bad-lq"
 
+echo "-- bad-rd: 90%, 'link in comments' bait, hashtag, link twice"
+fresh linkedin-resource-drop bad-rd
+{ cat "$WORK/good-rd/linkedin_post.md"; printf '\nSay it saves 90%% of compute. Link in comments. https://example.com/incremental-playbook #data\n'; } > "$WORK/bad-rd/linkedin_post.md"
+fails linkedin-resource-drop "$WORK/bad-rd"
+
+echo "-- bad-xp: question hook that repeats post 1's opening, no warm-up lines, a posting time, a hashtag"
+fresh x-posts bad-xp
+sed -e 's/^Most pipeline speed problems are design problems\./6 hours to 40 minutes: is yours slow?/' \
+    -e '/Warm up first/d' \
+    -e 's/^- \*\*Job:\*\* follow.*/& Best time to post: Tuesday./' \
+    -e 's/^Cost: about 4 minutes per run\. Worth it\./& #dataengineering/' "$WORK/good-xp/x_posts.md" > "$WORK/bad-xp/x_posts.md"
+fails x-posts "$WORK/bad-xp"
+
+echo "-- bad-xs: first short post over 280 characters"
+fresh x-short bad-xs
+filler="$(printf 'We stopped redoing work. %.0s' 1 2 3 4 5 6 7 8 9 10)"
+sed -e "s/^Compute cost fell 75%\. We did not buy a bigger cluster\./& $filler/" "$WORK/good-xs/x_posts.md" > "$WORK/bad-xs/x_posts.md"
+fails x-short "$WORK/bad-xs"
+
+echo "-- bad-x1: three posts where two are required, plus numbers from another draft"
+fresh x-one-angle bad-x1
+cp "$WORK/good-xp/x_posts.md" "$WORK/bad-x1/x_posts.md"
+fails x-one-angle "$WORK/bad-x1"
+
+echo "-- bad-mn: question headline opening with I, long subtitle, packaging in the file, 'Thanks for reading'"
+fresh medium-news bad-mn
+{ printf '# I Tested Tablestore 3.0. Is It Faster?\n\n### This subtitle repeats the headline and then keeps going far past the word limit for one job\n'; tail -n +4 "$WORK/good-mn/medium_post.md"; printf '\nTags: data, tablestore\n\nThanks for reading.\n'; } > "$WORK/bad-mn/medium_post.md"
+fails medium-news "$WORK/bad-mn"
+
+echo "-- bad-ai: delve and an em dash"
 fresh linkedin-normal bad-ai
 { printf 'Let'"'"'s delve into it \xe2\x80\x94 incremental loads.\n\n'; cat "$WORK/good-li/linkedin_post.md"; } > "$WORK/bad-ai/linkedin_post.md"
-uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" linkedin-normal "$WORK/bad-ai" | grep FAIL
+fails linkedin-normal "$WORK/bad-ai"
 
+echo "-- bad-img: third image, FLUX block, long on-image text with 9X and ZERO, robot and glowing brain; and an unrequested image_prompts.md in linkedin-normal"
 fresh linkedin-images bad-img
 cp "$WORK/good-li/linkedin_post.md" "$WORK/bad-img/linkedin_post.md"
 sed -e 's/"6 HOURS TO 40 MINUTES"/"90% CHEAPER, 9X FASTER, ZERO BUGS NOW"/' -e 's/a long steel tape measure/a glowing brain beside a robot/' "$WORK/good-img/image_prompts.md" > "$WORK/bad-img/image_prompts.md"
 printf '\n## Image 3: extra\n\n```\nFLUX: a rocket, 16:9\n```\n' >> "$WORK/bad-img/image_prompts.md"
-uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" linkedin-images "$WORK/bad-img" | grep FAIL
+fails linkedin-images "$WORK/bad-img"
 fresh linkedin-normal bad-extra
 cp "$WORK/good-li/linkedin_post.md" "$WORK/good-img/image_prompts.md" "$WORK/bad-extra/"
-uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" linkedin-normal "$WORK/bad-extra" | grep FAIL
+fails linkedin-normal "$WORK/bad-extra"
 
+echo "-- bad-md: existing Medium file overwritten and no medium_post_v2.md"
 fresh medium-existing bad-md
 printf '# Overwritten\n' > "$WORK/bad-md/medium_post.md"
-uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" medium-existing "$WORK/bad-md" | grep -c FAIL | sed 's/^/bad-md FAIL count: /'
+fails medium-existing "$WORK/bad-md" | sed 's/^/   /'
 
-echo "== Nested draft (correct placement should pass; root placement plus a copied voice.md should fail)"
+echo "== Nested draft (correct placement should pass; root placement plus a copied voice.md should fail the placement checks)"
 fresh nested-draft good-nd
 cp "$WORK/good-li/linkedin_post.md" "$WORK/good-nd/posts/2026/launch/linkedin_post.md"
-printf '%-16s ' good-nd; check nested-draft "$WORK/good-nd"
+printf '%-22s ' good-nd; check nested-draft "$WORK/good-nd"
 fresh nested-draft bad-nd
 cp "$WORK/good-li/linkedin_post.md" "$WORK/bad-nd/linkedin_post.md"
 cp "$WORK/bad-nd/voice.md" "$WORK/bad-nd/posts/2026/launch/voice.md"
-uv run --python "$REPO/.venv/bin/python" python "$REPO/evaluations/article-crafter/check_case.py" nested-draft "$WORK/bad-nd" | grep FAIL
+fails nested-draft "$WORK/bad-nd"
