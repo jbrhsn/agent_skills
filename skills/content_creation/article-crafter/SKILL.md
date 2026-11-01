@@ -78,6 +78,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - A mismatch between the draft's topic and the expertise in `voice.md`, if any
 - Quality checks that failed after revision, if any
 - Up to 3 paragraphs that are mostly new wording, if any (first few words each), for the author to put in their own words
+- LinkedIn only: the items in the "Final-message items" section of `references/linkedin.md` (archetype and the signal it targets, visual suggestion, numbers without a baseline)
 - Medium only: the items in the "Final-message items" section of `references/medium.md` (archetype and game, packaging, visual plan, numbers without a baseline, publish settings, spin-off idea)
 - X only: the number of posts and the angle of each, and whether the draft supported only one angle
 - Images: if `image_prompts.md` was written, its path and any image to build in a chart or diagram tool instead; if images were not requested, one line: "Want AI image prompts for this post? Ask with the number of images."

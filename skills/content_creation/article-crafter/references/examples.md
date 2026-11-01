@@ -8,9 +8,9 @@ Six runs that show how the workflow branches. The topics are illustrative; learn
 
 **State:** `clinic/q3/draft.md` is a clinic manager on cutting no-show appointments from 18% to 7% with SMS reminders, with one patient story. A filled `voice.md` is in the project root. `clinic/q3/linkedin_post.md` already exists from an earlier run.
 
-**Branches taken:** Steps 1-3 pass with no questions; `voice.md` is read from the project root, not from `clinic/q3/`. The draft closes with "what I would tell other clinic managers", so audience and goal are known and step 4 asks nothing. The gap check passes: one point, real numbers, a real story. Load `references/linkedin.md` only.
+**Branches taken:** Steps 1-3 pass with no questions; `voice.md` is read from the project root, not from `clinic/q3/`. The draft closes with "what I would tell other clinic managers", so audience and goal are known and step 4 asks nothing. The gap check passes: one point, real numbers, a real story. Load `references/linkedin.md` only. No news item, field opinion, repeating pattern, free asset, overlooked tool, or checklist fits, and the draft answers a shared frustration (missed appointments) from experience, so the archetype is row 8 (fear, then reassurance), skeleton D.
 
-**Result:** Writes `clinic/q3/linkedin_post_v2.md` in the draft folder, not the project root (about 230 words, hook within the first 140 characters, ends on a question clinic staff can answer from experience). The final message names the file, says it saved a `_v2` because `linkedin_post.md` existed, and lists no failed checks.
+**Result:** Writes `clinic/q3/linkedin_post_v2.md` in the draft folder, not the project root (about 230 words, hook within the first 140 characters with the 18% to 7% result, line 2 raising the stakes, the patient story as proof, ends on a question clinic staff can answer from experience). The final message names the file, says it saved a `_v2` because `linkedin_post.md` existed, names the archetype and the signal it targets, suggests the clinic's own before and after chart as the image if the draft has the data, and lists no failed checks.
 
 ## 2. Edge case: thin draft
 
