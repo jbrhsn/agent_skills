@@ -6,7 +6,7 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 
 1. **Truth:** Every fact, number, quote, name, and experience appears in the source draft or was given by the user in answers. Nothing invented.
 2. **Meaning:** The author's thesis and claims are unchanged or sharper, never stronger or weaker than the draft supports. Numbers, names, and quotes match the draft exactly.
-3. **Clean output:** The file has no notes, scores, placeholders (such as `[TODO]` or `[insert example]`), or commentary. Markdown links to URLs the source draft provides are allowed.
+3. **Clean output:** The file has no notes, scores, placeholders (such as `[TODO]` or `[insert example]`), or commentary. Markdown links to URLs the source draft provides are allowed. In `x_posts.md`, the post text inside the code blocks is clean in this sense, and the note block under each post is allowed but must follow the layout in `references/x.md` and contain no fact the draft does not support.
 
 ## Quality checks
 
@@ -21,6 +21,10 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 12. **Platform fit:** Matches the length, format, and "Do not" list in the platform reference, and passes the checklist at the end of that file if it has one.
 13. **Ending:** One clear takeaway or a real question the reader can answer from experience. Not a recap, and no bait ("comment X", "Agree?").
 14. **Readability:** Short paragraphs, no sentence the reader must reread, no filler words that can be deleted.
+
+## X output: several posts
+
+`x_posts.md` holds 2-5 posts. Run checks 1-14 on every post, and add one check across the set: no two posts share an angle, hook type, body structure, or closer. Report a failure by post number.
 
 ## Report format (final chat message only)
 

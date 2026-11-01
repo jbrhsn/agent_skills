@@ -1,11 +1,11 @@
 ---
 name: article-crafter
-description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or X (Premium) long post in the author's voice, plus optional AI image prompts for it. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X, or to write image prompts for such a post.
+description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or a set of 2-5 X posts in the author's voice, plus optional AI image prompts for them. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X, or to write image prompts for such a post.
 ---
 
 # Article Crafter
 
-Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_post.md` in the draft folder, written in the voice defined by the project's `voice.md`. When the request mentions images, it also writes `image_prompts.md` there: prompts for generating the post's images with an AI image model.
+Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_posts.md` (2-5 distinct posts, each with posting notes) in the draft folder, written in the voice defined by the project's `voice.md`. When the request mentions images, it also writes `image_prompts.md` there: prompts for generating the post's images with an AI image model.
 
 **Out of scope:** other platforms (Substack, newsletters, blogs, Threads, Bluesky) and proofreading. For another platform, tell the user this skill supports only LinkedIn, Medium, and X, and continue with ordinary writing help if they still want it. For proofreading, edit normally without this skill.
 
@@ -31,11 +31,11 @@ Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_post.md` i
 |----------|--------------------|--------------------------|
 | LinkedIn | `linkedin_post.md` | `references/linkedin.md` |
 | Medium   | `medium_post.md`   | `references/medium.md`   |
-| X        | `x_post.md`        | `references/x.md`        |
+| X        | `x_posts.md`       | `references/x.md`        |
 
 Image prompts, when requested, go in `image_prompts.md` (reference: `references/images.md`).
 
-If a file this skill writes (an output file, `image_prompts.md`, or `notes.md`) already exists in the draft folder, do not overwrite it. Save as `<name>_v2.md` (then `_v3`, and so on) and say so.
+If a file this skill writes (an output file, `image_prompts.md`, or `notes.md`) already exists in the draft folder, do not overwrite it. Save as `<name>_v2.md` (then `_v3`, and so on) and say so. Example: `x_posts_v2.md`.
 
 ## Workflow
 
@@ -56,8 +56,8 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
    - Done when audience and goal are known. Treat the answers as direction for the piece, not as new facts about the author.
 5. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" section to the source draft. If the draft is thin, ask the user up to 5 short, specific questions. Do not invent anything. Done when the draft passes, or when the user has answered (treat answers as source material alongside the draft).
 6. Load ONLY the target platform's reference file. Do not read the other two.
-7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9).
-8. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message.
+7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9). For X, `references/x.md` sets the post count (2-5, one per distinct angle in the draft) and the note block under each post; where it is stricter than core-principles on hook length, follow it.
+8. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message. For X, run the checks on every post.
 9. Write the output file in the draft folder. Done when the file exists at `<draft folder>/<output name>`.
 10. **Images (only if requested with a count of 1 or more).** Read `references/images.md` in full. Write the prompts from the finished post, run that file's pre-save checklist, fix failures (maximum 2 passes), and write `image_prompts.md` in the draft folder. Done when the file holds exactly the requested number of prompts.
 
@@ -66,7 +66,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - Never invent statistics, quotes, results, names, or personal experiences. Example content in the voice template is not the author's; never use it.
 - Preserve the author's claims and voice. Improve delivery, not meaning.
 - If the user asks to make the piece "undetectable", "human-sounding", or able to pass an AI detector, apply core-principles section 9 and nothing more: no evasion tricks. Tell them no method guarantees a detector pass, and that their own wording and version history are the reliable defence.
-- The output file contains publishable text only: no scores, notes, or commentary.
+- The output file contains publishable text only: no scores, notes, or commentary. The one exception is `x_posts.md`: each post sits in its own code block, and the note block `references/x.md` defines (job, evidence to attach, image, warm-up search) sits outside the code block. Notes never contain facts the draft does not support.
 - Gaps, caveats, and unsupported claims go in your final chat message, not the file.
 - Write only the requested platform unless the user asks for several.
 - If several are requested, finish and quality-check each one independently.
@@ -79,4 +79,5 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - Quality checks that failed after revision, if any
 - Up to 3 paragraphs that are mostly new wording, if any (first few words each), for the author to put in their own words
 - Medium only: the extra items its reference lists for the final message (game chosen, visual suggestion, publish settings)
+- X only: the number of posts and the angle of each, and whether the draft supported only one angle
 - Images: if `image_prompts.md` was written, its path and any image to build in a chart or diagram tool instead; if images were not requested, one line: "Want AI image prompts for this post? Ask with the number of images."

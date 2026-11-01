@@ -35,15 +35,17 @@ Six runs that show how the workflow branches. The topics are illustrative; learn
 
 **Branches taken:** Step 1 finds no source draft. Step 2 finds no `voice.md`, so it copies `assets/voice.template.md` to `<project root>/voice.md`. Step 3 passes (X was named).
 
-**Result:** One message, then stop: "I created `voice.md` in your project root; please fill it in and remove `TEMPLATE` from its title. I also need a source draft: which file should I use, or can you write a rough first draft in `draft.md`?" No `x_post.md` is written, and nothing about the launch is invented.
+**Result:** One message, then stop: "I created `voice.md` in your project root; please fill it in and remove `TEMPLATE` from its title. I also need a source draft: which file should I use, or can you write a rough first draft in `draft.md`?" No `x_posts.md` is written, and nothing about the launch is invented.
 
 ## 4. X format choice
 
-**Request A:** "Make an X post from `draft.md`." The user named no format, so write a long post (1,200-3,500 characters, plain text, with the first ~280 characters working as a standalone post) to `x_post.md`.
+**Request A:** "Make X posts from `draft.md`." The user named no format. The draft (the data engineer's incremental-load story) holds four angles: the 6 hours to 40 minutes result, the $12,000 bug, the "stop redoing work" reframe, and the overlap-window fix. Write 4 posts to `x_posts.md`, each in its own `text` code block: a result story (follow), a receipt-plus-verdict on the bug (share), an observation-plus-reframe (reply), and an item-to-benefit list of the fix's steps (save). Every hook is 12 words or fewer and none is a question. Under each code block sit the notes: job, the evidence to attach (the run-time dashboard screenshot only if the draft mentions one, else "None in the draft"), an image suggestion, and a warm-up line such as: search X for "incremental loads", open the 2-3 most recent posts, reply with something real, then post. No posting times.
 
-**Request B:** "Give me a short tweet from `draft.md`." The user explicitly asked for a short post, so write at most 280 characters to `x_post.md`.
+**Request B:** "Give me a short tweet from `draft.md`." The user explicitly asked for a short post, so each post in `x_posts.md` is at most 280 characters, counted.
 
-Neither request triggers a format question. The final message states the format used.
+**Request C:** "Write an X post and make it long." The user explicitly asked, so write one long post (1,200-3,500 characters) to `x_posts.md` with the same note block.
+
+No request triggers a format question. The final message states the number of posts and the angle of each. If the draft had one angle only, write 2 posts through different structures and say so.
 
 ## 5. Audience and goal missing
 

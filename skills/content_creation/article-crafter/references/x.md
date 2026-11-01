@@ -1,114 +1,313 @@
-# X (Premium) Playbook
+# X Playbook
 
-Output: `x_post.md`. Publishable text only. Scope: single posts and X articles. Threads are not covered.
+Output: `x_posts.md`, holding 2-5 short or medium posts, each in its own code block with a short note. Publishable text is only what sits inside the code blocks. Scope: single posts. Threads, long posts, and X articles are covered only under "On explicit request".
 
-Reviewed October 2026. X publishes its ranking code and retunes the weights about monthly, so this file keeps the direction of the rules and leaves out the numbers.
+Reviewed November 2026, from 40 top-performing posts (25 from five creators, 15 from AI, Web3, and Data search). X retunes its ranking often, so this file keeps the durable craft rules and leaves out numbers that will move.
 
-Contents: How X ranks · Format · What to optimise for · First line · Short post · Long post · Article · Plain text · Tone · Quotability · Do not · Pre-save checklist
+Contents: How X ranks · The formula · Post count and angles · Step 1 Job · Step 2 Hook · Step 3 Body · Step 4 Proof · Step 5 Closer · Step 6 Line craft · Templates · Notes under each post · File layout · On explicit request · Do not · Pre-save checklist
 
 ## How X ranks (why the rules below exist)
 
-- The For You feed scores each post by the actions it predicts this particular reader will take. Sharing the post (copying its link or sending it by DM), replying, quoting, and following the author count far more than a like. A repost counts little.
-- Negative feedback (report, mute, "not interested", block) outweighs many positive actions. A post that reaches readers who feel attacked or spammed loses more than it gains.
+- The For You feed scores a post by the actions it predicts this reader will take. Sharing (link copy or DM), replying, quoting, bookmarking, and following count far more than a like. A repost counts little.
+- Negative feedback (report, mute, "not interested", block) outweighs many positive actions. A post that makes readers feel attacked or spammed loses more than it gains.
 - A language model reads the text. Formula hooks, templated or AI-sounding lines, and engagement bait are scored as low quality.
-- Posts leave For You after about 48 hours. There is no long tail: the post has to work on day one.
-- X says link posts are not penalised. A post that exists only to send readers to a link still underperforms because it gives nothing on X itself.
+- Posts leave For You after about 48 hours. The post has to work on day one.
+- Link posts are not penalised, but a post that only sends readers to a link gives nothing on X itself.
+- Short wins most often: in the sample, about half the winners were one to three lines, and the median first line was 7 words.
 
-## Format
+## The formula
 
-Choose the format from the user's request, not from the draft:
+```text
+JOB -> HOOK (12 words or fewer) -> ONE IDEA, MADE SPECIFIC -> PROOF -> PAYOFF CLOSER (-> one ask only if the job needs it)
+```
 
-| User asked for | Format | Target length | Hard max |
-|----------------|--------|---------------|----------|
-| Nothing specific (default) | Long post | 1,200-3,500 characters (about 200-600 words) | 25,000 characters |
-| An X article, explicitly | Article | 800-1,500 words | — |
-| A short post or tweet, explicitly | Short post | 100-280 characters, one idea | 280 characters |
+- Most winners end without an ask. They close on an outcome, a twist, a punchline, a verdict, or a reframe.
+- The strongest name something concrete: a tool, a person, a company, a number, or a year. The weakest name nothing.
+- Stacked asks backfire: posts with a save plus a link plus two questions drew very few replies.
+- Saves come from usefulness (resources, how-tos, frameworks) far more than from asking for them.
 
-Never ask which format to use, and never switch away from the long post unless the user explicitly asked. If the draft has more material than a long post can hold, keep the long post and cut to the strongest thread of the argument. If the draft supports less than the target, write less; never pad. State the chosen format in the final chat message only.
+## Post count and angles
 
-## What to optimise for (in this order)
+- Write 2-5 posts. The count equals the number of distinct angles the draft supports: a different claim, result, lesson, or piece of proof. Use the count the user gave, if any.
+- Before writing, list the draft's angles in one line each. Drop any angle that needs an invented fact or that only restates another.
+- Every post differs from the others in angle, hook type, and body structure. Where the draft allows, vary the job too (one save, one share, one reply). No two posts open the same way or close the same way.
+- Each post stands alone: it makes sense to a reader who has seen none of the others. Do not number them, reference each other, or write a thread.
+- If the draft supports only one angle, write 2 posts that take it through different structures and say so in the final message. Do not stretch a thin angle to reach 5.
+- Each post can be a one-liner or up to about 280 words, whatever the idea needs. Length follows the draft's substance; never pad.
 
-1. **Forwardable:** a reader would copy the link or DM it to one named person ("my cofounder needs this"). It makes sense when screenshotted without context.
-2. **Room for a substantive reply:** a debatable claim, a missing piece, or the part the author is unsure about, taken from the draft. Never ask for replies.
-3. **A reason to follow:** the post makes the next one worth seeing, for example one chapter of an ongoing build or experiment. Use this only if the draft has it.
-4. **No negatives:** nobody outside the author's field could read it as an attack, spam, or bait.
+## Step 1: Choose each post's one job
 
-Likes are a side effect. Do not write for them.
+Decide before writing. Posts that tried to do two jobs did neither well. Pick from the draft and the audience and goal agreed in the workflow.
 
-## First line (every format)
-
-- Line 1 is the most interesting true, specific thing in the draft: an outcome, a number inside a sentence, a named tool, or a surprising observation. Specific beats clever.
-- Write it as a full sentence. Do not open with a bare number or fragment ("$12,000."), all-lowercase text, a question, or setup.
-- No hook formulas ("Here's what nobody tells you", "X is dead"). The first specific fact is the hook.
-
-## Short post
-
-- One idea in 1-4 short lines: line 1 is the specific claim, lines 2-3 give the proof or the twist, and an optional line 4 gives the open edge (what the author is unsure of, or a precise question they want answered).
-- Count characters before saving. 280 is a hard limit, including spaces and line breaks.
-- Pick the shape the draft supports:
-
-| Shape | Skeleton | Earns |
+| Job | Worked when | Writing needs |
 |---|---|---|
-| Field observation | Did X for some time. Result: a number. The surprise: Y. | Replies, follows |
-| Number plus caveat | A metric went from A to B. The honest part: what is fragile. | Trust, follows |
-| Sharp disagreement | Common advice is X. In my experience Y, because of evidence. | Replies, quotes |
-| Save-list | N specific things the author actually uses for a job, including one non-obvious pick | Shares, bookmarks |
-| Mishap | A real, specific failure, told plainly | Replies, shares |
-| Named pattern | A name for a behaviour, with first-hand evidence. Use only if the draft names it. | Quotes, shares |
+| Save | Bookmarks reach half of likes or more | A reusable list or how-to, one item per line, concrete names |
+| Share | Reposts reach about 10% of likes or more | A clear verdict on something new, plus the proof |
+| Reply | Replies come close to likes | An arguable claim, or a question the exact reader can answer in seconds |
+| Follow | Replies ask how you did it | Proof the author did something the reader wants |
+| Reach | Views run far beyond the follower count | A big name, a live story, or an explanation people want in the thread |
 
-- No link unless the draft requires one.
+Reply-bait ("smash or pass?", "which tool?") is the cheapest job and the least valuable; it fills replies and earns almost no saves. Use the Reply job only with an arguable claim from the draft, and never as a bare question hook.
 
-## Long post
+## Step 2: Write the hook
 
-Only about the first 280 characters show before "Show more". That part must work as a complete short post and give a reason to tap.
+The hook is line 1. It makes line 2 feel necessary. Write it last, after the payoff is known, then cut it to 12 words or fewer. Draft 5 candidates and pick the strongest.
 
-1. **Above the fold (at most ~280 characters):** the outcome or claim, what was at stake, and the promise of the how or the why. The first line is at most about 20 words.
-2. **Context (2-3 lines):** the situation, the constraint, what was at stake.
-3. **Body:** 3-6 short sections, each one concrete step or insight carrying the draft's specifics (tools, numbers, mistakes).
-4. **The turn:** what went wrong or surprised the author. This is where trust is built; include it whenever the draft has one.
-5. **Close:** one line someone could screenshot, optionally followed by one genuine open question.
+| Hook type | Pattern | Example | Best for |
+|---|---|---|---|
+| Verdict | [Authority or belief] was wrong. | "Chomsky was wrong." | Share |
+| Claim, then correction | [What people think]. / [What is true]. | "Your LLM never sees your prompt. / It sees tokens." | Save, follow |
+| Audience + payoff | [Who it is for], [what they get]. | "Vibe coders, thank me later" | Save |
+| Named feeling | There's a kind of [state] where [symptom]. | "There's a kind of mania you get into with coding agents..." | Share, reply |
+| Result headline | How I turned [small input] into [big result] in [time]. | "How I turned 0.5 SOL into $100,000 in under 30 days" | Follow, save |
+| News label | BREAKING: [source] says [fact with number]. | "BREAKING: Binance says it refilled 90% of $6.3B" | Share |
+| Deadpan setup | [Normal-sounding headline]. The image is the joke. | "New crypto project raised $14.1b" | Share |
+| Comparison | [X] is worse than [famous villain]. | "Pumpfun is doing more damage to crypto than the Lazarus Group" | Share, reply |
+| "Most people" | Most [group] do [X]. / But [Y] needs more. | "Most developers learn AI by studying models." | Save |
+| Open loop | A concrete teaser the post pays off. | "My sources say [event]." | Reply |
 
-Pick the type by what the draft is: a teardown (how something works, with the author's measurements), a build-log chapter (one decision, its numbers, its consequences), a field guide (what the author learned doing something many times), or an essay around a named idea (only with first-hand evidence).
+Rules:
 
-Short lines and a blank line between ideas. Use a short list only for parallel items.
+1. Line 2 raises the stakes or turns the claim.
+2. Lead with the most specific noun or number the draft gives. A named tool, person, or figure beats "experts" or "a lot of money".
+3. Name the reader when the post is a resource ("Data engineers,", "for beginners"), so the right people stop.
+4. Promise only what the body delivers. A hook the body does not pay off, or an open loop that is never closed, costs credibility.
+5. Use "BREAKING" and similar labels only when the draft supplies a sourced news fact. Use deadpan, comparison, and format-parody hooks only when the draft supplies the joke or the comparison itself.
+6. No question hooks, greetings, or warm-ups ("gm", "I'm excited to share"). Start with the claim.
+7. Core-principles section 3 still holds: the hook is a specific claim or scene from the draft, never invented to be punchy.
 
-## Article
+## Step 3: Pick a body structure
 
-- Title: specific and bold, under ~60 characters.
-- Open with the hook in the first 2 sentences, then the promise.
-- `##` subheads, short sections, one idea each.
-- Heavier on opinion and clarity than Medium; lighter on background. Cut caveats that do not change the conclusion.
-- End with one memorable line or takeaway, not a recap.
+Pick the structure that matches the job. The arrow shows the order of beats. Each post in the file uses a different one where the draft allows.
 
-## Plain text
+| Structure | Beats | Job |
+|---|---|---|
+| Resource list | Callout -> items, one per line -> outcome line | Save |
+| Item -> benefit list | Frame -> "X -> what it does for you" x 5-10 -> moral | Save |
+| Observation + reframe | What you noticed -> what it really is | Share, reply |
+| Mini-essay | Verdict -> old belief -> new evidence -> mechanism -> bridge -> twist | Share, follow |
+| News brief | Label -> fact + number + source -> what happens next -> one-line take | Share |
+| Receipt + verdict | Verdict -> 1-2 facts -> screenshot or quoted source carries the proof | Share, reply |
+| Setup -> escalation -> punchline | Straight frame -> each line a bit more absurd -> twist last | Share (only if the draft has the material) |
+| Result story | Result -> proof -> constraint -> "but the real point is..." -> short framework | Follow, save |
+| Question | One line the reader can answer in seconds | Reply |
 
-X posts do not render Markdown, and pasted syntax shows up as literal characters. In posts, write no `**bold**`, `#` headers, or `[text](url)` links; write any URL bare. Plain `-` list lines are fine. Articles are the exception: keep their `##` subheads.
+Rules:
 
-## Tone
+- One idea per post, summarised in one sentence. If it needs two, it is two posts.
+- One sentence per line, a blank line between beats.
+- Lists: strongest item first, and leave room for the reader to add more.
+- Put the turn late.
+- Cut the explaining when a screenshot or link does it.
 
-- Prefer awe ("this should not have worked"), amusement, and useful anxiety ("this will bite you in production") to anger.
-- Disagree with ideas inside the author's field, backed by the draft. Never dunk on a person or a group.
+## Step 4: Add proof
 
-## Quotability
+Proof decides whether readers share the post or argue with it. Use only proof the draft gives or the user supplied.
 
-- Include 1-2 lines that survive being screenshotted: short, concrete, complete without context.
-- These lines must express the draft's own idea, not a slogan added for effect.
+| Proof | How to write it |
+|---|---|
+| Screenshot or receipt | Caption states the meaning; the image gives the evidence |
+| Quoted primary source | Quote the original, then add the "so what" |
+| Named source | "[Who] says...", "[Team] found..." |
+| Exact number | The real figure from the draft, never rounded up |
+| Credibility constraint | Say what made the result harder |
+| Concrete contrast | The wrong picture, then the right one |
+
+- Caption = opinion, image = evidence. Or caption = straight setup, image = punchline. Never narrate the image ("Here is a screenshot of...").
+- Do not overclaim. Attribute claims, use the exact figure, and write "suggests" where the draft only suggests. Words like "proves", "everyone", and "always" need evidence in the draft. In the sample, three overclaiming posts were corrected in their own replies.
+
+## Step 5: Close on a payoff, ask at most once
+
+Readers quote the last line back, so make it a payoff.
+
+| Closer | What it does |
+|---|---|
+| Outcome | Names the pain the post removes |
+| Twist | Flips the premise in the last line |
+| Punchline | Lands the joke the list was building |
+| Verdict | One-line take on the news |
+| Arguable line | Invites pushback |
+| Reframe | Moves the topic one level deeper |
+| Contrast aphorism | Two parallel sentences that sum up the post |
+
+- At most one ask, and only when the job needs it. A question must be answerable in seconds by the exact reader, from their own experience.
+- Never trade for engagement ("Repost if you agree", "Follow for more", "Thoughts?", "Agree?", tagging people for reach).
+- A save ask is allowed on a Save post only if the post already earns it. Prefer no ask.
+- Links go in a self-reply, with at most a pointer in the post. A self-reply is optional and extends the post (the source, a link, a bonus item), never repeats it. Write one only when the draft supplies the material.
+
+## Step 6: Line craft and voice
+
+- Short lines, one beat each, in the register the author's `voice.md` uses. Voice wins over every device below.
+- Rhythm devices that worked: fragments after a long line, a parallel pair, a one-word list, escalation. Use one per post at most. Do not use them where `voice.md` or the writing samples do not.
+- Bullets for parallel items, numbers for steps, arrows for cause and effect.
+- One word in capitals at most, for emphasis.
+- Emoji only if `voice.md` uses them: one or two per post, as tone marks at a line end. Never as bullets.
+- @mention a person or brand only when they are the subject or the source. Use real cashtags and tool names, since they are search terms.
+- Insider words signal membership; keep the author's. Polish is optional, clarity is not.
+- Core-principles section 9 applies in full: reuse the draft's sentences, add nothing, avoid the AI patterns it lists. A claim-then-correction pair counts toward its limit of one "not X, it's Y" contrast per file.
+
+## Templates
+
+Skeletons for the structures above. Swap brackets for the draft's material and keep the line breaks. Use a template only when the draft fills every bracket.
+
+```text
+Resource drop (save)
+[Audience], [payoff]
+
+[resource 1]
+[resource 2]
+[resource 3]
+
+[The outcome they get]
+```
+
+```text
+Item -> benefit (save)
+Every [role] eventually needs these:
+
+[Tool] -> [what it does for you].
+(5-9 lines)
+
+Knowing [X] is one thing. [Doing Y] is the real skill.
+```
+
+```text
+Claim -> correction (save, follow)
+Your [thing] never [does what people assume].
+
+It [does the real thing].
+
+Most [audience] skip right over this.
+
+[Misconception 1, corrected in one line]
+[Misconception 2, corrected in one line]
+```
+
+```text
+Verdict essay (share)
+[Authority or belief] was wrong.
+
+[Who] found [finding], against what [field] has claimed since [year].
+
+[New evidence, attributed to a named source.]
+
+[Bridge to the reader's niche.]
+
+[Twist in the last line.]
+```
+
+```text
+Observation + reframe (share, reply)
+There's a kind of [state] you can get into with [thing], where [symptom].
+
+I think it's often [the deeper cause].
+```
+
+```text
+News brief (share)
+BREAKING: [Source] says [fact with exact number].
+
+[What happens next.]
+
+[One-line take.]
+```
+
+```text
+Receipt + verdict (share, reply)
+[Verdict in six words or fewer.]
+[One fact with an exact number.]
+[The mechanism in one line.]
+[Screenshot or quoted primary source]
+```
+
+```text
+Result story (follow, save)
+How I [got result] from [small input] in [time]
+
+[Result restated with the exact proof.]
+[The constraint that made it hard.]
+
+But the part worth talking about is [the real lesson].
+
+[5-8 one-line principles]
+```
+
+## Notes under each post
+
+Every post gets a short note block directly below its code block, in this order. Keep each line to one sentence. Notes are guidance for the author and never contain facts that are not in the draft.
+
+- **Job:** the post's one job, and the angle in a few words.
+- **Evidence to attach:** the screenshot, quoted source, chart, or number from the draft that proves the claim, and what the caption should say about it. If the draft has none, write "None in the draft" and, if the post needs proof, name the exact thing the author would have to supply.
+- **Image:** the best suitable image, or "None needed". Prefer the author's own proof (a screenshot of the result, a before/after, a chart built in a chart tool) over an AI image. Name an AI illustration only when the post has no proof asset and an image would help the post; describe it in one phrase, in words only. A detailed prompt is written only when the user asked for images (SKILL.md step 10). Never suggest a photoreal image of people or events.
+- **Warm up first:** a search term and what to do with it. Format: search X for "[term from the post's topic]", open the 2-3 most recent posts (Latest tab), read them, and leave a reply that adds something real (a fact, a counterpoint, a short experience from the draft), then post. Choose a term from the post's own topic (a tool, subject, or niche word from the draft), different for each post where the topics differ. Never name specific accounts, and never suggest replies that only say "great post".
+- **Self-reply:** only if one is worth posting, as its own code block labelled "Self-reply". Otherwise omit the line.
+
+Do not give posting times. The author knows their audience's hours better than a general rule does.
+
+## File layout
+
+`x_posts.md` follows this layout exactly. Post text sits inside `text` code blocks and nothing else in the file is post text.
+
+````markdown
+# X posts: <draft title or first words>
+
+## Post 1: <angle in a few words>
+
+```text
+<post text, plain text, line breaks as they will appear>
+```
+
+- **Job:** <save | share | reply | follow | reach>, <one phrase on the angle>
+- **Evidence to attach:** <item and caption meaning, or "None in the draft">
+- **Image:** <suggestion, or "None needed">
+- **Warm up first:** <search term and action>
+- **Self-reply:** (omit this line if there is none)
+
+```text
+<self-reply text>
+```
+
+## Post 2: <angle in a few words>
+...
+````
+
+## On explicit request
+
+Choose the format from the user's request, never from the draft, and never ask which format to use.
+
+| User asked for | Write |
+|---|---|
+| Nothing specific (default) | 2-5 short or medium posts in `x_posts.md`, as above |
+| A single post, or a number of posts | That many posts in `x_posts.md`, up to 5 |
+| A short post or tweet | Posts of at most 280 characters each, counted, in `x_posts.md` |
+| A long post, explicitly | One post, 1,200-3,500 characters, in `x_posts.md`. The first 2 lines are the whole hook, since only about 280 characters show before "Show more". Build it as a staircase: one sentence per paragraph, a turn every few lines. Same note block |
+| An X article, explicitly | One article, 800-1,500 words, in `x_posts.md`: a title under about 60 characters, the hook in the first 2 sentences, `##` subheads, one idea per section, an ending with one line or takeaway rather than a recap. Same note block |
+| A thread | Out of scope: say so, offer standalone posts, and continue with those |
 
 ## Do not
 
-- Use hashtags, emoji strings or emoji bullets, "A thread 🧵", or a numbered thread structure unless the user asks for a thread.
-- Use engagement bait: "Thoughts?", "Agree?", "Repost if you agree", "Follow for more", or tagging people for reach.
+- Use hashtags, "A thread", numbered thread structure, or emoji strings.
+- Use engagement bait or stack asks. Do not write greeting or warm-up openers.
+- Use hook formulas the draft cannot back ("Here's what nobody tells you", "X is dead").
 - Use AI cadence: "Here's the thing:", "Let that sink in", "Read that again".
-- Write a teaser whose point is behind a link, or paste the draft as a blog post that opens with background.
+- Narrate an image, or write a teaser whose point is behind a link.
+- Copy a common list or paste text that circulates elsewhere. Use the author's own picks and reasons.
+- Write generic motivation that names nothing.
+- Write two posts that make the same point in different words.
+- Use Markdown inside posts: no `**bold**`, `#` headers, or `[text](url)` links. Write any URL bare. Plain `-` list lines are fine.
 
 ## Pre-save checklist
 
-- [ ] The format matches the request (long post unless the user asked otherwise)
-- [ ] Line 1 is the most interesting true specific from the draft, as a full sentence
-- [ ] One idea, and someone would forward it to a named person
-- [ ] There is real room for a substantive reply, without asking for one
-- [ ] No hashtags, bait, hook formula, or AI-sounding phrase
-- [ ] Nobody outside the author's field could read it as an attack
-- [ ] Long post: the first ~280 characters work alone and give a reason to tap "Show more"
-- [ ] Short post: at most 280 characters, counted
-- [ ] Post is plain text with no Markdown syntax
+- [ ] The file holds 2-5 posts (or the count asked for), each in its own `text` code block, with notes below it
+- [ ] Each post has one named job and one idea that sums up in one sentence
+- [ ] No two posts share an angle, hook type, body structure, or closer
+- [ ] Each hook is 12 words or fewer, makes sense alone, holds the most specific noun or number, and is not a question
+- [ ] Line 2 raises the stakes or turns the claim
+- [ ] One sentence per line, a blank line between beats
+- [ ] Every claim is attributed or shown, and no word is stronger than the draft's evidence
+- [ ] Each last line is a payoff; at most one ask, matching the job
+- [ ] Links are in a self-reply unless the link is the content
+- [ ] No hashtags, bait, hook formula, or AI-sounding phrase; at most two emoji, and only if `voice.md` uses them
+- [ ] Each note block has Job, Evidence to attach, Image, and Warm up first; no posting times; nothing in the notes that the draft does not support
+- [ ] Short posts of 280 characters are counted
+- [ ] Posts are plain text with no Markdown syntax

@@ -46,11 +46,11 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 
 ### [Content Creation](./skills/content_creation/)
 
-> Turn a finished draft into a platform-native LinkedIn post, Medium article, or X long post in the author's own voice.
+> Turn a finished draft into a platform-native LinkedIn post, Medium article, or a set of X posts in the author's own voice.
 
 | Skill | What it does |
 |---|---|
-| [**article-crafter**](./skills/content_creation/article-crafter/README.md) | Turn a source draft (`draft.md` by default) into `linkedin_post.md`, `medium_post.md`, or `x_post.md` — checks the draft for gaps first (thesis, specifics, a real example) and asks rather than invents, then writes with shared core principles, one per-platform reference, and the author's `voice.md` from the project root (created from a template if missing), and runs a quality-control pass (max two revisions) |
+| [**article-crafter**](./skills/content_creation/article-crafter/README.md) | Turn a source draft (`draft.md` by default) into `linkedin_post.md`, `medium_post.md`, or `x_posts.md` (2-5 posts with posting notes) — checks the draft for gaps first (thesis, specifics, a real example) and asks rather than invents, then writes with shared core principles, one per-platform reference, and the author's `voice.md` from the project root (created from a template if missing), and runs a quality-control pass (max two revisions) |
 
 ---
 

@@ -1,6 +1,6 @@
 # article-crafter
 
-Turns a finished source draft into a platform-native piece in the author's own voice: `linkedin_post.md`, `medium_post.md`, or `x_post.md`, written next to the draft.
+Turns a finished source draft into a platform-native piece in the author's own voice: `linkedin_post.md`, `medium_post.md`, or `x_posts.md`, written next to the draft.
 
 ## How it works
 
@@ -18,7 +18,7 @@ An existing output or `notes.md` file is never overwritten; a `_v2`, `_v3` copy 
 
 Scope: LinkedIn feed posts only; LinkedIn articles and newsletters are not supported yet.
 
-On X, the default is a Premium long post; an X article or a short post (280 characters) is written only when you ask for one explicitly.
+On X, the default is `x_posts.md`: 2-5 short or medium posts, one per distinct angle in your draft, each with its own hook type, structure, and closer (from the November 2026 X playbook in `references/x.md`). Every post sits in its own code block, so it copies cleanly, and a note block under it gives the post's job, the evidence to attach from your draft, a suggested image, and a warm-up step: search X for a term from the post's topic, engage with the 2-3 most recent posts, then post. It gives no posting times. A short post (280 characters), a long post, or an X article is written only when you ask for it explicitly; threads are out of scope.
 
 ## Voice profile
 
@@ -55,6 +55,8 @@ Maintainer evaluation fixtures live outside the skill in `evaluations/article-cr
 > Adapt `draft.md` for LinkedIn.
 
 > Turn `notes/launch-retro.md` into a Medium article.
+
+> Make X posts from `draft.md`.
 
 > Write a short tweet from `draft.md`.
 

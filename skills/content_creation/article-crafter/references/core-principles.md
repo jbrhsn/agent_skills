@@ -48,7 +48,7 @@ Max 5 questions. Never fill gaps with plausible-sounding fiction. Audience and g
 ## 3. Hook
 
 - Write 5 candidate openings, then pick the strongest. Patterns: a result or number, a reversal, a bold claim backed by the draft, tension/contradiction, mini-scene.
-- The first line is a specific claim or scene tied to the author's real role, not a topic label. A full sentence is fine; do not shorten it just to be short.
+- The first line is a specific claim or scene tied to the author's real role, not a topic label. A full sentence is fine; do not shorten it just to be short. A platform file may set a hard length for the hook (X: 12 words or fewer); that limit wins, and the hook is still a specific claim from the draft.
 - Do not open with a question. Questions are the weakest hook type in the datasets that measured it.
 - A hook creates curiosity AND is honest. If the body does not pay it off, the hook is clickbait: rewrite it.
 - Banned openings: "In today's world", "Have you ever wondered", "I'm excited to share", background before the point, definitions.

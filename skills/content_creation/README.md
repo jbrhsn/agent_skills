@@ -4,7 +4,7 @@ Skills that turn a finished draft into platform-native writing for professional 
 
 | Skill | Use for | Typical output |
 |---|---|---|
-| [article-crafter](article-crafter/README.md) | Adapting a `draft.md` into a LinkedIn post, Medium article, or X long post in the author's voice | `linkedin_post.md`, `medium_post.md`, or `x_post.md` next to the draft, with unsupported claims and gaps reported in chat |
+| [article-crafter](article-crafter/README.md) | Adapting a `draft.md` into a LinkedIn post, Medium article, or a set of X posts in the author's voice | `linkedin_post.md`, `medium_post.md`, or `x_posts.md` next to the draft, with unsupported claims and gaps reported in chat |
 
 ## Installation
 

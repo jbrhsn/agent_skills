@@ -13,7 +13,7 @@ Use the number the user gave. If they asked for images without a number, SKILL.m
 | Target | Options |
 |---|---|
 | LinkedIn | 1 (recommended), 2, 3, None |
-| X | 1 (recommended), 2, 4, None |
+| X | 1 (recommended), 2, 3, None (never more than the number of posts in `x_posts.md`) |
 | Medium | 1 cover (recommended), cover + 1 inline, cover + 2 inline, None |
 
 ## Brief (do this before any prompt)
@@ -36,7 +36,7 @@ The brief is working material. Only the chosen concept goes in the file.
 | Target | Placement | Aspect ratio |
 |---|---|---|
 | LinkedIn | Feed image | 4:5 portrait (1080×1350); 1:1 (1080×1080) if the user prefers square |
-| X | Image attached to the post | 16:9 (1600×900) |
+| X | Image attached to one post in `x_posts.md` | 16:9 (1600×900) |
 | Medium cover | Top of the story, also used as the preview | 16:9 (1600×900) |
 | Medium inline | After a named `##` subhead in the post | 16:9 or 3:2 |
 
@@ -84,7 +84,7 @@ Add a second block under the main prompt for that model:
 
 ## File layout
 
-`image_prompts.md` holds only the prompts and their notes. With several platforms in one run, use one `## <Platform>` section per platform.
+`image_prompts.md` holds only the prompts and their notes. With several platforms in one run, use one `## <Platform>` section per platform. For X, give each image to a different post and head it `## Image N: X post M`; pick the posts whose note block in `x_posts.md` says an AI illustration would help (not the ones whose evidence is the author's own screenshot or chart), and build on the "Image" line of that note.
 
 ````markdown
 # Image prompts: <post title or first words>
