@@ -20,6 +20,8 @@ Scope: LinkedIn feed posts only; LinkedIn articles and newsletters are not suppo
 
 On X, the default is `x_posts.md`: 2-5 short or medium posts, one per distinct angle in your draft, each with its own hook type, structure, and closer (from the November 2026 X playbook in `references/x.md`). Every post sits in its own code block, so it copies cleanly, and a note block under it gives the post's job, the evidence to attach from your draft, a suggested image, and a warm-up step: search X for a term from the post's topic, engage with the 2-3 most recent posts, then post. It gives no posting times. A short post (280 characters), a long post, or an X article is written only when you ask for it explicitly; threads are out of scope.
 
+On Medium, the skill first picks an archetype from what your draft contains (news plus your own test, everyday-analogy explainer, data story, builder's tutorial, named paradox, values essay, contrarian take, or plain claim-proof-takeaway), which sets the shape, the headline pattern, and whether the piece aims at search, Boost, or sharing. Headlines are never questions and never open with "I". The article holds only the headline, subtitle, and body; the final message adds an SEO title and description, five tags, a visual plan, publish settings, and one spin-off idea. The rules come from a November 2026 teardown of top Medium stories in `references/medium.md`.
+
 ## Voice profile
 
 `voice.md` belongs to your project, not to this skill. Keep it in the project root so it survives skill syncs, which replace the skill folder at every destination. The skill ships only the blank template at `assets/voice.template.md`.
