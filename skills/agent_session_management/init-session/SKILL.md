@@ -1,6 +1,6 @@
 ---
 name: init-session
-description: Restore project memory and recent session context from .agent_docs/handoff.md when resuming work, recovering after context reset, or handling a request that assumes missing prior context.
+description: Restores project memory and recent session context from .agent_docs/handoff.md. Use when resuming work, recovering after a context reset, or handling a request that assumes prior context the conversation lacks. Not for saving a handoff; use end-session for that.
 ---
 
 # Init Session
@@ -9,7 +9,7 @@ Restore enough context to act on the user's request. The handoff contains projec
 
 ## Python execution
 
-Run Python scripts with `uv run` using the target project's `.venv`, including these helpers and project Python commands. Resolve the target root first, then invoke helpers with that environment, for example `uv run --python /absolute/project/.venv/bin/python python /absolute/skill/scripts/helper.py`. Do not execute generated program source through the terminal; save any new reusable script under `/absolute/project/.temp/` first. Check `uv --version` before first use if availability is unknown. If uv is missing, explain that this workflow requires it, ask for confirmation to install it, and wait. After approval, use the official installation method appropriate to the system, verify `uv --version`, and continue. Honor existing explicit installation approval. If declined or unavailable, read the handoff with file tools and continue independent work; do not silently fall back to bare Python.
+Run the helper with `uv run` through the target project's `.venv`, as in the command below. Save any new reusable script under `/absolute/project/.temp/` and run that file; do not pass program source through the terminal. If `uv --version` fails, say this workflow needs uv and ask before installing it (an earlier explicit approval counts). If installation is declined or unavailable, read the handoff with file tools and continue independent work rather than falling back to bare Python.
 
 ## Restore context
 

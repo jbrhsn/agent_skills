@@ -23,9 +23,12 @@ Working guide for agents operating in this repo. Committed — keep it accurate.
 ## 3. Skill Directory Structure
 
 All skills live under `skills/{category}/{skill-name}/`:
-- `SKILL.md` — agent-facing prompt with YAML frontmatter (`name`, `description`)
+- `SKILL.md` — agent-facing prompt with YAML frontmatter (`name`, `description`); body under 500 lines, acting as a router plus workflow
 - `README.md` — human-readable guide (optional but recommended)
-- `references/`, `assets/`, `scripts/` — optional: guides the skill loads on demand, templates it writes from, stdlib-only Python it runs
+- `references/`, `assets/`, `scripts/` — optional: guides the skill loads on demand (read), templates it writes from (copied into output), stdlib-only Python it runs (executed, not read)
+- Evaluations do not live in the skill: test cases go in `evaluations/{skill-name}/` at the repo root, so the skill directory holds only what the agent loads or runs
+
+Frontmatter rules: `name` is 1-64 characters of `a-z 0-9 -`, matches the directory name, and must not contain `anthropic` or `claude`; `description` is 1-1024 characters, third person, and states what the skill does plus when to use it (all "when to use" information lives there, not in the body). Use only the portable fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) unless a platform-specific extension is deliberate, because other harnesses and Claude's upload surfaces reject unknown keys. Skills are installed on every harness, so keep references one level deep from `SKILL.md`.
 
 Example: `skills/learning/create-learning-repo/SKILL.md`
 
@@ -56,12 +59,15 @@ See `agents/README.md` for the full safety model and permission rules.
 ## 5. Working Rules
 
 - When writing, reviewing, or revising agent skills, read and follow [WRITING_GUIDE.md](WRITING_GUIDE.md) for authoring, executor reliability, validation, and evaluation practices.
+- Keep this file to facts that apply on every turn; it is always loaded, so it is a recurring context cost. Move multi-step procedures into a skill and long detail into `WRITING_GUIDE.md`, `agents/README.md`, or `scripts/README.md`.
+- Never put secrets in skills, agent files, or scripts; read them from the environment at runtime. Review any added script, `allowed-tools` entry, or hook for side effects the skill's description does not imply.
 - Edit canonical sources in this repository only: skills under `skills/`, base agents under `agents/`, and plugin manifests, runtimes, or overlays under `plugins/`. Never edit synced files in user config directories as a repository change.
 - Treat paths as case-sensitive and repository-relative from `/Users/jbrhsn/Documents/Projects/agent_skills`; confirm a path with file search or directory listing before reading it, and do not infer file contents after a read failure.
 - Keep Markdown unwrapped: one physical line per prose paragraph, list-item continuation, and blockquote paragraph. Preserve YAML frontmatter, tables, and code fences.
 - Run Python through `uv run` using the target project's local `.venv`; do not rely on a global interpreter, an active parent environment, or an inline-metadata script environment. Save newly authored executable programs under the target project's `.temp/` and invoke the saved file rather than passing source through the terminal. Reuse an existing script first; promote maintained project tooling into its `scripts/` directory. This applies to Python, Node/TypeScript, shell, and other interpreters, while ordinary one-command tool invocations remain direct.
 - For a skill change, inspect its `SKILL.md`, `README.md`, and any referenced asset or reference before editing; update documentation only when the behavior or workflow changed.
 - Validate sync-affecting changes with `uv run scripts/sync_all.py --dry-run`; use `--verify` when the local environment has the target harnesses available. For helper-script changes, run the narrowest relevant script with `--dry-run` first.
+- Before shipping or changing a skill, run the review checklist in [WRITING_GUIDE.md](WRITING_GUIDE.md); a description change also needs trigger checks against near-miss prompts from neighbouring skills.
 - Do not add a skill to the collection until it has been exercised in a real session; keep platform-specific behavior in the relevant sync script or agent source rather than duplicating it across generated destinations.
 
 ## 6. Sync Workflow

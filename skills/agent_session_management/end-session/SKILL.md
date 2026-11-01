@@ -1,6 +1,6 @@
 ---
 name: end-session
-description: Save compact project memory, current work, and two previous sessions in .agent_docs/handoff.md and commit session changes to Git when the user wraps up, requests a checkpoint, or context is about to reset.
+description: Saves compact project memory, the current session, and two previous sessions to .agent_docs/handoff.md, then commits the session's changes to Git. Use when the user wraps up, asks for a checkpoint or handoff, or context is about to reset. Not for resuming work; use init-session for that.
 ---
 
 # End Session
@@ -9,11 +9,11 @@ Keep `.agent_docs/handoff.md` useful as memory for the whole project, including 
 
 ## Python execution
 
-Run Python scripts with `uv run` using the target project's `.venv`, including these helpers and project Python commands. Resolve the target root first, then invoke helpers with that environment, for example `uv run --python /absolute/project/.venv/bin/python python /absolute/skill/scripts/helper.py`. Do not execute generated program source through the terminal; save any new reusable script under `/absolute/project/.temp/` first. Check `uv --version` before first use if availability is unknown. If uv is missing, explain that this workflow requires it, ask the user to confirm installation, and wait. After approval, install uv using the official method appropriate to the system and verify `uv --version` before continuing. Existing explicit installation approval counts; do not ask again. If installation is declined or unavailable, use file tools for the handoff and continue independent work; do not silently substitute bare Python.
+Run helpers with `uv run` through the target project's `.venv`, for example `uv run --python /absolute/project/.venv/bin/python python /absolute/skill/scripts/helper.py`. Save any new reusable script under `/absolute/project/.temp/` and run that file; do not pass program source through the terminal. If `uv --version` fails, say this workflow needs uv and ask before installing it (an earlier explicit approval counts). If installation is declined or unavailable, write the handoff with file tools and continue independent work rather than falling back to bare Python.
 
 ## Memory to retain
 
-Read the existing handoff before updating it. Use [assets/handoff_template.md](assets/handoff_template.md) as a starting shape. The helper uses these headings; they are a format contract, not a limit on what the agent can remember.
+Read the existing handoff before updating it. Copy [assets/handoff_template.md](assets/handoff_template.md) as a starting shape when no handoff exists. The helper uses these headings; they are a format contract, not a limit on what the agent can remember.
 
 | Section | Content |
 |---|---|
@@ -38,7 +38,7 @@ uv run --python /absolute/project/.venv/bin/python python /absolute/path/to/end-
 uv run --python /absolute/project/.venv/bin/python python /absolute/path/to/end-session/scripts/handoff_write.py --repo-root /absolute/project --input /absolute/project/.temp/handoff_payload.json
 ```
 
-See [README.md](README.md) for the payload schema. Supply compact `last_session` and `previous_session` summaries when useful; omitted summaries rotate existing concrete records automatically. On subsequent writes for the same session, add `--checkpoint` to both commands. Include the whole updated current session, not just the checkpoint delta. Omitted snapshot/learnings are preserved; supplied learnings replace that section, so merge existing knowledge first.
+Read [references/payload-schema.md](references/payload-schema.md) before building the payload; it has the JSON schema, rotation rules, and exit codes. Supply compact `last_session` and `previous_session` summaries when useful; omitted summaries rotate existing concrete records automatically. On subsequent writes for the same session, add `--checkpoint` to both commands. Include the whole updated current session, not just the checkpoint delta. Omitted snapshot/learnings are preserved; supplied learnings replace that section, so merge existing knowledge first.
 
 The helper archives the entire prior handoff before replacing it. Archives contain previously recorded detail, not an automatic transcript. Check the preview for lost project facts or open work, then write and verify the result. Direct file editing is also appropriate when the helper is unavailable; preserve equivalent memory and archive behavior.
 

@@ -1,6 +1,6 @@
 ---
 name: author-chapter
-description: Write or revise substantial teaching material such as chapters, tutorials, guides, and learning modules, or populate learning-repository stubs. Adapt depth, format, and teaching approach to the learner and requested outcome. Use create-learning-repo for curriculum planning or scaffolding when that is the requested deliverable.
+description: Writes or revises substantial teaching material such as chapters, tutorials, guides, and learning modules, or fills learning-repository stubs, adapting depth and format to the learner. Use when asked to write, expand, or rework teaching content a learner will read and work through. Not for roadmaps, syllabi, or repository scaffolding; use create-learning-repo for those.
 ---
 
 # Author Chapter

@@ -1,6 +1,6 @@
 ---
 name: create-learning-repo
-description: Design or review a learning roadmap, organize a syllabus, or scaffold a learning repository with chapter briefs and progress tracking. Use for requests to plan or structure learning, interview preparation, or exam study; a request to explain a topic alone does not require a repository.
+description: Designs or reviews a learning roadmap, organizes a syllabus, or scaffolds a learning repository with chapter briefs and progress tracking. Use when asked to plan or structure learning, interview preparation, or exam study. Not for writing the chapter content itself (use author-chapter) or for a plain explanation of a topic.
 ---
 
 # Create Learning Repo
@@ -84,7 +84,7 @@ uv run --python /path/to/learning-repo/.venv/bin/python python /absolute/path/to
 
 For an existing repository whose plan changed, add `--update` instead. It creates new chapters, regenerates `README.md` and `PLAN.md`, merges `progress.md` (keeping status, tier, and ticked checkboxes), and refreshes `position`, `prev`, `next`, breadcrumb, and footer links in existing chapter files without touching learner content. Files listed under “needs manual update” had their generated markers edited; fix their navigation with targeted edits. Never use `--force` on a repository with learner work: it overwrites everything. Neither mode deletes files for chapters removed from the plan; report them to the user.
 
-If the helper cannot run, create the files directly using [templates.md](references/templates.md), or the shell option in [bash-fallback.md](references/bash-fallback.md).
+If the helper cannot run, create the files directly using [templates.md](references/templates.md), or read the shell option in [bash-fallback.md](references/bash-fallback.md).
 
 Done when the helper exits 0 and the summary shows the expected chapter count.
 

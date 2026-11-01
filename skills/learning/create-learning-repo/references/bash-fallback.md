@@ -1,6 +1,6 @@
 # Bash fallback
 
-Use when shell creation is useful and the standard helper is unavailable or unsuitable. For the standard layout, prefer the `uv run` command in [SKILL.md](../SKILL.md). Save any fallback program under the target project's `.temp/` and invoke that saved file; do not paste it into the terminal or substitute bare Python when uv is unavailable.
+Use when shell creation is useful and the standard helper is unavailable or unsuitable. For the standard layout, prefer the `uv run` command in step 5 of SKILL.md. Save any fallback program under the target project's `.temp/` and invoke that saved file; do not paste it into the terminal or substitute bare Python when uv is unavailable.
 
 ## Standard-layout compatibility
 
