@@ -1,0 +1,20 @@
+# Run by prek (drop-in for pre-commit). Install: `uv tool install prek` (or brew), then `prek install`.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^contracts/lib/
+      - id: end-of-file-fixer
+        exclude: (^contracts/lib/|foundry\.lock$)
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: detect-private-key
+  - repo: local
+    hooks:
+      - id: forge-fmt
+        name: forge fmt
+        entry: forge fmt --root contracts
+        language: system
+        files: ^contracts/(src|test|script)/.*\.sol$
+        pass_filenames: false

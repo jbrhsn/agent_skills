@@ -1,0 +1,2 @@
+# pnpm settings. Refuse package versions published less than 24h ago (supply-chain guard).
+minimumReleaseAge: 1440

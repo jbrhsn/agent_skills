@@ -1,0 +1,2 @@
+# Copy to .env. Browser-visible: never put secrets in VITE_* variables.
+VITE_SEPOLIA_RPC_URL=

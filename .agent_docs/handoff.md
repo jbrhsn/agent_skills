@@ -4,7 +4,7 @@
 
 ## Project Snapshot
 
-agent_skills distributes 5 canonical skills under skills/ (agent_session_management: init-session, end-session; content_creation: article-crafter; learning: author-chapter, create-learning-repo), 3 base agents under agents/, and the opt-in OpenCode search-internet plugin under plugins/. Targets: OpenCode, IBM Bob, Antigravity, Claude Code, Codex/ChatGPT. Authoritative instructions: AGENTS.md and WRITING_GUIDE.md; public details: root/category READMEs and scripts/README.md. Edit canonical sources, then sync outward (uv run scripts/sync_all.py --dry-run, then --verify). Maintainer evaluations live in evaluations/{lean-coder,project-planner,author-chapter,create-learning-repo,article-crafter}/ (GUIDE.md, cases/, check_case.py, calibration scripts); they are never synced. Run Python through uv run using the target project's .venv; sync scripts and test suites run cleanly across Python 3.9+. The handoff is already tracked although .agent_docs/ is ignored; newly generated archives remain local.
+agent_skills distributes 7 canonical skills under skills/ (agent_session_management: init-session, end-session; content_creation: article-crafter; development: lean-code, spec-plan; learning: author-chapter, create-learning-repo), 3 base agents under agents/, and the opt-in OpenCode search-internet plugin under plugins/. Targets: OpenCode, IBM Bob, Antigravity, Claude Code, Codex/ChatGPT. Authoritative instructions: AGENTS.md and WRITING_GUIDE.md; public details: root/category READMEs and scripts/README.md. Edit canonical sources, then sync outward (uv run scripts/sync_all.py --dry-run, then --verify). Maintainer evaluations live in evaluations/{lean-code,spec-plan,lean-coder,project-planner,author-chapter,create-learning-repo,article-crafter}/ (GUIDE.md, cases/, check or test scripts); they are never synced. lean-coder and project-planner evaluations belong to retired skills (deleted in commit 1dd2bef) but project-planner/GUIDE.md#trial-protocol is still linked by the other guides, so keep it. Run Python through uv run using the target project's .venv; the repo .venv is Python 3.9.6, so skill helpers that declare requires-python >=3.11 (lean-code, spec-plan scripts) must be launched with uv run --script (evaluations/lean-code/test_verify.py and evaluations/spec-plan/test_check_plan.py do this). lean-code verify.py exit codes: 0 green, 1 failed, 2 incomplete (tool missing or no checks defined). The handoff is tracked although .agent_docs/ is ignored; newly generated archives remain local.
 
 ## Cumulative Learnings
 
@@ -29,38 +29,46 @@ agent_skills distributes 5 canonical skills under skills/ (agent_session_managem
 
 ## Previous Session
 
-- 2026-11-01 (a): article-crafter X workflow rebuilt as x_posts.md (2-5 posts) from the user's Nov 2026 X playbook: references/x.md rewritten, SKILL.md/quality-control/core-principles/images/examples/READMEs updated (commit 32155e8). sync --verify passed. Evaluation fixtures for X then still targeted the old contract.
+- 2026-11-01 (b): Medium reference rebuilt from the user's Oct 2026 teardown: 8 archetypes, headline/subtitle/ending rules, final-message packaging (references/medium.md 180 lines; commit 630f670). 2026-11-01 (a): X workflow rebuilt as x_posts.md (2-5 posts; commit 32155e8).
 
 ## Last Session
 
-- 2026-11-01 (b): Medium reference rebuilt from the user's Oct 2026 Medium teardown: 8 archetypes, headline/subtitle/opening/body/ending rules, final-message packaging (references/medium.md 180 lines, SKILL.md, examples.md, README; commit 630f670). Verified the playbook's arithmetic and Medium policy via search; sync --verify 100% parity. No model trial; Medium evaluation not yet updated.
+- 2026-11-01 (c): article-crafter LinkedIn reference rebuilt from the user's 297-post playbook (9 archetypes, hooks, proof, close rules; references/linkedin.md ~190 lines) with SKILL/README/examples/images updated; evaluations for LinkedIn, Medium and X reworked and recalibrated (calibrate.sh generates good/bad outputs; committed outputs removed from fixtures); sync --verify 100% parity. No model trial run.
 
 ## Current Session
 
-**Date:** 2026-11-01
+**Date:** 2026-11-02
 
-**Focus:** article-crafter: LinkedIn reference rebuilt from the user's 297-post AI/data playbook; all evaluations (LinkedIn, Medium, X) updated and calibrated; synced
+**Focus:** Reviewed and fixed the two new skills under skills/development (lean-code, spec-plan)
 
 ### Done
 
-- Read the whole article-crafter skill. Rewrote skills/content_creation/article-crafter/references/linkedin.md around 9 archetypes, 6 body skeletons, hook formulas, line-2 re-hook, proof, language/length/visual/close rules and a pre-save checklist and final-message items (see the LinkedIn contract in learnings). Updated SKILL.md (LinkedIn final-message line), README.md (LinkedIn paragraph), examples.md (example 1 picks fear-then-reassurance), images.md (LinkedIn saveable-artifact image job).
-- Evaluations (evaluations/article-crafter/): removed committed outputs linkedin-normal/linkedin_post.md and medium-existing/medium_post_v2.md from fixtures (they would make an executor save _v2/_v3 and caused calibration drift). Added cases linkedin-resource-drop, medium-news, x-posts (default), x-one-angle; x-long now = explicit long post and x-short = explicit short post, both writing x_posts.md. Rewrote check_case.py (shared linkedin_checks, medium_checks, x_file_checks/x_sections; number check on post text only for X) and calibrate.sh (generates good/bad outputs); updated GUIDE.md rows, objective-check text, a Nov 1 recalibration and validation record.
-- uv run scripts/sync_all.py --verify: 100% SHA-256 parity for article-crafter on OpenCode, Bob, Antigravity (plus AGENTS.md) and earlier on Claude Code and Codex; OpenCode agents resolved; plugin manifest still empty.
+- Reviewed both skills against WRITING_GUIDE.md and rated them (80 / 84, then about 85 / 87 after fixes).
+- lean-code/scripts/verify.py: skipped tools or projects with no checks now report SKIP and exit 2 (INCOMPLETE) instead of counting as PASS; exit 1 = failed, 0 = GREEN. scaffold.py: CalledProcessError/OSError now print the failing command and any partial directory and exit non-zero (never deletes).
+- lean-code/SKILL.md rewritten: Not-for boundary (spec-plan, author-chapter), verify exit-code semantics, three-attempt stop rule, version-freshness note, python3 fallback removed; dated (Nov 2026) notes removed from python.md, typescript.md, solidity.md; scaffolding.md troubleshooting row and unpinned-generator note added.
+- spec-plan/SKILL.md: Not-for boundary (create-learning-repo, lean-code), rule 6 three-run stop plus never delete requirements/ACs/tests to pass the checker, rule 7 blocked is a valid result, script output formats and exit codes documented. New references/examples.md (bounded feature, migration with open decision, blocked contract); plan.md documents accepted heading separators.
+- Path fix: spec-plan/references/plan.md Verify examples no longer cite scripts/verify.py inside the lean-code skill folder; Verify must run from the repo root using the project's own check command.
+- Added READMEs: skills/development/README.md, lean-code/README.md, spec-plan/README.md. AGENTS.md now says 7 skills in 4 categories.
+- Added evaluations/lean-code/ (GUIDE.md, 4 cases, test_verify.py) and evaluations/spec-plan/ (GUIDE.md, 3 cases + activation.md, test_check_plan.py).
 
 ### Decisions
 
-- LinkedIn: archetype chosen from what the draft contains (first matching row); question hooks, Unicode bold, hashtags (unless voice.md uses them), the 150-250 word default and the 20% link claim were dropped despite the playbook; playbook example figures are never reused.
-- Reference length limit no longer applies (user); a reference may be long or split.
-- Eval fixtures hold only inputs plus REQUEST.md; good outputs live in calibrate.sh.
+- Did not add the development skills to the root README: AGENTS.md/README require a real-session exercise first.
+- Kept evaluations/lean-coder and evaluations/project-planner (create-learning-repo's guide links to project-planner/GUIDE.md#trial-protocol).
+- lean-code stays one broad skill for now; split only if real sessions show it loading too much or mis-triggering.
+- Tests launch skill helpers with uv run --script because the repo .venv is Python 3.9 and helpers need 3.11+.
 
 ### Verification
 
-- calibrate.sh: untouched output fixtures fail, thin-draft/audience-missing/unfilled-voice pass, all 11 simulated correct outputs pass, each faulty output fails exactly the intended checks (details in evaluations/article-crafter/GUIDE.md). sync_all.py --verify passed.
-- No target-model trial has been run for any article-crafter behaviour (LinkedIn, Medium or X archetypes, hook quality, structure variety are rubric-only).
+- evaluations/lean-code/test_verify.py: 8 passed. evaluations/spec-plan/test_check_plan.py: 11 passed (re-run after the path fix).
+- uv run scripts/sync_all.py --dry-run: lean-code and spec-plan listed for all five platforms, no errors (run before the path fix; not re-run after).
+- scaffold.py --dry-run completed for python-ai only; node-api and dapp stopped at missing pnpm/forge. No real scaffold, no model trials.
 
 ### Open Items
 
-- [ ] Run GUIDE.md trials (3 runs per case, weakest executor, with/without skill) for the LinkedIn, Medium and X cases, and exercise x_posts.md, Medium and LinkedIn outputs on real drafts.
-- [ ] Possible Medium follow-ups: ask whether the headline-opens-with-I rule should be stricter, and whether to keep the possibly outdated 5x-unboosted claim in medium.md.
-- [ ] Run target-model trials for author-chapter, create-learning-repo, lean-coder, project-planner per their evaluations/*/GUIDE.md.
-- [ ] Optional: merge author-chapter voice.md/structure.md into SKILL.md if rarely loaded; user may ask to remove unmanaged destination skills (databricks-*, find-skills), only named folders.
+- [ ] Exercise lean-code and spec-plan in a real session, then run GUIDE.md trials (with/without skill, 3 runs per case, weakest executor) for evaluations/lean-code and evaluations/spec-plan.
+- [ ] Run a real scaffold for each lean-code stack (python-ai, node-api, react vite/next, dapp) on a machine with pnpm and Foundry installed.
+- [ ] After real use, add lean-code and spec-plan to root README.md and run uv run scripts/sync_all.py --dry-run then --verify.
+- [ ] Decide whether to split lean-code (4 stacks plus scaffolding, production and review) and add worked examples to it.
+- [ ] Carried over: run target-model trials for article-crafter (LinkedIn, Medium, X), author-chapter and create-learning-repo per evaluations/*/GUIDE.md; Medium follow-ups (stricter headline-opens-with-I rule, possibly outdated 5x-unboosted claim).
+- [ ] Carried over: user may ask to remove unmanaged destination skills (databricks-*, find-skills); only named folders.

@@ -1,0 +1,26 @@
+# Run by prek (drop-in for pre-commit); installed by `pnpm install` in web/ (prepare script).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^contracts/lib/
+      - id: end-of-file-fixer
+        exclude: (^contracts/lib/|foundry\.lock$|\.svg$)
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: detect-private-key
+  - repo: local
+    hooks:
+      - id: forge-fmt
+        name: forge fmt
+        entry: forge fmt --root contracts
+        language: system
+        files: ^contracts/(src|test|script)/.*\.sol$
+        pass_filenames: false
+      - id: biome
+        name: biome check
+        entry: pnpm --dir web exec biome check --write .
+        language: system
+        files: ^web/.*\.(ts|tsx|js|jsx|json|css)$
+        pass_filenames: false

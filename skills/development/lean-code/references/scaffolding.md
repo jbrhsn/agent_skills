@@ -1,0 +1,101 @@
+# Scaffolding
+
+Contents: 1 Before running · 2 Command · 3 What each stack produces · 4 After scaffolding · 5 Combining stacks · 6 Existing repos · 7 Troubleshooting
+
+## 1. Before running
+
+Confirm with the user (ask; don't guess):
+
+- **Stack** and **project name** (kebab-case).
+- **python-ai:** LLM provider (`anthropic` or `openai`; other providers: scaffold one, then swap the SDK in `llm.py`), Python version (default 3.14).
+- **react:** `vite` (SPA, separate back end) or `next` (SSR/SEO, full-stack). See `react.md` §1.
+- **dapp:** web front end `vite`, `next` or `none`.
+- Opt-outs: Docker, CI, git hooks are on by default (`--no-docker`, `--no-ci`, `--no-hooks`).
+- Where: `--dir` (default: current directory). The target folder must not exist or must be empty.
+
+Run with `--dry-run` first if the user wants to see the plan.
+
+## 2. Command
+
+```bash
+uv run scripts/scaffold.py <stack> <name> [options]
+uv run scripts/scaffold.py python-ai support-bot --llm anthropic
+uv run scripts/scaffold.py node-api billing-api
+uv run scripts/scaffold.py react admin-ui --flavor vite
+uv run scripts/scaffold.py dapp token-sale --web next
+```
+
+The script wraps the official generators (`uv init`, `pnpm create vite`, `create-next-app`, `forge init`) so framework files stay current, then overlays the templates in `assets/`, installs dependencies, and finishes by running format, lint, type check and tests. A green run means the project is ready to commit.
+
+Requirements: git; `uv` (python-ai); Node.js 24+ and pnpm (node-api, react, dapp web); Foundry (dapp).
+
+## 3. What each stack produces
+
+All stacks: README with run commands, `.gitignore` with `.env`, `.env.example`, git hooks (prek), `.github/workflows/ci.yml` + `dependabot.yml` (7-day cooldown), multi-stage non-root Dockerfile with health check.
+
+**python-ai** (uv, FastAPI, pydantic-settings, ruff, pyright strict, pytest)
+```
+src/<pkg>/main.py      create_app(llm=None) + lifespan builds LLMClient once; run() entry point
+src/<pkg>/config.py    Settings: LLM_API_KEY, LLM_MODEL, LLM_MAX_TOKENS, LOG_LEVEL
+src/<pkg>/llm.py       LLM Protocol + LLMClient (provider SDK, retries, timeout)
+src/<pkg>/api.py       GET /health, POST /chat
+tests/                 FakeLLM via create_app(llm=FakeLLM()); no network
+```
+
+**node-api** (Node 26, pnpm, Hono, zod, Biome, Vitest, TypeScript run natively by Node)
+```
+src/index.ts                 serve + graceful shutdown
+src/app.ts                   createApp(deps): logger, secure headers, routes, error handler; AppType
+src/config.ts                zod-validated env
+src/features/notes/          example feature: routes.ts, service.ts (class), schema.ts
+src/lib/errors.ts            NotFoundError
+tests/app.test.ts            HTTP tests via app.request()
+```
+
+**react --flavor vite** (React 19, Vite 8, Tailwind v4, Biome, Vitest + Testing Library; nginx Dockerfile)
+**react --flavor next** (Next.js 16 App Router, Turbopack, React Compiler, `output: "standalone"`, Tailwind v4, Biome, Vitest)
+
+**dapp** (one repo)
+```
+contracts/    Foundry: solc pinned, optimizer, fuzz/invariant CI profile, fmt rules,
+              forge-std + OpenZeppelin as submodules (remapped @openzeppelin/contracts/)
+web/          (if --web) React app + wagmi/viem/TanStack Query, injected wallet connect,
+              features/wallet/ConnectWallet, `pnpm generate` → typed ABIs/hooks from contracts
+```
+
+Package versions are resolved at scaffold time (latest releases at least 24 h old for pnpm projects), so they are always current. The generators themselves (`create-vite@latest`, `create-next-app@latest`) are fetched at their latest version, which the release-age guard does not cover; when the user needs a reproducible setup, run with `--dry-run` and pin the generator version in the printed commands.
+
+## 4. After scaffolding
+
+1. `cd <name>` and read the generated README.
+2. Copy `.env.example` to `.env` and fill values (python-ai needs `LLM_API_KEY`, `LLM_MODEL`).
+3. Rename or delete the example code (`features/notes`, `Counter.sol`, the page text) before building the first real feature.
+4. First commit: `git add -A && git commit -m "chore: scaffold"`; hooks run on commit.
+5. Push to GitHub; CI runs on the first PR.
+
+## 5. Combining stacks
+
+Full-stack with a separate API: scaffold each into one parent repo folder, e.g. `api/` (python-ai or node-api) and `web/` (react vite):
+
+```bash
+mkdir product && cd product && git init
+uv run <skill>/scripts/scaffold.py python-ai api --llm openai --no-ci --no-hooks
+uv run <skill>/scripts/scaffold.py react web --flavor vite --no-ci --no-hooks
+```
+
+Then remove any nested `.git` folder a generator created inside `api/` or `web/`, add one root CI workflow with a job per folder (`defaults.run.working-directory`), and one root `.pre-commit-config.yaml` (see `assets/dapp/hooks/web/` for a two-folder example).
+
+## 6. Existing repos
+
+Never run the scaffold inside an existing project. Copy only the pieces asked for from `assets/<stack>/` (e.g. `docker/Dockerfile`, `ci/dot_github/workflows/ci.yml`, `hooks/dot_pre-commit-config.yaml`; `dot_` means a leading dot), replacing `__NAME__`, `__PKG__`, `__PYTHON__`, `__NODE__` placeholders by hand.
+
+## 7. Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `Scaffold failed at: <command>` | Read the command's output above the message. Fix the cause (missing tool, network, version resolution), delete the reported partial directory with the user's agreement, then rerun. |
+| `ERR_PNPM_NO_MATURE_MATCHING_VERSION` | A dependency's newest version is < 24 h old. Wait, or add the package to `minimumReleaseAgeExclude` in `pnpm-workspace.yaml` for a vetted urgent fix. |
+| `uv` can't download Python | Install it once: `uv python install 3.14`, or pass `--python` with an installed version. |
+| `forge` not found | Install Foundry (`foundryup`), reopen the shell. |
+| Hooks didn't install | `uv run prek install` (Python) or `pnpm install` (runs `prepare`). |
+| Next.js `tsc` errors about `LayoutProps`/`PageProps` | Run `pnpm typecheck` (it runs `next typegen` first), not bare `tsc`. |
