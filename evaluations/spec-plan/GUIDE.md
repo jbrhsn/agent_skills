@@ -35,7 +35,7 @@ Standard-library unittest over temporary synthetic docs; helpers are launched wi
 
 ## Trial protocol and record
 
-Follow the trial protocol and record template in [project-planner/GUIDE.md](../project-planner/GUIDE.md#trial-protocol): frozen fixtures, paired fresh-context runs without the skill and with the current revision, at least three runs per case and configuration, the weakest intended executor named, and per-case pass counts reported without aggregation.
+Follow the trial protocol and record template in [TRIAL_PROTOCOL.md](../TRIAL_PROTOCOL.md): frozen fixtures, paired fresh-context runs without the skill and with the current revision, at least three runs per case and configuration, the weakest intended executor named, and per-case pass counts reported without aggregation.
 
 ## Validation record — November 2, 2026
 

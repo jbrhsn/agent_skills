@@ -30,7 +30,7 @@ Calibration on October 21, 2026: untouched fixtures fail the checks that require
 
 ## Trial protocol and record
 
-Follow the trial protocol and record template in [project-planner/GUIDE.md](../project-planner/GUIDE.md#trial-protocol): frozen fixtures with SHA-256 digests, paired fresh-context runs without the skill, with the previous revision, and with the current revision, at least three runs per case and configuration, the weakest intended executor named, and per-case pass counts reported without aggregation.
+Follow the trial protocol and record template in [TRIAL_PROTOCOL.md](../TRIAL_PROTOCOL.md): frozen fixtures with SHA-256 digests, paired fresh-context runs without the skill, with the previous revision, and with the current revision, at least three runs per case and configuration, the weakest intended executor named, and per-case pass counts reported without aggregation.
 
 ## Validation record — October 21, 2026
 

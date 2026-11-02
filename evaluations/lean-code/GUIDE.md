@@ -28,7 +28,7 @@ Standard-library unittest with temporary projects and a fake package manager on 
 
 ## Trial protocol and record
 
-Follow the trial protocol and record template in [project-planner/GUIDE.md](../project-planner/GUIDE.md#trial-protocol).
+Follow the trial protocol and record template in [TRIAL_PROTOCOL.md](../TRIAL_PROTOCOL.md).
 
 ## Validation record — November 2, 2026
 
