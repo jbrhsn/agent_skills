@@ -6,7 +6,7 @@
 
 Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Google Antigravity, and IBM Bob. One repo is the source of truth; sync scripts push it to every platform.
 
-**4 skills** · **3 base agents** · **1 opt-in plugin**
+**7 skills** · **3 base agents** · **1 opt-in plugin**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -43,6 +43,15 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 |---|---|
 | [**create-learning-repo**](./skills/learning/create-learning-repo/README.md) | Turn a learning goal into a folder structure of briefed stubs — interviews, researches gaps, drafts a plan (sections → modules → chapters), shows the tree for approval, then scaffolds six files per chapter on a domain-matched tier ladder. Structure and assignment only, no content |
 | [**author-chapter**](./skills/learning/author-chapter/README.md) | Populate one Markdown file that teaches a topic to expert level — takeaway first, the vital 20% marked, cut into self-contained ~5-minute units, with evidence standards and a tier ladder matched to the domain rather than forced into one format |
+
+### [Development](./skills/development/)
+
+> Plan a build as spec-driven docs, then write the code lean.
+
+| Skill | What it does |
+|---|---|
+| [**spec-plan**](./skills/development/spec-plan/README.md) | Turn a vague idea or a change to an existing codebase into a PRD, a technical SPEC and a phased plan of dependency-mapped units with test cases under `docs/`, with an approval gate after each — then execute the plan one unit at a time |
+| [**lean-code**](./skills/development/lean-code/README.md) | Rules, references and scaffolds for minimal, typed, tested, deployable code in Python (uv, FastAPI), TypeScript/Node (pnpm, Hono), React (Vite or Next.js) and Solidity (Foundry) — scaffold a repo with CI, hooks and Docker, write or refactor code, or run a severity-ordered review |
 
 ### [Content Creation](./skills/content_creation/)
 
@@ -136,7 +145,7 @@ cp agents/orchestrator_mode_agents/orchestrator.md \
 
 ### Other harnesses
 
-Skills load natively on OpenCode, Claude Code, Antigravity, and Bob. Elsewhere:
+Skills load natively on OpenCode, Claude Code, Codex/ChatGPT, Antigravity, and Bob. Elsewhere:
 
 | Platform | How to load a skill |
 |---|---|
@@ -159,7 +168,7 @@ skills/{category}/{skill-name}/
 └── scripts/        ← optional: stdlib-only Python the skill runs
 ```
 
-Helper scripts shipped inside skills run on **standard-library Python 3** — no install needed.
+Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install.
 
 > **Only tested skills belong here.** Nothing is added until it has been exercised in a real session.
 

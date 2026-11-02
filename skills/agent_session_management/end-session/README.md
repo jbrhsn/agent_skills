@@ -15,6 +15,8 @@ uv run --python /absolute/project/.venv/bin/python python /absolute/path/to/end-
 
 The stdlib-only helper requires Python 3.8+ via uv. The payload schema, rotation and `--checkpoint` rules, archive behavior, and exit codes are in [references/payload-schema.md](references/payload-schema.md), which the agent reads when writing a handoff.
 
+On the first save for a project, the agent starts from `assets/handoff_template.md`, which defines the five-section layout the helper expects.
+
 Read archives only for relevant older evidence. Keep the main file compact by deduplicating and correcting durable facts, retaining actionable project state, and linking detailed references. Choose whether to commit `.agent_docs/` according to project conventions; this skill does not change ignore rules.
 
 ## Git commit
