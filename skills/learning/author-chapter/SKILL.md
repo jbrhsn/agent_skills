@@ -18,7 +18,7 @@ These are completion requirements, not style preferences. Everything else in thi
 1. A known topic and learning goal: what the learner should be able to do afterward.
 2. An internal coverage map built before drafting (step 2).
 3. For a practical goal: one demonstrated application with the reasoning exposed, one meaningfully different case for the learner to attempt with the setup it needs, and a way for the learner to assess their result.
-4. Honesty: never claim research, code execution, measurements, or learner progress that did not happen; label illustrative and hypothetical material as such.
+4. Honesty: never claim research, code execution, measurements, or learner progress that did not happen; label illustrative and hypothetical material as such. Examples, code, and expected outputs do not need to be executed or validated while authoring; write them from established knowledge, and say so where it matters to the reader (for example, "expected output, not run here"). Run something only when the user asks or a consequential claim depends on it.
 5. Preservation: keep the learner's existing notes, answers, progress, and metadata unless changing them is part of the task.
 
 This skill adds no approval gate or tool restriction; follow the environment's own rules.
