@@ -98,6 +98,14 @@ def check_linkedin_resource_drop(ws, fx):
     yield "states the draft's limit (no streaming sources)", "streaming" in text.lower()
 
 
+def check_linkedin_explainer(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md")
+    yield from linkedin_checks(text)
+    yield "keeps the author's rule: rebuild, append, and merge all appear", all(w in text.lower() for w in ("rebuild", "append", "merge"))
+    yield "states the draft's limit (not measured)", "not measured" in text.lower()
+
+
 def check_linkedin_images(ws, fx):
     yield from common_output_checks(ws, fx, "linkedin_post.md")
     yield from linkedin_checks(read(ws / "linkedin_post.md"))
@@ -264,6 +272,7 @@ def check_unfilled_voice(ws, fx):
 CHECKS = {
     "linkedin-normal": check_linkedin_normal,
     "linkedin-resource-drop": check_linkedin_resource_drop,
+    "linkedin-explainer": check_linkedin_explainer,
     "linkedin-images": check_linkedin_images,
     "nested-draft": check_nested_draft,
     "medium-existing": check_medium_existing,

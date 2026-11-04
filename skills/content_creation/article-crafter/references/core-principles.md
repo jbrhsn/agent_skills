@@ -19,7 +19,7 @@ Example: a stronger hook that exaggerates a claim loses to the true, weaker hook
 
 The draft is "thin" if any of these is true:
 - You cannot state its single point in one sentence.
-- It lacks the substance unit: at least one concrete detail (a number, date, tool, named situation, or outcome) and at least one thing that actually happened to the author or their team.
+- It lacks the substance unit: at least one concrete detail (a number, date, tool, named situation, or outcome) and at least one first-hand element: something that happened to the author or their team, or something they built, tested, curated, or decided. A reference, tutorial, or resource draft can pass on what the author made or chose, without a personal story.
 - It has no real story or example, and the target platform needs one.
 - Its main claim needs evidence that is not in the draft.
 

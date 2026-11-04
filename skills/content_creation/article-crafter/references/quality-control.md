@@ -14,7 +14,7 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 5. **Audience fit:** You can name the one reader (role and situation) and the one person they would forward it to, and the piece serves the agreed goal. Examples, vocabulary, and depth fit that reader.
 6. **Hook:** The first 1-2 lines work without any context, are a specific claim or scene (not a topic label, not a question), and are paid off in the body.
 7. **Promise:** The reader knows what they will gain within the opening, and gets it.
-8. **Specifics:** No paragraph is made only of generic advice. The piece contains at least one concrete detail and one thing that actually happened, both from the draft, and each section has a concrete example, number, or scenario.
+8. **Specifics:** No paragraph is made only of generic advice. The piece contains at least one concrete detail and one first-hand element (as the `core-principles.md` gap check defines it), both from the draft, and each section has a concrete example, number, or scenario.
 9. **Structure:** One thesis. Each section serves it. No repeated points. Subheads (if any) read as a story.
 10. **Tension:** Any contrarian or strong claim is backed by the draft and acknowledges its cost or the other side. No outrage or manufactured emotion.
 11. **Voice and author's words:** Reads like the author per `voice.md`; check its "never" list and sentence rhythm. Passes `core-principles.md` section 9: draft sentences reused wherever they already worked, every rewritten sentence has a named reason, nothing added, no punctuation the author does not use, no pattern from its AI list unless the author uses it, and no evasion trick.
@@ -22,9 +22,9 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 13. **Ending:** One clear takeaway or a real question the reader can answer from experience. Not a recap, and no bait ("comment X", "Agree?").
 14. **Readability:** Short paragraphs, no sentence the reader must reread, no filler words that can be deleted.
 
-## X output: several posts
+## X output
 
-`x_posts.md` holds 2-5 posts. Run checks 1-14 on every post, and add one check across the set: no two posts share an angle, hook type, body structure, or closer. Report a failure by post number.
+`x_posts.md` holds the number of posts `references/x.md` sets. Run checks 1-14 on every post. With two or more posts, add one check across the set: no two posts share an angle, hook type, body structure, or closer. Report a failure by post number.
 
 ## Report format (final chat message only)
 

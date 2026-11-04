@@ -1,6 +1,6 @@
 # X Playbook
 
-Output: `x_posts.md`, holding 2-5 short or medium posts, each in its own code block with a short note. Publishable text is only what sits inside the code blocks. Scope: single posts. Threads, long posts, and X articles are covered only under "On explicit request".
+Output: `x_posts.md`, holding by default 2-5 short or medium posts, each in its own code block with a short note. Publishable text is only what sits inside the code blocks. Scope: single posts. Threads, long posts, and X articles are covered only under "On explicit request".
 
 Reviewed November 2026, from 40 top-performing posts (25 from five creators, 15 from AI, Web3, and Data search). X retunes its ranking often, so this file keeps the durable craft rules and leaves out numbers that will move.
 
@@ -28,7 +28,7 @@ JOB -> HOOK (12 words or fewer) -> ONE IDEA, MADE SPECIFIC -> PROOF -> PAYOFF CL
 
 ## Post count and angles
 
-- Write 2-5 posts. The count equals the number of distinct angles the draft supports: a different claim, result, lesson, or piece of proof. Use the count the user gave, if any.
+- By default, write 2-5 posts. The count equals the number of distinct angles the draft supports: a different claim, result, lesson, or piece of proof. Use the count the user gave, if any, up to 5; "On explicit request" sets the count for other formats.
 - Before writing, list the draft's angles in one line each. Drop any angle that needs an invented fact or that only restates another.
 - Every post differs from the others in angle, hook type, and body structure. Where the draft allows, vary the job too (one save, one share, one reply). No two posts open the same way or close the same way.
 - Each post stands alone: it makes sense to a reader who has seen none of the others. Do not number them, reference each other, or write a thread.
@@ -43,7 +43,7 @@ Decide before writing. Posts that tried to do two jobs did neither well. Pick fr
 |---|---|---|
 | Save | Bookmarks reach half of likes or more | A reusable list or how-to, one item per line, concrete names |
 | Share | Reposts reach about 10% of likes or more | A clear verdict on something new, plus the proof |
-| Reply | Replies come close to likes | An arguable claim, or a question the exact reader can answer in seconds |
+| Reply | Replies come close to likes | An arguable claim, optionally closed by a question the exact reader can answer in seconds |
 | Follow | Replies ask how you did it | Proof the author did something the reader wants |
 | Reach | Views run far beyond the follower count | A big name, a live story, or an explanation people want in the thread |
 
@@ -68,7 +68,7 @@ The hook is line 1. It makes line 2 feel necessary. Write it last, after the pay
 
 Rules:
 
-1. Line 2 raises the stakes or turns the claim.
+1. In a post of two or more lines, line 2 raises the stakes or turns the claim.
 2. Lead with the most specific noun or number the draft gives. A named tool, person, or figure beats "experts" or "a lot of money".
 3. Name the reader when the post is a resource ("Data engineers,", "for beginners"), so the right people stop.
 4. Promise only what the body delivers. A hook the body does not pay off, or an open loop that is never closed, costs credibility.
@@ -90,7 +90,6 @@ Pick the structure that matches the job. The arrow shows the order of beats. Eac
 | Receipt + verdict | Verdict -> 1-2 facts -> screenshot or quoted source carries the proof | Share, reply |
 | Setup -> escalation -> punchline | Straight frame -> each line a bit more absurd -> twist last | Share (only if the draft has the material) |
 | Result story | Result -> proof -> constraint -> "but the real point is..." -> short framework | Follow, save |
-| Question | One line the reader can answer in seconds | Reply |
 
 Rules:
 
@@ -300,9 +299,9 @@ Choose the format from the user's request, never from the draft, and never ask w
 
 - [ ] The file holds 2-5 posts (or the count asked for), each in its own `text` code block, with notes below it
 - [ ] Each post has one named job and one idea that sums up in one sentence
-- [ ] No two posts share an angle, hook type, body structure, or closer
+- [ ] With two or more posts, no two share an angle, hook type, body structure, or closer
 - [ ] Each hook is 12 words or fewer, makes sense alone, holds the most specific noun or number, and is not a question
-- [ ] Line 2 raises the stakes or turns the claim
+- [ ] In a post of two or more lines, line 2 raises the stakes or turns the claim
 - [ ] One sentence per line, a blank line between beats
 - [ ] Every claim is attributed or shown, and no word is stronger than the draft's evidence
 - [ ] Each last line is a payoff; at most one ask, matching the job

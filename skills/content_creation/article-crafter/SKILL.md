@@ -5,7 +5,7 @@ description: Turn a source draft (draft.md by default) into a platform-native Li
 
 # Article Crafter
 
-Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_posts.md` (2-5 distinct posts, each with posting notes) in the draft folder, written in the voice defined by the project's `voice.md`. When the request mentions images, it also writes `image_prompts.md` there: prompts for generating the post's images with an AI image model.
+Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_posts.md` (2-5 distinct posts by default, each with posting notes) in the draft folder, written in the voice defined by the project's `voice.md`. When the request mentions images, it also writes `image_prompts.md` there: prompts for generating the post's images with an AI image model.
 
 **Out of scope:** other platforms (Substack, newsletters, blogs, Threads, Bluesky) and proofreading. For another platform, tell the user this skill supports only LinkedIn, Medium, and X, and continue with ordinary writing help if they still want it. For proofreading, edit normally without this skill.
 
@@ -56,10 +56,10 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
    - Done when audience and goal are known. Treat the answers as direction for the piece, not as new facts about the author.
 5. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" section to the source draft. If the draft is thin, ask the user up to 5 short, specific questions. Do not invent anything. Done when the draft passes, or when the user has answered (treat answers as source material alongside the draft).
 6. Load ONLY the target platform's reference file. Do not read the other two.
-7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9). For X, `references/x.md` sets the post count (2-5, one per distinct angle in the draft) and the note block under each post; where it is stricter than core-principles on hook length, follow it.
+7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9). For X, `references/x.md` sets the post count (by default 2-5, one per distinct angle in the draft) and the note block under each post; where it is stricter than core-principles on hook length, follow it.
 8. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message. For X, run the checks on every post.
 9. Write the output file in the draft folder. Done when the file exists at `<draft folder>/<output name>`.
-10. **Images (only if requested with a count of 1 or more).** Read `references/images.md` in full. Write the prompts from the finished post, run that file's pre-save checklist, fix failures (maximum 2 passes), and write `image_prompts.md` in the draft folder. Done when the file holds exactly the requested number of prompts.
+10. **Images (only if requested with a count of 1 or more).** Read `references/images.md` in full. Write the prompts from the finished post, run that file's pre-save checklist, fix failures (maximum 2 passes), and write `image_prompts.md` in the draft folder. Done when the file holds exactly the requested number of prompts, or for X one per post if `x_posts.md` has fewer posts than that.
 
 ## Rules
 
@@ -81,4 +81,4 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - LinkedIn only: the items in the "Final-message items" section of `references/linkedin.md` (archetype and the signal it targets, visual suggestion, numbers without a baseline)
 - Medium only: the items in the "Final-message items" section of `references/medium.md` (archetype and game, packaging, visual plan, numbers without a baseline, publish settings, spin-off idea)
 - X only: the number of posts and the angle of each, and whether the draft supported only one angle
-- Images: if `image_prompts.md` was written, its path and any image to build in a chart or diagram tool instead; if images were not requested, one line: "Want AI image prompts for this post? Ask with the number of images."
+- Images: if `image_prompts.md` was written, its path, any image to build in a chart or diagram tool instead, and for X any shortfall against the requested count; if images were not requested, one line: "Want AI image prompts for this post? Ask with the number of images."

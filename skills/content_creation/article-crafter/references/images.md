@@ -8,12 +8,12 @@ Contents: Image count · Brief · Job · Placement and format · Prompt template
 
 ## Image count
 
-Use the number the user gave. If they asked for images without a number, SKILL.md step 3 asks with these options (recommended first) plus "Other (tell me)". Never write more than 4.
+Use the number the user gave. If they asked for images without a number, SKILL.md step 3 asks with these options (recommended first) plus "Other (tell me)". Never write more than 4. For X, the post count is not known when this is asked, so the answer is a ceiling: if the finished `x_posts.md` has fewer posts, write one image per post and report the shortfall in the final message.
 
 | Target | Options |
 |---|---|
 | LinkedIn | 1 (recommended), 2, 3, None |
-| X | 1 (recommended), 2, 3, None (never more than the number of posts in `x_posts.md`) |
+| X | 1 (recommended), 2, 3, None |
 | Medium | 1 cover (recommended), cover + 1 inline, cover + 2 inline, None |
 
 ## Brief (do this before any prompt)
@@ -85,7 +85,7 @@ Add a second block under the main prompt for that model:
 
 ## File layout
 
-`image_prompts.md` holds only the prompts and their notes. With several platforms in one run, use one `## <Platform>` section per platform. For X, give each image to a different post and head it `## Image N: X post M`; pick the posts whose note block in `x_posts.md` says an AI illustration would help (not the ones whose evidence is the author's own screenshot or chart), and build on the "Image" line of that note.
+`image_prompts.md` holds only the prompts and their notes. With several platforms in one run, use one `## <Platform>` section per platform. For X, give each image to a different post and head it `## Image N: X post M`; prefer the posts whose note block in `x_posts.md` says an AI illustration would help (over the ones whose evidence is the author's own screenshot or chart), and build on the "Image" line of that note.
 
 ````markdown
 # Image prompts: <post title or first words>
@@ -106,7 +106,7 @@ Add a second block under the main prompt for that model:
 
 ## Pre-save checklist
 
-- [ ] The number of images matches the user's answer, and no more than 4
+- [ ] The number of images matches the user's answer (for X, capped at the number of posts), and no more than 4
 - [ ] Each image carries a different claim from the finished post
 - [ ] Every prompt states placement, one subject, style, constraints, and aspect ratio
 - [ ] On-image text is 6 words or fewer, from the post, with numbers only from the draft

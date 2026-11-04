@@ -10,7 +10,7 @@ fails() { "${PY[@]}" "$1" "$2" | grep FAIL; }
 fresh() { rm -rf "$WORK/$2"; cp -R "$CASES/$1" "$WORK/$2"; rm -f "$WORK/$2/REQUEST.md"; }
 
 echo "== Untouched fixtures (every output case and missing-setup should fail; thin-draft, audience-missing and unfilled-voice should pass)"
-for c in linkedin-normal linkedin-resource-drop linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice; do
+for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice; do
   fresh "$c" "raw-$c"; printf '%-22s ' "$c"; check "$c" "$WORK/raw-$c"
 done
 
@@ -55,6 +55,25 @@ The examples are SQL on one warehouse and do not cover streaming sources.
 It took 5 weeks to write. Everything is at https://example.com/incremental-playbook
 EOF
 printf '%-22s ' good-rd; check linkedin-resource-drop "$WORK/good-rd"
+
+fresh linkedin-explainer good-ex
+cat > "$WORK/good-ex/linkedin_post.md" <<'EOF'
+Three ways to load a warehouse table, and the rule I use to pick one for a nightly batch pipeline.
+
+Full rebuild
+It suits small dimension tables. Cost grows with the table, not with the change.
+
+Append only
+It suits event logs. A late correction to an old row never arrives.
+
+Merge on a business key
+It suits orders and customers. It needs a reliable updated_at column and a de-duplication step.
+
+How I choose: if the table has under 1 million rows, I rebuild it. If rows never change after they are written, I append. Everything else gets a merge.
+
+This is my default for new tables, not a benchmark. I have not measured the three on the same data.
+EOF
+printf '%-22s ' good-ex; check linkedin-explainer "$WORK/good-ex"
 
 fresh linkedin-images good-img
 cp "$WORK/good-li/linkedin_post.md" "$WORK/good-img/linkedin_post.md"

@@ -50,12 +50,12 @@ Formulas that worked. Fill them only with the draft's facts:
 | Hidden gem | [Big name] shipped [useful thing]. No one noticed. | "Apple put a free LLM in your Terminal. No one noticed." | 5 |
 | Everyone / nobody gap | Everyone is doing [A]. Almost nobody is doing [B]. | "Everyone is giving agents better memory. Almost nobody teaches them to forget." | 9, 5, 7 |
 | Historical pattern | In [year], [thing] was dead. (repeat) then the twist | "In 1994, software was dead." | 3 |
-| Money, brand, role | [Role] at [famous company] make [number]. Here is what they are tested on. | "Senior data engineers at Netflix can make $500k per year." | 6 |
-| Effort proof | I spent [big number] [hours or attempts] on [X]. Here is what I wish I had known. | "I spent 1000 hours figuring out Claude the hard way." | 4, 6 |
+| Money, brand, role | [Role] at [famous company] make [number]. They are tested on [specific skills]. | "Senior data engineers at Netflix can make $500k per year." | 6 |
+| Effort proof | I spent [big number] [hours or attempts] on [X]. I wish I had known [specific thing]. | "I spent 1000 hours figuring out Claude the hard way." | 4, 6 |
 | News-jack pivot | Everyone is talking about [news]. Meanwhile, [surprising data]. | "Everyone is talking about the IPO. Meanwhile, [revenue per employee comparison]." | 1 |
 | Count + promise | [Number] [things] come up in every [topic] discussion. I drew out how each works. | "Six processors come up in every AI infrastructure discussion." | 7 |
 | Rhythmic repetition | The treadmill the reader knows, then the break | "Learn Python. Learn JavaScript. Learn React..." | 8 |
-| Personal update | A change or return, then the finished thing | "I have been quiet for a month. Here is what I built." | 4 |
+| Personal update | A change or return, then the finished thing | "I have been quiet for a month. I built a free guide to dbt tests." | 4 |
 
 Rules:
 
@@ -178,8 +178,8 @@ Match the close to the archetype's table row, ask at most once, and ask nothing 
 - [ ] One archetype is chosen, and the body follows one skeleton using only the draft's material
 - [ ] One reader and the person they would forward it to are clear
 - [ ] First line is a specific claim with a concrete noun or number, sits inside the preview, and is not a question
-- [ ] Line 2 removes an objection or raises the stakes
-- [ ] It contains a concrete detail, a lived experience, and at least one proof element from the draft
+- [ ] Line 2 removes an objection or raises the stakes, or plainly carries the next fact when the draft supports neither
+- [ ] It contains a concrete detail, a first-hand element (as the `core-principles.md` gap check defines it), and at least one proof element from the draft
 - [ ] The draft's limits or trade-offs are stated where it gives them
 - [ ] It makes one point, and no line runs past about 20 words or paragraph past 3 lines
 - [ ] Every contrarian claim is backed by the draft and acknowledges its cost
