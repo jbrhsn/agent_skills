@@ -24,6 +24,16 @@ On X, the default is `x_posts.md`: 2-5 short or medium posts, one per distinct a
 
 On Medium, the skill first picks an archetype from what your draft contains (news plus your own test, everyday-analogy explainer, data story, builder's tutorial, named paradox, values essay, contrarian take, or plain claim-proof-takeaway), which sets the shape, the headline pattern, and whether the piece aims at search, Boost, or sharing. Headlines are never questions and never open with "I". The article holds only the headline, subtitle, and body; the final message adds an SEO title and description, five tags, a visual plan, publish settings, and one spin-off idea. The rules come from a November 2026 teardown of top Medium stories in `references/medium.md`.
 
+## Idea mining
+
+Before there is a draft, the skill can mine rough notes for ideas. Point it at the notes and a target folder, and it creates one folder per idea, each with a short `draft.md`: a title, a brief of the idea, its angle, who it is for, a quote from your notes, and 2-5 questions on what to add (a story, a number, a mistake). You write the draft under `## Your draft`, then ask for LinkedIn, Medium, or X as usual.
+
+- **Platform independent:** an idea is a base idea, and the platform is chosen when you adapt your draft.
+- **The count follows the notes:** rich notes can give 10-15 ideas, thin ones 1-3. It never pads, and a number you give is a ceiling.
+- **Series:** if the target folder holds `series.md` (for example, 100 Days of Data and AI), ideas are fitted to it, existing ideas are not repeated, and any numbering continues. The file is free-form and yours; the skill never creates or edits it. Later, a post written from one of those drafts follows `series.md` too.
+- **Notes are required:** `series.md` alone does not generate ideas.
+- **Your text only:** when it adapts a filled-in `draft.md`, only what you wrote under the heading counts as source. If you wrote nothing, it asks you to.
+
 ## Voice profile
 
 `voice.md` belongs to your project, not to this skill. Keep it in the project root so it survives skill syncs, which replace the skill folder at every destination. The skill ships only the blank template at `assets/voice.template.md`.
@@ -46,11 +56,13 @@ No method guarantees a detector pass. What protects you best:
 |---|---|
 | `SKILL.md` | Agent-facing workflow and rules |
 | `assets/voice.template.md` | Blank voice profile, copied to the project root when `voice.md` is missing |
+| `assets/idea-draft.template.md` | The `draft.md` scaffold written for each mined idea |
 | `references/core-principles.md` | Shared writing principles and the gap check |
 | `references/linkedin.md`, `medium.md`, `x.md` | One profile per platform, loaded one at a time |
 | `references/quality-control.md` | Pass/fail checks run before delivery |
 | `references/images.md` | Image-prompt rules and file layout, loaded only when images are requested |
-| `references/examples.md` | Six worked runs: normal, thin draft, missing setup, X format choice, audience missing, images without a count |
+| `references/idea-mining.md` | Idea-mining steps, the idea tests, and scaffold rules, loaded only when mining |
+| `references/examples.md` | Nine worked runs: normal, thin draft, missing setup, X format choice, audience missing, images without a count, idea mining, a series, writing from a scaffold |
 
 Maintainer evaluation fixtures live outside the skill in `evaluations/article-crafter/`.
 
@@ -65,3 +77,5 @@ Maintainer evaluation fixtures live outside the skill in `evaluations/article-cr
 > Write a short tweet from `draft.md`.
 
 > Adapt `draft.md` for LinkedIn with 2 images.
+
+> Mine post ideas from `notes/q3.md` into `ideas/`.

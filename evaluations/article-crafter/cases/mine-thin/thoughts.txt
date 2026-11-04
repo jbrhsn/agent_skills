@@ -1,0 +1,5 @@
+thoughts
+- data quality matters a lot
+- everyone should care more about tests
+- team offsite was nice
+- dropped one column check and a bad export reached a customer, took us 3 days to find it. we now block the export when the row count moves more than 20%

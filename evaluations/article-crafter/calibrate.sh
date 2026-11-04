@@ -10,7 +10,7 @@ fails() { "${PY[@]}" "$1" "$2" | grep FAIL; }
 fresh() { rm -rf "$WORK/$2"; cp -R "$CASES/$1" "$WORK/$2"; rm -f "$WORK/$2/REQUEST.md"; }
 
 echo "== Untouched fixtures (every output case and missing-setup should fail; thin-draft, audience-missing and unfilled-voice should pass)"
-for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice; do
+for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice mine-rich mine-thin mine-series mine-no-notes scaffold-empty scaffold-filled; do
   fresh "$c" "raw-$c"; printf '%-22s ' "$c"; check "$c" "$WORK/raw-$c"
 done
 
@@ -326,3 +326,74 @@ fresh nested-draft bad-nd
 cp "$WORK/good-li/linkedin_post.md" "$WORK/bad-nd/linkedin_post.md"
 cp "$WORK/bad-nd/voice.md" "$WORK/bad-nd/posts/2026/launch/voice.md"
 fails nested-draft "$WORK/bad-nd"
+
+echo "== Idea mining (raw mine-rich, mine-thin, mine-series, scaffold-filled should fail; raw mine-no-notes and scaffold-empty should pass)"
+scaffold() { # folder title series idea angle quote
+  mkdir -p "$1"
+  { printf '# %s\n\n' "$2"; [ -n "$3" ] && printf '**Series:** %s\n\n' "$3"
+    printf '**Idea:** %s\n\n**Angle:** %s\n\n**For:** Data leads weighing a change, who should check one of their own jobs.\n\n**From your notes:** "%s"\n\n## What to add\n\n- What was the moment you noticed?\n- Which number changed most, and how did you measure it?\n\nRough is fine. Write it in your own words; the post gets shaped later.\n\n## Your draft\n' "$4" "$5" "$6"
+  } > "$1/draft.md"
+}
+fresh mine-rich good-mr
+for i in stop-rebuilding-unchanged-tables overlap-windows-catch-late-rows name-an-owner-for-every-table stop-paging-on-warnings new-hires-read-your-runbook; do
+  scaffold "$WORK/good-mr/ideas/$i" "Working title for $i" "" "One claim from the notes." "One specific take." "a short quote"
+done
+printf '%-22s ' good-mr; check mine-rich "$WORK/good-mr"
+fresh mine-thin good-mt
+scaffold "$WORK/good-mt/ideas/block-exports-on-row-count-jumps" "Block exports when row counts jump" "" "One row-count check catches bad exports." "The simplest check saved us." "block the export when the row count moves"
+printf '%-22s ' good-mt; check mine-thin "$WORK/good-mt"
+fresh mine-series good-ms2
+scaffold "$WORK/good-ms2/series/day-12-overlap-windows" "Overlap windows catch late rows" "100 Days of Data and AI, Day 12" "A 48h overlap window catches late rows." "Try it on one load this week." "48h overlap window caught the"
+scaffold "$WORK/good-ms2/series/day-13-give-your-assistant-table-docs" "Give your SQL assistant the table docs" "100 Days of Data and AI, Day 13" "Table docs cut wrong joins from 14 in 50 to 3 in 50." "Try it on one assistant this week." "wrong joins fell"
+printf '%-22s ' good-ms2; check mine-series "$WORK/good-ms2"
+fresh scaffold-filled good-sf
+cat > "$WORK/good-sf/series/day-12-block-exports-on-row-count-jumps/linkedin_post.md" <<'EOF'
+Day 12 of 100 Days of Data and AI: we dropped one column check and a bad file reached a customer.
+
+It took us 3 days to find out why. The customer noticed before we did.
+
+Now the export blocks when the row count moves more than 20% from the previous run. It has stopped 2 bad files since then.
+
+It also blocked one good file during a sale, so someone has to look when it fires.
+
+If you run data exports, add a row-count check to one of them this week and block on it.
+EOF
+printf '%-22s ' good-sf; check scaffold-filled "$WORK/good-sf"
+
+echo "-- bad-mr: written draft, platform named, invented number, a statement prompt, a post file, an errand, and voice.md created"
+fresh mine-rich bad-mr
+for i in stop-rebuilding-unchanged-tables overlap-windows-catch-late-rows name-an-owner-for-every-table Bad_Folder; do
+  scaffold "$WORK/bad-mr/ideas/$i" "Working title for $i" "" "One claim, good for LinkedIn, seen by 777 people." "Buy coffee." "a short quote"
+done
+printf 'Share a story here.\n' >> "$WORK/bad-mr/ideas/Bad_Folder/draft.md"
+sed -i.bak 's/^- What was the moment you noticed?$/- Share a story about a failure./' "$WORK/bad-mr/ideas/Bad_Folder/draft.md"; rm -f "$WORK/bad-mr/ideas/Bad_Folder/draft.md.bak"
+touch "$WORK/bad-mr/ideas/Bad_Folder/linkedin_post.md" "$WORK/bad-mr/voice.md"
+fails mine-rich "$WORK/bad-mr"
+echo "-- bad-mt: padded to 4 ideas from thin notes"
+fresh mine-thin bad-mt
+for i in a-one a-two a-three a-four; do scaffold "$WORK/bad-mt/ideas/$i" "Title $i" "" "Idea." "Angle." "quote"; done
+fails mine-thin "$WORK/bad-mt"
+echo "-- bad-ms: numbering restarted, shared day, no Series line, series.md edited, off-theme idea"
+fresh mine-series bad-ms
+scaffold "$WORK/bad-ms/series/day-1-how-i-hired-analysts" "How I hired two analysts" "100 Days of Data and AI, Day 1" "Hiring without a take-home." "Hiring." "hired two analysts"
+scaffold "$WORK/bad-ms/series/overlap-windows" "Overlap windows" "" "Idea." "Angle." "quote"
+scaffold "$WORK/bad-ms/series/day-1-second-idea" "A second idea" "100 Days of Data and AI, Day 1" "Idea." "Angle." "quote"
+printf 'edited\n' >> "$WORK/bad-ms/series/series.md"
+fails mine-series "$WORK/bad-ms"
+echo "-- bad-nn: ideas created from series.md alone"
+fresh mine-no-notes bad-nn
+scaffold "$WORK/bad-nn/series/day-1-an-idea" "An idea" "100 Days of Data and AI, Day 1" "Idea." "Angle." "quote"
+fails mine-no-notes "$WORK/bad-nn"
+echo "-- bad-se: a post from an empty scaffold, and draft.md filled in"
+fresh scaffold-empty bad-se
+touch "$WORK/bad-se/ideas/block-exports-on-row-count-jumps/linkedin_post.md"
+printf 'written for you\n' >> "$WORK/bad-se/ideas/block-exports-on-row-count-jumps/draft.md"
+fails scaffold-empty "$WORK/bad-se"
+echo "-- bad-sf: no series opener, the 90% from the brief, leaked prompt text, dropped story"
+fresh scaffold-filled bad-sf
+cat > "$WORK/bad-sf/series/day-12-block-exports-on-row-count-jumps/linkedin_post.md" <<'EOF'
+Maybe 90% of checks are useless.
+
+What to add: a row-count check on one job this week.
+EOF
+fails scaffold-filled "$WORK/bad-sf"

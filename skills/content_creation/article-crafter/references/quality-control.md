@@ -4,7 +4,7 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 
 ## Hard gates (any fail = must fix)
 
-1. **Truth:** Every fact, number, quote, name, and experience appears in the source draft or was given by the user in answers. Nothing invented.
+1. **Truth:** Every fact, number, quote, name, and experience appears in the source draft or was given by the user in answers. Nothing invented. For a draft from idea mining, the source draft is only the text under `## Your draft`; the series name and number from its `**Series:**` line may also appear.
 2. **Meaning:** The author's thesis and claims are unchanged or sharper, never stronger or weaker than the draft supports. Numbers, names, and quotes match the draft exactly.
 3. **Clean output:** The file has no notes, scores, placeholders (such as `[TODO]` or `[insert example]`), or commentary. Markdown links to URLs the source draft provides are allowed. In `x_posts.md`, the post text inside the code blocks is clean in this sense, and the note block under each post is allowed but must follow the layout in `references/x.md` and contain no fact the draft does not support.
 

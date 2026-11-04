@@ -1,13 +1,20 @@
 ---
 name: article-crafter
-description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or a set of 2-5 X posts in the author's voice, plus optional AI image prompts for them. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X, or to write image prompts for such a post.
+description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or a set of 2-5 X posts in the author's voice, plus optional AI image prompts for them. Also mines rough notes into platform-independent post ideas, one folder per idea with a draft.md scaffold for the author to fill in, fitted to the series when the target folder holds series.md. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X, to write image prompts for such a post, or to mine notes for post or writing ideas. Not for product or feature ideas (use spec-plan) or learning roadmaps (use create-learning-repo).
 ---
 
 # Article Crafter
 
 Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_posts.md` (2-5 distinct posts by default, each with posting notes) in the draft folder, written in the voice defined by the project's `voice.md`. When the request mentions images, it also writes `image_prompts.md` there: prompts for generating the post's images with an AI image model.
 
+It also mines rough notes into post ideas for the author to draft (see "Modes").
+
 **Out of scope:** other platforms (Substack, newsletters, blogs, Threads, Bluesky) and proofreading. For another platform, tell the user this skill supports only LinkedIn, Medium, and X, and continue with ordinary writing help if they still want it. For proofreading, edit normally without this skill.
+
+## Modes
+
+- **Idea mining:** the user asks to mine notes, or to come up with post or writing ideas from them. Read `references/idea-mining.md` in full and follow it. Skip everything below; none of it applies. Mining never writes a post, even if the request also asks for one: the author writes the draft first, so say that in the final message.
+- **Writing:** every other request. Follow the rest of this file. Loose notes the user asks to turn into a post are a source draft, not a mining request.
 
 ## File locations
 
@@ -25,6 +32,17 @@ Turns a source draft into `linkedin_post.md`, `medium_post.md`, or `x_posts.md` 
 - Optional: length, constraints.
 - Optional: images. Only when the request mentions images, pictures, visuals, a cover, or image prompts: the number of images (step 3 asks if missing) and an image model name (FLUX or Stable Diffusion get an extra prompt version).
 
+## Idea scaffolds
+
+Idea mining leaves a `draft.md` with a `## Your draft` heading. When the source draft has that heading:
+
+- Only the text under the heading is the source draft. Everything above it is direction: never treat it as the author's facts, and never copy it into the post.
+- If nothing is written under the heading, the draft does not exist yet. Ask the user to write it under `## Your draft`, and write no output.
+- A `**For:**` line that names a specific reader and what they should do makes audience and goal known at step 4.
+- A `**Series:**` line means the post belongs to a series. At step 7, read `series.md` from the parent of the draft folder and follow it. It gives direction, not facts about the author; the series name and number may appear in the post. It wins over platform formatting defaults, but not over a hard character limit or the truth rule. If `series.md` is missing, use the line alone and say so in the final message.
+
+A draft without that heading is an ordinary draft.
+
 ## Output mapping
 
 | Target   | File               | Reference to load        |
@@ -39,11 +57,11 @@ If a file this skill writes (an output file, `image_prompts.md`, or `notes.md`) 
 
 ## Workflow
 
-If a branch below is unclear, read `references/examples.md` for six worked runs.
+If a branch below is unclear, read `references/examples.md` for nine worked runs.
 
 Steps 1-5 can each require a question. Collect every question from steps 1-5 and ask them in one message, then wait. Steps 4 and 5 need a draft that has been read; skip them if step 1 found none. If you cannot ask interactively (non-interactive run), list the step 1-3 questions in your final message and write the step 4-5 questions to `notes.md` in the draft folder, then stop.
 
-1. **Source draft.** Use the file the user named, else `draft.md` in the project root. If neither exists, ask the user which file to use as the source draft, or to write an initial draft first. Done when the source draft is read in full.
+1. **Source draft.** Use the file the user named, else `draft.md` in the project root. If neither exists, ask the user which file to use as the source draft, or to write an initial draft first. If it has a `## Your draft` heading, apply "Idea scaffolds" above. Done when the source draft is read in full.
 2. **Voice.** Read `voice.md` in the project root.
    - Missing: copy `assets/voice.template.md` to `<project root>/voice.md`, tell the user you created it, and ask them to fill it in.
    - Title still contains `TEMPLATE`: the template is unfilled. Ask the user to fill it in and remove `TEMPLATE` from the title.
