@@ -24,6 +24,8 @@ On X, the default is `x_posts.md`: 2-5 short or medium posts, one per distinct a
 
 On Medium, the skill first picks an archetype from what your draft contains (news plus your own test, everyday-analogy explainer, data story, builder's tutorial, named paradox, values essay, contrarian take, or plain claim-proof-takeaway), which sets the shape, the headline pattern, and whether the piece aims at search, Boost, or sharing. Headlines are never questions and never open with "I". The article holds only the headline, subtitle, and body; the final message adds an SEO title and description, five tags, a visual plan, publish settings, and one spin-off idea. The rules come from a November 2026 teardown of top Medium stories in `references/medium.md`.
 
+On every platform, the hook is picked from five candidates drawn from at least three hook categories (number, result, cost, command, contrarian, revelation, scene, explainer, shared belief), each allowed only when your draft holds what it needs, and scored for being specific, relevant, tense, promising, and brief. Formula hooks such as "Unpopular opinion:" and "POV:" are banned. Stories keep your when, where, and conflict, and a story with no conflict counts as a thin draft. Feature and step lists lead with what each item does for the reader, where your draft says. Persuasion principles (loss aversion, social proof, anchoring, scarcity, and others in `core-principles.md` section 10) only arrange what your draft holds; they never add a count, deadline, or testimonial. In a series, each post's hook category differs from the two before it.
+
 ## Idea mining
 
 Before there is a draft, the skill can mine rough notes for ideas. Point it at the notes and a target folder, and it creates one folder per idea, each with a short `draft.md`: a title, a brief of the idea, its angle, who it is for, a quote from your notes, and 2-5 questions on what to add (a story, a number, a mistake). You write the draft under `## Your draft`, then ask for LinkedIn, Medium, or X as usual.
@@ -31,7 +33,8 @@ Before there is a draft, the skill can mine rough notes for ideas. Point it at t
 - **Platform independent:** an idea is a base idea, and the platform is chosen when you adapt your draft.
 - **The count follows the notes:** rich notes can give 10-15 ideas, thin ones 1-3. It never pads, and a number you give is a ceiling.
 - **Series:** if the target folder holds `series.md` (for example, 100 Days of Data and AI), ideas are fitted to it, existing ideas are not repeated, and any numbering continues. The file is free-form and yours; the skill never creates or edits it. Later, a post written from one of those drafts follows `series.md` too.
-- **Notes are required:** `series.md` alone does not generate ideas.
+- **No notes? It brainstorms with you:** it asks 5-8 questions about your own experience with the topic (your worst mistake, the question people ask you most, a belief your work contradicts), saves your answers verbatim to `brainstorm.md` in the target folder, and mines those. It never invents ideas from a topic or `series.md` alone; every idea traces back to something you wrote or said.
+- **Each idea gets a category** (lessons, mistakes, myths, how-to, and so on) in the final message, so you can see whether a batch leans one way, and a `**Shapes:**` line suggesting the one or two structures your notes could fill.
 - **Your text only:** when it adapts a filled-in `draft.md`, only what you wrote under the heading counts as source. If you wrote nothing, it asks you to.
 
 ## Voice profile
@@ -62,7 +65,8 @@ No method guarantees a detector pass. What protects you best:
 | `references/quality-control.md` | Pass/fail checks run before delivery |
 | `references/images.md` | Image-prompt rules and file layout, loaded only when images are requested |
 | `references/idea-mining.md` | Idea-mining steps, the idea tests, and scaffold rules, loaded only when mining |
-| `references/examples.md` | Nine worked runs: normal, thin draft, missing setup, X format choice, audience missing, images without a count, idea mining, a series, writing from a scaffold |
+| `references/idea-prompts.md` | Brainstorming steps and the prompt bank, loaded only when mining with no notes |
+| `references/examples.md` | Ten worked runs: normal, thin draft, missing setup, X format choice, audience missing, images without a count, idea mining, a series, writing from a scaffold, brainstorming without notes |
 
 Maintainer evaluation fixtures live outside the skill in `evaluations/article-crafter/`.
 
@@ -79,3 +83,5 @@ Maintainer evaluation fixtures live outside the skill in `evaluations/article-cr
 > Adapt `draft.md` for LinkedIn with 2 images.
 
 > Mine post ideas from `notes/q3.md` into `ideas/`.
+
+> Help me brainstorm post ideas about onboarding. Put them in `ideas/`.

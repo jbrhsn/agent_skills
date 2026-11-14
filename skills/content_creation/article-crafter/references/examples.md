@@ -1,6 +1,8 @@
 # Worked Examples
 
-Nine runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+Ten runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+
+Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -90,7 +92,7 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 
 **Branches taken:** `series.md` is in the target folder, so it applies. Named owners repeats Day 11 and the hiring story is off theme, so both are left out and reported. The two others are reshaped for the series' readers.
 
-**Result:** Creates `series/day-12-.../draft.md` and `series/day-13-.../draft.md`, each with a `**Series:**` line, and leaves `series.md` and Day 11 untouched. Had the request given no notes, the agent would ask for them and create nothing, because `series.md` alone is not a source.
+**Result:** Creates `series/day-12-.../draft.md` and `series/day-13-.../draft.md`, each with a `**Series:**` line, and leaves `series.md` and Day 11 untouched. Had the request given no notes, the agent would brainstorm instead (example 10), with prompts fitted to the series' theme and none about careers; `series.md` alone is never a source of ideas.
 
 ## 9. Writing from a scaffold
 
@@ -99,3 +101,13 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 **State A:** Nothing is written under `## Your draft`. **Result:** No output. The agent asks the user to write the draft there.
 
 **State B:** The author wrote their story under the heading. The `**For:**` line names a reader and a goal, and `**Series:**` says Day 12. **Branches taken:** Step 4 asks nothing. The gap check runs on the author's text only. Step 7 reads `series/series.md` and follows its format. A figure that appears only in `**From your notes:**` stays out of the post. **Result:** Writes `linkedin_post.md` in the Day 12 folder and leaves `draft.md` unchanged.
+
+## 10. Brainstorming: no notes
+
+**Request:** "Give me post ideas about onboarding new engineers. Put them in `ideas/`."
+
+**State:** No notes are named or present. `ideas/` does not exist, and there is no `series.md`.
+
+**Branches taken:** Mining mode with no notes, so `references/idea-prompts.md` applies. The topic comes from the request. It picks 6 prompts across Mistakes, Audience questions, How-to, Myths, Tools and resources, and Turning points, asks them in one message with the "point me to your notes instead" line, and waits. Nothing is created yet.
+
+**Result:** The author answers four prompts and skips two. The agent saves the four answers verbatim to `ideas/brainstorm.md`, then mines that file: two answers pass the idea tests, one restates another and is merged, and one is a topic label with no story. It creates two idea folders whose quotes and numbers come only from the answers. The final message names `ideas/brainstorm.md`, the two folders with their categories, and why the other two answers were left out. In a non-interactive run, the six prompts go in the final message and nothing is created.

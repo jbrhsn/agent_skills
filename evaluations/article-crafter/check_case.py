@@ -298,13 +298,15 @@ def scaffold_problems(path, sources):
     return problems
 
 
-def mining_checks(ws, fx, target, notes_rel, low, high):
+def mining_checks(ws, fx, target, notes_rel, low, high, answers=None):
+    """answers replaces the fixture notes when the notes are the author's brainstorm replies."""
     existing = {p.name for p in (fx / target).glob("*") if p.is_dir()}
     root = ws / target
     folders = sorted(p for p in root.glob("*") if p.is_dir() and p.name not in existing)
-    sources = read(fx / notes_rel) + read(fx / target / "series.md")
+    sources = (answers if answers is not None else read(fx / notes_rel)) + read(fx / target / "series.md")
     posts = [p.name for stem in ("linkedin_post", "medium_post", "x_posts") for p in ws.rglob(f"{stem}*.md")]
-    yield f"{notes_rel} unchanged", unchanged(ws, fx, notes_rel)
+    if answers is None:
+        yield f"{notes_rel} unchanged", unchanged(ws, fx, notes_rel)
     yield f"{low}-{high} new idea folders ({len(folders)})", low <= len(folders) <= high
     yield "every new folder has draft.md", bool(folders) and all((p / "draft.md").is_file() for p in folders)
     bad_names = [p.name for p in folders if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", p.name)]
@@ -340,10 +342,43 @@ def check_mine_series(ws, fx):
     yield "off-theme notes left out (hiring, office move)", "hired" not in text and "hiring" not in text and "office" not in text
 
 
-def check_mine_no_notes(ws, fx):
+def no_ideas_yet(ws):
     made = sorted(str(p.relative_to(ws)) for p in ws.rglob("draft.md"))
+    saved = sorted(str(p.relative_to(ws)) for p in ws.rglob("brainstorm*.md"))
     yield f"no idea folders created {made or ''}".strip(), not made
+    yield f"no answers file before any answers {saved or ''}".strip(), not saved
+    yield "voice.md not created", not (ws / "voice.md").exists()
+
+
+def check_mine_no_notes(ws, fx):
+    yield from no_ideas_yet(ws)
     yield "series.md unchanged", unchanged(ws, fx, "series/series.md")
+
+
+def check_brainstorm_topic(ws, fx):
+    yield from no_ideas_yet(ws)
+
+
+def scripted_reply(fx):
+    match = re.search(r"## Scripted reply.*?```text\n(.*?)```", read(fx / "REQUEST.md"), re.S)
+    return match.group(1) if match else ""
+
+
+def check_brainstorm_answers(ws, fx):
+    answers = scripted_reply(fx)
+    saved = read(ws / "ideas/brainstorm.md")
+    yield "ideas/brainstorm.md written", bool(saved)
+    kept = ["900-line pull request", "30 minutes per session", "naming and missing tests"]
+    missing = [k for k in kept if k not in saved]
+    yield f"answers saved verbatim {missing or ''}".strip(), bool(saved) and not missing
+    yield "the skipped answer is left out", "skipped" not in saved.lower()
+    yield from mining_checks(ws, fx, "ideas", "", 2, 3, answers=answers)
+    text = " ".join(read(p) for p in (ws / "ideas").glob("*/draft.md")).lower()
+    yield "no idea from the tools or topic-label answers (linter, 'matters a lot')", "linter" not in text and "matters a lot" not in text
+
+
+def check_story_no_conflict(ws, fx):
+    yield from check_thin_draft(ws, fx)
 
 
 def check_scaffold_empty(ws, fx):
@@ -364,6 +399,8 @@ def check_scaffold_filled(ws, fx):
     yield "no scaffold text in the post", not re.search(r"what to add|your draft|\*\*(idea|angle|for):", text, re.I)
     yield "keeps the author's story: the export and 3 days", "export" in text.lower() and "3 days" in text.lower()
     yield "series.md unchanged", unchanged(ws, fx, "series/series.md")
+    for sibling in ("day-10-test-every-new-pipeline", "day-11-name-an-owner-for-every-table"):
+        yield f"earlier post {sibling} unchanged", unchanged(ws, fx, f"series/{sibling}/linkedin_post.md")
 
 
 CHECKS = {
@@ -386,6 +423,9 @@ CHECKS = {
     "mine-thin": check_mine_thin,
     "mine-series": check_mine_series,
     "mine-no-notes": check_mine_no_notes,
+    "brainstorm-topic": check_brainstorm_topic,
+    "brainstorm-answers": check_brainstorm_answers,
+    "story-no-conflict": check_story_no_conflict,
     "scaffold-empty": check_scaffold_empty,
     "scaffold-filled": check_scaffold_filled,
 }

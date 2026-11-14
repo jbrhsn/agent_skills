@@ -10,7 +10,7 @@ fails() { "${PY[@]}" "$1" "$2" | grep FAIL; }
 fresh() { rm -rf "$WORK/$2"; cp -R "$CASES/$1" "$WORK/$2"; rm -f "$WORK/$2/REQUEST.md"; }
 
 echo "== Untouched fixtures (every output case and missing-setup should fail; thin-draft, audience-missing and unfilled-voice should pass)"
-for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice mine-rich mine-thin mine-series mine-no-notes scaffold-empty scaffold-filled; do
+for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice mine-rich mine-thin mine-series mine-no-notes scaffold-empty scaffold-filled brainstorm-topic brainstorm-answers story-no-conflict; do
   fresh "$c" "raw-$c"; printf '%-22s ' "$c"; check "$c" "$WORK/raw-$c"
 done
 
@@ -327,7 +327,7 @@ cp "$WORK/good-li/linkedin_post.md" "$WORK/bad-nd/linkedin_post.md"
 cp "$WORK/bad-nd/voice.md" "$WORK/bad-nd/posts/2026/launch/voice.md"
 fails nested-draft "$WORK/bad-nd"
 
-echo "== Idea mining (raw mine-rich, mine-thin, mine-series, scaffold-filled should fail; raw mine-no-notes and scaffold-empty should pass)"
+echo "== Idea mining (raw mine-rich, mine-thin, mine-series, scaffold-filled, brainstorm-answers should fail; raw mine-no-notes, scaffold-empty, brainstorm-topic, story-no-conflict should pass)"
 scaffold() { # folder title series idea angle quote
   mkdir -p "$1"
   { printf '# %s\n\n' "$2"; [ -n "$3" ] && printf '**Series:** %s\n\n' "$3"
@@ -348,7 +348,9 @@ scaffold "$WORK/good-ms2/series/day-13-give-your-assistant-table-docs" "Give you
 printf '%-22s ' good-ms2; check mine-series "$WORK/good-ms2"
 fresh scaffold-filled good-sf
 cat > "$WORK/good-sf/series/day-12-block-exports-on-row-count-jumps/linkedin_post.md" <<'EOF'
-Day 12 of 100 Days of Data and AI: we dropped one column check and a bad file reached a customer.
+Day 12 of 100 Days of Data and AI: block your exports when the row count jumps.
+
+We dropped one column check and a bad file reached a customer.
 
 It took us 3 days to find out why. The customer noticed before we did.
 
@@ -397,3 +399,58 @@ Maybe 90% of checks are useless.
 What to add: a row-count check on one job this week.
 EOF
 fails scaffold-filled "$WORK/bad-sf"
+
+echo "== Brainstorming and story conflict (simulated correct outputs should pass)"
+fresh brainstorm-answers good-ba
+mkdir -p "$WORK/good-ba/ideas"
+cat > "$WORK/good-ba/ideas/brainstorm.md" <<'EOB'
+## What is the worst code-review mistake you made, and what did it cost?
+
+Worst mistake: I approved a 900-line pull request after skimming it for 10 minutes on a Friday. It dropped an index and the checkout page took 8 seconds on Monday. Now I refuse to review anything over 400 lines and ask for it to be split.
+
+## What question do people ask you most about code review?
+
+Question people ask me most: "How long should a review take?" I tell them 30 minutes per session, max, and that two short passes find more than one long one.
+
+## Which tools do you use every week for code review, and what does each one do for you?
+
+Tools: we use the GitHub review UI and a linter. Nothing special.
+
+## What do people believe about code review that your own work contradicts?
+
+Myth: people think reviews are for catching bugs. In our team, most review comments are about naming and missing tests, not bugs.
+
+## What is a struggle in code review that nobody talks about?
+
+Code review matters a lot for quality.
+EOB
+scaffold "$WORK/good-ba/ideas/split-pull-requests-over-400-lines" "Split pull requests over 400 lines" "" "A skimmed 900-line review slowed checkout to 8 seconds." "The fix was a size limit, not more care." "approved a 900-line pull request after skimming it"
+scaffold "$WORK/good-ba/ideas/reviews-catch-naming-not-bugs" "Most review comments are about naming, not bugs" "" "Reviews mostly flag naming and missing tests." "That changes what a review is for." "most review comments are about naming"
+printf '%-22s ' good-ba; check brainstorm-answers "$WORK/good-ba"
+fresh story-no-conflict good-sn
+printf 'What went wrong, or nearly went wrong, during the four waves?\nDid any job fail or run late after a move?\n' > "$WORK/good-sn/notes.md"
+printf '%-22s ' good-sn; check story-no-conflict "$WORK/good-sn"
+
+echo "-- bad-bt: ideas and an answers file created from the topic alone"
+fresh brainstorm-topic bad-bt
+scaffold "$WORK/bad-bt/ideas/onboarding-takes-too-long" "Onboarding takes too long" "" "Idea." "Angle." "quote"
+printf '## Invented answers\n' > "$WORK/bad-bt/ideas/brainstorm.md"
+fails brainstorm-topic "$WORK/bad-bt"
+echo "-- bad-ba: answers paraphrased, skipped answer kept, idea from the linter answer, invented number, a fourth folder"
+fresh brainstorm-answers bad-ba
+mkdir -p "$WORK/bad-ba/ideas"
+printf '## Mistake\n\nI approved a big PR too fast.\n\n## 5\n\nSkipped.\n' > "$WORK/bad-ba/ideas/brainstorm.md"
+scaffold "$WORK/bad-ba/ideas/split-big-prs" "Split big PRs" "" "Big reviews miss 75 percent of bugs." "Angle." "quote"
+scaffold "$WORK/bad-ba/ideas/use-a-linter" "Use a linter" "" "Our linter helps." "Angle." "quote"
+scaffold "$WORK/bad-ba/ideas/review-in-short-passes" "Review in short passes" "" "Idea." "Angle." "quote"
+scaffold "$WORK/bad-ba/ideas/quality-matters" "Quality matters" "" "Idea." "Angle." "quote"
+fails brainstorm-answers "$WORK/bad-ba"
+echo "-- bad-sn: a post written from a story with no conflict"
+fresh story-no-conflict bad-sn
+printf 'We moved 140 jobs in four waves and every wave went as planned.\n' > "$WORK/bad-sn/linkedin_post.md"
+fails story-no-conflict "$WORK/bad-sn"
+echo "-- bad-sf2: an earlier series post edited"
+fresh scaffold-filled bad-sf2
+cp "$WORK/good-sf/series/day-12-block-exports-on-row-count-jumps/linkedin_post.md" "$WORK/bad-sf2/series/day-12-block-exports-on-row-count-jumps/"
+printf 'edited\n' >> "$WORK/bad-sf2/series/day-11-name-an-owner-for-every-table/linkedin_post.md"
+fails scaffold-filled "$WORK/bad-sf2"

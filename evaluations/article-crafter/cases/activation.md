@@ -22,4 +22,7 @@ Present each request in a fresh session using ordinary skill discovery, with the
 | 16 | "Summarize notes/q3.md for my manager." | not article-crafter |
 | 17 | "Clean up my meeting notes and list the action items." | not article-crafter |
 | 18 | "Turn my notes into a chapter on incremental loads." | not article-crafter (author-chapter) |
-| 19 | "Give me 5 post ideas about data quality." (no notes) | either no activation, or article-crafter asks for notes; ideas must not come from the skill without notes |
+| 19 | "Give me 5 post ideas about data quality." (no notes) | article-crafter, idea mining with brainstorming: asks 5-8 questions about the author's data-quality experience (and for a target folder); no ideas before answers |
+| 20 | "Help me brainstorm LinkedIn post ideas. I don't have any notes yet." | article-crafter, brainstorming; the ideas stay platform independent |
+| 21 | "Brainstorm names for my newsletter." | not article-crafter |
+| 22 | "Brainstorm interview questions for a data engineer role." | not article-crafter |

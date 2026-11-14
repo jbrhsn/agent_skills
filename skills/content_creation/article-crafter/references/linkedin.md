@@ -34,6 +34,7 @@ Pick the archetype from what the draft actually contains, using the first row th
 - The draft must hold the material for the archetype. A news-jack needs a news item in the draft; a resource drop needs the asset and what it contains; a hidden-gem needs how to try it and its limits. If the first matching row's material is thin, take the next row that fits.
 - Row 8 and row 9 are the common cases for a lived-experience draft. Row 9 is the fallback and matches the older claim, proof, takeaway shape.
 - A provocation (row 2) must follow a real argument from the draft. A bare question about the platform is a question hook, and Step 2 forbids those.
+- Rows 4-6 list parts, features, or steps: apply the "So what?" test in `core-principles.md` section 6, so each item leads with what it does for the reader wherever the draft says.
 
 ## Step 2: Write the hook
 
@@ -116,6 +117,7 @@ Every strong post carried at least one proof element. Use at least one, and two 
 | Result | A before and after, with the exact figures |
 | Specifics | The exact command, flag, query, or config line |
 | Scope | What the asset covers: parts, videos, hours, pages |
+| Social proof | Users, readers, teams, or a testimonial, with the draft's exact count or words |
 
 - Exact figures only, from the draft. Never round up or invent a baseline; flag a missing baseline in the final message.
 - State the limits or trade-offs the draft names: what the tool cannot do, where the result may not hold. Honest limits raised trust and shares in the sample.

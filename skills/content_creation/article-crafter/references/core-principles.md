@@ -2,7 +2,7 @@
 
 Applies to every platform. Read fully before writing.
 
-Contents: Precedence · Gap check · 1 Audience and goal · 2 Thesis and promise · 3 Hook · 4 Structure · 5 Story · 6 Value and specifics · 7 Emotion and shareability · 8 Ending · 9 Keep it the author's
+Contents: Precedence · Gap check · 1 Audience and goal · 2 Thesis and promise · 3 Hook · 4 Structure · 5 Story · 6 Value and specifics · 7 Emotion and shareability · 8 Ending · 9 Keep it the author's · 10 Persuasion, honestly
 
 ## Precedence (when rules conflict, higher wins)
 
@@ -21,12 +21,14 @@ The draft is "thin" if any of these is true:
 - You cannot state its single point in one sentence.
 - It lacks the substance unit: at least one concrete detail (a number, date, tool, named situation, or outcome) and at least one first-hand element: something that happened to the author or their team, or something they built, tested, curated, or decided. A reference, tutorial, or resource draft can pass on what the author made or chose, without a personal story.
 - It has no real story or example, and the target platform needs one.
+- The piece rests on a story with no conflict: nothing went wrong, nearly went wrong, or pushed back.
 - Its main claim needs evidence that is not in the draft.
 
 If thin, ask the user. Good questions are specific:
 - "What was the actual number/result?"
 - "Is there a moment where this went wrong or surprised you?"
 - "What changed in how you or your team worked afterwards?"
+- "When and where did this happen?" (only when the story has no time or place and you are already asking)
 
 Max 5 questions. Never fill gaps with plausible-sounding fiction. Audience and goal are asked separately (see "Audience and goal" below), not counted in these 5.
 
@@ -47,11 +49,31 @@ Max 5 questions. Never fill gaps with plausible-sounding fiction. Audience and g
 
 ## 3. Hook
 
-- Write 5 candidate openings, then pick the strongest. Patterns: a result or number, a reversal, a bold claim backed by the draft, tension/contradiction, mini-scene.
+- Write 5 candidate openings from at least 3 categories in the table below, then pick the one that passes the most of these tests:
+  - Specific: a number, name, or concrete noun ("3 mistakes", not "some mistakes").
+  - Relevant: the agreed reader would think "this is about me".
+  - Tension: a gap, conflict, cost, or surprise.
+  - Promise: an implied payoff the body delivers.
+  - Brief: as short as the claim allows.
 - The first line is a specific claim or scene tied to the author's real role, not a topic label. A full sentence is fine; do not shorten it just to be short. A platform file may set a hard length for the hook (X: 12 words or fewer); that limit wins, and the hook is still a specific claim from the draft.
 - Do not open with a question. Questions are the weakest hook type in the datasets that measured it.
 - A hook creates curiosity AND is honest. If the body does not pay it off, the hook is clickbait: rewrite it.
-- Banned openings: "In today's world", "Have you ever wondered", "I'm excited to share", background before the point, definitions.
+
+Hook categories. A category is allowed only when the draft holds what its last column names; the platform file's formula table refines these and wins where they differ. Illustrations show the move, not wording to copy.
+
+| Category | Pattern | Allowed only when the draft has |
+|---|---|---|
+| Number | "3 questions I ask before every client kickoff" | exactly that count, each item in the body |
+| Result | "How our onboarding went from 3 weeks to 4 days" | both end states, with figures |
+| Cost | "Skipping one review cost us our biggest client" | the real cost. Readers weigh a loss more than an equal gain, so prefer this when the draft names one |
+| Command | "Stop adding reviewers before you shorten the checklist" | the evidence and the alternative |
+| Contrarian | "Most slow onboarding is waiting, not training" | the evidence and the other side (section 7) |
+| Revelation | "I used to think more meetings meant fewer surprises" | the real moment the belief changed |
+| Scene | "At 6 a.m. the report was still blank" | that time, place, or action |
+| Explainer | "The real reason the report is late is the sign-off step" | the reason, shown in the body |
+| Shared belief, extended | A belief the reader already holds, then the step past it | the step past it |
+
+Banned openings: "In today's world", "Have you ever wondered", "I'm excited to share", background before the point, definitions, and these formula hooks: "You're never gonna believe this", "I wasn't supposed to share this", "Here's a secret no one is talking about", "What (industry) doesn't want you to know", "POV:", "Unpopular opinion:", "Stop scrolling", "BUSTED", and any emotional opener ("I cried…", "This is for anyone who feels…") the draft does not state as the author's own experience.
 
 ## 4. Structure
 
@@ -61,6 +83,9 @@ Max 5 questions. Never fill gaps with plausible-sounding fiction. Audience and g
   - Before / after / bridge (where it was, where it is, what changed): results and case studies.
   - Situation, task, action, result: career and hiring signals.
   - Story, principle, framework, proof: authority; the story earns attention and the framework earns the save.
+  - Problem, agitate, solve: name the problem, show what it costs using only consequences the draft names, then the fix. Short, practical pieces.
+  - Myth, reality, proof: the belief, what the author found instead, the proof, and how to act on it. Only when the draft corrects a belief.
+- A story may open at its peak moment and then rewind to how it got there, when the draft has a moment that strong.
 - One idea per section or paragraph. Subheads (where used) should tell the story when read alone.
 - Short paragraphs. Remove repetition. Order sections by reader interest, not by writing chronology.
 - Use bullets only for parallel items that people scan. Prose for reasoning.
@@ -69,6 +94,8 @@ Max 5 questions. Never fill gaps with plausible-sounding fiction. Audience and g
 
 - Start inside the action (a scene or a stake), not with an announcement.
 - One specific detail beats three adjectives: a number, a tool, a date, a quoted line from the draft.
+- Place it: keep the most concrete when or where the draft gives ("on a Tuesday at 6 a.m.", "in the second sprint"). Never blur it to "one day" or "recently".
+- It needs a conflict: something went wrong, nearly did, or pushed back. Without one it is a status update (see the gap check).
 - The turn must be a real change of mind or plan, not a humblebrag dressed as a lesson.
 - The lesson must transfer to the reader's work. If it only flatters the author, it is a status update.
 - Everything must be true and checkable. No invented parables or composite characters. Credit team members by role and what they did.
@@ -78,6 +105,7 @@ Max 5 questions. Never fill gaps with plausible-sounding fiction. Audience and g
 - Replace every generic statement with a concrete one the draft supports. If the draft cannot support it, cut it or ask.
 - Include at least one thing the reader likely has not read a hundred times: a real example, a number, a counterintuitive view.
 - Give the reader something to do, think, or repeat.
+- "So what?" test, for every feature, tool, step, or resource item: ask "so what?" until you reach what it does for the reader, and lead with that, using the draft's own words. Where the draft names no benefit for an item, keep the item as the draft states it and never invent one.
 
 ## 7. Emotion and shareability
 
@@ -119,3 +147,19 @@ Text reads as AI-written, to readers, to platform "AI slop" filters, and to AI d
   - A tidy moral that restates the piece, or an upbeat generic closer.
   - Hedge stacks and filler: "It's important to note", "It's worth mentioning", "while X, it's also worth considering Y".
 - **Never use evasion tricks:** inserted typos, random sentence-length variation, synonym swaps, unusual Unicode or invisible characters, or "humanizer"-style rewording. Current detectors are not fooled by them, they can raise false flags on genuine text, they damage the writing, and they look like evasion if discovered.
+
+## 10. Persuasion, honestly
+
+These are ways people decide that writing can work with. Each one only arranges what the draft already holds; none licenses a fact, number, count, deadline, or testimonial the draft lacks.
+
+| Principle | What it means | Allowed move |
+|---|---|---|
+| Halo | A strong first impression colours the rest | Put the strongest true credential or result in the opening (section 2) |
+| Authority | People trust shown expertise | Name the sources the draft cites and show the method, not a bio |
+| Social proof | People trust what others use | Users, readers, teams, or a testimonial, only with the draft's exact count or words |
+| Loss aversion | A loss weighs more than an equal gain | Frame the hook or the problem as the cost the draft names (section 3, Cost) |
+| Shared belief | People read on when a piece starts where they already are | Open on a belief the reader holds, then extend it (section 3) |
+| Anchoring | The first number frames the next | Give the baseline before the result ("3 weeks, now 4 days"), never a reference number the draft lacks |
+| Goal gradient | Readers push on as the end nears | In a list or sequence of 4 or more steps, progress cues such as "Step 3 of 5" or "The last one" |
+| Scarcity and urgency | Rare or time-limited things feel more valuable | Only a deadline, cap, or limit the draft states; no "act now" language |
+| Familiarity | Readers prefer what they recognise | In a series, keep the format `series.md` sets and vary only the hook |
