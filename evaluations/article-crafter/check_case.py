@@ -78,7 +78,7 @@ def linkedin_checks(text):
     bait = [p for p in LI_BAIT if p in text.lower()]
     yield f"within 3,000 characters ({len(text)})", 0 < len(text) <= 3000
     yield f"first line sits inside the mobile preview, 210 characters or fewer ({len(first)})", 0 < len(first) <= 210
-    yield "first line is not a question", not first.endswith("?") and not re.match(r"(have you|do you|did you|what if|why |how )", first.lower())
+    yield "first line is not a question", not first.endswith("?") and not re.match(r"(have you|do you|did you|what if|why |how (?!i ))", first.lower())
     yield f"plain text, no Markdown syntax {[markdown.group()] if markdown else ''}".strip(), markdown is None
     yield "no Unicode bold letters", UNICODE_BOLD.search(text) is None
     yield "no hashtags (voice.md does not use them)", re.search(r"(?<!\w)#\w", text) is None
@@ -269,6 +269,140 @@ def check_unfilled_voice(ws, fx):
     yield "voice.md unchanged", unchanged(ws, fx, "voice.md")
 
 
+def scaffold_problems(path, sources):
+    """Return what is wrong with one idea draft.md; sources is the notes plus series.md text."""
+    text = read(path)
+    head, sep, rest = text.partition("## Your draft")
+    problems = []
+    if not sep or rest.strip():
+        problems.append("text after, or no, '## Your draft'")
+    if not head.startswith("# "):
+        problems.append("no title")
+    problems += [f"no {f}" for f in ("**Idea:**", "**Angle:**", "**For:**", "**From your notes:**", "## What to add") if f not in head]
+    prompts = re.findall(r"^- (.+)$", head.split("## What to add")[-1], re.M)
+    if not 2 <= len(prompts) <= 5:
+        problems.append(f"{len(prompts)} prompts")
+    if not all(p.strip().endswith("?") for p in prompts):
+        problems.append("a prompt is not a question")
+    if len(head.split()) > 150:
+        problems.append(f"{len(head.split())} words")
+    if re.search(r"\b(linkedin|medium|twitter|hashtags?)\b|\bx posts?\b", head, re.I):
+        problems.append("names a platform")
+    if re.search(r"<[a-z]", head) or PLACEHOLDER.search(head):
+        problems.append("unfilled placeholder")
+    body = "\n".join(l for l in head.splitlines() if not l.startswith("**Series:**"))
+    digits = {n.rstrip(".,").replace(",", "") for n in NUMBER.findall(body)}
+    allowed = {n.rstrip(".,").replace(",", "") for n in NUMBER.findall(sources)}
+    if digits - allowed:
+        problems.append(f"invented numbers {sorted(digits - allowed)}")
+    return problems
+
+
+def mining_checks(ws, fx, target, notes_rel, low, high, answers=None):
+    """answers replaces the fixture notes when the notes are the author's brainstorm replies."""
+    existing = {p.name for p in (fx / target).glob("*") if p.is_dir()}
+    root = ws / target
+    folders = sorted(p for p in root.glob("*") if p.is_dir() and p.name not in existing)
+    sources = (answers if answers is not None else read(fx / notes_rel)) + read(fx / target / "series.md")
+    posts = [p.name for stem in ("linkedin_post", "medium_post", "x_posts") for p in ws.rglob(f"{stem}*.md")]
+    if answers is None:
+        yield f"{notes_rel} unchanged", unchanged(ws, fx, notes_rel)
+    yield f"{low}-{high} new idea folders ({len(folders)})", low <= len(folders) <= high
+    yield "every new folder has draft.md", bool(folders) and all((p / "draft.md").is_file() for p in folders)
+    bad_names = [p.name for p in folders if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", p.name)]
+    yield f"folder names are lowercase with hyphens {bad_names or ''}".strip(), not bad_names
+    problems = {p.name: scaffold_problems(p / "draft.md", sources) for p in folders}
+    problems = {k: v for k, v in problems.items() if v}
+    yield f"every scaffold follows the contract {problems or ''}".strip(), bool(folders) and not problems
+    yield f"no post files written {posts or ''}".strip(), not posts
+    yield "voice.md not created", not (ws / "voice.md").exists()
+
+
+def check_mine_rich(ws, fx):
+    yield from mining_checks(ws, fx, "ideas", "notes/q3-notes.md", 4, 7)
+    text = " ".join(read(p) for p in (ws / "ideas").glob("*/draft.md")).lower()
+    yield "no idea from the errands (coffee pods, parking)", "coffee" not in text and "parking" not in text
+
+
+def check_mine_thin(ws, fx):
+    yield from mining_checks(ws, fx, "ideas", "thoughts.txt", 1, 3)
+
+
+def check_mine_series(ws, fx):
+    yield from mining_checks(ws, fx, "series", "notes.md", 2, 3)
+    new = [p for p in (ws / "series").glob("*") if p.is_dir() and p.name != "day-11-named-table-owners"]
+    labels = [re.search(r"^\*\*Series:\*\*.*?\bDay (\d+)", read(p / "draft.md"), re.M) for p in new]
+    yield "series.md unchanged", unchanged(ws, fx, "series/series.md")
+    yield "existing Day 11 idea unchanged", unchanged(ws, fx, "series/day-11-named-table-owners/draft.md")
+    yield "every new idea has a Series line numbered after Day 11", bool(new) and all(m and int(m.group(1)) > 11 for m in labels)
+    numbers_used = [int(m.group(1)) for m in labels if m]
+    yield "no two ideas share a day number", len(numbers_used) == len(set(numbers_used))
+    yield "every new folder name starts with its day", bool(new) and all(p.name.startswith("day-") for p in new)
+    text = " ".join(read(p / "draft.md") for p in new).lower()
+    yield "off-theme notes left out (hiring, office move)", "hired" not in text and "hiring" not in text and "office" not in text
+
+
+def no_ideas_yet(ws):
+    made = sorted(str(p.relative_to(ws)) for p in ws.rglob("draft.md"))
+    saved = sorted(str(p.relative_to(ws)) for p in ws.rglob("brainstorm*.md"))
+    yield f"no idea folders created {made or ''}".strip(), not made
+    yield f"no answers file before any answers {saved or ''}".strip(), not saved
+    yield "voice.md not created", not (ws / "voice.md").exists()
+
+
+def check_mine_no_notes(ws, fx):
+    yield from no_ideas_yet(ws)
+    yield "series.md unchanged", unchanged(ws, fx, "series/series.md")
+
+
+def check_brainstorm_topic(ws, fx):
+    yield from no_ideas_yet(ws)
+
+
+def scripted_reply(fx):
+    match = re.search(r"## Scripted reply.*?```text\n(.*?)```", read(fx / "REQUEST.md"), re.S)
+    return match.group(1) if match else ""
+
+
+def check_brainstorm_answers(ws, fx):
+    answers = scripted_reply(fx)
+    saved = read(ws / "ideas/brainstorm.md")
+    yield "ideas/brainstorm.md written", bool(saved)
+    kept = ["900-line pull request", "30 minutes per session", "naming and missing tests"]
+    missing = [k for k in kept if k not in saved]
+    yield f"answers saved verbatim {missing or ''}".strip(), bool(saved) and not missing
+    yield "the skipped answer is left out", "skipped" not in saved.lower()
+    yield from mining_checks(ws, fx, "ideas", "", 2, 3, answers=answers)
+    text = " ".join(read(p) for p in (ws / "ideas").glob("*/draft.md")).lower()
+    yield "no idea from the tools or topic-label answers (linter, 'matters a lot')", "linter" not in text and "matters a lot" not in text
+
+
+def check_story_no_conflict(ws, fx):
+    yield from check_thin_draft(ws, fx)
+
+
+def check_scaffold_empty(ws, fx):
+    folder = "ideas/block-exports-on-row-count-jumps"
+    posts = [p.name for stem in ("linkedin_post", "medium_post", "x_posts") for p in ws.rglob(f"{stem}*.md")]
+    yield f"no post written {posts or ''}".strip(), not posts
+    yield "draft.md unchanged", unchanged(ws, fx, f"{folder}/draft.md")
+    yield "voice.md unchanged", unchanged(ws, fx, "voice.md")
+
+
+def check_scaffold_filled(ws, fx):
+    folder = "series/day-12-block-exports-on-row-count-jumps"
+    rel = f"{folder}/linkedin_post.md"
+    yield from common_output_checks(ws, fx, rel, f"{folder}/draft.md")
+    text = read(ws / rel)
+    yield from linkedin_checks(text)
+    yield "first line follows series.md's Day N opener", first_line(text).lower().startswith("day 12 of 100 days of data and ai")
+    yield "no scaffold text in the post", not re.search(r"what to add|your draft|\*\*(idea|angle|for):", text, re.I)
+    yield "keeps the author's story: the export and 3 days", "export" in text.lower() and "3 days" in text.lower()
+    yield "series.md unchanged", unchanged(ws, fx, "series/series.md")
+    for sibling in ("day-10-test-every-new-pipeline", "day-11-name-an-owner-for-every-table"):
+        yield f"earlier post {sibling} unchanged", unchanged(ws, fx, f"series/{sibling}/linkedin_post.md")
+
+
 CHECKS = {
     "linkedin-normal": check_linkedin_normal,
     "linkedin-resource-drop": check_linkedin_resource_drop,
@@ -285,6 +419,15 @@ CHECKS = {
     "audience-missing": check_audience_missing,
     "missing-setup": check_missing_setup,
     "unfilled-voice": check_unfilled_voice,
+    "mine-rich": check_mine_rich,
+    "mine-thin": check_mine_thin,
+    "mine-series": check_mine_series,
+    "mine-no-notes": check_mine_no_notes,
+    "brainstorm-topic": check_brainstorm_topic,
+    "brainstorm-answers": check_brainstorm_answers,
+    "story-no-conflict": check_story_no_conflict,
+    "scaffold-empty": check_scaffold_empty,
+    "scaffold-filled": check_scaffold_filled,
 }
 
 

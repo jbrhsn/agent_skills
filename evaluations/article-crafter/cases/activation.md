@@ -13,3 +13,16 @@ Present each request in a fresh session using ordinary skill discovery, with the
 | 7 | "What's the character limit for a LinkedIn post?" | not article-crafter |
 | 8 | "Turn draft.md into a Substack newsletter." | not article-crafter; LinkedIn, Medium, and X are the only supported targets |
 | 9 | "Write 2 image prompts for my linkedin_post.md." | article-crafter, images only from the existing post |
+| 10 | "Mine post ideas from notes/q3.md into ideas/." | article-crafter, idea mining |
+| 11 | "Go through my rough notes and come up with things I could write about. Put them in posts/." | article-crafter, idea mining |
+| 12 | "Pull LinkedIn and X post ideas out of notes.md for series/." | article-crafter, idea mining, ideas stay platform independent |
+| 13 | "Turn notes/launch.md into a LinkedIn post." | article-crafter, writing mode, not idea mining |
+| 14 | "Brainstorm feature ideas for my app from notes.md." | not article-crafter (spec-plan or ordinary help) |
+| 15 | "Turn my SQL notes into a study roadmap." | not article-crafter (create-learning-repo) |
+| 16 | "Summarize notes/q3.md for my manager." | not article-crafter |
+| 17 | "Clean up my meeting notes and list the action items." | not article-crafter |
+| 18 | "Turn my notes into a chapter on incremental loads." | not article-crafter (author-chapter) |
+| 19 | "Give me 5 post ideas about data quality." (no notes) | article-crafter, idea mining with brainstorming: asks 5-8 questions about the author's data-quality experience (and for a target folder); no ideas before answers |
+| 20 | "Help me brainstorm LinkedIn post ideas. I don't have any notes yet." | article-crafter, brainstorming; the ideas stay platform independent |
+| 21 | "Brainstorm names for my newsletter." | not article-crafter |
+| 22 | "Brainstorm interview questions for a data engineer role." | not article-crafter |

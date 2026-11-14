@@ -14,6 +14,8 @@ Use the checks relevant to the deliverable. Scale review to the size and stakes 
 
 ## Teaching quality
 
+- Does the opening show a situation the learner recognises, open a gap the chapter closes, and promise only what the chapter delivers?
+- When each central concept appears, is it clear what it lets the learner do?
 - Can the reader follow the reasoning and identify the important ideas?
 - Are unfamiliar terms introduced with enough context for this audience?
 - Are notation, background assumptions, and examples accessible to the stated learner or the default audience in `SKILL.md`?
@@ -21,6 +23,9 @@ Use the checks relevant to the deliverable. Scale review to the size and stakes 
 - Are simplifications bounded where a literal reading would mislead?
 - Do exercises assess what was taught, with suitable support and answer placement?
 - For a practical module, can the learner follow a demonstrated application, attempt a meaningfully different case with the supplied setup, and assess the result?
+- Does each practice task say what the learner needs, roughly how long it takes, and how to start, without giving the method away?
+- In a long chapter, can the learner tell where they are and how much is left?
+- In a repository, does the chapter keep its siblings' recurring layout while varying the kind of opening?
 - Are sections, headings, and visuals useful at this document's length?
 - Do transitions explain the connections between ideas, with topic-specific headings instead of a repeated teaching formula?
 - Would removing a section, example, or caveat materially reduce understanding, application, or sound judgment? If not, cut or shorten it while preserving requested coverage and useful narrative connections.

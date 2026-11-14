@@ -2,7 +2,7 @@
 
 Output: `linkedin_post.md`. Publishable text only, plain text with no Markdown syntax. Scope: feed text posts, with or without an image. Articles, newsletters, carousels, and video are out of scope.
 
-Reviewed November 2026, from a teardown of 297 posts by 17 AI and data creators (2 Oct to 1 Nov 2026) and its top 10 by reactions plus 3 x comments, plus LinkedIn's own 2026 ranking changes. The sample is creator-led and small, so its patterns are defaults, not laws. LinkedIn's ranking rules changed twice in 2026, so prefer the substance rules below over any formatting trick.
+Reviewed November 2026, from a teardown of 297 posts by 17 AI and data creators (2 Oct to 1 Nov 2026) and its top 10 by reactions plus 3 x comments, plus LinkedIn's own 2026 ranking changes. Some techniques also come from two practitioner videos (November 2026); their untested ranking claims were not used. The sample is creator-led and small, so its patterns are defaults, not laws. LinkedIn's ranking rules changed twice in 2026, so prefer the substance rules below over any formatting trick.
 
 Contents: How LinkedIn ranks · Step 1 Archetype and job · Step 2 Hook · Step 3 Line 2 · Step 4 Body · Step 5 Proof and limits · Step 6 Language and format · Step 7 Length · Step 8 Visual · Step 9 Close · Links, tags, promotion · Do not · Pre-save checklist · Final-message items
 
@@ -29,11 +29,12 @@ Pick the archetype from what the draft actually contains, using the first row th
 | 6 | A list of what someone must know or do to reach a goal, grouped by area | Checklist or roadmap | Saves | E | Product line only if the draft has one |
 | 7 | Three or more items, concepts, or options compared, ideally with a diagram | Explainer or reference | Reposts | B | A prediction question or the decision rule |
 | 8 | A shared fear or frustration the author answers from experience, then something the reader can do | Fear, then reassurance | Reactions, identity comments | D | An identity question tied to the image |
-| 9 | None of the above: a claim, the author's proof, a takeaway | Problem, solution, proof, reframe | Mixed | A | One specific question, or none |
+| 9 | None of the above: a claim, the author's proof, a takeaway | Problem, solution, proof, reframe | Mixed | A, or G for a before-and-after story | One specific question, or none |
 
 - The draft must hold the material for the archetype. A news-jack needs a news item in the draft; a resource drop needs the asset and what it contains; a hidden-gem needs how to try it and its limits. If the first matching row's material is thin, take the next row that fits.
 - Row 8 and row 9 are the common cases for a lived-experience draft. Row 9 is the fallback and matches the older claim, proof, takeaway shape.
 - A provocation (row 2) must follow a real argument from the draft. A bare question about the platform is a question hook, and Step 2 forbids those.
+- Rows 4-6 list parts, features, or steps: apply the "So what?" test in `core-principles.md` section 6, so each item leads with what it does for the reader wherever the draft says.
 
 ## Step 2: Write the hook
 
@@ -56,6 +57,8 @@ Formulas that worked. Fill them only with the draft's facts:
 | Count + promise | [Number] [things] come up in every [topic] discussion. I drew out how each works. | "Six processors come up in every AI infrastructure discussion." | 7 |
 | Rhythmic repetition | The treadmill the reader knows, then the break | "Learn Python. Learn JavaScript. Learn React..." | 8 |
 | Personal update | A change or return, then the finished thing | "I have been quiet for a month. I built a free guide to dbt tests." | 4 |
+| Audit count | I reviewed [N] [things]. [M] had the same [problem]. | "I audited 30 LinkedIn profiles last month. 28 had the same problem." | 9, 7 |
+| Transformation | How I [got what the reader wants] without [what they will not give up]. | "How I lost weight without giving up cake." | 9, 8 |
 
 Rules:
 
@@ -69,7 +72,7 @@ Weak: "Some thoughts on AI agents and memory". Strong: "Your agent remembers eve
 
 ## Step 3: Write line 2
 
-Line 2 earns the "see more" click. It either removes the reader's objection or raises the stakes. Use the one the draft supports:
+Line 2 earns the "see more" click. It removes the reader's objection, raises the stakes, or opens a loop. Use the one the draft supports:
 
 | Technique | Pattern | Illustration |
 |---|---|---|
@@ -77,8 +80,10 @@ Line 2 earns the "see more" click. It either removes the reader's objection or r
 | Stakes raiser | The hard part is not [obvious]. It is [non-obvious]. | "The hard part is not building the dashboard. It is getting anyone to trust the number." |
 | Twist | List the expected, then break it | "Learn SQL. Learn dbt. Learn Airflow. Then your CEO asks why the AI cannot query the warehouse." |
 | Credibility | I have done [X] for [N] years, and [what changed] | The author's real role or years, from the draft |
+| Open loop | And it is not [obvious cause A], [B], or [C]. | "And it's not the headline, the photo, or the banner." |
 
 - A negation set counts as one "not X" contrast under core-principles section 9; do not stack a second contrast in the same post.
+- Use an open loop only when the draft holds the real answer, and give that answer right after the fold.
 - Do not pad line 2 with a technique the draft cannot fill. A plain second sentence that carries the next fact is better.
 
 ## Step 4: Pick the body skeleton
@@ -93,6 +98,7 @@ Use one skeleton, applied consistently, with only the draft's material. Beats th
 | D. Validate, reframe, exercise | Mirror the reader's frustration -> the author's experience-based counterpoint -> 3-4 concrete scenarios as proof -> one small exercise the reader can do today |
 | E. Checklist by area | Area names as short plain lines -> 2-4 items each, all starting with the same verb pattern |
 | F. Tiered resource list | Levels or stages (beginner to advanced) -> each item a short descriptive name plus the link the draft gives |
+| G. Before, journey, after | Where the author started and the problem -> what they tried, including what failed -> where they ended up and what the reader can take from it |
 
 - Name the problem or the reframe in words the reader can repeat. Do not coin a label the draft does not use.
 - Parallel paragraphs in skeleton C are the one place where evenly built paragraphs are the point. Keep every other post uneven (core-principles section 9).
@@ -111,6 +117,7 @@ Every strong post carried at least one proof element. Use at least one, and two 
 | Result | A before and after, with the exact figures |
 | Specifics | The exact command, flag, query, or config line |
 | Scope | What the asset covers: parts, videos, hours, pages |
+| Social proof | Users, readers, teams, or a testimonial, with the draft's exact count or words |
 
 - Exact figures only, from the draft. Never round up or invent a baseline; flag a missing baseline in the final message.
 - State the limits or trade-offs the draft names: what the tool cannot do, where the result may not hold. Honest limits raised trust and shares in the sample.
@@ -121,6 +128,8 @@ Every strong post carried at least one proof element. Use at least one, and two 
 - One idea per line. Most lines in the strong posts ran under about 15 words, and none ran past about 20. Cut or split anything longer.
 - Fragments are fine when the draft or `voice.md` uses them: "Free, private, offline, already installed."
 - Numbers over adjectives: "stale claims 80 to 9", not "dramatically improved".
+- Swap vague for specific: replace each "many", "several", or "various" with the items the draft names, or cut it.
+- Plain words: aim for about a 5th to 7th grade reading level, with no jargon the reader would not use. Terms from the draft and `voice.md` that the reader knows stay.
 - Name things: tools, companies, versions, roles. Vague text reads as generic.
 - Paragraphs of 1-3 sentences with a blank line between them. A paragraph never runs past 3 lines. Avoid both a wall of text and one sentence per line on every line.
 - Pick one list marker (arrow, bullet, or number) per post and use it consistently. Use lists only for parallel items. Arrow lists with a one-line explanation under each item suit skeleton A.
@@ -143,7 +152,7 @@ After: "We gave an agent read access to our warehouse. It answered 61% of analys
 
 - A text post with a saveable image broke out more often than a text-only one, but text alone can win when the writing is itself the pattern (archetype 3).
 - The image should be the artifact people save: a diagram, a screenshot of the result, a chart, a cheat sheet, or a cover graphic for a resource. Not a stock photo or a selfie.
-- Match the image to the archetype: a screenshot or terminal for a hidden-gem, the author's own diagram for an explainer, a chart for a fear-then-reassurance post, a cover graphic for a resource drop.
+- Match the image to the archetype: a screenshot or terminal for a hidden-gem, the author's own diagram for an explainer, a chart for a fear-then-reassurance post, a cover graphic for a resource drop, the author's own real before-and-after photo for skeleton G if they have one.
 - Use only images the draft supplies or the author can make from the draft's own data. Never add an image, link, or source the draft does not give. Describe the suggestion in the final message; write detailed prompts only when the user asked for images (SKILL.md step 10).
 - Put the exact words a diagram or chart needs in the final-message suggestion, so the author can build it in a diagram tool.
 
@@ -153,6 +162,7 @@ Match the close to the archetype's table row, ask at most once, and ask nothing 
 
 - A closing question alone does not lift a post. Ask only one that a reader can answer in seconds from their own experience, tied to the post's content: "Which skill on this chart took you the longest?", "What is the first file you would run through it?"
 - A prediction question suits an explainer: it names a real choice the post set up.
+- A sharp last line followed by one such question works well: the line leaves the thought, and the question opens the reply. It still counts as the one ask.
 - A pattern or statement post ends on its last line with no question and no recap.
 - Never "Thoughts?" or "Agree?", never "comment KEYWORD", and never a request to comment, like, or repost in exchange for something.
 - Do not stack asks. A save line, a link, a newsletter, a book, a follow request, and a question together backfire on the content that carries them.
@@ -178,7 +188,7 @@ Match the close to the archetype's table row, ask at most once, and ask nothing 
 - [ ] One archetype is chosen, and the body follows one skeleton using only the draft's material
 - [ ] One reader and the person they would forward it to are clear
 - [ ] First line is a specific claim with a concrete noun or number, sits inside the preview, and is not a question
-- [ ] Line 2 removes an objection or raises the stakes, or plainly carries the next fact when the draft supports neither
+- [ ] Line 2 removes an objection, raises the stakes, or opens a loop the body closes, or plainly carries the next fact when the draft supports neither
 - [ ] It contains a concrete detail, a first-hand element (as the `core-principles.md` gap check defines it), and at least one proof element from the draft
 - [ ] The draft's limits or trade-offs are stated where it gives them
 - [ ] It makes one point, and no line runs past about 20 words or paragraph past 3 lines

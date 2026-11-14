@@ -17,7 +17,7 @@ Opening takeaway or motivating problem.
 ## Sources and further reading
 ```
 
-A contents list helps long documents. A glossary helps vocabulary-heavy ones. A core/deeper split helps when some material can be postponed, but there is no fixed core percentage. Reading-time estimates are optional and approximate.
+A contents list helps long documents. A glossary helps vocabulary-heavy ones. In a chapter of more than about three units, a one-line route near the top ("three steps: X, then Y, then you try Z") and short progress cues at transitions ("one more case before your turn") show the learner how far they have come and how much is left; motivation tends to rise as the end comes into view. A short piece needs neither. A core/deeper split helps when some material can be postponed, but there is no fixed core percentage. Reading-time estimates are optional and approximate.
 
 ## Units
 
@@ -25,7 +25,7 @@ A unit should leave the reader with a usable idea. Roughly five minutes is one u
 
 Consider these prompts where useful:
 
-- Why does this matter, and what problem does it solve?
+- Why does this matter, and what problem does it solve? What will the learner be able to do with it?
 - What is the idea, in terms this reader understands?
 - What example makes the mechanism visible?
 - What misconception or boundary case could mislead the reader?
@@ -39,6 +39,8 @@ These are teaching prompts, not six mandatory fields. Combine them, use them as 
 Use existing tier names consistently when they connect to a plan or tracker, and cover the levels requested by the assignment. A tier list is context, not a demand to teach every topic to the highest level. Standalone material may use domain-appropriate stages or no named ladder.
 
 For scaffolded material, preserve useful briefs, metadata, and navigation while replacing placeholders with teaching content. Adapt the stub's tier headings when another organization reads better. If scope changes are authorized, update the relevant brief and plan together rather than maintaining contradictory instructions.
+
+Across chapters in one repository, consistency lowers friction: keep the recurring elements the sibling chapters already use (how practice is labelled, where hints and answers sit, how navigation works) so the learner does not relearn the layout each time. Vary the opening instead: glance at the first paragraph of neighbouring chapters and choose a different kind of opening (see pedagogy.md) so the series does not start every chapter the same way.
 
 ## Examples, visuals, and code
 

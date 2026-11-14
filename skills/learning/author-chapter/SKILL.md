@@ -63,7 +63,7 @@ Done when each consequential claim is verified, qualified, or recorded as unveri
 
 ### 4. Draft
 
-Default to the flow of a well-written explanatory blog post: a meaningful opening, connected reasoning, topic-specific headings, and examples placed where they answer the reader's next question. Write in a single pass for a short piece, incrementally for a long chapter, or with targeted edits for existing material. [pedagogy.md](references/pedagogy.md), [voice.md](references/voice.md), and [examples.md](references/examples.md) offer techniques and calibration.
+Default to the flow of a well-written explanatory blog post: a meaningful opening, connected reasoning, topic-specific headings, and examples placed where they answer the reader's next question. Write in a single pass for a short piece, incrementally for a long chapter, or with targeted edits for existing material. [pedagogy.md](references/pedagogy.md), [voice.md](references/voice.md), and [examples.md](references/examples.md) offer techniques and calibration; pedagogy.md covers openings that earn attention, unit shapes that make a method feel necessary, and practice that is easy to start.
 
 Build in requirement 3: the demonstrated application, the different case to attempt, its setup, and its feedback (explained answer, expected behavior, success criteria, or troubleshooting). If the user asked to withhold solutions, use non-spoiling success criteria or hints. Motivation, misconceptions, trade-offs, and recall questions belong where they teach something, not in every unit.
 

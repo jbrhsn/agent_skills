@@ -76,8 +76,8 @@ For your next recipe, write down the ingredient order, make the units match, and
 
 ## Why these choices serve the goal
 
-- The opening gives a familiar reason to care before introducing notation. Later sections follow questions raised by the recipe rather than generic “concept,” “analogy,” and “application” labels.
+- The opening gives a familiar reason to care before introducing notation: a recognisable situation, a gap (how do you keep the taste the same?), and a promise the chapter keeps (resize from the final amount). Later sections follow questions raised by the recipe rather than generic “concept,” “analogy,” and “application” labels.
 - The measuring-cup picture explains equal parts and its own boundary. Fractions and unit conversion appear because the practical task needs them, not to expand into a general mathematics course.
-- The worked calculations expose intermediate steps and two distinct checks. The addition counterexample shows why a tempting alternative fails.
-- The independent attempt changes the recipe as well as the quantity. Explained feedback diagnoses plausible mistakes, allowing self-study without inventing learner performance.
+- The worked calculations expose intermediate steps and two distinct checks. The addition counterexample shows why a tempting alternative fails, which makes the multiplication method feel necessary rather than arbitrary.
+- The independent attempt changes the recipe as well as the quantity, and says what the learner needs (paper and a calculator) and that no drink has to be made, which makes it easy to start. Explained feedback diagnoses plausible mistakes, allowing self-study without inventing learner performance.
 - The ending gives a reusable method within the stated goal. The chapter does not claim that the learner has mastered ratios or that this narrow example covers the entire subject.

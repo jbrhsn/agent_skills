@@ -28,7 +28,7 @@ Practice and quizzes normally leave room for the learner's own attempt. Requeste
 | [Structure](references/structure.md) | Adaptable layouts and unit design |
 | [File types](references/file-types.md) | Roles of scaffolded and assessment files |
 | [Domains](references/domains.md) | Evidence and examples appropriate to the field |
-| [Pedagogy](references/pedagogy.md) | Teaching techniques to select by context |
+| [Pedagogy](references/pedagogy.md) | Teaching techniques to select by context: openings, unit shapes, worked examples, and practice that is easy to start |
 | [Voice](references/voice.md) | Clear prose suited to the reader |
 | [Examples](references/examples.md) | Concrete teaching comparisons |
 | [Ratios chapter example](references/chapter-example.md) | Compact conceptual chapter expanded from a small stub, with coverage and writing annotations |

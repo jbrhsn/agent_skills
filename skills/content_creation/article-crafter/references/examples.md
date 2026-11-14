@@ -1,6 +1,8 @@
 # Worked Examples
 
-Six runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+Ten runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+
+Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -71,3 +73,41 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 **Branches taken:** Step 3 sees images mentioned with no number, so it reads only the "Image count" table in `references/images.md` and asks: "How many images? (a) 1 cover (recommended), (b) cover + 1 inline, (c) cover + 2 inline, (d) None, (e) Other (tell me)". Audience, goal, and the gap check pass, so that is the only question. The user picks (b). In `references/medium.md`, no news peg, everyday analogy, dataset in tension, tool walkthrough, paradox, change of mind, or contrarian claim fits, so the archetype is row 8 (claim, proof, takeaway) and the game is Boost.
 
 **Result:** Writes `medium_post.md`, then step 10 writes `image_prompts.md` in the same folder with two prompts from the finished article: a 16:9 cover showing a single paper slip on an empty desk (a metaphor for "one minute is enough"), and an inline 3:2 illustration after the subhead about the student who asked for help, with no face detail. No on-image numbers, since the 11-to-4 change is clearer in the text. The final message names the archetype and game, suggests an SEO title, description, and five tags, and gives the visual plan and publish settings. Had the request been "with a cover image", the count is 1 and nothing is asked. Had it not mentioned images, no question and no `image_prompts.md`, only the final-message offer line.
+
+## 7. Idea mining: short notes
+
+**Request:** "Mine post ideas from `notes/q3.md` into `ideas/`."
+
+**State:** `notes/q3.md` has 9 lines: a real export failure with its fix, a vague line that data quality matters, a team offsite, and some errands. `ideas/` does not exist. There is no `series.md`.
+
+**Branches taken:** Mining mode, so `references/idea-mining.md` applies and `voice.md` is not read. The vague line fails Specific and the offsite and errands fail Traceable to any lesson. Only the export failure passes, and it holds one idea, so no padding toward 5.
+
+**Result:** Creates `ideas/` and one folder, `ideas/block-exports-when-row-counts-jump/draft.md`, with no platform named and nothing under `## Your draft`. The final message lists the folder, says only one idea passed and why the vague line was left out, and says to write the draft and then ask for LinkedIn, Medium, or X.
+
+## 8. Idea mining: a series
+
+**Request:** "Come up with post ideas from `notes.md` for `series/`."
+
+**State:** `series/series.md` describes 100 Days of Data and AI, numbered as Day N, with no career topics. `series/day-11-named-table-owners/` already exists. `notes.md` holds named table owners, a late-rows bug, a SQL assistant test, and a hiring story.
+
+**Branches taken:** `series.md` is in the target folder, so it applies. Named owners repeats Day 11 and the hiring story is off theme, so both are left out and reported. The two others are reshaped for the series' readers.
+
+**Result:** Creates `series/day-12-.../draft.md` and `series/day-13-.../draft.md`, each with a `**Series:**` line, and leaves `series.md` and Day 11 untouched. Had the request given no notes, the agent would brainstorm instead (example 10), with prompts fitted to the series' theme and none about careers; `series.md` alone is never a source of ideas.
+
+## 9. Writing from a scaffold
+
+**Request:** "Adapt `series/day-12-late-rows/draft.md` for LinkedIn."
+
+**State A:** Nothing is written under `## Your draft`. **Result:** No output. The agent asks the user to write the draft there.
+
+**State B:** The author wrote their story under the heading. The `**For:**` line names a reader and a goal, and `**Series:**` says Day 12. **Branches taken:** Step 4 asks nothing. The gap check runs on the author's text only. Step 7 reads `series/series.md` and follows its format. A figure that appears only in `**From your notes:**` stays out of the post. **Result:** Writes `linkedin_post.md` in the Day 12 folder and leaves `draft.md` unchanged.
+
+## 10. Brainstorming: no notes
+
+**Request:** "Give me post ideas about onboarding new engineers. Put them in `ideas/`."
+
+**State:** No notes are named or present. `ideas/` does not exist, and there is no `series.md`.
+
+**Branches taken:** Mining mode with no notes, so `references/idea-prompts.md` applies. The topic comes from the request. It picks 6 prompts across Mistakes, Audience questions, How-to, Myths, Tools and resources, and Turning points, asks them in one message with the "point me to your notes instead" line, and waits. Nothing is created yet.
+
+**Result:** The author answers four prompts and skips two. The agent saves the four answers verbatim to `ideas/brainstorm.md`, then mines that file: two answers pass the idea tests, one restates another and is merged, and one is a topic label with no story. It creates two idea folders whose quotes and numbers come only from the answers. The final message names `ideas/brainstorm.md`, the two folders with their categories, and why the other two answers were left out. In a non-interactive run, the six prompts go in the final message and nothing is created.

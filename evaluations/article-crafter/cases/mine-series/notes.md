@@ -1,0 +1,6 @@
+- named owners on tables: fix time 11 days to 2
+- late rows: 48h overlap window caught the $12,000 gap
+- gave our SQL assistant the table docs. wrong joins fell from 14 in 50 answers to 3 in 50
+- row-count check blocked a bad export before it reached a customer
+- how I hired two analysts without a take-home test
+- the office moved floors and nobody noticed for a week
