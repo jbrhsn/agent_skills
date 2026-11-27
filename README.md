@@ -59,7 +59,7 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 
 | Skill | What it does |
 |---|---|
-| [**article-crafter**](./skills/content_creation/article-crafter/README.md) | Turn a source draft (`draft.md` by default) into `linkedin_post.md`, `medium_post.md`, or `x_posts.md` (2-5 posts with posting notes) — checks the draft for gaps first (thesis, specifics, a real example) and asks rather than invents, then writes with shared core principles, one per-platform reference, and the author's `voice.md` from the project root (created from a template if missing), and runs a quality-control pass (max two revisions). Also mines rough notes into platform-independent ideas: one folder per idea, each with a `draft.md` scaffold for you to fill in, fitted to `series.md` when the target folder has one |
+| [**article-crafter**](./skills/content_creation/article-crafter/README.md) | Turn a source draft (`draft.md` by default) into `linkedin_post.md`, `medium_article.md` (with a `medium_notes.md` publishing guide), or `x_posts.md` (2-5 posts with posting notes) — checks the draft for gaps first (thesis, specifics, a real example) and asks rather than invents, then writes with shared core principles, one per-platform reference, and the author's `voice.md` from the project root (created from a template if missing), and runs a quality-control pass (max two revisions). Also mines rough notes into platform-independent ideas: one folder per idea, each with a `draft.md` scaffold for you to fill in, fitted to `series.md` when the target folder has one |
 
 ---
 

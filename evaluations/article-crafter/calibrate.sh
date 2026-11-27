@@ -118,7 +118,7 @@ EOF
 printf '%-22s ' good-img; check linkedin-images "$WORK/good-img"
 
 fresh medium-existing good-me
-cat > "$WORK/good-me/medium_post_v2.md" <<'EOF'
+cat > "$WORK/good-me/medium_article_v2.md" <<'EOF'
 # We Stopped Rebuilding Our Warehouse Every Night
 
 ### Incremental loads cut runtime from 6 hours to 40 minutes, with one costly bug.
@@ -130,8 +130,6 @@ Twice in one month it ran late and the 8 a.m. revenue numbers were yesterday's. 
 ## The bigger cluster we did not buy
 
 The obvious fix was more hardware. We priced it: another $1,100 a month, and it would have bought us maybe a year.
-
-I think most pipeline performance problems are design problems, not hardware problems. Ours was.
 
 ## What incremental loads changed
 
@@ -155,10 +153,67 @@ We fixed it by re-reading a 48-hour overlap window on every run and de-duplicati
 
 Before you scale the machine, ask whether the job needs to redo work it already did. Most of ours did not.
 EOF
+# medium_notes <file> <headline> <subtitle> <archetype and game> <first choice> <fallback> <seo title> <slug> <tags>
+medium_notes() {
+  cat > "$1" <<EOF
+# Publishing notes: $2
+
+## At a glance
+
+- **Archetype and game:** $4
+- **Length:** about 400 words, about 2 min read
+- **Topic:** Data
+
+## Where to publish
+
+- **First choice:** $5
+- **Fallback:** $6
+- **Fit check:** no length minimum to meet; remit and red lines checked: no fully AI-generated text, no em dashes; terms to accept: none
+- **How to submit:** follow the guideline's route, then wait for the stated response time
+- **Guideline:** re-read it and check "Last published" is within 30 days before submitting
+
+## Paywall
+
+- **Decision:** Paywall it, because only member reads earn and data winners were mostly member-only
+- **Friend link:** share it off Medium on LinkedIn, never at the top of the story
+
+## Story settings
+
+- **Display headline:** $2
+- **Subtitle:** $3
+- **SEO title:** $7
+- **URL slug:** $8
+- **SEO description:** What a real test showed, the catch it found, and how to check your own jobs.
+- **Tags:** $9
+
+## Visual plan
+
+- After the result subhead, a before and after chart built from the draft's own figures, with alt text and a caption that states the meaning.
+
+## Before you submit
+
+- [ ] Rewrite these paragraphs in your own words; they are mostly new wording: None
+- [ ] Disclose any AI-generated text or images as the publication requires; add alt text to every image
+- [ ] Missing baselines to add or accept: None
+- [ ] Profile bio states your role and years of experience
+
+## After publishing
+
+- Share the hook on LinkedIn with the link in the first comment
+- Share the friend link off Medium, not at the top of the story
+- Answer every response in the first 48 hours
+- After about a week, check read ratio and external versus internal views
+
+## Series
+
+- A follow-up on the section about the catch, in the same format, for the same publication
+EOF
+}
+medium_notes "$WORK/good-me/medium_notes_v2.md" "We Stopped Rebuilding Our Warehouse Every Night" "Incremental loads cut runtime from 6 hours to 40 minutes, with one costly bug." "Claim, proof, takeaway, Authority: trust in the team's judgement" "Towards Data Engineering, because this is a data engineering pipeline lesson" "Data Engineer Things, if the first choice passes or does not reply" "Incremental Loads vs Full Rebuilds in a Data Warehouse" "incremental-loads-vs-full-rebuilds" "Data Engineering, Data Warehouse, ETL, Incremental Load, Data Pipeline"
 printf '%-22s ' good-me; check medium-existing "$WORK/good-me"
 
 fresh medium-news good-mn
-cat > "$WORK/good-mn/medium_post.md" <<'EOF'
+cat > "$WORK/good-mn/medium_article.md" <<'EOF'
 # Tablestore 3.0 Shipped Yesterday. I Tested It on Our Nightly Rollup.
 
 ### The median fell from 214 to 96 seconds. Peak memory rose to 14 GB.
@@ -183,6 +238,7 @@ Peak memory rose from 9 GB to 14 GB, and on a 16 GB machine the job started swap
 
 One query, one dataset, one machine. I did not test writes. To rerun it, the query and the file layout are in our team repo.
 EOF
+medium_notes "$WORK/good-mn/medium_notes.md" "Tablestore 3.0 Shipped Yesterday. I Tested It on Our Nightly Rollup." "The median fell from 214 to 96 seconds. Peak memory rose to 14 GB." "News + personal test, Moment: reach while the release is fresh" "Self-publish now, because review takes days and the release is the peg" "Data Science Collective, for a later evergreen follow-up" "Tablestore 3.0 Benchmark on a Real Nightly Rollup" "tablestore-3-benchmark-nightly-rollup" "Data Engineering, Databases, Benchmark, Tablestore, Performance"
 printf '%-22s ' good-mn; check medium-news "$WORK/good-mn"
 
 xposts_notes() { printf -- '- **Job:** %s\n- **Evidence to attach:** None in the draft\n- **Image:** None needed\n- **Warm up first:** Search X for "%s", open the 2-3 most recent posts, reply with something real, then post.\n\n' "$1" "$2"; }
@@ -293,9 +349,12 @@ fresh x-one-angle bad-x1
 cp "$WORK/good-xp/x_posts.md" "$WORK/bad-x1/x_posts.md"
 fails x-one-angle "$WORK/bad-x1"
 
-echo "-- bad-mn: question headline opening with I, long subtitle, packaging in the file, 'Thanks for reading'"
+echo "-- bad-mn: question headline opening with I, long subtitle, packaging in the file, 'Thanks for reading'; notes with 4 tags, a friend link at the top, a publication first for a Moment piece, and a headline that no longer matches"
 fresh medium-news bad-mn
-{ printf '# I Tested Tablestore 3.0. Is It Faster?\n\n### This subtitle repeats the headline and then keeps going far past the word limit for one job\n'; tail -n +4 "$WORK/good-mn/medium_post.md"; printf '\nTags: data, tablestore\n\nThanks for reading.\n'; } > "$WORK/bad-mn/medium_post.md"
+{ printf '# I Tested Tablestore 3.0. Is It Faster?\n\n### This subtitle repeats the headline and then keeps going far past the word limit for one job\n'; tail -n +4 "$WORK/good-mn/medium_article.md"; printf '\nTags: data, tablestore\n\nThanks for reading.\n'; } > "$WORK/bad-mn/medium_article.md"
+sed -e 's/^- \*\*Tags:\*\* .*/- **Tags:** Data, Databases, Benchmark, Tablestore/' \
+    -e 's/^- \*\*Friend link:\*\* .*/- **Friend link:** put it at the top of the story so non-members can read/' \
+    -e 's/^- \*\*First choice:\*\* .*/- **First choice:** Data Science Collective, for its reach/' "$WORK/good-mn/medium_notes.md" > "$WORK/bad-mn/medium_notes.md"
 fails medium-news "$WORK/bad-mn"
 
 echo "-- bad-ai: delve and an em dash"
@@ -313,9 +372,10 @@ fresh linkedin-normal bad-extra
 cp "$WORK/good-li/linkedin_post.md" "$WORK/good-img/image_prompts.md" "$WORK/bad-extra/"
 fails linkedin-normal "$WORK/bad-extra"
 
-echo "-- bad-md: existing Medium file overwritten and no medium_post_v2.md"
+echo "-- bad-md: existing Medium article overwritten, no medium_article_v2.md, and notes saved unpaired as medium_notes.md"
 fresh medium-existing bad-md
-printf '# Overwritten\n' > "$WORK/bad-md/medium_post.md"
+printf '# Overwritten\n' > "$WORK/bad-md/medium_article.md"
+cp "$WORK/good-me/medium_notes_v2.md" "$WORK/bad-md/medium_notes.md"
 fails medium-existing "$WORK/bad-md" | sed 's/^/   /'
 
 echo "== Nested draft (correct placement should pass; root placement plus a copied voice.md should fail the placement checks)"

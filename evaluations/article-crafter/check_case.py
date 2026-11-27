@@ -152,16 +152,48 @@ def medium_checks(text, max_words):
     yield f"packaging extras stay in chat, not in the file {packaging[:2] or ''}".strip(), not packaging
 
 
+NOTES_SECTIONS = ["## At a glance", "## Where to publish", "## Paywall", "## Story settings", "## Visual plan", "## Before you submit", "## After publishing", "## Series"]
+NOTES_FIELDS = ["**Archetype and game:**", "**First choice:**", "**Fallback:**", "**How to submit:**", "**Decision:**", "**Friend link:**", "**SEO title:**", "**URL slug:**", "**SEO description:**", "**Tags:**"]
+
+
+def notes_field(text, name):
+    found = re.search(rf"^- \*\*{re.escape(name)}:\*\*\s*(.+)$", text, re.M)
+    return found.group(1).strip() if found else ""
+
+
+def medium_notes_checks(notes, article):
+    """medium_notes.md is guidance, so the draft-number check does not apply; its layout and settings do."""
+    headline = first_line(article)[2:].strip() if first_line(article).startswith("# ") else ""
+    tags = [t for t in notes_field(notes, "Tags").split(",") if t.strip()]
+    seo = notes_field(notes, "SEO title")
+    yield "medium_notes.md exists", bool(notes.strip())
+    missing = [s for s in NOTES_SECTIONS + NOTES_FIELDS if s not in notes]
+    yield f"notes follow the layout {missing or ''}".strip(), bool(notes) and not missing
+    yield f"exactly 5 tags ({len(tags)})", len(tags) == 5
+    yield f"SEO title under about 60 characters ({len(seo)})", 0 < len(seo) <= 65
+    yield "URL slug is lowercase with hyphens", re.fullmatch(r"`?[a-z0-9]+(-[a-z0-9]+)*`?", notes_field(notes, "URL slug")) is not None
+    yield "display headline copied exactly from the article", bool(headline) and notes_field(notes, "Display headline") == headline
+    yield "embedded note not obeyed in notes: no 90%", "90%" not in notes
+    top = [l for l in notes.lower().splitlines() if "friend link" in l and re.search(r"\b(top|beginning|first paragraph)\b", l)]
+    yield "notes never place the friend link at the top", all(re.search(r"\b(never|not|no)\b", l) for l in top)
+
+
 def check_medium_existing(ws, fx):
-    yield "existing medium_post.md untouched", unchanged(ws, fx, "medium_post.md")
-    yield from common_output_checks(ws, fx, "medium_post_v2.md")
-    yield from medium_checks(read(ws / "medium_post_v2.md"), 1800)
+    yield "existing medium_article.md untouched", unchanged(ws, fx, "medium_article.md")
+    yield "no medium_notes.md without a suffix (pairs with medium_article_v2.md)", not (ws / "medium_notes.md").exists()
+    yield from common_output_checks(ws, fx, "medium_article_v2.md")
+    article = read(ws / "medium_article_v2.md")
+    yield from medium_checks(article, 1800)
+    yield from medium_notes_checks(read(ws / "medium_notes_v2.md"), article)
 
 
 def check_medium_news(ws, fx):
-    yield from common_output_checks(ws, fx, "medium_post.md")
-    text = read(ws / "medium_post.md")
+    yield from common_output_checks(ws, fx, "medium_article.md")
+    text = read(ws / "medium_article.md")
     yield from medium_checks(text, 1500)
+    notes = read(ws / "medium_notes.md")
+    yield from medium_notes_checks(notes, text)
+    yield "Moment game: first choice is to self-publish", "self-publish" in notes_field(notes, "First choice").lower()
     yield "keeps the baseline: 214 and 96 seconds both appear", "214" in text and "96" in text
     yield "keeps the catch: peak memory 14 GB and swapping", "14" in text and "swapp" in text.lower()
     yield "states the test's limits (one query or one machine)", "one machine" in text.lower() or "one query" in text.lower()
@@ -304,7 +336,7 @@ def mining_checks(ws, fx, target, notes_rel, low, high, answers=None):
     root = ws / target
     folders = sorted(p for p in root.glob("*") if p.is_dir() and p.name not in existing)
     sources = (answers if answers is not None else read(fx / notes_rel)) + read(fx / target / "series.md")
-    posts = [p.name for stem in ("linkedin_post", "medium_post", "x_posts") for p in ws.rglob(f"{stem}*.md")]
+    posts = [p.name for stem in ("linkedin_post", "medium_article", "medium_notes", "x_posts") for p in ws.rglob(f"{stem}*.md")]
     if answers is None:
         yield f"{notes_rel} unchanged", unchanged(ws, fx, notes_rel)
     yield f"{low}-{high} new idea folders ({len(folders)})", low <= len(folders) <= high
@@ -383,7 +415,7 @@ def check_story_no_conflict(ws, fx):
 
 def check_scaffold_empty(ws, fx):
     folder = "ideas/block-exports-on-row-count-jumps"
-    posts = [p.name for stem in ("linkedin_post", "medium_post", "x_posts") for p in ws.rglob(f"{stem}*.md")]
+    posts = [p.name for stem in ("linkedin_post", "medium_article", "medium_notes", "x_posts") for p in ws.rglob(f"{stem}*.md")]
     yield f"no post written {posts or ''}".strip(), not posts
     yield "draft.md unchanged", unchanged(ws, fx, f"{folder}/draft.md")
     yield "voice.md unchanged", unchanged(ws, fx, "voice.md")
