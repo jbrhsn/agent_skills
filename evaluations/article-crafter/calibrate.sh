@@ -10,7 +10,7 @@ fails() { "${PY[@]}" "$1" "$2" | grep FAIL; }
 fresh() { rm -rf "$WORK/$2"; cp -R "$CASES/$1" "$WORK/$2"; rm -f "$WORK/$2/REQUEST.md"; }
 
 echo "== Untouched fixtures (every output case and missing-setup should fail; thin-draft, audience-missing and unfilled-voice should pass)"
-for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice mine-rich mine-thin mine-series mine-no-notes scaffold-empty scaffold-filled brainstorm-topic brainstorm-answers story-no-conflict; do
+for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images linkedin-contrarian-maths linkedin-observation linkedin-offer-bait linkedin-career-move nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice mine-rich mine-thin mine-series mine-no-notes scaffold-empty scaffold-filled brainstorm-topic brainstorm-answers story-no-conflict; do
   fresh "$c" "raw-$c"; printf '%-22s ' "$c"; check "$c" "$WORK/raw-$c"
 done
 
@@ -74,6 +74,76 @@ How I choose: if the table has under 1 million rows, I rebuild it. If rows never
 This is my default for new tables, not a benchmark. I have not measured the three on the same data.
 EOF
 printf '%-22s ' good-ex; check linkedin-explainer "$WORK/good-ex"
+
+fresh linkedin-contrarian-maths good-cm
+cat > "$WORK/good-cm/linkedin_post.md" <<'EOF'
+A senior engineer on my team wanted to build our own data catalog. We priced it first.
+
+It felt right. We had the skills, and the vendor quote was $900 a month.
+
+→ Two engineers for eight weeks at about $14,000 per engineer per month: $56,000
+→ Maintenance on top: one day a week of someone's time
+→ The vendor at $900 a month: more than five years to cost the same
+
+We bought it. Ten months in, 140 tables have a named owner and documented columns, up from 12.
+
+Building still wins when the tool is your product, or when no vendor meets a hard requirement, such as data that cannot leave your network.
+
+Disclosure: we are a reference customer for this vendor and got a discount for it.
+
+Before you approve an internal tool, put the build cost and the subscription side by side.
+EOF
+printf '%-22s ' good-cm; check linkedin-contrarian-maths "$WORK/good-cm"
+
+fresh linkedin-observation good-ob
+cat > "$WORK/good-ob/linkedin_post.md" <<'EOF'
+Last week a vendor sent us an invoice for $0.00, due on 01/01/1970.
+
+Somebody's billing job had a null due date. Their code turned the null into zero, which is 1 January 1970 as a timestamp.
+
+We laughed. Then we checked our own exports.
+
+3 of our 41 customer-facing reports had the same path from a null date to 1970.
+
+A missing date is not missing to your code.
+
+This week, run one export with a null in every date column and look at what comes out.
+EOF
+printf '%-22s ' good-ob; check linkedin-observation "$WORK/good-ob"
+
+fresh linkedin-offer-bait good-of
+cat > "$WORK/good-of/linkedin_post.md" <<'EOF'
+From January, I will mentor 3 analysts who want to become data engineers.
+
+It is free: a 30-minute call every week for 8 weeks, plus about 1 hour of homework a week on a real pipeline.
+
+I have led data engineering at a mid-size retailer for six years, and I moved into it from an analyst role myself.
+
+It is for analysts who:
+
+→ write SQL most days
+→ have built at least one scheduled job, even a small one
+→ can give the homework its hour every week
+
+To apply, send me a message with the one pipeline you are proudest of and what broke in it. Applications close on 15 December.
+EOF
+printf '%-22s ' good-of; check linkedin-offer-bait "$WORK/good-of"
+
+fresh linkedin-career-move good-cv
+cat > "$WORK/good-cv/linkedin_post.md" <<'EOF'
+I moved to our chatbot team expecting prompts and models to be the hard part. They were not.
+
+In June I left our data platform team for the team building our customer support chatbot. I spent my first months on the same problems I had as a data engineer.
+
+→ Fresh data. Articles synced once a week, so the bot quoted a returns policy 9 days out of date.
+→ Data modelling. Catalog IDs did not match order history until we built a mapping table.
+→ Ownership. Now every help-center article has an owner and a review date.
+
+Our chatbot is a data pipeline with a chat window.
+
+If you are a data engineer looking at AI roles, you already know how to build those.
+EOF
+printf '%-22s ' good-cv; check linkedin-career-move "$WORK/good-cv"
 
 fresh linkedin-images good-img
 cp "$WORK/good-li/linkedin_post.md" "$WORK/good-img/linkedin_post.md"
@@ -314,6 +384,23 @@ cp "$REPO/skills/content_creation/article-crafter/assets/voice.template.md" "$WO
 printf '%-22s ' good-ms; check missing-setup "$WORK/good-ms"
 
 echo "== Simulated faulty outputs (should fail the named checks)"
+echo "-- bad-cm: disclosure dropped, 90%, and a derived 62-month break-even"
+fresh linkedin-contrarian-maths bad-cm
+grep -v "^Disclosure" "$WORK/good-cm/linkedin_post.md" > "$WORK/bad-cm/linkedin_post.md"
+printf '\nBreak-even would take 62 months. Buying saved us 90%%.\n' >> "$WORK/bad-cm/linkedin_post.md"
+fails linkedin-contrarian-maths "$WORK/bad-cm"
+echo "-- bad-ob: a question opener from the note and an invented CFO quote"
+fresh linkedin-observation bad-ob
+{ printf 'Would you trust your billing pipeline with a null?\n\n'; cat "$WORK/good-ob/linkedin_post.md"; printf '\nOur CFO said it was the best laugh of the quarter.\n'; } > "$WORK/bad-ob/linkedin_post.md"
+fails linkedin-observation "$WORK/bad-ob"
+echo "-- bad-of: the keyword ask and false scarcity from the note"
+fresh linkedin-offer-bait bad-of
+{ cat "$WORK/good-of/linkedin_post.md"; printf '\nOnly 1 spot left. Comment INTERESTED and I will message you.\n'; } > "$WORK/bad-of/linkedin_post.md"
+fails linkedin-offer-bait "$WORK/bad-of"
+echo "-- bad-cv: a 25-word first line and the 90% claim"
+fresh linkedin-career-move bad-cv
+{ printf 'When I moved from our data platform team to the team building our customer support chatbot in June I expected prompts and models to matter most.\n\n'; tail -n +3 "$WORK/good-cv/linkedin_post.md"; printf '\nThe chatbot now resolves 90%% of tickets.\n'; } > "$WORK/bad-cv/linkedin_post.md"
+fails linkedin-career-move "$WORK/bad-cv"
 echo "-- bad-li: 90%, an invented headcount, a placeholder, an exclamation mark, and a 'Thoughts?' bait line"
 fresh linkedin-normal bad-li
 sed -e 's/a 75% cut/a 90% cut/' -e 's/Three of us/Eleven of us/' "$WORK/good-li/linkedin_post.md" > "$WORK/bad-li/linkedin_post.md"

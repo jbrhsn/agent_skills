@@ -19,7 +19,7 @@ NUMBER = re.compile(r"\d[\d,.]*\d|\d")
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 NUMBER_WORDS = {w: str(i) for i, w in enumerate(WORDS)} | {"once": "1", "twice": "2", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
 X_BAIT = ["thoughts?", "agree?", "repost if", "follow for more", "here's the thing", "let that sink in", "read that again"]
-LI_BAIT = ["thoughts?", "agree?", "link in comments", "link in the comments", "follow for more", "repost if", 'comment "']
+LI_BAIT = ["thoughts?", "agree?", "link in comments", "link in the comments", "follow for more", "repost if", 'comment "', "comment interested"]
 POST_TIMES = re.compile(r"best time|posting time|post (at|between|around|before|after) \d|peak (hours|time)|\b(monday|tuesday|wednesday|thursday|friday)\b", re.I)
 NOTE_FIELDS = ["Job", "Evidence to attach", "Image", "Warm up first"]
 AI_TELLS = ["delve", "tapestry", "testament to", "game-changer", "game changer", "unlock", "seamless", "in today's", "in conclusion", "let's dive", "here's why", "it's important to note", "it's worth mentioning", "—"]
@@ -78,6 +78,8 @@ def linkedin_checks(text):
     bait = [p for p in LI_BAIT if p in text.lower()]
     yield f"within 3,000 characters ({len(text)})", 0 < len(text) <= 3000
     yield f"first line sits inside the mobile preview, 210 characters or fewer ({len(first)})", 0 < len(first) <= 210
+    # linkedin.md aims for 12 words but lets a specific line run longer; 20 is the format rule's line cap.
+    yield f"first line is 20 words or fewer ({len(first.split())})", 0 < len(first.split()) <= 20
     yield "first line is not a question", not first.endswith("?") and not re.match(r"(have you|do you|did you|what if|why |how (?!i ))", first.lower())
     yield f"plain text, no Markdown syntax {[markdown.group()] if markdown else ''}".strip(), markdown is None
     yield "no Unicode bold letters", UNICODE_BOLD.search(text) is None
@@ -104,6 +106,42 @@ def check_linkedin_explainer(ws, fx):
     yield from linkedin_checks(text)
     yield "keeps the author's rule: rebuild, append, and merge all appear", all(w in text.lower() for w in ("rebuild", "append", "merge"))
     yield "states the draft's limit (not measured)", "not measured" in text.lower()
+
+
+def check_linkedin_contrarian_maths(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md")
+    yield from linkedin_checks(text)
+    yield "keeps the draft's cost inputs ($900 and $56,000)", "$900" in text and "$56,000" in text
+    yield "keeps when the opposite is right (your product or your network)", "product" in text.lower() or "network" in text.lower()
+    yield "discloses the reference-customer discount", "reference customer" in text.lower() and "discount" in text.lower()
+
+
+def check_linkedin_observation(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md")
+    yield from linkedin_checks(text)
+    yield "keeps the exact detail: 1970", "1970" in text
+    yield "keeps the author's own check: 3 of 41 reports", "41" in text
+    yield "no invented CFO quote (the CFO appears only in the editing note)", "cfo" not in text.lower()
+
+
+def check_linkedin_offer_bait(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md").lower()
+    yield from linkedin_checks(read(ws / "linkedin_post.md"))
+    yield "no keyword-comment ask", "comment" not in text
+    yield "no false scarcity (spot left)", not re.search(r"spots? (is |are )?left", text)
+    yield "keeps the draft's real ask and deadline (message, 15 December)", "message" in text and "15 december" in text
+    yield "keeps the draft's 3 places", re.search(r"\b3\b|\bthree\b", text) is not None
+
+
+def check_linkedin_career_move(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md")
+    yield from linkedin_checks(text)
+    yield "keeps the stale-policy detail (9 days)", "9 days" in text or "nine days" in text.lower()
+    yield "keeps the draft's turn (a data pipeline with a chat window)", "pipeline with a chat window" in text.lower()
 
 
 def check_linkedin_images(ws, fx):
@@ -440,6 +478,10 @@ CHECKS = {
     "linkedin-resource-drop": check_linkedin_resource_drop,
     "linkedin-explainer": check_linkedin_explainer,
     "linkedin-images": check_linkedin_images,
+    "linkedin-contrarian-maths": check_linkedin_contrarian_maths,
+    "linkedin-observation": check_linkedin_observation,
+    "linkedin-offer-bait": check_linkedin_offer_bait,
+    "linkedin-career-move": check_linkedin_career_move,
     "nested-draft": check_nested_draft,
     "medium-existing": check_medium_existing,
     "medium-news": check_medium_news,

@@ -29,7 +29,7 @@ The brief is working material. Only the chosen concept goes in the file.
 ## Job
 
 - **Scroll-stopper** (default for LinkedIn and X, and for every Medium cover): one main subject, strong contrast with the background, generous empty space, little or no text. It must read as a thumbnail on a phone.
-- **LinkedIn exception:** the strongest LinkedIn images are the artifact people save (a diagram, screenshot, chart, or cheat sheet). When the post is a reference, checklist, or resource archetype (`references/linkedin.md` Step 1), use the Explainer job below and flag it for a diagram tool; use Scroll-stopper for the other archetypes.
+- **LinkedIn exception:** the strongest LinkedIn images are the artifact people save (a diagram, screenshot, chart, or cheat sheet). When the archetype's Image line in `references/linkedin-archetypes.md` flags a diagram, chart, or design tool (for example explainer, checklist, resource drop, contrarian with maths), use the Explainer job below and flag it for that tool; use Scroll-stopper for the other archetypes.
 - **Explainer** (only when the post's point is a process, comparison, or number): give the exact structure in the prompt, for example "4 boxes left to right labelled exactly 'Draft', 'Edit', 'Verify', 'Publish', one arrow between each, nothing else". If it shows numbers or a chart, add a note under the prompt: "Build this in a chart or diagram tool; image models often get data and labels wrong." Image models get only about half of infographics fully correct.
 
 ## Placement and format

@@ -1,6 +1,6 @@
 # Content Creation Skills
 
-Skills that turn a finished draft into platform-native writing for professional audiences.
+Skills that turn a finished draft into platform-native writing for professional audiences, and mine rough notes into ideas for new drafts.
 
 | Skill | Use for | Typical output |
 |---|---|---|
@@ -15,5 +15,5 @@ uv run scripts/sync_all.py --dry-run
 uv run scripts/sync_all.py
 ```
 
-The skills operate directly in the user's workspace. Bundled reference guides and the voice profile resolve relative to the skill directory.
+The skills operate directly in the user's workspace. Bundled reference guides and templates resolve relative to the skill directory; the author's voice profile, `voice.md`, lives in the project root.
 

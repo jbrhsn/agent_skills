@@ -49,7 +49,7 @@ A draft without that heading is an ordinary draft.
 
 | Target   | File               | Reference to load        |
 |----------|--------------------|--------------------------|
-| LinkedIn | `linkedin_post.md` | `references/linkedin.md` |
+| LinkedIn | `linkedin_post.md` | `references/linkedin.md`, then only the chosen archetype's section of `references/linkedin-archetypes.md` |
 | Medium   | `medium_article.md` and `medium_notes.md` | `references/medium.md`, then `references/medium-publishing.md` at step 9 |
 | X        | `x_posts.md`       | `references/x.md`        |
 
@@ -59,7 +59,7 @@ If a file this skill writes (an output file, `image_prompts.md`, or `notes.md`) 
 
 ## Workflow
 
-If a branch below is unclear, read `references/examples.md` for ten worked runs.
+If a branch below is unclear, read `references/examples.md` for eleven worked runs.
 
 Steps 1-5 can each require a question. Collect every question from steps 1-5 and ask them in one message, then wait. Steps 4 and 5 need a draft that has been read; skip them if step 1 found none. If you cannot ask interactively (non-interactive run), list the step 1-3 questions in your final message and write the step 4-5 questions to `notes.md` in the draft folder, then stop.
 
@@ -75,7 +75,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
    - For each one that is not known, ask with options: your top 3 suggestions, most fitting first and marked "(recommended)", plus "Other (tell me)". Build every suggestion only from what the draft says; never invent a persona or an outcome.
    - Done when audience and goal are known. Treat the answers as direction for the piece, not as new facts about the author.
 5. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" section to the source draft. If the draft is thin, ask the user up to 5 short, specific questions. Do not invent anything. Done when the draft passes, or when the user has answered (treat answers as source material alongside the draft).
-6. Load ONLY the target platform's reference file. Do not read the other two.
+6. Load ONLY the target platform's reference file. Do not read the other two. For LinkedIn, once its Step 1 picks the archetype, also read only that archetype's section of `references/linkedin-archetypes.md` (and its "Niche notes" when `voice.md` places the author in data, AI, or Web3).
 7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9). For X, `references/x.md` sets the post count (by default 2-5, one per distinct angle in the draft) and the note block under each post; where it is stricter than core-principles on hook length, follow it.
 8. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message. For X, run the checks on every post.
 9. Write the output file in the draft folder. For Medium, then read `references/medium-publishing.md` in full and write `medium_notes.md` from the finished article as it directs. Done when the file exists at `<draft folder>/<output name>`, and for Medium when both files exist.
@@ -98,7 +98,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - A mismatch between the draft's topic and the expertise in `voice.md`, if any
 - Quality checks that failed after revision, if any
 - Up to 3 paragraphs that are mostly new wording, if any (first few words each), for the author to put in their own words
-- LinkedIn only: the items in the "Final-message items" section of `references/linkedin.md` (archetype and the signal it targets, visual suggestion, numbers without a baseline)
+- LinkedIn only: the items in the "Final-message items" section of `references/linkedin.md` (archetype and the signal it targets with any caveat, visual suggestion, numbers without a baseline, one-line metric to watch)
 - Medium only: the path of `medium_notes.md`, its first-choice publication, and its paywall decision, in one line; everything else for publishing is in that file
 - X only: the number of posts and the angle of each, and whether the draft supported only one angle
 - Images: if `image_prompts.md` was written, its path, any image to build in a chart or diagram tool instead, and for X any shortfall against the requested count; if images were not requested, one line: "Want AI image prompts for this post? Ask with the number of images."

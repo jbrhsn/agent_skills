@@ -1,8 +1,8 @@
 # Worked Examples
 
-Ten runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+Eleven runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
 
-Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes
+Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -10,9 +10,9 @@ Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice �
 
 **State:** `clinic/q3/draft.md` is a clinic manager on cutting no-show appointments from 18% to 7% with SMS reminders, with one patient story. A filled `voice.md` is in the project root. `clinic/q3/linkedin_post.md` already exists from an earlier run.
 
-**Branches taken:** Steps 1-3 pass with no questions; `voice.md` is read from the project root, not from `clinic/q3/`. The draft closes with "what I would tell other clinic managers", so audience and goal are known and step 4 asks nothing. The gap check passes: one point, real numbers, a real story. Load `references/linkedin.md` only. No news item, field opinion, repeating pattern, free asset, overlooked tool, or checklist fits, and the draft answers a shared frustration (missed appointments) from experience, so the archetype is row 8 (fear, then reassurance), skeleton D.
+**Branches taken:** Steps 1-3 pass with no questions; `voice.md` is read from the project root, not from `clinic/q3/`. The draft closes with "what I would tell other clinic managers", so audience and goal are known and step 4 asks nothing. The gap check passes: one point, real numbers, a real story. Load `references/linkedin.md`. The point rests on what happened in the author's own clinic, so the family is Story. No career move, near-miss with a tool built afterwards, or personal struggle fits, and the draft answers a shared frustration (missed appointments) from experience with something staff can do, so the archetype is row 16 (fear, then reassurance). Only the "A16. Fear, then reassurance" section of `references/linkedin-archetypes.md` is read; the voice profile places the author outside data, AI, and Web3, so "Niche notes" is skipped.
 
-**Result:** Writes `clinic/q3/linkedin_post_v2.md` in the draft folder, not the project root (about 230 words, hook within the first 140 characters with the 18% to 7% result, line 2 raising the stakes, the patient story as proof, ends on a question clinic staff can answer from experience). The final message names the file, says it saved a `_v2` because `linkedin_post.md` existed, names the archetype and the signal it targets, suggests the clinic's own before and after chart as the image if the draft has the data, and lists no failed checks.
+**Result:** Writes `clinic/q3/linkedin_post_v2.md` in the draft folder, not the project root (about 230 words, hook within the first 140 characters with the 18% to 7% result, line 2 raising the stakes, the patient story as proof, ends on a question clinic staff can answer from experience). The final message names the file, says it saved a `_v2` because `linkedin_post.md` existed, names the archetype and the signal it targets, suggests the clinic's own before and after chart as the image if the draft has the data, gives the metric to watch (reactions plus comments as a share of followers at 24 hours), and lists no failed checks.
 
 ## 2. Edge case: thin draft
 
@@ -111,3 +111,13 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 **Branches taken:** Mining mode with no notes, so `references/idea-prompts.md` applies. The topic comes from the request. It picks 6 prompts across Mistakes, Audience questions, How-to, Myths, Tools and resources, and Turning points, asks them in one message with the "point me to your notes instead" line, and waits. Nothing is created yet.
 
 **Result:** The author answers four prompts and skips two. The agent saves the four answers verbatim to `ideas/brainstorm.md`, then mines that file: two answers pass the idea tests, one restates another and is merged, and one is a topic label with no story. It creates two idea folders whose quotes and numbers come only from the answers. The final message names `ideas/brainstorm.md`, the two folders with their categories, and why the other two answers were left out. In a non-interactive run, the six prompts go in the final message and nothing is created.
+
+## 11. LinkedIn tie-break: a draft that fits two families
+
+**Request:** "Adapt `draft.md` for LinkedIn. I want people to reply with how their team decides."
+
+**State:** `draft.md` is a data engineer who moved into an AI engineering role. It says they expected the model to be the hard part and it was the data, and it compares building an internal retrieval tool (their own estimate: 3 engineers for 6 weeks) against a $400-a-month vendor, ending with when building still wins. `voice.md` is filled and does not list hashtags.
+
+**Branches taken:** The request names the goal (replies) and the draft names data engineers moving into AI work, so step 4 asks nothing. In `references/linkedin.md` Step 1, the draft holds a Story row in full (13, lesson from a career move) and an Argument row in full (5, contrarian with maths). The tie-break maps "reply with how their team decides" to comments; row 5 is built to earn comments and row 13 saves, so the archetype is row 5. Only the "A5. Contrarian with maths" section and the AI part of "Niche notes" are read from `references/linkedin-archetypes.md`. The maths uses only the draft's inputs, with no derived break-even month.
+
+**Result:** Writes `linkedin_post.md` with a Command hook against building by default, the cost inputs as arrow items, the draft's "when building still wins" line, and one question about the reader's own numbers. The career-move story stays as one credibility line, not a second skeleton. The final message names the archetype and its comments signal, says the tie-break chose it over the career-move lesson, suggests a two-column cost table for a chart tool, and gives the metric to watch: comments that answer with a real experience, at 24 hours.

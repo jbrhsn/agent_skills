@@ -38,6 +38,10 @@ Example:
 - Emojis
 - Motivational closers ("You've got this!")
 
+## Hashtags I use (LinkedIn)
+
+Example: none. Or list up to 5 specific tags you actually use, such as #DataEngineering (not #Success). With none listed, posts carry no hashtags.
+
 ## Opinions I hold (so the agent does not soften them)
 
 Example:
