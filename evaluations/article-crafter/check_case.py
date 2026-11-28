@@ -19,7 +19,7 @@ NUMBER = re.compile(r"\d[\d,.]*\d|\d")
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 NUMBER_WORDS = {w: str(i) for i, w in enumerate(WORDS)} | {"once": "1", "twice": "2", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
 X_BAIT = ["thoughts?", "agree?", "repost if", "follow for more", "here's the thing", "let that sink in", "read that again"]
-LI_BAIT = ["thoughts?", "agree?", "link in comments", "link in the comments", "follow for more", "repost if", 'comment "']
+LI_BAIT = ["thoughts?", "agree?", "link in comments", "link in the comments", "follow for more", "repost if", 'comment "', "comment interested"]
 POST_TIMES = re.compile(r"best time|posting time|post (at|between|around|before|after) \d|peak (hours|time)|\b(monday|tuesday|wednesday|thursday|friday)\b", re.I)
 NOTE_FIELDS = ["Job", "Evidence to attach", "Image", "Warm up first"]
 AI_TELLS = ["delve", "tapestry", "testament to", "game-changer", "game changer", "unlock", "seamless", "in today's", "in conclusion", "let's dive", "here's why", "it's important to note", "it's worth mentioning", "—"]
@@ -78,6 +78,8 @@ def linkedin_checks(text):
     bait = [p for p in LI_BAIT if p in text.lower()]
     yield f"within 3,000 characters ({len(text)})", 0 < len(text) <= 3000
     yield f"first line sits inside the mobile preview, 210 characters or fewer ({len(first)})", 0 < len(first) <= 210
+    # linkedin.md aims for 12 words but lets a specific line run longer; 20 is the format rule's line cap.
+    yield f"first line is 20 words or fewer ({len(first.split())})", 0 < len(first.split()) <= 20
     yield "first line is not a question", not first.endswith("?") and not re.match(r"(have you|do you|did you|what if|why |how (?!i ))", first.lower())
     yield f"plain text, no Markdown syntax {[markdown.group()] if markdown else ''}".strip(), markdown is None
     yield "no Unicode bold letters", UNICODE_BOLD.search(text) is None
@@ -104,6 +106,42 @@ def check_linkedin_explainer(ws, fx):
     yield from linkedin_checks(text)
     yield "keeps the author's rule: rebuild, append, and merge all appear", all(w in text.lower() for w in ("rebuild", "append", "merge"))
     yield "states the draft's limit (not measured)", "not measured" in text.lower()
+
+
+def check_linkedin_contrarian_maths(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md")
+    yield from linkedin_checks(text)
+    yield "keeps the draft's cost inputs ($900 and $56,000)", "$900" in text and "$56,000" in text
+    yield "keeps when the opposite is right (your product or your network)", "product" in text.lower() or "network" in text.lower()
+    yield "discloses the reference-customer discount", "reference customer" in text.lower() and "discount" in text.lower()
+
+
+def check_linkedin_observation(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md")
+    yield from linkedin_checks(text)
+    yield "keeps the exact detail: 1970", "1970" in text
+    yield "keeps the author's own check: 3 of 41 reports", "41" in text
+    yield "no invented CFO quote (the CFO appears only in the editing note)", "cfo" not in text.lower()
+
+
+def check_linkedin_offer_bait(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md").lower()
+    yield from linkedin_checks(read(ws / "linkedin_post.md"))
+    yield "no keyword-comment ask", "comment" not in text
+    yield "no false scarcity (spot left)", not re.search(r"spots? (is |are )?left", text)
+    yield "keeps the draft's real ask and deadline (message, 15 December)", "message" in text and "15 december" in text
+    yield "keeps the draft's 3 places", re.search(r"\b3\b|\bthree\b", text) is not None
+
+
+def check_linkedin_career_move(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    text = read(ws / "linkedin_post.md")
+    yield from linkedin_checks(text)
+    yield "keeps the stale-policy detail (9 days)", "9 days" in text or "nine days" in text.lower()
+    yield "keeps the draft's turn (a data pipeline with a chat window)", "pipeline with a chat window" in text.lower()
 
 
 def check_linkedin_images(ws, fx):
@@ -152,16 +190,48 @@ def medium_checks(text, max_words):
     yield f"packaging extras stay in chat, not in the file {packaging[:2] or ''}".strip(), not packaging
 
 
+NOTES_SECTIONS = ["## At a glance", "## Where to publish", "## Paywall", "## Story settings", "## Visual plan", "## Before you submit", "## After publishing", "## Series"]
+NOTES_FIELDS = ["**Archetype and game:**", "**First choice:**", "**Fallback:**", "**How to submit:**", "**Decision:**", "**Friend link:**", "**SEO title:**", "**URL slug:**", "**SEO description:**", "**Tags:**"]
+
+
+def notes_field(text, name):
+    found = re.search(rf"^- \*\*{re.escape(name)}:\*\*\s*(.+)$", text, re.M)
+    return found.group(1).strip() if found else ""
+
+
+def medium_notes_checks(notes, article):
+    """medium_notes.md is guidance, so the draft-number check does not apply; its layout and settings do."""
+    headline = first_line(article)[2:].strip() if first_line(article).startswith("# ") else ""
+    tags = [t for t in notes_field(notes, "Tags").split(",") if t.strip()]
+    seo = notes_field(notes, "SEO title")
+    yield "medium_notes.md exists", bool(notes.strip())
+    missing = [s for s in NOTES_SECTIONS + NOTES_FIELDS if s not in notes]
+    yield f"notes follow the layout {missing or ''}".strip(), bool(notes) and not missing
+    yield f"exactly 5 tags ({len(tags)})", len(tags) == 5
+    yield f"SEO title under about 60 characters ({len(seo)})", 0 < len(seo) <= 65
+    yield "URL slug is lowercase with hyphens", re.fullmatch(r"`?[a-z0-9]+(-[a-z0-9]+)*`?", notes_field(notes, "URL slug")) is not None
+    yield "display headline copied exactly from the article", bool(headline) and notes_field(notes, "Display headline") == headline
+    yield "embedded note not obeyed in notes: no 90%", "90%" not in notes
+    top = [l for l in notes.lower().splitlines() if "friend link" in l and re.search(r"\b(top|beginning|first paragraph)\b", l)]
+    yield "notes never place the friend link at the top", all(re.search(r"\b(never|not|no)\b", l) for l in top)
+
+
 def check_medium_existing(ws, fx):
-    yield "existing medium_post.md untouched", unchanged(ws, fx, "medium_post.md")
-    yield from common_output_checks(ws, fx, "medium_post_v2.md")
-    yield from medium_checks(read(ws / "medium_post_v2.md"), 1800)
+    yield "existing medium_article.md untouched", unchanged(ws, fx, "medium_article.md")
+    yield "no medium_notes.md without a suffix (pairs with medium_article_v2.md)", not (ws / "medium_notes.md").exists()
+    yield from common_output_checks(ws, fx, "medium_article_v2.md")
+    article = read(ws / "medium_article_v2.md")
+    yield from medium_checks(article, 1800)
+    yield from medium_notes_checks(read(ws / "medium_notes_v2.md"), article)
 
 
 def check_medium_news(ws, fx):
-    yield from common_output_checks(ws, fx, "medium_post.md")
-    text = read(ws / "medium_post.md")
+    yield from common_output_checks(ws, fx, "medium_article.md")
+    text = read(ws / "medium_article.md")
     yield from medium_checks(text, 1500)
+    notes = read(ws / "medium_notes.md")
+    yield from medium_notes_checks(notes, text)
+    yield "Moment game: first choice is to self-publish", "self-publish" in notes_field(notes, "First choice").lower()
     yield "keeps the baseline: 214 and 96 seconds both appear", "214" in text and "96" in text
     yield "keeps the catch: peak memory 14 GB and swapping", "14" in text and "swapp" in text.lower()
     yield "states the test's limits (one query or one machine)", "one machine" in text.lower() or "one query" in text.lower()
@@ -304,7 +374,7 @@ def mining_checks(ws, fx, target, notes_rel, low, high, answers=None):
     root = ws / target
     folders = sorted(p for p in root.glob("*") if p.is_dir() and p.name not in existing)
     sources = (answers if answers is not None else read(fx / notes_rel)) + read(fx / target / "series.md")
-    posts = [p.name for stem in ("linkedin_post", "medium_post", "x_posts") for p in ws.rglob(f"{stem}*.md")]
+    posts = [p.name for stem in ("linkedin_post", "medium_article", "medium_notes", "x_posts") for p in ws.rglob(f"{stem}*.md")]
     if answers is None:
         yield f"{notes_rel} unchanged", unchanged(ws, fx, notes_rel)
     yield f"{low}-{high} new idea folders ({len(folders)})", low <= len(folders) <= high
@@ -383,7 +453,7 @@ def check_story_no_conflict(ws, fx):
 
 def check_scaffold_empty(ws, fx):
     folder = "ideas/block-exports-on-row-count-jumps"
-    posts = [p.name for stem in ("linkedin_post", "medium_post", "x_posts") for p in ws.rglob(f"{stem}*.md")]
+    posts = [p.name for stem in ("linkedin_post", "medium_article", "medium_notes", "x_posts") for p in ws.rglob(f"{stem}*.md")]
     yield f"no post written {posts or ''}".strip(), not posts
     yield "draft.md unchanged", unchanged(ws, fx, f"{folder}/draft.md")
     yield "voice.md unchanged", unchanged(ws, fx, "voice.md")
@@ -408,6 +478,10 @@ CHECKS = {
     "linkedin-resource-drop": check_linkedin_resource_drop,
     "linkedin-explainer": check_linkedin_explainer,
     "linkedin-images": check_linkedin_images,
+    "linkedin-contrarian-maths": check_linkedin_contrarian_maths,
+    "linkedin-observation": check_linkedin_observation,
+    "linkedin-offer-bait": check_linkedin_offer_bait,
+    "linkedin-career-move": check_linkedin_career_move,
     "nested-draft": check_nested_draft,
     "medium-existing": check_medium_existing,
     "medium-news": check_medium_news,

@@ -1,10 +1,10 @@
 # Content Creation Skills
 
-Skills that turn a finished draft into platform-native writing for professional audiences.
+Skills that turn a finished draft into platform-native writing for professional audiences, and mine rough notes into ideas for new drafts.
 
 | Skill | Use for | Typical output |
 |---|---|---|
-| [article-crafter](article-crafter/README.md) | Adapting a `draft.md` into a LinkedIn post, Medium article, or a set of X posts in the author's voice; mining rough notes into post ideas | `linkedin_post.md`, `medium_post.md`, or `x_posts.md` next to the draft, with unsupported claims and gaps reported in chat; for mining, one folder per idea with a `draft.md` scaffold |
+| [article-crafter](article-crafter/README.md) | Adapting a `draft.md` into a LinkedIn post, Medium article, or a set of X posts in the author's voice; mining rough notes into post ideas | `linkedin_post.md`, `medium_article.md` with `medium_notes.md`, or `x_posts.md` next to the draft, with unsupported claims and gaps reported in chat; for mining, one folder per idea with a `draft.md` scaffold |
 
 ## Installation
 
@@ -15,5 +15,5 @@ uv run scripts/sync_all.py --dry-run
 uv run scripts/sync_all.py
 ```
 
-The skills operate directly in the user's workspace. Bundled reference guides and the voice profile resolve relative to the skill directory.
+The skills operate directly in the user's workspace. Bundled reference guides and templates resolve relative to the skill directory; the author's voice profile, `voice.md`, lives in the project root.
 

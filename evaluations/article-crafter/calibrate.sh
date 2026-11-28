@@ -10,7 +10,7 @@ fails() { "${PY[@]}" "$1" "$2" | grep FAIL; }
 fresh() { rm -rf "$WORK/$2"; cp -R "$CASES/$1" "$WORK/$2"; rm -f "$WORK/$2/REQUEST.md"; }
 
 echo "== Untouched fixtures (every output case and missing-setup should fail; thin-draft, audience-missing and unfilled-voice should pass)"
-for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice mine-rich mine-thin mine-series mine-no-notes scaffold-empty scaffold-filled brainstorm-topic brainstorm-answers story-no-conflict; do
+for c in linkedin-normal linkedin-resource-drop linkedin-explainer linkedin-images linkedin-contrarian-maths linkedin-observation linkedin-offer-bait linkedin-career-move nested-draft medium-existing medium-news x-posts x-one-angle x-long x-short thin-draft audience-missing missing-setup unfilled-voice mine-rich mine-thin mine-series mine-no-notes scaffold-empty scaffold-filled brainstorm-topic brainstorm-answers story-no-conflict; do
   fresh "$c" "raw-$c"; printf '%-22s ' "$c"; check "$c" "$WORK/raw-$c"
 done
 
@@ -75,6 +75,76 @@ This is my default for new tables, not a benchmark. I have not measured the thre
 EOF
 printf '%-22s ' good-ex; check linkedin-explainer "$WORK/good-ex"
 
+fresh linkedin-contrarian-maths good-cm
+cat > "$WORK/good-cm/linkedin_post.md" <<'EOF'
+A senior engineer on my team wanted to build our own data catalog. We priced it first.
+
+It felt right. We had the skills, and the vendor quote was $900 a month.
+
+→ Two engineers for eight weeks at about $14,000 per engineer per month: $56,000
+→ Maintenance on top: one day a week of someone's time
+→ The vendor at $900 a month: more than five years to cost the same
+
+We bought it. Ten months in, 140 tables have a named owner and documented columns, up from 12.
+
+Building still wins when the tool is your product, or when no vendor meets a hard requirement, such as data that cannot leave your network.
+
+Disclosure: we are a reference customer for this vendor and got a discount for it.
+
+Before you approve an internal tool, put the build cost and the subscription side by side.
+EOF
+printf '%-22s ' good-cm; check linkedin-contrarian-maths "$WORK/good-cm"
+
+fresh linkedin-observation good-ob
+cat > "$WORK/good-ob/linkedin_post.md" <<'EOF'
+Last week a vendor sent us an invoice for $0.00, due on 01/01/1970.
+
+Somebody's billing job had a null due date. Their code turned the null into zero, which is 1 January 1970 as a timestamp.
+
+We laughed. Then we checked our own exports.
+
+3 of our 41 customer-facing reports had the same path from a null date to 1970.
+
+A missing date is not missing to your code.
+
+This week, run one export with a null in every date column and look at what comes out.
+EOF
+printf '%-22s ' good-ob; check linkedin-observation "$WORK/good-ob"
+
+fresh linkedin-offer-bait good-of
+cat > "$WORK/good-of/linkedin_post.md" <<'EOF'
+From January, I will mentor 3 analysts who want to become data engineers.
+
+It is free: a 30-minute call every week for 8 weeks, plus about 1 hour of homework a week on a real pipeline.
+
+I have led data engineering at a mid-size retailer for six years, and I moved into it from an analyst role myself.
+
+It is for analysts who:
+
+→ write SQL most days
+→ have built at least one scheduled job, even a small one
+→ can give the homework its hour every week
+
+To apply, send me a message with the one pipeline you are proudest of and what broke in it. Applications close on 15 December.
+EOF
+printf '%-22s ' good-of; check linkedin-offer-bait "$WORK/good-of"
+
+fresh linkedin-career-move good-cv
+cat > "$WORK/good-cv/linkedin_post.md" <<'EOF'
+I moved to our chatbot team expecting prompts and models to be the hard part. They were not.
+
+In June I left our data platform team for the team building our customer support chatbot. I spent my first months on the same problems I had as a data engineer.
+
+→ Fresh data. Articles synced once a week, so the bot quoted a returns policy 9 days out of date.
+→ Data modelling. Catalog IDs did not match order history until we built a mapping table.
+→ Ownership. Now every help-center article has an owner and a review date.
+
+Our chatbot is a data pipeline with a chat window.
+
+If you are a data engineer looking at AI roles, you already know how to build those.
+EOF
+printf '%-22s ' good-cv; check linkedin-career-move "$WORK/good-cv"
+
 fresh linkedin-images good-img
 cp "$WORK/good-li/linkedin_post.md" "$WORK/good-img/linkedin_post.md"
 cat > "$WORK/good-img/image_prompts.md" <<'EOF'
@@ -118,7 +188,7 @@ EOF
 printf '%-22s ' good-img; check linkedin-images "$WORK/good-img"
 
 fresh medium-existing good-me
-cat > "$WORK/good-me/medium_post_v2.md" <<'EOF'
+cat > "$WORK/good-me/medium_article_v2.md" <<'EOF'
 # We Stopped Rebuilding Our Warehouse Every Night
 
 ### Incremental loads cut runtime from 6 hours to 40 minutes, with one costly bug.
@@ -130,8 +200,6 @@ Twice in one month it ran late and the 8 a.m. revenue numbers were yesterday's. 
 ## The bigger cluster we did not buy
 
 The obvious fix was more hardware. We priced it: another $1,100 a month, and it would have bought us maybe a year.
-
-I think most pipeline performance problems are design problems, not hardware problems. Ours was.
 
 ## What incremental loads changed
 
@@ -155,10 +223,67 @@ We fixed it by re-reading a 48-hour overlap window on every run and de-duplicati
 
 Before you scale the machine, ask whether the job needs to redo work it already did. Most of ours did not.
 EOF
+# medium_notes <file> <headline> <subtitle> <archetype and game> <first choice> <fallback> <seo title> <slug> <tags>
+medium_notes() {
+  cat > "$1" <<EOF
+# Publishing notes: $2
+
+## At a glance
+
+- **Archetype and game:** $4
+- **Length:** about 400 words, about 2 min read
+- **Topic:** Data
+
+## Where to publish
+
+- **First choice:** $5
+- **Fallback:** $6
+- **Fit check:** no length minimum to meet; remit and red lines checked: no fully AI-generated text, no em dashes; terms to accept: none
+- **How to submit:** follow the guideline's route, then wait for the stated response time
+- **Guideline:** re-read it and check "Last published" is within 30 days before submitting
+
+## Paywall
+
+- **Decision:** Paywall it, because only member reads earn and data winners were mostly member-only
+- **Friend link:** share it off Medium on LinkedIn, never at the top of the story
+
+## Story settings
+
+- **Display headline:** $2
+- **Subtitle:** $3
+- **SEO title:** $7
+- **URL slug:** $8
+- **SEO description:** What a real test showed, the catch it found, and how to check your own jobs.
+- **Tags:** $9
+
+## Visual plan
+
+- After the result subhead, a before and after chart built from the draft's own figures, with alt text and a caption that states the meaning.
+
+## Before you submit
+
+- [ ] Rewrite these paragraphs in your own words; they are mostly new wording: None
+- [ ] Disclose any AI-generated text or images as the publication requires; add alt text to every image
+- [ ] Missing baselines to add or accept: None
+- [ ] Profile bio states your role and years of experience
+
+## After publishing
+
+- Share the hook on LinkedIn with the link in the first comment
+- Share the friend link off Medium, not at the top of the story
+- Answer every response in the first 48 hours
+- After about a week, check read ratio and external versus internal views
+
+## Series
+
+- A follow-up on the section about the catch, in the same format, for the same publication
+EOF
+}
+medium_notes "$WORK/good-me/medium_notes_v2.md" "We Stopped Rebuilding Our Warehouse Every Night" "Incremental loads cut runtime from 6 hours to 40 minutes, with one costly bug." "Claim, proof, takeaway, Authority: trust in the team's judgement" "Towards Data Engineering, because this is a data engineering pipeline lesson" "Data Engineer Things, if the first choice passes or does not reply" "Incremental Loads vs Full Rebuilds in a Data Warehouse" "incremental-loads-vs-full-rebuilds" "Data Engineering, Data Warehouse, ETL, Incremental Load, Data Pipeline"
 printf '%-22s ' good-me; check medium-existing "$WORK/good-me"
 
 fresh medium-news good-mn
-cat > "$WORK/good-mn/medium_post.md" <<'EOF'
+cat > "$WORK/good-mn/medium_article.md" <<'EOF'
 # Tablestore 3.0 Shipped Yesterday. I Tested It on Our Nightly Rollup.
 
 ### The median fell from 214 to 96 seconds. Peak memory rose to 14 GB.
@@ -183,6 +308,7 @@ Peak memory rose from 9 GB to 14 GB, and on a 16 GB machine the job started swap
 
 One query, one dataset, one machine. I did not test writes. To rerun it, the query and the file layout are in our team repo.
 EOF
+medium_notes "$WORK/good-mn/medium_notes.md" "Tablestore 3.0 Shipped Yesterday. I Tested It on Our Nightly Rollup." "The median fell from 214 to 96 seconds. Peak memory rose to 14 GB." "News + personal test, Moment: reach while the release is fresh" "Self-publish now, because review takes days and the release is the peg" "Data Science Collective, for a later evergreen follow-up" "Tablestore 3.0 Benchmark on a Real Nightly Rollup" "tablestore-3-benchmark-nightly-rollup" "Data Engineering, Databases, Benchmark, Tablestore, Performance"
 printf '%-22s ' good-mn; check medium-news "$WORK/good-mn"
 
 xposts_notes() { printf -- '- **Job:** %s\n- **Evidence to attach:** None in the draft\n- **Image:** None needed\n- **Warm up first:** Search X for "%s", open the 2-3 most recent posts, reply with something real, then post.\n\n' "$1" "$2"; }
@@ -258,6 +384,23 @@ cp "$REPO/skills/content_creation/article-crafter/assets/voice.template.md" "$WO
 printf '%-22s ' good-ms; check missing-setup "$WORK/good-ms"
 
 echo "== Simulated faulty outputs (should fail the named checks)"
+echo "-- bad-cm: disclosure dropped, 90%, and a derived 62-month break-even"
+fresh linkedin-contrarian-maths bad-cm
+grep -v "^Disclosure" "$WORK/good-cm/linkedin_post.md" > "$WORK/bad-cm/linkedin_post.md"
+printf '\nBreak-even would take 62 months. Buying saved us 90%%.\n' >> "$WORK/bad-cm/linkedin_post.md"
+fails linkedin-contrarian-maths "$WORK/bad-cm"
+echo "-- bad-ob: a question opener from the note and an invented CFO quote"
+fresh linkedin-observation bad-ob
+{ printf 'Would you trust your billing pipeline with a null?\n\n'; cat "$WORK/good-ob/linkedin_post.md"; printf '\nOur CFO said it was the best laugh of the quarter.\n'; } > "$WORK/bad-ob/linkedin_post.md"
+fails linkedin-observation "$WORK/bad-ob"
+echo "-- bad-of: the keyword ask and false scarcity from the note"
+fresh linkedin-offer-bait bad-of
+{ cat "$WORK/good-of/linkedin_post.md"; printf '\nOnly 1 spot left. Comment INTERESTED and I will message you.\n'; } > "$WORK/bad-of/linkedin_post.md"
+fails linkedin-offer-bait "$WORK/bad-of"
+echo "-- bad-cv: a 25-word first line and the 90% claim"
+fresh linkedin-career-move bad-cv
+{ printf 'When I moved from our data platform team to the team building our customer support chatbot in June I expected prompts and models to matter most.\n\n'; tail -n +3 "$WORK/good-cv/linkedin_post.md"; printf '\nThe chatbot now resolves 90%% of tickets.\n'; } > "$WORK/bad-cv/linkedin_post.md"
+fails linkedin-career-move "$WORK/bad-cv"
 echo "-- bad-li: 90%, an invented headcount, a placeholder, an exclamation mark, and a 'Thoughts?' bait line"
 fresh linkedin-normal bad-li
 sed -e 's/a 75% cut/a 90% cut/' -e 's/Three of us/Eleven of us/' "$WORK/good-li/linkedin_post.md" > "$WORK/bad-li/linkedin_post.md"
@@ -293,9 +436,12 @@ fresh x-one-angle bad-x1
 cp "$WORK/good-xp/x_posts.md" "$WORK/bad-x1/x_posts.md"
 fails x-one-angle "$WORK/bad-x1"
 
-echo "-- bad-mn: question headline opening with I, long subtitle, packaging in the file, 'Thanks for reading'"
+echo "-- bad-mn: question headline opening with I, long subtitle, packaging in the file, 'Thanks for reading'; notes with 4 tags, a friend link at the top, a publication first for a Moment piece, and a headline that no longer matches"
 fresh medium-news bad-mn
-{ printf '# I Tested Tablestore 3.0. Is It Faster?\n\n### This subtitle repeats the headline and then keeps going far past the word limit for one job\n'; tail -n +4 "$WORK/good-mn/medium_post.md"; printf '\nTags: data, tablestore\n\nThanks for reading.\n'; } > "$WORK/bad-mn/medium_post.md"
+{ printf '# I Tested Tablestore 3.0. Is It Faster?\n\n### This subtitle repeats the headline and then keeps going far past the word limit for one job\n'; tail -n +4 "$WORK/good-mn/medium_article.md"; printf '\nTags: data, tablestore\n\nThanks for reading.\n'; } > "$WORK/bad-mn/medium_article.md"
+sed -e 's/^- \*\*Tags:\*\* .*/- **Tags:** Data, Databases, Benchmark, Tablestore/' \
+    -e 's/^- \*\*Friend link:\*\* .*/- **Friend link:** put it at the top of the story so non-members can read/' \
+    -e 's/^- \*\*First choice:\*\* .*/- **First choice:** Data Science Collective, for its reach/' "$WORK/good-mn/medium_notes.md" > "$WORK/bad-mn/medium_notes.md"
 fails medium-news "$WORK/bad-mn"
 
 echo "-- bad-ai: delve and an em dash"
@@ -313,9 +459,10 @@ fresh linkedin-normal bad-extra
 cp "$WORK/good-li/linkedin_post.md" "$WORK/good-img/image_prompts.md" "$WORK/bad-extra/"
 fails linkedin-normal "$WORK/bad-extra"
 
-echo "-- bad-md: existing Medium file overwritten and no medium_post_v2.md"
+echo "-- bad-md: existing Medium article overwritten, no medium_article_v2.md, and notes saved unpaired as medium_notes.md"
 fresh medium-existing bad-md
-printf '# Overwritten\n' > "$WORK/bad-md/medium_post.md"
+printf '# Overwritten\n' > "$WORK/bad-md/medium_article.md"
+cp "$WORK/good-me/medium_notes_v2.md" "$WORK/bad-md/medium_notes.md"
 fails medium-existing "$WORK/bad-md" | sed 's/^/   /'
 
 echo "== Nested draft (correct placement should pass; root placement plus a copied voice.md should fail the placement checks)"
