@@ -1,6 +1,6 @@
 # Structure options
 
-Choose an order that follows the learner's questions and dependencies. The outline below is an organizational option, not default headings to reproduce. Prefer topic-specific headings and connected prose for a complete chapter; the finished illustration named in SKILL.md step 2 shows one outcome. A short explanation, problem set, advanced reference, or discovery exercise may need a different shape.
+Choose an order that follows the learner's questions and dependencies. A complete chapter follows the story shape in `SKILL.md` steps 4 and 5. The outline below is for material that is not a story, such as a reference page or problem set; do not use its labels as chapter headings.
 
 ```markdown
 # <Chapter>
@@ -12,7 +12,6 @@ Opening takeaway or motivating problem.
 ### <Another unit>
 
 ## Deeper applications
-## Putting it together
 ## Practice or recall
 ## Sources and further reading
 ```

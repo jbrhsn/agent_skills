@@ -14,7 +14,13 @@ Use the checks relevant to the deliverable. Scale review to the size and stakes 
 
 ## Teaching quality
 
-- Does the opening show a situation the learner recognises, open a gap the chapter closes, and promise only what the chapter delivers?
+- Does the opening drop the reader into a moment where someone has a problem, and does the chapter solve that problem?
+- Is that person still present in the middle and at the end, and does each section happen because of the previous one?
+- Is the reader asked to guess or decide at least twice before an answer appears?
+- Do headings name events, not textbook topics?
+- Do the story's numbers and details agree with each other and with reality?
+- Could each event happen when the story says it does?
+- Is the answer to the independent attempt absent from everything shown before the answer block?
 - When each central concept appears, is it clear what it lets the learner do?
 - Can the reader follow the reasoning and identify the important ideas?
 - Are unfamiliar terms introduced with enough context for this audience?

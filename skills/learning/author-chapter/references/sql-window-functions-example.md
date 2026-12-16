@@ -1,6 +1,6 @@
 # From a SQL note to a practical chapter
 
-Use this calibration example for technical modules with runnable examples and subtle boundary cases. Choose it instead of the shorter ratios example named in SKILL.md step 2 when those features matter. The data is invented; no learner performance or production benchmark is claimed. The chapter's length and headings are not a template.
+Use this calibration example for technical modules with runnable examples and subtle boundary cases. Use it for how to present code, results, and boundary cases; take the narrative shape from [chapter-example.md](chapter-example.md), since this example is more reference-like. The data is invented; no learner performance or production benchmark is claimed. The chapter's length and headings are not a template.
 
 Verification (optional; authoring a chapter does not require running its examples): for this calibration example, the setup and all ten subsequent SQL queries were executed in SQLite 3.51.0 and compared with complete expected results, including ties, frame boundaries, missing previous rows, and the practice answer. The filtered-total example was also checked. Other database engines were not tested.
 

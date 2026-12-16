@@ -1,6 +1,6 @@
-# From a small stub to a complete chapter
+# From a small stub to a story chapter
 
-Read this when authoring a complete module from a small note or stub. This original, constructed example demonstrates coverage and prose choices, not a required topic, length, or sequence of headings. A broader or more technical goal needs correspondingly more teaching. No learner results or experiments are claimed.
+Read this before drafting a complete chapter. It is an original, constructed example of the story shape: one person, one problem, turns that cause each other, guesses before reveals, and an ending that returns to the person. Take those moves. Do not reuse its people, plot, headings, or sentences. A broader goal needs more turns, not a different shape.
 
 ## Input stub
 
@@ -10,74 +10,100 @@ Read this when authoring a complete module from a small note or stub. This origi
 Explain ratios. Goal: resize a two-ingredient drink recipe without changing its proportions, including when only the final amount is given. Assume basic arithmetic, but explain fraction notation.
 ```
 
-The topic and goal are supplied, so no clarification is needed. An empty file with the same direction in the conversation would also be enough. A file containing only “Ratios” would require asking what the learner wants to do with ratios before choosing this particular scope.
+The topic and goal are supplied, so no clarification is needed. A file containing only "Ratios" would require asking what the learner wants to do with ratios.
 
-## Author's coverage choices
+## Author's story plan
 
-The chapter needs ordered comparisons, equal-sized parts, multiplication and division for scaling, and the distinction between a part-to-part ratio and a fraction of the whole. It should demonstrate resizing a known ingredient quantity and let the reader attempt a case based on the final amount. Unit conversion matters because unlike units would distort the comparison. Algebraic proportion equations and other ratio applications can wait; they are not necessary for this recipe goal. These choices belong to the authoring process, not the finished chapter below.
+- **Person and stakes:** Meera runs a lemonade stall at a school fair. The taste that sold must survive a bigger batch, with limited syrup.
+- **Trouble:** the obvious way of making more ruins the taste.
+- **Turns:** adding equal amounts fails → ratio and equal parts → ratio is not the fraction of the whole → working back from a total → units.
+- **Guesses:** how the second jug will taste; whether 1:4 means a quarter.
+- **Ending:** she fills the order that started the worry, and the reader takes over at the next stall.
+
+These notes belong to the authoring process, not the finished chapter.
 
 ## Finished chapter
 
 ---
 
-# More lemonade, same mix: understanding ratios
+# The second jug
 
-Imagine a drink made with one cup of lemon syrup and four cups of water. You want a larger batch with the same proportions. Adding more water alone would dilute it; adding more syrup alone would make it more concentrated. The amount can change, but the relationship between the two ingredients needs to stay the same.
+"Same again, but loads more," said Meera's brother, dragging the big dispenser onto the table. It was ten minutes to opening, and the queue for her lemonade was already forming.
 
-That relationship is a **ratio**. Once you understand it, you can resize a recipe even when someone gives you only the final amount they want.
+The first jug had been perfect: 100 millilitres (mL) of lemon syrup and 400 mL of water. A millilitre is a small unit of volume; a teaspoon holds about five. At yesterday's tasting, everyone who tried it had asked for more.
 
-## What “one to four” actually tells you
+"Easy," said Arun. "Put 100 more of each. More syrup, more water. Fair."
 
-The ratio of syrup to water is written **1:4**, read “one to four.” It means one measure of syrup for every four equal measures of water. The order matters: water to syrup would be 4:1. Labeling the ingredients prevents accidentally reversing the recipe.
+Meera hesitated, holding the syrup bottle. **Before she pours, make your guess:** will the new jug taste the same, sweeter, or weaker?
 
-Think of five identical measuring cups lined up: one holds syrup, and four hold water. The cups represent five equal **parts**. A part is a share of the recipe, not a fixed unit like a litre. You can choose a spoon, a cup, or another measure as one part, provided every part uses the same measure.
+## Arun's jug
 
-The row of cups is a picture of the quantities you measure before mixing; the ingredients will not remain in separate compartments afterward. For the recipe calculations here, we treat the measured liquid volumes as adding together. Recipes needing exact final volumes would require checking that assumption.
+She poured. Now there was 200 mL of syrup and 500 mL of water. Arun took a sip and screwed up his face. "That's so sweet."
 
-One small trap is hidden in the notation. A 1:4 syrup-to-water ratio does **not** mean syrup is one quarter of the whole drink. There are five parts altogether. Syrup is one of those five, written **1/5**, or “one fifth.” In this fraction, the bottom number counts the equal parts in the whole, and the top number counts the parts being selected. Water makes up the other four fifths, written 4/5.
+Look at what each ingredient did. The syrup went from 100 to 200: it doubled. The water went from 400 to 500: it grew by only a quarter. They added the same *amount* to each, but they did not make each the same number of *times* bigger.
 
-## Making a larger batch without changing the relationship
+In the first jug there were four measures of water for every measure of syrup. In Arun's there were only two and a half. That comparison, how much of one thing there is for each amount of another, is called a **ratio**. The first jug's ratio of syrup to water is written **1:4**, read "one to four". Order matters: 4:1 would be a jug of nearly pure syrup.
 
-Suppose you have 150 millilitres of syrup and want to use it all. A millilitre, abbreviated mL, is a unit of volume. Here, one syrup part is 150 mL, so each water part must also be 150 mL.
+"So it's ruined?" said Arun.
 
-Four water parts therefore require 4 × 150 = **600 mL of water**. Together, the five parts give 150 + 600 = **750 mL of drink** under our volume assumption.
+Not yet. There is 200 mL of syrup in there, and you cannot take it out. What could you add? Each measure of syrup needs four of water, so 200 mL of syrup needs 4 × 200 = 800 mL. The jug has 500. Meera added 300 more, and the taste came back. She had 1,000 mL of the drink that sold.
 
-You can check the relationship by dividing both ingredient amounts by 150. The amounts 150:600 reduce to 1:4, the original recipe.
+The rule she had just used: **multiply (or divide) both sides of a ratio by the same number and the taste stays.** 1:4, 100:400 and 200:800 are the same mix in different sizes.
 
-This is why multiplying both sides of a ratio by the same positive number preserves it. You are resizing every part equally. Dividing both sides by the same positive number works too, which is useful when making less.
+## "So it's a quarter syrup, right?"
 
-Adding the same amount to both ingredients does something different. Starting with 100 mL of syrup and 400 mL of water, adding 100 mL to each gives 200:500. That reduces to 2:5, not 1:4. You doubled the syrup but increased the water by only a quarter, so the new drink has a larger syrup share.
+A customer asked how strong it was. "One to four," said Arun confidently. "So a quarter of it is syrup."
 
-## Working backward from a full jug
+**Is he right?** Picture five identical cups standing in a row before anything is mixed. One is syrup. Four are water.
 
-Now suppose you need 1,000 mL of the original 1:4 drink. You know the whole amount, not the syrup amount. The five-part picture still works: divide the whole into five equal shares.
+Each cup is one **part**: a share of the recipe, whatever size the cup happens to be. There are five parts altogether, and syrup is one of them. So syrup is one fifth of the drink, written **1/5**. In a fraction, the bottom number counts the equal parts in the whole and the top number counts the parts you mean. Arun had compared syrup with water alone; a fraction of the drink compares syrup with everything.
 
-Each part is 1,000 ÷ 5 = **200 mL**. Use one part of syrup, or 200 mL, and four parts of water, or 800 mL.
+Meera checked it against the jug: 200 mL of syrup in 1,000 mL of lemonade is one fifth. A quarter would have been 250. (This treats the two volumes as simply adding up, which is close enough for a lemonade stall.)
 
-Two checks catch different mistakes. First, 200 + 800 = 1,000, so you filled the requested amount. Second, 800 ÷ 200 = 4, so there are four measures of water per measure of syrup. A batch can have the right total and still have the wrong ratio; check both.
+## The staff room wants a flask
 
-Before calculating, put all volumes in the same unit. One litre is 1,000 mL, so 0.5 litres of syrup and 2,000 mL of water are 500:2,000, which reduces to 1:4. Comparing the bare numbers 0.5 and 2,000 would compare different-sized units.
+A teacher appeared with an empty flask. "Exactly 750 for the staff room, please. Not a drop over."
 
-## Your turn: a different recipe for a smaller bottle
+This was a different question. Before, Meera knew how much syrup she had. Now she knew only the total. Arun picked up the syrup bottle, then put it down again. Where do you even start?
 
-A new recipe uses syrup and water in a **2:3 ratio**. You want **750 mL** altogether. Using paper and a calculator if helpful, find how much of each ingredient you need. Explain how you know both the total and the relationship are correct before reading on. You do not need to prepare the drink.
+With the cups. The whole 750 mL is five parts, so one part is 750 ÷ 5 = **150 mL**. Syrup takes one part, 150 mL. Water takes four, 600 mL.
 
-Hint if needed: count all the parts first. Two syrup parts mean syrup occupies more than a single share.
+She checked twice, because each check catches a different mistake. 150 + 600 = 750, so the flask is filled. 600 ÷ 150 = 4, so there are four measures of water for each of syrup, and it tastes right.
 
-### Check your reasoning
+## The bottle that spoke in litres
 
-There are 2 + 3 = five parts. Each is 750 ÷ 5 = 150 mL. Syrup needs two parts, or **300 mL**; water needs three, or **450 mL**. The total is 750 mL, and dividing both amounts by 150 gives 2:3.
+Near noon Arun opened a new syrup bottle. "It says 0.5. The water drum says 2,000. So that's 0.5 to 2,000. That's nothing like one to four!"
 
-If you found 150 mL of syrup and 600 mL of water, you carried over the old 1:4 recipe. If you found 500 mL of syrup by taking two thirds of 750, you treated a comparison with water as a fraction of the whole. Syrup is two of the five total parts, so its share is 2/5, not 2/3.
+The bottle said 0.5 **litres** and the drum said 2,000 **millilitres**. One litre is 1,000 mL, so the bottle held 500 mL. Now both numbers count the same thing: 500:2,000. Divide both by 500 and there it is, 1:4. A ratio only means something when both sides are measured in the same unit.
 
-For your next recipe, write down the ingredient order, make the units match, and picture equal parts. When you know one ingredient's amount, use its number of parts to find the size of one part. When you know the total, divide by the total number of parts instead. Then build each ingredient amount from those shares and check both the total and the ratio.
+## Your turn: the mango stall
+
+Dev, at the next table, sells a mango drink made with syrup and water in the ratio **2:3**. His bottles hold **600 mL**, and he has just handed you an empty one. How much syrup and how much water go in?
+
+You need paper and about five minutes. You do not have to make the drink. Start by drawing the cups. Work out both amounts, and how you would prove to Dev that they are right, before you open the answer.
+
+<details>
+<summary>Check your reasoning</summary>
+
+There are 2 + 3 = 5 parts, so one part is 600 ÷ 5 = 120 mL. Syrup takes two parts, **240 mL**; water takes three, **360 mL**. The total is 600 mL, and dividing both amounts by 120 gives 2:3.
+
+If you got 120 mL and 480 mL, you carried over Meera's 1:4. If you put in 400 mL of syrup (two thirds of 600), you made Arun's move and treated a comparison with water as a fraction of the whole. Syrup is 2/5 of this drink, not 2/3.
+
+</details>
+
+## Closing time
+
+By three o'clock the drum was empty. Arun was mixing on his own now, muttering "same unit, count the parts" as he lined up the cups. When you know one ingredient, its parts tell you the size of one part; when you know the total, divide by all the parts. Then check the total and the ratio.
+
+*Meera, Arun, and Dev are invented.*
 
 ---
 
-## Why these choices serve the goal
+## Why this works
 
-- The opening gives a familiar reason to care before introducing notation: a recognisable situation, a gap (how do you keep the taste the same?), and a promise the chapter keeps (resize from the final amount). Later sections follow questions raised by the recipe rather than generic “concept,” “analogy,” and “application” labels.
-- The measuring-cup picture explains equal parts and its own boundary. Fractions and unit conversion appear because the practical task needs them, not to expand into a general mathematics course.
-- The worked calculations expose intermediate steps and two distinct checks. The addition counterexample shows why a tempting alternative fails, which makes the multiplication method feel necessary rather than arbitrary.
-- The independent attempt changes the recipe as well as the quantity, and says what the learner needs (paper and a calculator) and that no drink has to be made, which makes it easy to start. Explained feedback diagnoses plausible mistakes, allowing self-study without inventing learner performance.
-- The ending gives a reusable method within the stated goal. The chapter does not claim that the learner has mastered ratios or that this narrow example covers the entire subject.
+- It opens in a moment with a decision about to be made; the reader guesses before learning the word "ratio".
+- The failed shortcut is an event in the story, so the method feels necessary. Rescuing the jug is the first use of the idea.
+- Every section starts because something happens to Meera: a customer asks, a teacher orders, a label confuses. Headings name those events.
+- Terms (ratio, part, fraction) arrive after the reader has seen what they describe.
+- The attempt is the next episode, with a new ratio and a new total, and the answer stays folded away.
+- The ending returns to the dispenser and the brother, with a short takeaway in place of a recap list.
