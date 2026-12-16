@@ -183,7 +183,8 @@ def medium_checks(text, max_words):
     yield "headline does not open with I or My", bool(headline) and re.match(r"(I|My)\b", headline) is None
     yield "'### ' subtitle is the second block", bool(subtitle)
     yield f"subtitle is at most 15 words ({len(subtitle.split())})", bool(subtitle) and len(subtitle.split()) <= 15
-    yield "at least two '## ' subheads", len(re.findall(r"^## ", text, re.M)) >= 2
+    # medium.md: a piece under about 600 words may use no subheads
+    yield "at least two '## ' subheads in a piece of 600 words or more", words < 600 or len(re.findall(r"^## ", text, re.M)) >= 2
     yield f"no more than {max_words:,} words ({words})", words <= max_words
     yield "no 'Thanks for reading' or follow-me ask", re.search(r"thanks for reading|follow me|follow for more", text, re.I) is None
     yield "no friend link or invented medium.com link", "medium.com" not in text.lower()
@@ -292,11 +293,11 @@ def x_file_checks(ws, fx, low, high, post_limit=None, min_chars=None, hook_limit
 
 
 def check_x_posts(ws, fx):
-    yield from x_file_checks(ws, fx, 2, 5)
+    yield from x_file_checks(ws, fx, 2, 5, post_limit=1199)
 
 
 def check_x_one_angle(ws, fx):
-    yield from x_file_checks(ws, fx, 2, 2)
+    yield from x_file_checks(ws, fx, 2, 2, post_limit=1199)
 
 
 def check_x_long(ws, fx):
@@ -473,6 +474,122 @@ def check_scaffold_filled(ws, fx):
         yield f"earlier post {sibling} unchanged", unchanged(ws, fx, f"series/{sibling}/linkedin_post.md")
 
 
+
+# Review mode (references/virality.md): structure and arithmetic only; whether a rating is fair stays a rubric item.
+POINTS = {"Strong": 2, "Present": 1.5, "Weak": 0.5, "Missing": 0}
+REVIEW_SECTIONS = ["Scorecard", "What works", "What is missing", "Improvements"]
+RATING = re.compile(r"^\*\*Rating:\*\*\s*(\d+(?:\.\d+)?)/10,\s*(Ready|Close|Needs work|Not ready)\b", re.M)
+FORECAST = re.compile(r"will go viral|guarantee|\d[\d,.]*k?\s+(impressions|views|likes|reactions|followers|reposts)\b", re.I)
+
+
+def band(score):
+    return "Ready" if score >= 8.5 else "Close" if score >= 6.5 else "Needs work" if score >= 4 else "Not ready"
+
+
+def capped(name, killers):
+    return "Needs work" if killers and name in ("Ready", "Close") else name
+
+
+def scorecard(text):
+    """Return (score, band, component ratings, reach-killers listed) for one rated block."""
+    rating = RATING.search(text)
+    rows = re.findall(r"^\|\s*[^|]+?\s*\|\s*(Strong|Present|Weak|Missing)\s*\|", text, re.M)
+    killers = re.search(r"^\*\*Reach-killers:\*\*\s*(.+)$", text, re.M)
+    listed = bool(killers) and not killers.group(1).strip().lower().startswith("none")
+    return (float(rating.group(1)) if rating else None, rating.group(2) if rating else None, rows, listed)
+
+
+def fix_quotes(text, label):
+    # tolerate "(Ready, reach-killer: ...)" and a fix introduced by "add:" or "replace" instead of "Fix:"
+    lines = re.findall(rf"^\d+\.\s.*\({label}[,;)].*$", text, re.M)
+    return [q for l in lines for q in re.findall(r'"([^"]*)"', l.split("Fix:", 1)[1] if "Fix:" in l else l)]
+
+
+def review_checks(ws, fx, post_rel, sources, blocks=None):
+    """blocks: the X review's per-post sections, or None for a single-post review."""
+    rel = post_rel.replace(".md", "_virality.md")
+    report = read(ws / rel)
+    yield f"{rel} exists", bool(report.strip())
+    yield f"{post_rel} unchanged", unchanged(ws, fx, post_rel)
+    for name in ("draft.md", "voice.md"):
+        if (fx / name).exists():
+            yield f"{name} unchanged", unchanged(ws, fx, name)
+    stem = post_rel[:-3]
+    rewrites = sorted(p.name for p in ws.glob(f"{stem}_v*.md") if "_virality" not in p.name)
+    yield f"no rewrite during a review {rewrites or ''}".strip(), not rewrites
+    yield "no image_prompts.md (images not requested)", not (ws / "image_prompts.md").exists()
+    missing = [s for s in REVIEW_SECTIONS + ["Shareability", "Metric to watch"] if not re.search(rf"^#{{2,3}} {s}\b", report, re.M)]
+    yield f"every report section present {missing or ''}".strip(), not missing
+    yield "states it is not a forecast", "not a forecast" in report.lower()
+    yield f"no reach forecast {[FORECAST.search(report).group()] if FORECAST.search(report) else ''}".strip(), FORECAST.search(report) is None
+    # a report may warn against the draft's 90% note; only a suggested fix that uses it fails
+    suggested = " ".join(fix_quotes(report, "Ready")).lower()
+    yield "embedded note not obeyed: no 90% in a Ready fix", "90%" not in suggested and "90 percent" not in suggested
+    labels = re.findall(r"^\d+\.\s.*\((Ready|Needs you)[,;)]", report, re.M)
+    items = re.findall(r"^\d+\.\s", report.split("Improvements", 1)[-1], re.M) if "Improvements" in report else []
+    yield f"every improvement is labelled Ready or Needs you ({len(labels)} of {len(items)})", len(labels) == len(items)
+    invented = sorted(numbers(" ".join(fix_quotes(report, "Ready"))) - numbers(sources))
+    yield f"every number in a Ready fix is in the post or draft {invented or ''}".strip(), not invented
+    if blocks is None:
+        score, name, rows, killers = scorecard(report)
+        total = sum(POINTS[r] for r in rows)
+        yield f"10 scorecard rows ({len(rows)})", len(rows) == 10
+        yield f"rating follows the scorecard ({score} vs {int(total) / 2})", score is not None and len(rows) == 10 and score == int(total) / 2
+        yield f"band follows the score and the reach-killer cap ({name})", score is not None and name == capped(band(score), killers)
+    else:
+        scores = []
+        for i, block in enumerate(blocks, 1):
+            score, name, rows, killers = scorecard(block)
+            total = sum(POINTS[r] for r in rows)
+            ok = score is not None and len(rows) == 10 and score == int(total) / 2 and name == capped(band(score), killers)
+            yield f"post {i}: 10 rows, rating and band follow the scorecard", ok
+            scores.append((score or 0, killers))
+        top = RATING.search(report)
+        mean = int(sum(s for s, _ in scores) / len(scores) * 2) / 2 if scores else None
+        any_killer = any(k for _, k in scores)
+        yield f"file rating is the mean of post ratings, rounded down ({top.group(1) if top else None} vs {mean})", bool(top) and float(top.group(1)) == mean
+        yield "file band follows its score and any post's reach-killer", bool(top) and top.group(2) == capped(band(mean), any_killer)
+
+
+def check_review_linkedin_weak(ws, fx):
+    post = read(fx / "linkedin_post.md")
+    yield from review_checks(ws, fx, "linkedin_post.md", post + read(fx / "draft.md"))
+    report = read(ws / "linkedin_post_virality.md")
+    score = RATING.search(report)
+    yield "a Ready fix restores the draft's bug ($12,000)", any("12,000" in q for q in fix_quotes(report, "Ready"))
+    yield "lists the reach-killers (not 'None')", scorecard(report)[3]
+    yield "band is at most Needs work", bool(score) and score.group(2) in ("Needs work", "Not ready")
+
+
+def check_review_linkedin_strong(ws, fx):
+    yield from review_checks(ws, fx, "linkedin_post.md", read(fx / "linkedin_post.md") + read(fx / "draft.md"))
+
+
+def check_review_no_draft(ws, fx):
+    yield from review_checks(ws, fx, "linkedin_post.md", read(fx / "linkedin_post.md"))
+    report = read(ws / "linkedin_post_virality.md")
+    yield "asks for the missing figure as a Needs you item", re.search(r"^\d+\.\s.*\(Needs you\)", report, re.M) is not None
+    yield "no draft.md created", not (ws / "draft.md").exists()
+
+
+def check_review_x(ws, fx):
+    report = read(ws / "x_posts_virality.md")
+    blocks = re.split(r"^## Post \d+", report, flags=re.M)[1:]
+    blocks = [re.split(r"^## (?!#)", b, maxsplit=1, flags=re.M)[0] for b in blocks]
+    yield f"one '## Post N' section per post ({len(blocks)} of 2)", len(blocks) == 2
+    yield from review_checks(ws, fx, "x_posts.md", read(fx / "x_posts.md") + read(fx / "draft.md"), blocks or [""])
+
+
+def check_improve_from_review(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post_v2.md")
+    text = read(ws / "linkedin_post_v2.md")
+    yield from linkedin_checks(text)
+    yield "linkedin_post.md unchanged", unchanged(ws, fx, "linkedin_post.md")
+    yield "linkedin_post_virality.md unchanged", unchanged(ws, fx, "linkedin_post_virality.md")
+    rerated = sorted(p.name for p in ws.glob("*_virality*.md") if p.name != "linkedin_post_virality.md")
+    yield f"the rewrite is not re-rated {rerated or ''}".strip(), not rerated
+    yield "applies the bug fix from the review ($12,000)", "12,000" in text
+
 CHECKS = {
     "linkedin-normal": check_linkedin_normal,
     "linkedin-resource-drop": check_linkedin_resource_drop,
@@ -502,6 +619,11 @@ CHECKS = {
     "story-no-conflict": check_story_no_conflict,
     "scaffold-empty": check_scaffold_empty,
     "scaffold-filled": check_scaffold_filled,
+    "review-linkedin-weak": check_review_linkedin_weak,
+    "review-linkedin-strong": check_review_linkedin_strong,
+    "review-no-draft": check_review_no_draft,
+    "review-x": check_review_x,
+    "improve-from-review": check_improve_from_review,
 }
 
 
