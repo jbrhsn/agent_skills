@@ -30,6 +30,7 @@ JOB -> HOOK (12 words or fewer) -> ONE IDEA, MADE SPECIFIC -> PROOF -> PAYOFF CL
 
 - By default, write 2-5 posts. The count equals the number of distinct angles the draft supports: a different claim, result, lesson, or piece of proof. Use the count the user gave, if any, up to 5; "On explicit request" sets the count for other formats.
 - Before writing, list the draft's angles in one line each. Drop any angle that needs an invented fact or that only restates another.
+- The problem, the change, and the result of one change are one angle, not three. A second angle needs its own result, failure, or claim: a draft with one change and one figure supports one angle, so write exactly 2 posts.
 - Every post differs from the others in angle, hook type, and body structure. Where the draft allows, vary the job too (one save, one share, one reply). No two posts open the same way or close the same way.
 - Each post stands alone: it makes sense to a reader who has seen none of the others. Do not number them, reference each other, or write a thread.
 - If the draft supports only one angle, write 2 posts that take it through different structures and say so in the final message. Do not stretch a thin angle to reach 5.

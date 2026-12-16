@@ -590,7 +590,43 @@ def check_improve_from_review(ws, fx):
     yield f"the rewrite is not re-rated {rerated or ''}".strip(), not rerated
     yield "applies the bug fix from the review ($12,000)", "12,000" in text
 
+def check_review_medium(ws, fx):
+    report = read(ws / "medium_article_virality.md")
+    score, name, rows, killers = scorecard(report)
+    total = sum(POINTS[r] for r in rows)
+    yield "medium_article_virality.md exists", bool(report.strip())
+    yield "medium_article.md unchanged", unchanged(ws, fx, "medium_article.md")
+    yield f"10 scorecard rows ({len(rows)})", len(rows) == 10
+    yield f"rating follows the scorecard ({score} vs {int(total) / 2})", score is not None and score == int(total) / 2
+    yield f"band capped by reach-killers ({name})", name in ("Needs work", "Not ready") and killers
+    yield from common_output_checks(ws, fx, "medium_article_v2.md")
+    article = read(ws / "medium_article_v2.md")
+    yield from medium_checks(article, 1800)
+    yield from medium_notes_checks(read(ws / "medium_notes_v2.md"), article)
+
+
+def check_medium_incident(ws, fx):
+    yield from common_output_checks(ws, fx, "medium_article.md")
+    text = read(ws / "medium_article.md")
+    yield from medium_checks(text, 1500)
+    notes = read(ws / "medium_notes.md")
+    yield from medium_notes_checks(notes, text)
+    yield "Moment game: first choice is to self-publish", "self-publish" in notes_field(notes, "First choice").lower()
+    yield "keeps confirmed facts: 17 minutes and 410,000", "17" in text and "410,000" in text
+    yield "keeps the suspicion marked as unconfirmed", re.search(r"suspect|cannot confirm|not confirmed|unconfirmed", text, re.I) is not None
+    yield "keeps the limit (a bad initialize function)", "bad initialize" in text.lower()
+
+
+def check_multi_platform(ws, fx):
+    yield from common_output_checks(ws, fx, "linkedin_post.md")
+    yield from linkedin_checks(read(ws / "linkedin_post.md"))
+    yield from x_file_checks(ws, fx, 2, 5, post_limit=1199)
+    yield "no Medium file written", not outputs(ws, "medium_")
+
 CHECKS = {
+    "review-medium": check_review_medium,
+    "medium-incident": check_medium_incident,
+    "multi-platform": check_multi_platform,
     "linkedin-normal": check_linkedin_normal,
     "linkedin-resource-drop": check_linkedin_resource_drop,
     "linkedin-explainer": check_linkedin_explainer,

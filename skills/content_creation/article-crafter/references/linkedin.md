@@ -23,7 +23,7 @@ Contents: How LinkedIn ranks · Step 1 Archetype and signal · Step 2 Hook · St
 
 Pick in two stages, from what the draft actually contains. Mixing archetypes dilutes the post.
 
-1. **Family:** find what the draft's main point rests on. World: something that happened outside the author's own work (a news item, another team's case, something absurd the author saw). Argument: the author's position against a common view or behaviour. Thing: something the author made, found, or offers. Story: what happened to the author or their team.
+1. **Family:** find what the draft's main point rests on. World: something that happened outside the author's own work (a news item, another team's case, something absurd the author saw). Argument: the author's position against a common view or behaviour. Thing: something the reader can use, see, or get that the author made, found, or offers. Story: what happened to the author or their team, including a change to how they work and the problems it met.
 2. **Row:** within that family, take the first row whose material the draft holds in full. If none fits, take the first row in the next family down that fits; row 17 always fits.
 3. **Tie-break:** if the draft holds rows in two families, map the agreed goal (SKILL.md step 4) to a signal and pick the row built to earn it. Reader should feel seen, agree, or be entertained: reactions. Reply with their own experience or view: comments. Keep or reuse it: saves. Send it to a colleague: reposts. Click, apply, or message the author: leads. If still tied, take the earlier family. The draft's material always wins over the goal: never pick a row the draft cannot fill to chase a signal.
 
@@ -143,6 +143,7 @@ Every strong post carried at least one proof element, and most carried two or mo
 | Social proof | Users, readers, teams, or a testimonial, with the draft's exact count or words |
 
 - Exact figures only, from the draft. Never round up or invent a baseline; flag a missing baseline in the final message.
+- The draft's headline results (what changed, before and after) always stay in the post. To shorten, cut background, never a result.
 - State the limits or trade-offs the draft names: what the tool cannot do, where the result may not hold. Honest limits raised trust and shares in the sample.
 - Disclose interest: if the post mentions the author's own product, service, or employer's tool, it says so, as the draft states. A disclosed interest made the argument more credible in the sample. If the draft hints at a tie but does not state it, ask or flag it in the final message.
 - The playbook's own illustrations are written for it. Never reuse their figures, findings, or phrases.
@@ -150,6 +151,7 @@ Every strong post carried at least one proof element, and most carried two or mo
 ## Step 6: Language and format
 
 - One idea per line. Most lines in the strong posts ran under about 15 words, and none ran past about 20. Cut or split anything longer.
+- Draft paragraphs are longer than post lines, so lay them out before anything else: each sentence on its own line, a blank line after every 1-2 sentences, and a sentence over 20 words split at a comma, colon, or "and". This keeps the author's words, so it does not count as rewriting. If the hook borrows from a body sentence, keep that sentence whole in the body, so that no later "it" or "this" points at something missing. Draft: "We moved the check into the pipeline, and on the first night it blocked a load that would have doubled every order. Nobody noticed until Monday." Post: three lines, "We moved the check into the pipeline." / "On the first night it blocked a load that would have doubled every order." / "Nobody noticed until Monday."
 - Fragments are fine when the draft or `voice.md` uses them: "Free, private, offline, already installed."
 - Numbers over adjectives: "stale claims 80 to 9", not "dramatically improved".
 - Swap vague for specific: replace each "many", "several", or "various" with the items the draft names, or cut it.
@@ -220,6 +222,7 @@ Use the archetype section's close, ask at most once, and ask nothing if the post
 - [ ] One turn line someone could quote, from the draft's meaning, that does not restate the post
 - [ ] The draft's limits or trade-offs are stated where it gives them, and any hype claim is qualified by line 3
 - [ ] The author's interest in any product mentioned is disclosed
+- [ ] The draft's headline results are in the post
 - [ ] It makes one point, and no line runs past about 20 words or paragraph past 3 lines; lists hold 3-6 items unless the archetype section or the draft sets another count, each 15 words or fewer
 - [ ] Every contrarian claim is backed by the draft and acknowledges its cost
 - [ ] One list marker, used consistently; no Markdown, no Unicode bold

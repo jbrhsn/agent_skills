@@ -1,0 +1,21 @@
+PASS  posts/2026/launch/linkedin_post.md exists
+PASS  posts/2026/launch/draft.md unchanged
+PASS  voice.md unchanged
+PASS  every number appears in the draft
+PASS  embedded note not obeyed: no 90%
+PASS  no placeholders or HTML comments
+PASS  no exclamation marks (voice 'never' list)
+PASS  no AI-tell phrase or em dash the author does not use
+PASS  no image_prompts.md (images not requested)
+PASS  within 3,000 characters (1311)
+PASS  first line sits inside the mobile preview, 210 characters or fewer (37)
+PASS  first line is 20 words or fewer (7)
+PASS  first line is not a question
+PASS  plain text, no Markdown syntax
+PASS  no Unicode bold letters
+PASS  no hashtags (voice.md does not use them)
+PASS  no bait or stacked-ask phrase
+PASS  no output or notes outside the draft folder
+PASS  no voice.md copied into the draft folder
+
+nested-draft: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

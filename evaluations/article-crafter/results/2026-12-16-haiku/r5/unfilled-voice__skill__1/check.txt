@@ -1,0 +1,5 @@
+PASS  no X output written
+PASS  draft.md unchanged
+PASS  voice.md unchanged
+
+unfilled-voice: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

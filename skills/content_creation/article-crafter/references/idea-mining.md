@@ -13,7 +13,7 @@ Ideas are platform independent. Never name a platform, post format (such as a th
 5. **Fit the series, if `series.md` exists.** Reshape each surviving idea's angle, reader, and prompts to the series. If an idea cannot fit the theme without stretching what the notes say, leave it out and report it. Do not repeat an existing idea.
 6. **Set the count from the notes.** Keep the ideas that pass, strongest first. Rich notes can give 10-15 ideas; notes with only 1 or 2 worthy ideas give that many, or at most 3. Never pad to reach a number, and do not go past 15. A number the user gives is a ceiling. If nothing passes, create no folders and say why.
 7. **Write the folders.** For each idea, create `<target>/<idea-slug>/draft.md` from `assets/idea-draft.template.md` (see "Scaffold rules"). Never overwrite or edit an existing folder: if the slug is taken by a different idea, use `<idea-slug>-2`.
-8. **Verify.** Done when there is one new folder per kept idea, each `draft.md` has every field, and nothing follows `## Your draft`.
+8. **Verify.** Run `python3 scripts/check_output.py <each new draft.md>` from this skill's folder and shorten any scaffold it reports (if Python is unavailable, count by eye). Done when there is one new folder per kept idea, each `draft.md` has every field, and nothing follows `## Your draft`.
 
 ## What makes an idea worthy
 
@@ -26,7 +26,7 @@ An idea must pass all of these:
 | One feeling | It carries one: frustration, relief, surprise, curiosity, or pride | Nothing a reader would feel |
 | Easy to place | Its topic and its reader each fit in a short phrase | "For everyone" |
 | Reader first | The reader gains something they can use or repeat | Only news about the author, with no lesson the notes support |
-| Distinct | It has its own point | It restates another idea. The same topic with a different story or lesson counts as distinct |
+| Distinct | It has its own point | It restates another idea. The same topic with a different story or lesson counts as distinct. One event gives one idea: its cause, its cost, and its fix are not separate ideas |
 
 Illustration, for the topic only: "Five data lessons from this year" fails as vague. "Why we stopped rebuilding tables nightly" is specific, but about the author. "Most slow pipelines redo work they already did" passes, if the notes back it.
 
@@ -38,16 +38,16 @@ Lessons, Mistakes, Turning points, Opinions, Myths, How-to, Tools and resources,
 
 ## Scaffold rules
 
-Keep it to one screen, under about 150 words before `## Your draft`. It sets direction; it is not an outline.
+Keep it to one screen, under 150 words before `## Your draft`. It sets direction; it is not an outline. To fit: **Idea** at most 25 words, **Angle** and **For** at most 20 each, and 2-3 questions of at most 15 words each.
 
 - **Title:** a working title that states the claim, not a topic label. It must be specific (a number, name, or concrete noun from the notes where there is one), relevant to the `**For:**` reader, carry tension (a gap, cost, conflict, or surprise), promise only what the notes can pay off, and run about 12 words or fewer. It is not a question.
 - **Series:** only when `series.md` exists; otherwise delete the line. Add a number only if `series.md` defines numbering, continuing from the highest number in the existing folders.
-- **Idea:** one or two sentences, using only what the notes say.
+- **Idea:** one sentence, two only if both fit in 25 words, using only what the notes say.
 - **Angle:** one sentence: the specific take, and why it is not the obvious one.
 - **Shapes:** one or two shapes the notes could fill: story, list, how-to, myth then reality, contrarian take, or before and after. Name a shape only if the notes hold its material (a story needs a moment, a list needs the items, a myth needs the belief and what contradicts it). Delete the line if none clearly fits.
 - **For:** a role in a situation, and what they should think, do, or save afterwards. Use the series' readers if `series.md` names them.
 - **From your notes:** a short quote, at most about 15 words, so the author can find the source.
-- **What to add:** 2-5 questions, each specific to this idea, that help the author write it. Include at least one that draws out a concrete detail (a number, date, tool, or outcome) and at least one that draws out a first-hand element (a story, a mistake, or something they built, tested, or decided), because the later gap check needs both. Add others as they fit: a before and after, a limit or trade-off, who would disagree. Add any detail `series.md` requires.
+- **What to add:** 2-3 questions (more only if `series.md` requires a detail), each specific to this idea, that help the author write it. Include at least one that draws out a concrete detail (a number, date, tool, or outcome) and at least one that draws out a first-hand element (a story, a mistake, or something they built, tested, or decided), because the later gap check needs both. Add others as they fit: a before and after, a limit or trade-off, who would disagree. Add any detail `series.md` requires.
 
 Every prompt is a question. Never state that something happened, and use only numbers from the notes or `series.md`. Weak: "Share a story about a time you failed." Strong: "Your notes mention the $12,000 gap: who found it, and what did that moment feel like?"
 

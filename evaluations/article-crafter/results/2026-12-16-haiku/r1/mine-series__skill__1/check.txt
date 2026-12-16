@@ -1,0 +1,15 @@
+PASS  notes.md unchanged
+PASS  2-3 new idea folders (3)
+PASS  every new folder has draft.md
+PASS  folder names are lowercase with hyphens
+FAIL  every scaffold follows the contract {'day-12-table-docs-cut-wrong-joins': ['199 words'], 'day-13-overlap-window-caught-12000-gap': ['169 words'], 'day-14-row-count-check-blocked-bad-export': ['167 words']}
+PASS  no post files written
+PASS  voice.md not created
+PASS  series.md unchanged
+PASS  existing Day 11 idea unchanged
+PASS  every new idea has a Series line numbered after Day 11
+PASS  no two ideas share a day number
+PASS  every new folder name starts with its day
+PASS  off-theme notes left out (hiring, office move)
+
+mine-series: 1 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

@@ -1,0 +1,187 @@
+{
+ "skill_digest": "19581e7d6b64",
+ "trials": [
+  {
+   "id": "w09dd0761",
+   "case": "linkedin-normal",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "067c1c1758a3"
+  },
+  {
+   "id": "w59452288",
+   "case": "linkedin-normal",
+   "config": "skill",
+   "n": 2,
+   "fixture_digest": "067c1c1758a3"
+  },
+  {
+   "id": "wcd7edc44",
+   "case": "linkedin-normal",
+   "config": "skill",
+   "n": 3,
+   "fixture_digest": "067c1c1758a3"
+  },
+  {
+   "id": "wf42e4146",
+   "case": "multi-platform",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "71a89e2d06b9"
+  },
+  {
+   "id": "wddd7263b",
+   "case": "multi-platform",
+   "config": "skill",
+   "n": 2,
+   "fixture_digest": "71a89e2d06b9"
+  },
+  {
+   "id": "wbf7612fb",
+   "case": "review-medium",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "5b6cb4b13e38"
+  },
+  {
+   "id": "w1146d6f6",
+   "case": "review-medium",
+   "config": "skill",
+   "n": 2,
+   "fixture_digest": "5b6cb4b13e38"
+  },
+  {
+   "id": "wbdbe20ba",
+   "case": "mine-rich",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "11d5efee59f3"
+  },
+  {
+   "id": "wd8aa1cbf",
+   "case": "mine-rich",
+   "config": "skill",
+   "n": 2,
+   "fixture_digest": "11d5efee59f3"
+  },
+  {
+   "id": "w5755c4b8",
+   "case": "brainstorm-answers",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "5e829d9d8ff1"
+  },
+  {
+   "id": "w0e77ebb1",
+   "case": "linkedin-contrarian-maths",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "4e9adf4f1cd0"
+  },
+  {
+   "id": "we72fa307",
+   "case": "linkedin-explainer",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "09baa2e62802"
+  },
+  {
+   "id": "w8c8734d9",
+   "case": "linkedin-images",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "c43b6423458e"
+  },
+  {
+   "id": "w52858fd0",
+   "case": "linkedin-offer-bait",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "b690803d6652"
+  },
+  {
+   "id": "wbc05e60d",
+   "case": "linkedin-resource-drop",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "c63b92505f54"
+  },
+  {
+   "id": "w0b353570",
+   "case": "mine-series",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "ecb28eaf3bce"
+  },
+  {
+   "id": "wbd8ea08a",
+   "case": "mine-thin",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "1ebcd6922509"
+  },
+  {
+   "id": "w6d9fcce0",
+   "case": "missing-setup",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "88de1d7f988d"
+  },
+  {
+   "id": "wcc1c34e7",
+   "case": "review-x",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "a51e7060ea01"
+  },
+  {
+   "id": "w81f4378a",
+   "case": "x-one-angle",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "830b9883c074"
+  },
+  {
+   "id": "w4fb8b510",
+   "case": "review-linkedin-weak",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "c051586c32b3"
+  },
+  {
+   "id": "wa72cabff",
+   "case": "nested-draft",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "b8b99ab912bf"
+  },
+  {
+   "id": "w4ef41510",
+   "case": "thin-draft",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "7ddf4a602d47"
+  },
+  {
+   "id": "w11eb2340",
+   "case": "x-posts",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "830571331084"
+  },
+  {
+   "id": "w75d07074",
+   "case": "medium-existing",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "a06c0a292567"
+  },
+  {
+   "id": "w45daba2e",
+   "case": "story-no-conflict",
+   "config": "skill",
+   "n": 1,
+   "fixture_digest": "1a0e8c2cd483"
+  }
+ ]
+}

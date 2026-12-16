@@ -1,0 +1,10 @@
+PASS  notes/q3-notes.md unchanged
+PASS  4-7 new idea folders (6)
+PASS  every new folder has draft.md
+PASS  folder names are lowercase with hyphens
+PASS  every scaffold follows the contract
+PASS  no post files written
+PASS  voice.md not created
+PASS  no idea from the errands (coffee pods, parking)
+
+mine-rich: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

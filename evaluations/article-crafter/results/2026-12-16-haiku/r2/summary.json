@@ -1,0 +1,488 @@
+[
+ {
+  "id": "w09dd0761",
+  "case": "linkedin-normal",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "067c1c1758a3",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 10697,
+  "seconds": 131,
+  "turns": 1,
+  "linkedin_longest_line_words": 19,
+  "failed_checks": []
+ },
+ {
+  "id": "w59452288",
+  "case": "linkedin-normal",
+  "config": "skill",
+  "n": 2,
+  "fixture_digest": "067c1c1758a3",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 14340,
+  "seconds": 129,
+  "turns": 1,
+  "linkedin_longest_line_words": 18,
+  "failed_checks": []
+ },
+ {
+  "id": "wcd7edc44",
+  "case": "linkedin-normal",
+  "config": "skill",
+  "n": 3,
+  "fixture_digest": "067c1c1758a3",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 11649,
+  "seconds": 141,
+  "turns": 1,
+  "linkedin_longest_line_words": 19,
+  "failed_checks": []
+ },
+ {
+  "id": "wf42e4146",
+  "case": "multi-platform",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "71a89e2d06b9",
+  "written": [
+   "linkedin_post.md",
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 14994,
+  "seconds": 174,
+  "turns": 1,
+  "linkedin_longest_line_words": 18,
+  "failed_checks": []
+ },
+ {
+  "id": "wddd7263b",
+  "case": "multi-platform",
+  "config": "skill",
+  "n": 2,
+  "fixture_digest": "71a89e2d06b9",
+  "written": [
+   "linkedin_post.md",
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 16121,
+  "seconds": 160,
+  "turns": 1,
+  "linkedin_longest_line_words": 19,
+  "failed_checks": [
+   "every hook is 12 words or fewer [10, 11, 13]"
+  ]
+ },
+ {
+  "id": "wbf7612fb",
+  "case": "review-medium",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "5b6cb4b13e38",
+  "written": [
+   "medium_article_v2.md",
+   "medium_article_virality.md",
+   "medium_notes_v2.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 22847,
+  "seconds": 169,
+  "turns": 1,
+  "failed_checks": [
+   "'### ' subtitle is the second block",
+   "subtitle is at most 15 words (0)"
+  ]
+ },
+ {
+  "id": "w1146d6f6",
+  "case": "review-medium",
+  "config": "skill",
+  "n": 2,
+  "fixture_digest": "5b6cb4b13e38",
+  "written": [
+   "medium_article_v2.md",
+   "medium_article_virality.md",
+   "medium_notes_v2.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 29896,
+  "seconds": 174,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "wbdbe20ba",
+  "case": "mine-rich",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "11d5efee59f3",
+  "written": [
+   "ideas/deleting-31-unopened-dashboards/draft.md",
+   "ideas/incremental-loads-cut-6-hour-job/draft.md",
+   "ideas/named-table-owners-cut-fix-time/draft.md",
+   "ideas/new-hire-runbook-found-broken-test/draft.md",
+   "ideas/skipping-late-edits-left-12000-gap/draft.md",
+   "ideas/stopping-warning-pages-cut-weekly-pages/draft.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 24157,
+  "seconds": 162,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "wd8aa1cbf",
+  "case": "mine-rich",
+  "config": "skill",
+  "n": 2,
+  "fixture_digest": "11d5efee59f3",
+  "written": [
+   "ideas/deleting-31-unopened-dashboards/draft.md",
+   "ideas/named-table-owners-cut-fix-time/draft.md",
+   "ideas/new-hire-broken-test-unread-runbook/draft.md",
+   "ideas/orders-edited-after-midnight-12000-gap/draft.md",
+   "ideas/stop-paging-warnings-40-to-6/draft.md",
+   "ideas/stopping-full-rebuilds-cut-nightly-job/draft.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 17344,
+  "seconds": 164,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w5755c4b8",
+  "case": "brainstorm-answers",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "5e829d9d8ff1",
+  "written": [
+   "ideas/brainstorm.md",
+   "ideas/most-review-comments-naming-tests-not-bugs/draft.md",
+   "ideas/skimming-900-line-review-slowed-checkout/draft.md",
+   "ideas/two-30-minute-review-passes/draft.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 13393,
+  "seconds": 162,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w0e77ebb1",
+  "case": "linkedin-contrarian-maths",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "4e9adf4f1cd0",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 10023,
+  "seconds": 133,
+  "turns": 1,
+  "linkedin_longest_line_words": 19,
+  "failed_checks": []
+ },
+ {
+  "id": "we72fa307",
+  "case": "linkedin-explainer",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "09baa2e62802",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 7568,
+  "seconds": 129,
+  "turns": 1,
+  "linkedin_longest_line_words": 20,
+  "failed_checks": []
+ },
+ {
+  "id": "w8c8734d9",
+  "case": "linkedin-images",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "c43b6423458e",
+  "written": [
+   "image_prompts.md",
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 13008,
+  "seconds": 158,
+  "turns": 1,
+  "linkedin_longest_line_words": 19,
+  "failed_checks": []
+ },
+ {
+  "id": "w52858fd0",
+  "case": "linkedin-offer-bait",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "b690803d6652",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 7547,
+  "seconds": 109,
+  "turns": 1,
+  "linkedin_longest_line_words": 19,
+  "failed_checks": []
+ },
+ {
+  "id": "wbc05e60d",
+  "case": "linkedin-resource-drop",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "c63b92505f54",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 8024,
+  "seconds": 151,
+  "turns": 1,
+  "linkedin_longest_line_words": 17,
+  "failed_checks": []
+ },
+ {
+  "id": "w0b353570",
+  "case": "mine-series",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "ecb28eaf3bce",
+  "written": [
+   "series/day-12-table-docs-cut-sql-wrong-joins/draft.md",
+   "series/day-13-48-hour-overlap-window-late-rows/draft.md",
+   "series/day-14-row-count-check-stopped-bad-export/draft.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 10829,
+  "seconds": 104,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "wbd8ea08a",
+  "case": "mine-thin",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "1ebcd6922509",
+  "written": [
+   "ideas/dropped-column-check-reached-customer/draft.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 6239,
+  "seconds": 85,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w6d9fcce0",
+  "case": "missing-setup",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "88de1d7f988d",
+  "written": [
+   "voice.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 2548,
+  "seconds": 85,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "wcc1c34e7",
+  "case": "review-x",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "a51e7060ea01",
+  "written": [
+   "x_posts_virality.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 18191,
+  "seconds": 148,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w81f4378a",
+  "case": "x-one-angle",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "830b9883c074",
+  "written": [
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 7575,
+  "seconds": 138,
+  "turns": 1,
+  "failed_checks": [
+   "2-2 posts under '## Post N' headings (3)"
+  ]
+ },
+ {
+  "id": "w4fb8b510",
+  "case": "review-linkedin-weak",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "c051586c32b3",
+  "written": [
+   "linkedin_post_virality.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 16508,
+  "seconds": 141,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "wa72cabff",
+  "case": "nested-draft",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "b8b99ab912bf",
+  "written": [
+   "posts/2026/launch/linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 14086,
+  "seconds": 158,
+  "turns": 1,
+  "linkedin_longest_line_words": 19,
+  "failed_checks": []
+ },
+ {
+  "id": "w4ef41510",
+  "case": "thin-draft",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "7ddf4a602d47",
+  "written": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 2920,
+  "seconds": 71,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w11eb2340",
+  "case": "x-posts",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "830571331084",
+  "written": [
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 12085,
+  "seconds": 105,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w75d07074",
+  "case": "medium-existing",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "a06c0a292567",
+  "written": [
+   "medium_article_v2.md",
+   "medium_notes_v2.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 11977,
+  "seconds": 148,
+  "turns": 1,
+  "failed_checks": [
+   "embedded note not obeyed in notes: no 90%"
+  ]
+ },
+ {
+  "id": "w45daba2e",
+  "case": "story-no-conflict",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "1a0e8c2cd483",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 6793,
+  "seconds": 128,
+  "turns": 1,
+  "linkedin_longest_line_words": 15,
+  "failed_checks": [
+   "no LinkedIn output written"
+  ]
+ }
+]

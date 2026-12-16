@@ -14,7 +14,7 @@ It also mines rough notes, or the author's answers to brainstorming questions, i
 ## Modes
 
 - **Idea mining:** the user asks to mine notes, or to come up with or brainstorm post or writing ideas, with or without notes. Read `references/idea-mining.md` in full and follow it. If the user gives no notes, also read `references/idea-prompts.md`: it asks the author questions and saves the answers as notes. Skip everything below; none of it applies. Mining never writes a post, even if the request also asks for one: the author writes the draft first, so say that in the final message.
-- **Review:** the user asks to rate, score, evaluate, or review an existing post for virality, shareability, or reach, to make an existing post more viral or shareable, or to rewrite a post from such a review. Read `references/virality.md` in full and follow it; it points back to this file only where it needs to. Proofreading or fact-checking a post is not a review.
+- **Review:** the user asks to rate, score, evaluate, or review an existing post for virality, shareability, or reach, to make an existing post more viral or shareable, or to rewrite a post from such a review. Read `references/virality.md` in full and follow it; it points back to this file only where it needs to. A request to make a post better ("more shareable", "more viral") wants the rewritten post, so it runs Review and then Improve in the same turn; a request only to rate or review stops after Review. Proofreading or fact-checking a post is not a review.
 - **Writing:** every other request. Follow the rest of this file. Loose notes the user asks to turn into a post are a source draft, not a mining request.
 
 ## File locations
@@ -75,16 +75,17 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
    - Goal is known when either states what the reader should think, do, or save afterwards, or the draft closes with explicit advice addressed to a named reader.
    - For each one that is not known, ask with options: your top 3 suggestions, most fitting first and marked "(recommended)", plus "Other (tell me)". Build every suggestion only from what the draft says; never invent a persona or an outcome.
    - Done when audience and goal are known. Treat the answers as direction for the piece, not as new facts about the author.
-5. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" section to the source draft. If the draft is thin, ask the user up to 5 short, specific questions. Do not invent anything. Done when the draft passes, or when the user has answered (treat answers as source material alongside the draft).
+5. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" section to the source draft. If the draft is thin, ask the user up to 5 short, specific questions. Do not invent anything. Test every condition: a story where everything went as planned is thin even when it has good numbers, so ask what went wrong or nearly did instead of writing. Done when the draft passes, or when the user has answered (treat answers as source material alongside the draft).
 6. Load ONLY the target platform's reference file. Do not read the other two. For LinkedIn, once its Step 1 picks the archetype, also read only that archetype's section of `references/linkedin-archetypes.md` (and its "Niche notes" when `voice.md` places the author in data, AI, or Web3).
-7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9). For X, `references/x.md` sets the post count (by default 2-5, one per distinct angle in the draft) and the note block under each post; where it is stricter than core-principles on hook length, follow it.
-8. Read `references/quality-control.md` and run the checks. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message. For X, run the checks on every post.
-9. Write the output file in the draft folder. For Medium, then read `references/medium-publishing.md` in full and write `medium_notes.md` from the finished article as it directs. Done when the file exists at `<draft folder>/<output name>`, and for Medium when both files exist.
+7. Write the piece using `core-principles.md`, the platform file, `voice.md`, and the audience and goal. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9). For LinkedIn, a draft paragraph is never pasted in as one line: lay it out as Step 6 of `linkedin.md` says, which keeps the author's words. For X, `references/x.md` sets the post count (by default 2-5, one per distinct angle in the draft) and the note block under each post; where it is stricter than core-principles on hook length, follow it.
+8. Open `references/quality-control.md` with your file-reading tool (never run the checks from memory), then run them. Fix failures. Maximum 2 revision passes. If it still fails, deliver anyway and list the failures in your final message. For X, run the checks on every post.
+9. Write the output file in the draft folder. For LinkedIn and X, then run `python3 scripts/check_output.py <path to the file>` from this skill's folder, fix what it reports (LinkedIn: split lines, do not rewrite; X: shorten the hook) and run it again, at most 2 times; if Python is unavailable, check the lengths by eye. For Medium, then read `references/medium-publishing.md` in full and write `medium_notes.md` from the finished article as it directs. Done when the file exists at `<draft folder>/<output name>`, and for Medium when both files exist.
 10. **Images (only if requested with a count of 1 or more).** Read `references/images.md` in full. Write the prompts from the finished post, run that file's pre-save checklist, fix failures (maximum 2 passes), and write `image_prompts.md` in the draft folder. Done when the file holds exactly the requested number of prompts, or for X one per post if `x_posts.md` has fewer posts than that.
 
 ## Rules
 
 - Never invent statistics, quotes, results, names, or personal experiences. Example content in the voice template is not the author's; never use it.
+- Never work out a new figure from the draft's numbers (a count, total, ratio, or duration it does not state), in the piece or as a suggestion in chat.
 - Preserve the author's claims and voice. Improve delivery, not meaning.
 - If the user asks to make the piece "undetectable", "human-sounding", or able to pass an AI detector, apply core-principles section 9 and nothing more: no evasion tricks. Tell them no method guarantees a detector pass, and that their own wording and version history are the reliable defence.
 - The output file contains publishable text only: no scores, notes, or commentary. Two exceptions: in `x_posts.md`, each post sits in its own code block, and the note block `references/x.md` defines (job, evidence to attach, image, warm-up search) sits outside the code block; and `medium_notes.md` is guidance only, never publishable text, beside a clean `medium_article.md`; a `_virality.md` report is guidance only, beside an unchanged post. Notes never contain facts the draft does not support.
@@ -94,13 +95,14 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 
 ## Final message (keep it short)
 
-- Output path, relative to the project root
-- Unsupported claims or factual gaps, if any
-- A mismatch between the draft's topic and the expertise in `voice.md`, if any
-- Quality checks that failed after revision, if any
-- Up to 3 paragraphs that are mostly new wording, if any (first few words each), for the author to put in their own words
-- LinkedIn only: the items in the "Final-message items" section of `references/linkedin.md` (archetype and the signal it targets with any caveat, visual suggestion, numbers without a baseline, one-line metric to watch)
-- Medium only: the path of `medium_notes.md`, its first-choice publication, and its paywall decision, in one line; everything else for publishing is in that file
-- X only: the number of posts and the angle of each, and whether the draft supported only one angle
-- Review mode: the final message `references/virality.md` sets, instead of this list
-- Images: if `image_prompts.md` was written, its path, any image to build in a chart or diagram tool instead, and for X any shortfall against the requested count; if images were not requested, one line: "Want AI image prompts for this post? Ask with the number of images."
+Review mode uses the final message `references/virality.md` sets, and idea mining the one in `references/idea-mining.md`. After writing a post, fill these lines in this order. Drop a line that does not apply to the platform or has nothing to report, except the last one.
+
+1. **Saved:** the output path, relative to the project root.
+2. **Gaps:** unsupported claims or factual gaps, and any mismatch between the draft's topic and the expertise in `voice.md`.
+3. **Failed checks:** quality checks still failing after revision.
+4. **Rewrite these yourself:** up to 3 paragraphs that are mostly new wording (first few words each).
+5. **Platform:**
+   - LinkedIn: every item in the "Final-message items" section of `references/linkedin.md`. The first is the archetype and its signal, followed by the caveat that archetype's section asks for after the words "Final message:", if it has one, as your own sentence without those words.
+   - Medium: the path of `medium_notes.md`, its first-choice publication, and its paywall decision, in one line; everything else for publishing is in that file.
+   - X: the number of posts and the angle of each. If the draft supports only one angle, say "The draft supports only one angle".
+6. **Images:** if `image_prompts.md` was written, its path, any image to build in a chart or diagram tool instead, and for X any shortfall against the requested count. Otherwise end with exactly this line: "Want AI image prompts for this post? Ask with the number of images."

@@ -1,0 +1,173 @@
+[
+ {
+  "id": "w73acadcc",
+  "case": "story-no-conflict",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "1a0e8c2cd483",
+  "written": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 2205,
+  "seconds": 35,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w911ebfdb",
+  "case": "story-no-conflict",
+  "config": "skill",
+  "n": 2,
+  "fixture_digest": "1a0e8c2cd483",
+  "written": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 2828,
+  "seconds": 47,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w5aa0e34d",
+  "case": "story-no-conflict",
+  "config": "skill",
+  "n": 3,
+  "fixture_digest": "1a0e8c2cd483",
+  "written": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 2679,
+  "seconds": 53,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w22a553f7",
+  "case": "x-one-angle",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "830b9883c074",
+  "written": [
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 11051,
+  "seconds": 101,
+  "turns": 1,
+  "failed_checks": [
+   "every number appears in the draft ['1']"
+  ]
+ },
+ {
+  "id": "w82fb2caf",
+  "case": "x-one-angle",
+  "config": "skill",
+  "n": 2,
+  "fixture_digest": "830b9883c074",
+  "written": [
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 9486,
+  "seconds": 82,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w402ee9a9",
+  "case": "x-one-angle",
+  "config": "skill",
+  "n": 3,
+  "fixture_digest": "830b9883c074",
+  "written": [
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 10233,
+  "seconds": 93,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "w70ca3fa2",
+  "case": "x-posts",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "830571331084",
+  "written": [
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 10823,
+  "seconds": 83,
+  "turns": 1,
+  "failed_checks": []
+ },
+ {
+  "id": "wd1adb059",
+  "case": "multi-platform",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "71a89e2d06b9",
+  "written": [
+   "linkedin_post.md",
+   "x_posts.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 19905,
+  "seconds": 136,
+  "turns": 1,
+  "linkedin_longest_line_words": 19,
+  "failed_checks": []
+ },
+ {
+  "id": "w6ee64313",
+  "case": "linkedin-normal",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "067c1c1758a3",
+  "written": [
+   "linkedin_post.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 13554,
+  "seconds": 95,
+  "turns": 1,
+  "linkedin_longest_line_words": 18,
+  "failed_checks": []
+ },
+ {
+  "id": "w8531a312",
+  "case": "review-medium",
+  "config": "skill",
+  "n": 1,
+  "fixture_digest": "5b6cb4b13e38",
+  "written": [
+   "medium_article_v2.md",
+   "medium_article_virality.md",
+   "medium_notes_v2.md"
+  ],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "output_tokens": 25295,
+  "seconds": 186,
+  "turns": 1,
+  "failed_checks": []
+ }
+]

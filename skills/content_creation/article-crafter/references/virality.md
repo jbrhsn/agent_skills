@@ -1,6 +1,6 @@
 # Virality Review
 
-Two procedures for a finished post: **Review** rates how ready it is to spread on its platform and writes `<post stem>_virality.md` beside it, and **Improve** rewrites the post from that report. They run separately: Review never rewrites, and Improve never re-rates. A request to make an existing post more viral or shareable runs Review, then Improve.
+Two procedures for a finished post: **Review** rates how ready it is to spread on its platform and writes `<post stem>_virality.md` beside it, and **Improve** rewrites the post from that report. They run separately: Review never rewrites, and Improve never re-rates. A request to make an existing post more viral or shareable runs Review, then Improve, in the same turn.
 
 The rating measures how much of what the platform research links to reach the post already has. It is not a forecast: the research behind the platform files is a small sample of what worked, and the platforms retune their ranking often. Never predict views, reactions, followers, or a chance of going viral.
 
@@ -27,7 +27,7 @@ Contents: Inputs · Review steps · Components · Scoring · Report layout · Im
 7. **Label each improvement.** **Ready** when the fix uses only words, facts, and numbers already in the post or the draft: give the new line in quotes, or say what to cut or move. **Needs you** when the fix needs a fact, number, moment, image, or link that neither holds: give one specific question instead. Never write a fix that invents what the question asks for. Write the label exactly as `(Ready)` or `(Needs you)`, with nothing else inside the brackets; say in the problem text that an item is a reach-killer or unused draft material. Done when every item has a label.
 8. **Score and write.** Compute the rating with "Scoring", write the report in "Report layout", and run the pre-save checklist. Fix failures, at most 2 passes. Done when the report exists beside the post.
 
-Final message: the report path, the rating and band, the top 3 improvements in one line each, and one line: "Ask me to rewrite the post from this review." List every Needs you question there too, so the author can answer them in the same request.
+If the request asked to make the post better ("more shareable", "more viral", "rewrite it"), do not stop or send a final message here: go to Improve step 1 now, and name the report in Improve's final message. Otherwise, final message: the report path, the rating and band, the top 3 improvements in one line each, and one line: "Ask me to rewrite the post from this review." List every Needs you question there too, so the author can answer them in the same request.
 
 ## Components
 
@@ -79,7 +79,33 @@ For X, score each post, then give the file the mean of the post scores, rounded 
 
 ## Report layout
 
-Fill every line. For X, put one `## Post N: <angle>` section per post, holding its own `**Rating:**` line and `###` versions of the sections from Scorecard to Improvements, then `## Across the set`, `## Shareability`, and `## Metric to watch` once at the end.
+Fill every line. For X, keep the header lines, then use this layout in place of the sections from Scorecard down:
+
+```markdown
+## Post 1: <angle>
+
+**Rating:** <N>/10, <band>
+
+### Scorecard
+(table, points, and reach-killers for this post)
+
+### What works
+
+### What is missing
+
+### Improvements
+
+## Post 2: <angle>
+(the same, starting with its own **Rating:** line)
+
+## Across the set
+
+## Shareability
+
+## Metric to watch
+```
+
+The single-post layout:
 
 ````markdown
 # Virality review: <post title or first words>
@@ -132,7 +158,7 @@ Fill every line. For X, put one `## Post N: <angle>` section per post, holding i
 1. **Find the review.** Use the report the user names, else `<post stem>_virality.md` beside the post. If none exists, run Review first and write it. Done when the report and the post it names are read in full.
 2. **Check the setup.** Read `voice.md` as SKILL.md step 2 directs, and the source draft if present. Read `references/core-principles.md` and the platform file in full, and for LinkedIn the archetype section the report names. Done when all are read.
 3. **Ask the Needs you questions.** Ask every one in one message, then wait, unless the request already answers them or says to skip them. Ask nothing else: a fix the report does not list is not offered or applied, even when the draft supports it, and a reply such as "apply the rest" means the rest of the report. In a non-interactive run, skip them and list them in the final message. Answers are new source material for this rewrite only.
-4. **Rewrite.** Apply every Ready fix and every answered question, and nothing else. Keep every other sentence as it is (core-principles §9). If a fix conflicts with a rule in the platform file, follow the rule and report the fix as skipped. Done when every improvement is applied, skipped with a reason, or left for an unanswered question.
+4. **Rewrite.** Apply every Ready fix and every answered question, and nothing else. Keep every other sentence as it is (core-principles §9). A sentence a fix adds replaces the weaker one that says the same thing: afterwards no sentence, subhead, or subtitle repeats another. If a fix conflicts with a rule in the platform file, follow the rule and report the fix as skipped. One addition is always allowed: a Medium rewrite with no `### ` subtitle gets one from the draft's or article's own words. Done when every improvement is applied, skipped with a reason, or left for an unanswered question.
 5. **Check.** Run `references/quality-control.md`, with the draft, the post, and the answers as the truth source. Fix failures, at most 2 passes.
 6. **Save** as the next free `_v` copy of the post: `linkedin_post.md` gives `linkedin_post_v2.md`, then `_v3`. Never overwrite the post or the report. For Medium, also write the paired `medium_notes_vN.md` from the rewritten article, as SKILL.md step 9 directs. Done when the file exists.
 
