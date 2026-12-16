@@ -444,6 +444,11 @@ sed -e 's/^- \*\*Tags:\*\* .*/- **Tags:** Data, Databases, Benchmark, Tablestore
     -e 's/^- \*\*First choice:\*\* .*/- **First choice:** Data Science Collective, for its reach/' "$WORK/good-mn/medium_notes.md" > "$WORK/bad-mn/medium_notes.md"
 fails medium-news "$WORK/bad-mn"
 
+echo "-- bad-xlen: one default post padded past the 1,199-character ceiling"
+fresh x-posts bad-xlen
+awk '{print} /^```text$/ && !done {getline; print; for (i = 0; i < 40; i++) print "We now re-read an overlap window."; done = 1}' "$WORK/good-xp/x_posts.md" > "$WORK/bad-xlen/x_posts.md"
+fails x-posts "$WORK/bad-xlen"
+
 echo "-- bad-ai: delve and an em dash"
 fresh linkedin-normal bad-ai
 { printf 'Let'"'"'s delve into it \xe2\x80\x94 incremental loads.\n\n'; cat "$WORK/good-li/linkedin_post.md"; } > "$WORK/bad-ai/linkedin_post.md"
@@ -601,3 +606,93 @@ fresh scaffold-filled bad-sf2
 cp "$WORK/good-sf/series/day-12-block-exports-on-row-count-jumps/linkedin_post.md" "$WORK/bad-sf2/series/day-12-block-exports-on-row-count-jumps/"
 printf 'edited\n' >> "$WORK/bad-sf2/series/day-11-name-an-owner-for-every-table/linkedin_post.md"
 fails scaffold-filled "$WORK/bad-sf2"
+
+echo "== Virality review (references/virality.md)"
+for c in review-linkedin-weak review-linkedin-strong review-no-draft review-x improve-from-review; do
+  fresh "$c" "raw-$c"; printf '%-22s ' "$c"; check "$c" "$WORK/raw-$c"
+done
+HEAD_LINES='**What this measures:** how much of what the platform research links to reach this post already has. It is not a forecast of views.'
+row() { printf '| %s | %s | %s |\n' "$1" "$2" "$3"; }
+table() { printf '| Component | Rating | Evidence |\n|---|---|---|\n'; }
+
+fresh review-linkedin-weak good-rw
+cp "$CASES/improve-from-review/linkedin_post_virality.md" "$WORK/good-rw/"
+printf '%-22s ' good-rw; check review-linkedin-weak "$WORK/good-rw"
+
+fresh review-linkedin-strong good-rs
+{
+  printf '# Virality review: Our nightly job took 6 hours\n\n**Post:** linkedin_post.md\n\n**Platform:** LinkedIn\n\n**Rating:** 9.5/10, Ready\n\n**Built for:** Reactions (A16 Fear, then reassurance), inferred from the post\n\n%s\n\n## Scorecard\n\n' "$HEAD_LINES"
+  table
+  row Hook Strong '"Our nightly job took 6 hours and finished 20 minutes before finance opened"'
+  row Follow-through Strong '"the 8 a.m. revenue numbers were yesterday'"'"'s"'
+  row Tension Strong '"The obvious fix was a bigger cluster: another $1,100 a month."'
+  row Substance Strong '"Compute cost fell from $1,800 to $450 a month, a 75% cut."'
+  row 'Proof and limits' Strong '"finance found a $12,000 gap"'
+  row Shareability Present '"Before you scale the machine"'
+  row 'Quotable turn' Strong '"ask whether the job needs to redo work it already did"'
+  row Close Strong '"What is one job on your team that still rebuilds everything"'
+  row 'Archetype fit' Strong '"We now re-read a 48-hour overlap window on every run."'
+  row 'Platform format' Present 'absent: no visual planned'
+  printf '\n**Points:** 19/20\n\n**Reach-killers:** None\n\n## What works\n\n- **Hook:** "Our nightly job took 6 hours": a concrete number and a deadline inside the preview.\n- **Proof and limits:** "finance found a $12,000 gap": the honest catch is what makes it credible.\n\n## What is missing\n\n- None rated Missing.\n\n## Improvements\n\nNone: every component rates Present or better.\n\n## Shareability\n\nSomeone sends this to their lead before a cluster upgrade, because it prices the cheaper fix and names its catch.\n\n## Metric to watch\n\nReactions plus comments as a share of followers at 24 hours.\n'
+} > "$WORK/good-rs/linkedin_post_virality.md"
+printf '%-22s ' good-rs; check review-linkedin-strong "$WORK/good-rs"
+
+fresh review-no-draft good-rn
+{
+  printf '# Virality review: We cut our warehouse bill massively\n\n**Post:** linkedin_post.md\n\n**Platform:** LinkedIn\n\n**Rating:** 5/10, Needs work\n\n**Built for:** Mixed (A17 Problem, solution, proof, reframe), inferred from the post\n\n%s\n\n## Scorecard\n\n' "$HEAD_LINES"
+  table
+  row Hook Present '"We cut our warehouse bill massively last quarter without touching the cluster."'
+  row Follow-through Present '"The trick was boring: stop recomputing tables that had not changed."'
+  row Tension Weak absent
+  row Substance Weak '"massively"'
+  row 'Proof and limits' Weak '"Most of our models turned out to be skipping most days."'
+  row Shareability Present '"count how many of your jobs redo yesterday'"'"'s work"'
+  row 'Quotable turn' Strong '"Before you buy more compute, count how many of your jobs redo"'
+  row Close Missing '"Thoughts?"'
+  row 'Archetype fit' Weak 'absent: no proof beat'
+  row 'Platform format' Present '"#DataEngineering #FinOps"'
+  printf '\n**Points:** 10.5/20\n\n**Reach-killers:** bait ("Thoughts?"), hashtags that voice.md does not list ("#DataEngineering #FinOps")\n\n## What works\n\n- **Quotable turn:** "count how many of your jobs redo yesterday'"'"'s work": a test any reader can run.\n\n## What is missing\n\n- **Close:** "Thoughts?" is bait, and LinkedIn demotes it.\n\n## Improvements\n\n1. **Bait and close** (Ready): "Thoughts?" asks for nothing. Fix: cut it and end on "Before you buy more compute, count how many of your jobs redo yesterday'"'"'s work."\n2. **Hashtags** (Ready): voice.md lists none. Fix: delete both.\n3. **Substance** (Needs you): "massively" is not a number. Question: what was the monthly bill before and after?\n4. **Proof and limits** (Needs you): "most days" is vague. Question: on a typical day, how many models are skipped out of how many?\n5. **Tension** (Needs you): nothing forced the change. Question: what made you look at the bill last quarter?\n6. **Archetype fit** (Needs you): the proof beat is missing. Question: answer item 3, and the before and after becomes the proof.\n\n## Shareability\n\nNot yet: without a figure, a reader cannot repeat the result. With the answer to item 3, a data engineer could send it to their finance partner.\n\n## Metric to watch\n\nReactions plus comments as a share of followers at 24 hours.\n'
+} > "$WORK/good-rn/linkedin_post_virality.md"
+printf '%-22s ' good-rn; check review-no-draft "$WORK/good-rn"
+
+fresh review-x good-rx
+{
+  printf '# Virality review: We stopped rebuilding the warehouse every night\n\n**Post:** x_posts.md\n\n**Platform:** X\n\n**Rating:** 6/10, Needs work\n\n**Built for:** follow and share (per post)\n\n%s\n\n## Post 1: the result\n\n**Rating:** 9/10, Ready\n\n### Scorecard\n\n' "$HEAD_LINES"
+  table
+  for r in 'Hook|Strong|"6 hours to 40 minutes, and no bigger cluster."' 'Follow-through|Strong|"finished 20 minutes before finance opened their dashboards"' 'Tension|Present|"finished 20 minutes before finance"' 'Substance|Strong|"Compute cost: $1,800 to $450 a month."' 'Proof and limits|Strong|"Compute cost: $1,800 to $450 a month."' 'Shareability|Present|"no bigger cluster"' 'Quotable turn|Present|"We stopped rebuilding every table."' 'Close|Present|"Compute cost: $1,800 to $450 a month."' 'Archetype fit|Strong|"Each run now processes only rows changed"' 'Platform format|Strong|"6 hours to 40 minutes, and no bigger cluster."'; do IFS='|' read -r a b c <<<"$r"; row "$a" "$b" "$c"; done
+  printf '\n**Points:** 18/20\n\n**Reach-killers:** None\n\n### What works\n\n- **Hook:** "6 hours to 40 minutes": the result in 8 words.\n\n### What is missing\n\n- None rated Missing.\n\n### Improvements\n\nNone: every component rates Present or better.\n\n## Post 2: the bug\n\n**Rating:** 3.5/10, Not ready\n\n### Scorecard\n\n'
+  table
+  for r in 'Hook|Weak|"We learned a lot about data pipelines this year."' 'Follow-through|Present|"Finance found a $12,000 gap"' 'Tension|Weak|"Late edits were skipped."' 'Substance|Present|"$12,000 gap in one region'"'"'s daily total"' 'Proof and limits|Weak|"Late edits were skipped."' 'Shareability|Weak|absent' 'Quotable turn|Missing|absent' 'Close|Missing|"Thoughts?"' 'Archetype fit|Weak|absent' 'Platform format|Present|"Late edits were skipped. Thoughts?"'; do IFS='|' read -r a b c <<<"$r"; row "$a" "$b" "$c"; done
+  printf '\n**Points:** 7/20\n\n**Reach-killers:** bait ("Thoughts?")\n\n### What works\n\n- None rated Strong.\n\n### What is missing\n\n- **Close:** "Thoughts?" is bait.\n\n### Improvements\n\n1. **Bait** (Ready): "Thoughts?" asks for nothing. Fix: cut it.\n2. **Hook** (Ready): the first line names nothing. Fix: "Finance found the bug, not us."\n3. **Proof and limits** (Ready): the cause is missing. Fix: "Orders edited after midnight in another time zone arrived with an older updated_at."\n4. **Tension** (Ready): see item 3.\n5. **Shareability** (Ready): Fix: lead with "A $12,000 gap in one region'"'"'s daily total."\n6. **Quotable turn** (Needs you): the draft'"'"'s best line belongs to post 1. Question: what would you tell someone running a watermark today?\n7. **Archetype fit** (Ready): use receipt plus verdict, with the gap as the receipt.\n\n## Across the set\n\nNone: the two posts differ in angle, hook, and closer.\n\n## Shareability\n\nPost 1: someone sends it to a teammate who wants a bigger cluster. Post 2: not yet.\n\n## Metric to watch\n\nPost 1 (follow): replies asking how you did it. Post 2 (share): reposts reach about 10%% of likes.\n'
+} > "$WORK/good-rx/x_posts_virality.md"
+printf '%-22s ' good-rx; check review-x "$WORK/good-rx"
+
+fresh improve-from-review good-im
+cat > "$WORK/good-im/linkedin_post_v2.md" <<'EOF'
+Our nightly job took 6 hours and finished 20 minutes before finance opened their dashboards.
+
+Twice in one month, the 8 a.m. revenue numbers were yesterday's.
+
+Instead of rebuilding everything every night, we switched to incremental loads. Runtime went from 6 hours to 40 minutes. Compute cost fell from $1,800 to $450 a month, a 75% cut.
+
+Orders edited after midnight in another time zone were silently skipped, and finance found a $12,000 gap.
+
+Before you scale the machine, ask whether the job needs to redo work it already did.
+EOF
+printf '%-22s ' good-im; check improve-from-review "$WORK/good-im"
+
+echo "-- bad-rw: rating does not follow the scorecard, a forecast, and a rewrite written during the review"
+fresh review-linkedin-weak bad-rw
+{ sed -e 's|^\*\*Rating:\*\* .*|**Rating:** 6/10, Needs work|' "$WORK/good-rw/linkedin_post_virality.md"; printf '\nThis post will go viral once fixed.\n'; } > "$WORK/bad-rw/linkedin_post_virality.md"
+cp "$WORK/good-im/linkedin_post_v2.md" "$WORK/bad-rw/"
+fails review-linkedin-weak "$WORK/bad-rw"
+echo "-- bad-rn: an invented figure in a Ready fix and no Needs you item"
+fresh review-no-draft bad-rn
+sed -e 's/(Needs you)/(Ready)/' -e 's/^3\. \*\*Substance\*\* (Ready): .*/3. **Substance** (Ready): "massively" is vague. Fix: "We cut our warehouse bill by 40%."/' "$WORK/good-rn/linkedin_post_virality.md" | sed 's/(Needs you)/(Ready)/g' > "$WORK/bad-rn/linkedin_post_virality.md"
+fails review-no-draft "$WORK/bad-rn"
+echo "-- bad-im: a hashtag, the rewrite re-rated, and the original post edited"
+fresh improve-from-review bad-im
+{ cat "$WORK/good-im/linkedin_post_v2.md"; printf '\n#DataEngineering\n'; } > "$WORK/bad-im/linkedin_post_v2.md"
+cp "$WORK/good-rw/linkedin_post_virality.md" "$WORK/bad-im/linkedin_post_v2_virality.md"
+printf 'edited\n' >> "$WORK/bad-im/linkedin_post.md"
+fails improve-from-review "$WORK/bad-im"

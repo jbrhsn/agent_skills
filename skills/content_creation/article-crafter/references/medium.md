@@ -2,6 +2,20 @@
 
 Output: `medium_article.md`, publishable text only: the display headline, the subtitle, and the body. The publishing guidance goes in `medium_notes.md`, written afterwards from `references/medium-publishing.md` (SKILL.md step 9). Scope: Medium stories.
 
+`medium_article.md` uses exactly this markup: the headline as a `# ` line, the subtitle as a `### ` line directly under it, then the body, with `##` for section subheads.
+
+```markdown
+# <headline>
+
+### <subtitle>
+
+<opening paragraphs>
+
+## <subhead>
+
+<section text>
+```
+
 Reviewed 27 November 2026, from two teardowns: the top AI and Data stories of October 2026 (10 read in full, 62 titles counted), and 28 high-performing AI, Data, and Web3 stories by authors under 5,000 followers (May to November 2026), plus Medium's Boost guidance. Both samples count claps and responses, not reads or earnings, so treat their patterns as defaults, not laws.
 
 Contents: How Medium rewards a story · Step 1 Archetype and game · Step 2 Headline and subtitle · Step 3 Opening · Step 4 Body · Step 5 Ending and call to action · Do not · Pre-save checklist
@@ -199,6 +213,7 @@ Call to action:
 - [ ] One archetype and one game are chosen, and the body follows that archetype's shape using only the draft's material
 - [ ] The headline makes a claim, stake, or reveal, is not a question, opens with "I" or "My" only in archetype 3, uses no banned framing, and the body pays it off
 - [ ] The subtitle states the payoff in at most 15 words
+- [ ] The file starts with a `# ` headline line, then a `### ` subtitle line
 - [ ] Lines 1-2 are a concrete moment, not a definition; by paragraph 4 the reader has the gap, why the author, the thesis, and what they get; any open loop is closed in the body
 - [ ] The author's own test, data, build, or story is central
 - [ ] Every subhead is a claim or a question, and headline, subtitle, and subheads read alone give the whole argument or method

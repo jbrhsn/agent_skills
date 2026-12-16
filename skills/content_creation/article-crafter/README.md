@@ -1,6 +1,6 @@
 # article-crafter
 
-Turns a finished source draft into a platform-native piece in the author's own voice: `linkedin_post.md`, `medium_article.md` with a `medium_notes.md` publishing guide, or `x_posts.md`, written next to the draft.
+Turns a finished source draft into a platform-native piece in the author's own voice: `linkedin_post.md`, `medium_article.md` with a `medium_notes.md` publishing guide, or `x_posts.md`, written next to the draft. It also rates a finished post's virality and shareability and rewrites it from that review.
 
 ## How it works
 
@@ -22,11 +22,22 @@ On LinkedIn, the skill first picks one of seventeen archetypes in two stages: th
 
 After you publish on LinkedIn, record the goal and archetype before posting, then at 24 hours and 7 days note impressions, reactions, comments, reposts, saves, profile views, follower change, and messages. Engagement ratio is (reactions + comments) ÷ followers; in the small-account sample, 5% was good and 15% a breakout. Every 10 posts, rank them by the goal metric, keep the top 3 archetype and hook combinations, and drop the bottom 3. A workable weekly mix is three posts: one authority post (contrarian with maths, news to lesson, career-move lesson), one relatable post (struggle to reframe, observation plus punchline), and one asset (resource drop, near-miss to what I built). Judge offers and showcases by messages and profile views, not comment count.
 
-On X, the default is `x_posts.md`: 2-5 short or medium posts, one per distinct angle in your draft, each with its own hook type, structure, and closer (from the November 2026 X playbook in `references/x.md`). Every post sits in its own code block, so it copies cleanly, and a note block under it gives the post's job, the evidence to attach from your draft, a suggested image, and a warm-up step: search X for a term from the post's topic, engage with the 2-3 most recent posts, then post. It gives no posting times. A single post, a short post (280 characters), a long post, or an X article is written only when you ask for it explicitly; threads are out of scope.
+On X, the default is `x_posts.md`: 2-5 short or medium posts (each under 1,200 characters), one per distinct angle in your draft, each with its own hook type, structure, and closer (from the November 2026 X playbook in `references/x.md`). Every post sits in its own code block, so it copies cleanly, and a note block under it gives the post's job, the evidence to attach from your draft, a suggested image, and a warm-up step: search X for a term from the post's topic, engage with the 2-3 most recent posts, then post. It gives no posting times. A single post, a short post (280 characters), a long post, or an X article is written only when you ask for it explicitly; threads are out of scope.
 
 On Medium, the skill first picks one of twelve archetypes from what your draft contains (news plus your own test, incident explainer, first-person experiment, everyday-analogy explainer, data story, builder's tutorial, numbered reference, correction, named paradox, personal essay, contrarian take, or plain claim-proof-takeaway). The archetype sets the shape, the headline pattern, and the game the piece is built for: conversation, saves, authority, or a news moment, which in turn sets the ending. Headlines make a claim, are never questions, and open with "I" only for a first-person experiment. Openings start on a concrete moment, never a definition; limits get their own section; a Resources list appears only with sources your draft gives. `medium_article.md` holds only the headline, subtitle, and body. `medium_notes.md` is your publishing guide: the publication to submit to and a fallback (from 15 AI, Data, and Web3 publications, filtered by remit, length minimum, evidence bar, and terms), how to submit, whether to paywall and where the friend link goes, the SEO title, slug, description, and five tags, a visual plan, a pre-submit checklist (including the paragraphs to rewrite in your own words and AI disclosure), after-publishing steps, and follow-up ideas for a series. The rules come from two November 2026 teardowns of top Medium stories and publication guidelines, in `references/medium.md` and `references/medium-publishing.md`; publication rules change, so the notes link each guideline to re-read.
 
 On every platform, the hook is picked from five candidates drawn from at least three hook categories (number, result, cost, command, contrarian, revelation, scene, explainer, shared belief), each allowed only when your draft holds what it needs, and scored for being specific, relevant, tense, promising, and brief. Formula hooks such as "Unpopular opinion:" and "POV:" are banned. Stories keep your when, where, and conflict, and a story with no conflict counts as a thin draft. Feature and step lists lead with what each item does for the reader, where your draft says. Persuasion principles (loss aversion, social proof, anchoring, scarcity, and others in `core-principles.md` section 10) only arrange what your draft holds; they never add a count, deadline, or testimonial. In a series, each post's hook category differs from the two before it.
+
+## Virality review
+
+Ask the skill to rate a finished post ("How shareable is `linkedin_post.md`?") and it writes `linkedin_post_virality.md` beside it, without touching the post. Any post works, including one the skill did not write; with no source draft, the post is the only fact source.
+
+- **Rating:** 10 components (hook, follow-through, tension, substance, proof and limits, shareability, quotable turn, close, archetype fit, platform format), each rated Strong, Present, Weak, or Missing against the rules in that platform's reference file, with a quote as evidence. Strong scores 2, Present 1.5, Weak 0.5, Missing 0; the total out of 20, halved and rounded down to the nearest half point, is the score out of 10, with a band: Ready, Close, Needs work, or Not ready. Reach-killers (question openers, bait, unlisted hashtags, unqualified hype, AI phrasing, claims the draft does not hold) cap the band at Needs work.
+- **It is not a forecast.** The rating measures how much of what the platform research links to reach the post already has; it never predicts views.
+- **Findings:** what works, what is missing, and up to 8 improvements, reach-killers first, then any failure, number, or limit from your draft that the post left out. A fix marked Ready uses only your post's or draft's own words and numbers; one marked Needs you asks you for the missing fact instead of inventing it.
+- **Rewrite:** ask "Rewrite the post from the review" and it asks the Needs you questions in one message (or skips them if you say so), applies the fixes, keeps every other sentence, and saves `linkedin_post_v2.md`. It does not re-rate the rewrite; ask for a new review if you want one.
+
+X files are rated post by post, plus a check across the set; Medium reviews rate `medium_article.md`, and a rewrite also writes the paired notes.
 
 ## Idea mining
 
@@ -70,9 +81,10 @@ No method guarantees a detector pass. What protects you best:
 | `references/medium-publishing.md` | Medium publications, paywall, story settings, and the `medium_notes.md` layout, loaded after a Medium article is written |
 | `references/quality-control.md` | Pass/fail checks run before delivery |
 | `references/images.md` | Image-prompt rules and file layout, loaded only when images are requested |
+| `references/virality.md` | Virality review and the rewrite from it: components, scoring, report layout, loaded only in Review mode |
 | `references/idea-mining.md` | Idea-mining steps, the idea tests, and scaffold rules, loaded only when mining |
 | `references/idea-prompts.md` | Brainstorming steps and the prompt bank, loaded only when mining with no notes |
-| `references/examples.md` | Eleven worked runs: normal, thin draft, missing setup, X format choice, audience missing, images without a count, idea mining, a series, writing from a scaffold, brainstorming without notes, a LinkedIn tie-break |
+| `references/examples.md` | Thirteen worked runs: normal, thin draft, missing setup, X format choice, audience missing, images without a count, idea mining, a series, writing from a scaffold, brainstorming without notes, a LinkedIn tie-break, a virality review, a rewrite from a review |
 
 Maintainer evaluation fixtures live outside the skill in `evaluations/article-crafter/`.
 
@@ -87,6 +99,10 @@ Maintainer evaluation fixtures live outside the skill in `evaluations/article-cr
 > Write a short tweet from `draft.md`.
 
 > Adapt `draft.md` for LinkedIn with 2 images.
+
+> Rate `linkedin_post.md` for virality and shareability.
+
+> Rewrite `linkedin_post.md` using its virality review.
 
 > Mine post ideas from `notes/q3.md` into `ideas/`.
 

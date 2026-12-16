@@ -33,7 +33,7 @@ JOB -> HOOK (12 words or fewer) -> ONE IDEA, MADE SPECIFIC -> PROOF -> PAYOFF CL
 - Every post differs from the others in angle, hook type, and body structure. Where the draft allows, vary the job too (one save, one share, one reply). No two posts open the same way or close the same way.
 - Each post stands alone: it makes sense to a reader who has seen none of the others. Do not number them, reference each other, or write a thread.
 - If the draft supports only one angle, write 2 posts that take it through different structures and say so in the final message. Do not stretch a thin angle to reach 5.
-- Each post can be a one-liner or up to about 280 words, whatever the idea needs. Length follows the draft's substance; never pad.
+- Each post can run from a one-liner to about 1,000 characters, whatever the idea needs, and stays under 1,200 characters: from there it is a long post, written only on explicit request. Length follows the draft's substance; never pad.
 
 ## Step 1: Choose each post's one job
 
@@ -308,5 +308,6 @@ Choose the format from the user's request, never from the draft, and never ask w
 - [ ] Links are in a self-reply unless the link is the content
 - [ ] No hashtags, bait, hook formula, or AI-sounding phrase; at most two emoji, and only if `voice.md` uses them
 - [ ] Each note block has Job, Evidence to attach, Image, and Warm up first; no posting times; nothing in the notes that the draft does not support
+- [ ] Each default post is under 1,200 characters
 - [ ] Short posts of 280 characters are counted
 - [ ] Posts are plain text with no Markdown syntax

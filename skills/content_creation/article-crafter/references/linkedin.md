@@ -119,7 +119,7 @@ Every post runs on the same five beats. The archetype section's skeleton says ho
 |---|---|---|
 | Hook | Stop the scroll | Step 2 |
 | Tension | Name the gap, cost, or conflict | Stated in words, not left implied, and taken from the draft |
-| Payload | The points, proof, steps, or story | Scannable; parallel items as a list of 3-6, each 15 words or fewer |
+| Payload | The points, proof, steps, or story | Scannable; parallel items as a list (Step 6 sets the count), each 15 words or fewer |
 | Turn | One line someone could quote back | The quotable line of core-principles section 7; it states something the body has not, in the draft's own meaning |
 | Close | The one ask, or the last line | Step 9 |
 
@@ -156,7 +156,7 @@ Every strong post carried at least one proof element, and most carried two or mo
 - Plain words: aim for about a 5th to 7th grade reading level, with no jargon the reader would not use. Terms from the draft and `voice.md` that the reader knows stay.
 - Name things: tools, companies, versions, roles. Vague text reads as generic.
 - Paragraphs of 1-3 sentences with a blank line between them; 1-2 is the common case. A paragraph never runs past 3 lines. Avoid both a wall of text and one sentence per line on every line.
-- Pick one list marker (arrow, bullet, or number) per post and use it consistently. Use lists only for parallel items, 3-6 of them, each 15 words or fewer. Arrow items with a one-line explanation under each suit most payloads.
+- Pick one list marker (arrow, bullet, or number) per post and use it consistently. Use lists only for parallel items, each 15 words or fewer. A list holds 3-6 items by default; a count in the archetype's section, or the draft's own count, wins over that default. Never pad, cut, or merge the draft's items to fit a range. Arrow items with a one-line explanation under each suit most payloads.
 - Headers: no Markdown headers, no bold, no Unicode "bold" letters. In a catalogue or checklist, the item names are plain one-line labels.
 - Emoji only where `voice.md` uses them: functional marks such as a save cue, zero to three per post, never as bullets or in a row. Practitioner posts in the sample used almost none; learner posts used more.
 - Core-principles section 9 applies in full: reuse the draft's sentences, add nothing, avoid the AI patterns it lists.
@@ -220,7 +220,7 @@ Use the archetype section's close, ask at most once, and ask nothing if the post
 - [ ] One turn line someone could quote, from the draft's meaning, that does not restate the post
 - [ ] The draft's limits or trade-offs are stated where it gives them, and any hype claim is qualified by line 3
 - [ ] The author's interest in any product mentioned is disclosed
-- [ ] It makes one point, and no line runs past about 20 words or paragraph past 3 lines; list items number 3-6, each 15 words or fewer
+- [ ] It makes one point, and no line runs past about 20 words or paragraph past 3 lines; lists hold 3-6 items unless the archetype section or the draft sets another count, each 15 words or fewer
 - [ ] Every contrarian claim is backed by the draft and acknowledges its cost
 - [ ] One list marker, used consistently; no Markdown, no Unicode bold
 - [ ] The close is one ask matched to the signal, or nothing; no bait, no keyword ask, no stacked asks

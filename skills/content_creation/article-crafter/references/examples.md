@@ -1,8 +1,8 @@
 # Worked Examples
 
-Eleven runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+Thirteen runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
 
-Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break
+Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -121,3 +121,23 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 **Branches taken:** The request names the goal (replies) and the draft names data engineers moving into AI work, so step 4 asks nothing. In `references/linkedin.md` Step 1, the draft holds a Story row in full (13, lesson from a career move) and an Argument row in full (5, contrarian with maths). The tie-break maps "reply with how their team decides" to comments; row 5 is built to earn comments and row 13 saves, so the archetype is row 5. Only the "A5. Contrarian with maths" section and the AI part of "Niche notes" are read from `references/linkedin-archetypes.md`. The maths uses only the draft's inputs, with no derived break-even month.
 
 **Result:** Writes `linkedin_post.md` with a Command hook against building by default, the cost inputs as arrow items, the draft's "when building still wins" line, and one question about the reader's own numbers. The career-move story stays as one credibility line, not a second skeleton. The final message names the archetype and its comments signal, says the tie-break chose it over the career-move lesson, suggests a two-column cost table for a chart tool, and gives the metric to watch: comments that answer with a real experience, at 24 hours.
+
+## 12. Virality review of a post with no draft
+
+**Request:** "How viral is `linkedin_post.md`? Rate it."
+
+**State:** The project root holds `linkedin_post.md`, which the author wrote themselves: it says the team "cut our warehouse bill massively" by skipping unchanged models, with no figure, ends on "Thoughts?", and carries two hashtags. There is no `draft.md`. A filled `voice.md` lists no hashtags.
+
+**Branches taken:** Review mode, so `references/virality.md` applies and the writing workflow does not. With no draft, the post is the only fact source. No goal is stated, so the "Built for" line is inferred and marked so. The post follows row 17 (problem, solution, proof, reframe) without a proof beat. The hook is a specific claim (Present), but "massively" is not a number, so Substance and Proof rate Weak. "Thoughts?" and the hashtags are reach-killers.
+
+**Result:** Writes `linkedin_post_virality.md` with 10 scored rows, 9.5 points, so 4.5/10, Needs work (the reach-killers would cap it there anyway). The improvements open with the reach-killers, both Ready (cut "Thoughts?" and end on the post's own last line; delete the hashtags), then "Needs you: what was the bill before and after?" instead of a suggested figure. `linkedin_post.md` is untouched. The final message gives the rating, the top 3 improvements, the question, and the offer to rewrite.
+
+## 13. Rewrite from a review
+
+**Request:** "Rewrite the post using the virality review. Skip the questions."
+
+**State:** `linkedin_post.md`, `linkedin_post_virality.md` with 5 Ready fixes and 1 Needs you item, `draft.md`, and a filled `voice.md`, all in the project root.
+
+**Branches taken:** Improve, in `references/virality.md`. The request says to skip the questions, so nothing is asked. The 5 Ready fixes are applied, and every other sentence stays as written. A Ready fix that restores the $12,000 bug from the draft passes the truth check, because the draft holds it.
+
+**Result:** Writes `linkedin_post_v2.md` and leaves the post and the review untouched. No new review is written. The final message lists fixes 1-5 as applied, the open question, and the offer to review the new version.

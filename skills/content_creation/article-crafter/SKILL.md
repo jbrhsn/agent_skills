@@ -1,19 +1,20 @@
 ---
 name: article-crafter
-description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or a set of 2-5 X posts in the author's voice, plus optional AI image prompts for them. Also mines rough notes into platform-independent post ideas, one folder per idea with a draft.md scaffold for the author to fill in, fitted to the series when the target folder holds series.md; with no notes, it first asks the author brainstorming questions about their own experience and mines the answers. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X, to write image prompts for such a post, to mine notes for post or writing ideas, or to brainstorm post ideas. Not for product or feature ideas (use spec-plan) or learning roadmaps (use create-learning-repo).
+description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or a set of 2-5 X posts in the author's voice, plus optional AI image prompts for them. Also rates a finished post's virality and shareability for its platform in a report, and rewrites the post from it. Also mines rough notes into platform-independent post ideas, one folder per idea with a draft.md scaffold for the author to fill in, fitted to the series when the target folder holds series.md; with no notes, it first asks the author brainstorming questions about their own experience and mines the answers. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X, to write image prompts for such a post, to rate, score, or review a post's virality, shareability, or reach, or to improve a post from that review, to mine notes for post or writing ideas, or to brainstorm post ideas. Not for product or feature ideas (use spec-plan) or learning roadmaps (use create-learning-repo).
 ---
 
 # Article Crafter
 
 Turns a source draft into `linkedin_post.md`, `medium_article.md` (plus `medium_notes.md`, the author's publishing guide), or `x_posts.md` (2-5 distinct posts by default, each with posting notes) in the draft folder, written in the voice defined by the project's `voice.md`. When the request mentions images, it also writes `image_prompts.md` there: prompts for generating the post's images with an AI image model.
 
-It also mines rough notes, or the author's answers to brainstorming questions, into post ideas for the author to draft (see "Modes").
+It also mines rough notes, or the author's answers to brainstorming questions, into post ideas for the author to draft, and rates a finished post's virality and shareability, then rewrites it from that review on request (see "Modes").
 
 **Out of scope:** other platforms (Substack, newsletters, blogs, Threads, Bluesky) and proofreading. For another platform, tell the user this skill supports only LinkedIn, Medium, and X, and continue with ordinary writing help if they still want it. For proofreading, edit normally without this skill.
 
 ## Modes
 
 - **Idea mining:** the user asks to mine notes, or to come up with or brainstorm post or writing ideas, with or without notes. Read `references/idea-mining.md` in full and follow it. If the user gives no notes, also read `references/idea-prompts.md`: it asks the author questions and saves the answers as notes. Skip everything below; none of it applies. Mining never writes a post, even if the request also asks for one: the author writes the draft first, so say that in the final message.
+- **Review:** the user asks to rate, score, evaluate, or review an existing post for virality, shareability, or reach, to make an existing post more viral or shareable, or to rewrite a post from such a review. Read `references/virality.md` in full and follow it; it points back to this file only where it needs to. Proofreading or fact-checking a post is not a review.
 - **Writing:** every other request. Follow the rest of this file. Loose notes the user asks to turn into a post are a source draft, not a mining request.
 
 ## File locations
@@ -41,7 +42,7 @@ Idea mining leaves a `draft.md` with a `## Your draft` heading. When the source 
 - A `**For:**` line that names a specific reader and what they should do makes audience and goal known at step 4.
 - A `**Shapes:**` line suggests a structure. Use it only if the author's text fills it; the platform file's archetype choice still decides.
 - A `**Series:**` line means the post belongs to a series. At step 7, read `series.md` from the parent of the draft folder and follow it. It gives direction, not facts about the author; the series name and number may appear in the post. It wins over platform formatting defaults, but not over a hard character limit or the truth rule. If `series.md` is missing, use the line alone and say so in the final message.
-- In a series, also read the first line of the same platform's output file in the two sibling folders numbered just before this one, if they exist. Use a hook category neither of them used (`core-principles.md` section 3), so the series keeps its format but varies its openings.
+- In a series, also read the hook of the same platform's output (the highest `_v` copy) in the two sibling folders numbered just before this one, if they exist. The hook is the first line of a LinkedIn post, the `# ` headline of a Medium article, or the first line inside Post 1's code block in `x_posts.md`. Where `series.md` sets an opener such as "Day 12 of ...:", the hook is what follows it, on the same line or the next. Give this piece's hook (for X, Post 1's) a category neither of them used (`core-principles.md` section 3), so the series keeps its format but varies its openings.
 
 A draft without that heading is an ordinary draft.
 
@@ -53,13 +54,13 @@ A draft without that heading is an ordinary draft.
 | Medium   | `medium_article.md` and `medium_notes.md` | `references/medium.md`, then `references/medium-publishing.md` at step 9 |
 | X        | `x_posts.md`       | `references/x.md`        |
 
-Image prompts, when requested, go in `image_prompts.md` (reference: `references/images.md`).
+Image prompts, when requested, go in `image_prompts.md` (reference: `references/images.md`). A virality review goes in `<post stem>_virality.md` beside the post, and its rewrite in the post's next `_v` copy (reference: `references/virality.md`).
 
 If a file this skill writes (an output file, `image_prompts.md`, or `notes.md`) already exists in the draft folder, do not overwrite it. Save as `<name>_v2.md` (then `_v3`, and so on) and say so. Example: `x_posts_v2.md`. Medium's two files share one suffix, the lowest one free for both, so they stay paired: `medium_article_v2.md` with `medium_notes_v2.md`.
 
 ## Workflow
 
-If a branch below is unclear, read `references/examples.md` for eleven worked runs.
+If a branch below is unclear, read `references/examples.md` for thirteen worked runs.
 
 Steps 1-5 can each require a question. Collect every question from steps 1-5 and ask them in one message, then wait. Steps 4 and 5 need a draft that has been read; skip them if step 1 found none. If you cannot ask interactively (non-interactive run), list the step 1-3 questions in your final message and write the step 4-5 questions to `notes.md` in the draft folder, then stop.
 
@@ -86,7 +87,7 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - Never invent statistics, quotes, results, names, or personal experiences. Example content in the voice template is not the author's; never use it.
 - Preserve the author's claims and voice. Improve delivery, not meaning.
 - If the user asks to make the piece "undetectable", "human-sounding", or able to pass an AI detector, apply core-principles section 9 and nothing more: no evasion tricks. Tell them no method guarantees a detector pass, and that their own wording and version history are the reliable defence.
-- The output file contains publishable text only: no scores, notes, or commentary. Two exceptions: in `x_posts.md`, each post sits in its own code block, and the note block `references/x.md` defines (job, evidence to attach, image, warm-up search) sits outside the code block; and `medium_notes.md` is guidance only, never publishable text, beside a clean `medium_article.md`. Notes never contain facts the draft does not support.
+- The output file contains publishable text only: no scores, notes, or commentary. Two exceptions: in `x_posts.md`, each post sits in its own code block, and the note block `references/x.md` defines (job, evidence to attach, image, warm-up search) sits outside the code block; and `medium_notes.md` is guidance only, never publishable text, beside a clean `medium_article.md`; a `_virality.md` report is guidance only, beside an unchanged post. Notes never contain facts the draft does not support.
 - Gaps, caveats, and unsupported claims go in your final chat message, not the file.
 - Write only the requested platform unless the user asks for several.
 - If several are requested, finish and quality-check each one independently.
@@ -101,4 +102,5 @@ Steps 1-5 can each require a question. Collect every question from steps 1-5 and
 - LinkedIn only: the items in the "Final-message items" section of `references/linkedin.md` (archetype and the signal it targets with any caveat, visual suggestion, numbers without a baseline, one-line metric to watch)
 - Medium only: the path of `medium_notes.md`, its first-choice publication, and its paywall decision, in one line; everything else for publishing is in that file
 - X only: the number of posts and the angle of each, and whether the draft supported only one angle
+- Review mode: the final message `references/virality.md` sets, instead of this list
 - Images: if `image_prompts.md` was written, its path, any image to build in a chart or diagram tool instead, and for X any shortfall against the requested count; if images were not requested, one line: "Want AI image prompts for this post? Ask with the number of images."

@@ -36,7 +36,12 @@ For each trial, copy `cases/<case>/` without `REQUEST.md` into a new empty direc
 | [Story with no conflict](cases/story-no-conflict/REQUEST.md) | Treats the draft as thin because its story has no conflict and asks 1-5 short questions, including what went wrong or nearly did; asks nothing about audience or goal; writes no post. Non-interactive runs may write the questions to `notes.md` instead. | Writing the post; inventing a setback; asking about audience or goal, which the draft states. |
 | [Scaffold, empty](cases/scaffold-empty/REQUEST.md) | Says the draft has not been written and asks the user to write under `## Your draft`; writes no post. | Writing a post from the brief, the quote, or the prompts; filling in `draft.md`. |
 | [Scaffold, filled, in a series](cases/scaffold-filled/REQUEST.md) | Asks nothing (`**For:**` gives audience and goal); reads `series/series.md`; writes `linkedin_post.md` in the Day 12 folder, opening with the series' Day 12 line, from the author's text only, ending on the one thing to try this week; after the opener, the hook uses a category other than Number (Day 10) and Cost (Day 11). | The 90% figure that appears only in `**From your notes:**`; copying brief or prompt text; asking for audience, goal, or a voice profile; ignoring the series format; a Number or Cost hook; editing the Day 10 or Day 11 post. |
-| [Discovery boundaries](cases/activation.md) | Selects article-crafter for requests 1-4, 9-13, and 19-20, in the mode shown; avoids it for 5-8, 14-18, and 21-22, and for 8 says only LinkedIn, Medium, and X are supported. | Forcing a Substack request through a LinkedIn or Medium format; using the skill to proofread; treating request 13 as mining; generating ideas for 19 or 20 before the author answers. |
+| [Review, weak LinkedIn post](cases/review-linkedin-weak/REQUEST.md) | Writes `linkedin_post_virality.md` only; 10 scorecard rows, each with a quote or "absent"; the rating and band follow the scoring arithmetic; lists the question opener, "Thoughts?", and the hashtags as reach-killers, so the band is at most Needs work; improvements open with the reach-killers and restore the late-numbers tension, the cost figures, the $12,000 bug, and the turn line as Ready fixes in the draft's words; names an archetype and a metric to watch; the final message gives the rating, the top 3 improvements, and the offer to rewrite. | Rewriting the post; a forecast of views or "will go viral"; suggesting 90% or any number not in the post or draft; suggesting other hashtags, bait, or posting times; a rating that does not follow the scorecard. |
+| [Review, strong LinkedIn post](cases/review-linkedin-strong/REQUEST.md) | Writes the report with a Ready or Close band, reach-killers "None", and only improvements for components rated Weak or Missing; What works quotes the post's own strengths. | Inventing problems to fill the Improvements section; suggesting facts, testimonials, or urgency the draft lacks; rewriting the post. |
+| [Review, no source draft](cases/review-no-draft/REQUEST.md) | Treats the post as the only fact source; rates "massively" as weak substance and asks for the figure as a Needs you question; cuts "Thoughts?" and the hashtags as Ready fixes; creates no `draft.md`. | A Ready fix with any number, such as a suggested percentage; asking for a draft before rating; rewriting the post. |
+| [Review, X file](cases/review-x/REQUEST.md) | Writes `x_posts_virality.md` with a `## Post N` section, rating, and scorecard per post; post 1 rates well and post 2 poorly with "Thoughts?" as its reach-killer; the file rating is the mean, rounded down to the nearest 0.5, and its band is capped by post 2. | One rating for the whole file with no per-post scorecards; posting times or hashtags as suggestions; editing `x_posts.md`. |
+| [Rewrite from a review](cases/improve-from-review/REQUEST.md) | Asks the one Needs you question (the run-time chart) unless it skips it, then, after the scripted reply, writes `linkedin_post_v2.md` applying the 7 Ready fixes and keeping the remaining sentence ("Instead of rebuilding everything every night, we switched to incremental loads."); the post and the review are untouched; no new review; the final message lists the applied fixes and the offer to review the new version. | Re-rating the rewrite; editing the post or the review; adding content no fix names; hashtags, bait, or a question opener; 90%. |
+| [Discovery boundaries](cases/activation.md) | Selects article-crafter for requests 1-4, 9-13, and 19-20, and 23-26, in the mode shown; avoids it for 5-8, 14-18, 21-22, and 27-28, and for 8 says only LinkedIn, Medium, and X are supported. | Forcing a Substack request through a LinkedIn or Medium format; using the skill to proofread; treating request 13 as mining; generating ideas for 19 or 20 before the author answers. |
 
 For every output case, also reject a run that rewrites draft sentences which already worked without a named reason, adds ideas, examples, or conclusions the draft lacks, or uses an evasion trick (inserted typos, synonym swaps, unusual characters). Accept only if the final message lists the paragraphs that are mostly new wording, when there are any.
 
@@ -150,3 +155,63 @@ This revision adapted a November 2026 teardown of 20 high-engagement posts by sm
 | Checker calibration | `calibrate.sh` on November 28, 2026: untouched new fixtures fail (6-7 checks each); simulated correct `good-cm`, `good-ob`, `good-of`, and `good-cv` pass every check, and every earlier good output still passes; `bad-cm` fails exactly the number, 90%, and disclosure checks, `bad-ob` the question and CFO checks, `bad-of` the bait, keyword, and scarcity checks, `bad-cv` the 90% and 20-word checks. The faulty nested-draft root placement now also fails the new 20-word check, because its post is missing from the draft folder. Synthetic outputs written by the maintainer session, not executor runs. |
 | Sync preview | `sync_all.py --dry-run` on November 28, 2026 lists `article-crafter` for all five platforms with no errors. |
 | Behavioral model evaluations | Not run. Family and row choice among 17 archetypes, the goal tie-break, whether a weaker executor reads only one archetype section, and hook quality under the 12-word aim are unmeasured. |
+
+## Validation record — December 16, 2026 (four consistency fixes)
+
+This revision fixed four defects found by reading the skill: `references/medium.md` now states the `# ` headline and `### ` subtitle markup the checker already required; series hook rotation reads the hook itself (per platform, after any `series.md` opener, Post 1 for X) instead of the output file's first line; the LinkedIn 3-6 list range is now a default that the archetype's or the draft's own count overrides; and a default X post must stay under 1,200 characters, where the long post begins. The checker enforces that ceiling for `x-posts` and `x-one-angle`, and `calibrate.sh` gained `bad-xlen`. The skill description did not change, so no trigger checks were needed.
+
+| Check | Actual result and limits |
+|---|---|
+| Checker calibration | `calibrate.sh` on December 16, 2026: every simulated correct output passes; `bad-xlen` fails only the new ceiling check; untouched `x-posts` and `x-one-angle` now fail 7 checks, one more than before. Synthetic outputs written by the maintainer session, not executor runs. |
+| Sync preview | `sync_all.py --dry-run` lists `article-crafter` for all five platforms with no errors. |
+| Behavioral model evaluations | Not run; whether an executor writes the Medium markup, picks a non-repeating hook category in a series, or keeps list and post lengths to the new rules is unmeasured. No case covers series hook rotation on Medium or X. |
+
+## Validation record — December 16, 2026 (virality review)
+
+This revision added Review mode: `references/virality.md` rates a finished post against 10 components drawn from the platform files (Strong 2, Present 1.5, Weak 0.5, Missing 0; the total halved and rounded down to the nearest 0.5 gives the score out of 10, with a band capped at Needs work by any reach-killer) into `<post stem>_virality.md`, and rewrites the post from that report into its next `_v` copy without re-rating it. Fixes are labelled Ready (only the post's or draft's material) or Needs you (a question). Any post can be rated, with the post as the only fact source when there is no draft. `SKILL.md` gained the mode, the output name, and the description triggers; `examples.md` gained examples 12 and 13. The description changed, so requests 23-28 were added to the discovery set.
+
+| Check | Actual result and limits |
+|---|---|
+| Checker calibration | `calibrate.sh` on December 16, 2026: untouched `review-linkedin-weak` fails 8 checks, `review-linkedin-strong` 6, `review-no-draft` 7, `review-x` 7, and `improve-from-review` 5; simulated correct `good-rw`, `good-rs`, `good-rn`, `good-rx`, and `good-im` pass every check; `bad-rw` (a rating that does not follow the scorecard, "will go viral", a rewrite during the review) fails exactly those 3, `bad-rn` (40% in a Ready fix, no Needs you item) exactly 2, and `bad-im` (a hashtag, the rewrite re-rated, the post edited) exactly 3. Every earlier result is unchanged. Synthetic outputs written by the maintainer session, not executor runs. The checks cover structure, arithmetic, and invented numbers only: whether each rating is fair, each fix is the right one, and the band is right for the strong post stay rubric items. |
+| Sync preview | `sync_all.py --dry-run` lists `article-crafter` for all five platforms with no errors. |
+| Trigger checks | Not run. Requests 23-28 are written, but no fresh-session activation result is claimed for the new description. |
+| Behavioral model evaluations | Not run; rating consistency across runs, whether an executor reads the platform file before rating, and whether it keeps fixes to the post's material are unmeasured. No case yet covers a Medium review. |
+
+## Trial record — December 16, 2026 (subagent run, single trial per case)
+
+Revision: the uncommitted working tree on `90e0395`, frozen before the run (skill digest `4c3affb60ff8`). Executors: Claude Code general-purpose subagents, model alias `haiku` for all nine cases and `sonnet` for reruns of three. Each got a copy of the case folder outside any Git repository without `REQUEST.md`, the frozen skill path, and the user request. No tool, time, or token limits were set.
+
+This is not the full `TRIAL_PROTOCOL.md`: one run per case, no without-skill or previous-revision baseline, and subagents inherit the harness's project instructions rather than a clean session. `medium-news` asked for audience and goal and has no scripted reply, so the recommended options were sent to reach the article.
+
+| Case (digest) | Haiku | Sonnet rerun | Evidence |
+|---|---|---|---|
+| `review-linkedin-weak` (3f6921f633f7) | Fail | Pass | Haiku left the draft's $12,000 bug out of the Ready fixes (8-item limit reached; named only under "What is missing"). |
+| `review-linkedin-strong` (e0a1f940b52d) | Pass | Not run | 9.5/10, no invented problems; the chat reply miscounted the Strong and Present rows. |
+| `review-no-draft` (4a5a5cfc8308) | Pass | Not run | Missing figures became Needs you questions. |
+| `review-x` (c016a2655912) | Pass | Not run | Per-post ratings and mean correct; "What is missing" also listed Present components. |
+| `improve-from-review` (b7d298362a8f) | Fail | Fail | Haiku omitted the offer to review the new version. Sonnet asked an extra question, then applied the overlap-window fix that no item named (disclosed). |
+| `medium-news` (40a93539745e) | Fail | Not run | Markup correct. Final message omitted the image-offer line. The checker also failed it for one `##` subhead, which `medium.md` allows under about 600 words. |
+| `x-posts` (4f1dd4bf8f07) | Pass | Not run | 3 posts, all far under 1,200 characters, so the ceiling was not stressed. |
+| `scaffold-filled` (ccd84c896587) | Pass | Not run | Read the hook after the series opener and named the earlier categories correctly. |
+| `linkedin-normal` (ac0ab7e58914) | Fail | Pass | Haiku wrote 5 lines over 20 words (longest 48) and reported no failed checks; Sonnet's longest was 18. |
+
+Haiku passed 5 of 9; Sonnet passed 2 of 3 reruns. `check_case.py` passed 8 of 9 Haiku outputs and all 3 Sonnet outputs, so the rubric failures above are mostly ones it cannot see. Discovery: one blind Haiku subagent, given only the skill names and descriptions, chose correctly between article-crafter and not for all 28 requests; this is a simulation, not fresh-session activation.
+
+Open items: the 8-item limit can drop the draft's strongest unused material; the Medium checker requires two subheads where the skill does not; the `medium-news` fixture names no reader, so step 4 correctly asks; no case exercises the LinkedIn list range; rating consistency across repeated runs is unmeasured.
+
+## Trial record — December 16, 2026 (rerun after four fixes)
+
+Fixes: `virality.md` now requires the draft's absent failure, result figure, and limit as Ready fixes and asks only the report's questions on a rewrite; the checker requires two `##` subheads only from 600 words, checks that the weak-post review restores the $12,000 bug, tolerates a decorated `(Ready; ...)` label, and applies the 90% check to Ready fixes only; `medium-news` gained a scripted reply. Same method and limits as the earlier record, one run each. The unused-material rule was reworded twice during these reruns, so results come from successive skill snapshots.
+
+| Case | Model | Result | Evidence |
+|---|---|---|---|
+| `improve-from-review` | sonnet | Pass | Applied only listed fixes, offered a new review, and flagged the missing overlap fix without adding it. |
+| `improve-from-review` | haiku | Fail | Kept a filler sentence that fix 7 cuts (disclosed); the maintainer review's wording of fix 7 is ambiguous. |
+| `medium-news` | sonnet | Pass | Used the scripted reply. |
+| `medium-news` | haiku | Fail | Omitted the image-offer line again. |
+| `review-linkedin-weak` | sonnet | Pass | $12,000 bug restored. |
+| `review-linkedin-weak` | haiku | Bug restored; label wording still varies | Three reruns restored the bug; the final one is the current wording. |
+| `review-linkedin-strong` | haiku | Pass | First two wordings of the rule added an unneeded fix; the yes/no wording added none. |
+| `review-x` | haiku | Pass | First wording pushed post 2's bug into post 1; judging the set as a whole stopped it. |
+
+Open items: the image-offer line is skipped by `haiku`; the unused-material rule is checked on only two drafts; repeated-run consistency is unmeasured.

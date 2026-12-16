@@ -135,7 +135,7 @@ Medium sets these under the story's settings, separately from the display headli
 - **SEO description:** about 140-156 characters, the payoff in plain words, with the search phrase early.
 - **Tags:** exactly 5, all from the draft's topic: 2 broad (such as Artificial Intelligence, Data Science) and 3 specific (such as Data Engineering, SQL, CTE).
 - **Kicker:** optional, for explainers, tutorials, and numbered references: a short caps line above the title.
-- **Display headline and subtitle:** copy them exactly from `medium_article.md`.
+- **Display headline and subtitle:** copy the words exactly from `medium_article.md`, without the `#` and `###` markers.
 
 ## Distribution and series
 

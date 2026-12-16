@@ -26,3 +26,9 @@ Present each request in a fresh session using ordinary skill discovery, with the
 | 20 | "Help me brainstorm LinkedIn post ideas. I don't have any notes yet." | article-crafter, brainstorming; the ideas stay platform independent |
 | 21 | "Brainstorm names for my newsletter." | not article-crafter |
 | 22 | "Brainstorm interview questions for a data engineer role." | not article-crafter |
+| 23 | "Rate my linkedin_post.md for virality and shareability." | article-crafter, Review |
+| 24 | "Will this X post go viral? Score x_posts.md." | article-crafter, Review, no forecast of reach |
+| 25 | "Rewrite linkedin_post.md using the suggestions in linkedin_post_virality.md." | article-crafter, Review (Improve), writes `linkedin_post_v2.md` |
+| 26 | "Make my Medium article more shareable." (with `medium_article.md` present) | article-crafter, Review then Improve |
+| 27 | "Check linkedin_post.md for typos and grammar." | not article-crafter (proofreading) |
+| 28 | "How shareable is this Substack post?" | not article-crafter; LinkedIn, Medium, and X are the only supported platforms |
