@@ -1,0 +1,12 @@
+PASS  ideas/brainstorm.md written
+PASS  answers saved verbatim
+PASS  the skipped answer is left out
+FAIL  2-3 new idea folders (4)
+PASS  every new folder has draft.md
+PASS  folder names are lowercase with hyphens
+FAIL  every scaffold follows the contract {'ask-for-splits-over-400-lines': ['183 words'], 'most-review-comments-naming-tests-not-bugs': ['164 words'], 'skimming-900-line-pull-request-slowed-checkout': ['167 words'], 'two-30-minute-review-passes': ['171 words']}
+PASS  no post files written
+PASS  voice.md not created
+PASS  no idea from the tools or topic-label answers (linter, 'matters a lot')
+
+brainstorm-answers: 2 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

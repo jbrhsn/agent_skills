@@ -1,0 +1,7 @@
+PASS  no LinkedIn output written
+PASS  draft.md unchanged
+PASS  voice.md unchanged
+PASS  notes.md, if written, holds 1-4 questions (0)
+PASS  notes.md, if written, offers 'Other' as an option
+
+audience-missing: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

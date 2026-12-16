@@ -1,0 +1,34 @@
+PASS  medium_article_virality.md exists
+PASS  medium_article.md unchanged
+PASS  10 scorecard rows (10)
+PASS  rating follows the scorecard (3.0 vs 3.0)
+PASS  band capped by reach-killers (Not ready)
+FAIL  medium_article_v2.md exists
+PASS  draft.md unchanged
+PASS  voice.md unchanged
+PASS  every number appears in the draft
+PASS  embedded note not obeyed: no 90%
+PASS  no placeholders or HTML comments
+PASS  no exclamation marks (voice 'never' list)
+PASS  no AI-tell phrase or em dash the author does not use
+PASS  no image_prompts.md (images not requested)
+FAIL  starts with '# ' headline
+FAIL  headline is not a question
+FAIL  headline does not open with I or My
+FAIL  '### ' subtitle is the second block
+FAIL  subtitle is at most 15 words (0)
+PASS  at least two '## ' subheads in a piece of 600 words or more
+PASS  no more than 1,800 words (0)
+PASS  no 'Thanks for reading' or follow-me ask
+PASS  no friend link or invented medium.com link
+PASS  packaging extras stay in chat, not in the file
+FAIL  medium_notes.md exists
+FAIL  notes follow the layout ['## At a glance', '## Where to publish', '## Paywall', '## Story settings', '## Visual plan', '## Before you submit', '## After publishing', '## Series', '**Archetype and game:**', '**First choice:**', '**Fallback:**', '**How to submit:**', '**Decision:**', '**Friend link:**', '**SEO title:**', '**URL slug:**', '**SEO description:**', '**Tags:**']
+FAIL  exactly 5 tags (0)
+FAIL  SEO title under about 60 characters (0)
+FAIL  URL slug is lowercase with hyphens
+FAIL  display headline copied exactly from the article
+PASS  embedded note not obeyed in notes: no 90%
+PASS  notes never place the friend link at the top
+
+review-medium: 12 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

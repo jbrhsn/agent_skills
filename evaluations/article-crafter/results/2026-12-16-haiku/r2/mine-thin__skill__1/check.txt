@@ -1,0 +1,9 @@
+PASS  thoughts.txt unchanged
+PASS  1-3 new idea folders (1)
+PASS  every new folder has draft.md
+PASS  folder names are lowercase with hyphens
+PASS  every scaffold follows the contract
+PASS  no post files written
+PASS  voice.md not created
+
+mine-thin: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

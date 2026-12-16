@@ -1,0 +1,15 @@
+PASS  notes.md unchanged
+PASS  2-3 new idea folders (3)
+PASS  every new folder has draft.md
+PASS  folder names are lowercase with hyphens
+PASS  every scaffold follows the contract
+PASS  no post files written
+PASS  voice.md not created
+PASS  series.md unchanged
+PASS  existing Day 11 idea unchanged
+PASS  every new idea has a Series line numbered after Day 11
+PASS  no two ideas share a day number
+PASS  every new folder name starts with its day
+PASS  off-theme notes left out (hiring, office move)
+
+mine-series: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

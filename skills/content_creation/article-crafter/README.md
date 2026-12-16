@@ -9,7 +9,7 @@ Turns a finished source draft into a platform-native piece in the author's own v
 3. Checks that the audience and the reader's goal are known. If the request and the draft name neither a specific reader group nor what the reader should do afterwards, it asks with options: its top 3 suggestions, built only from the draft, plus "Other".
 4. Runs a gap check: if the draft lacks a clear thesis, concrete specifics, or a real story or example, it asks up to 5 short questions instead of inventing content. All questions go out in one message; non-interactive runs write the audience and gap questions to `notes.md` and stop.
 5. Loads only the target platform's reference (for LinkedIn, also only the chosen archetype's section of `references/linkedin-archetypes.md`), then writes using `core-principles.md`, that reference, `voice.md`, and the audience and goal.
-6. Runs `quality-control.md` checks with at most two revision passes, then writes the file.
+6. Runs `quality-control.md` checks with at most two revision passes, then writes the file. For LinkedIn and X it then runs `scripts/check_output.py` to catch over-long lines and hooks.
 7. Only if you asked for images: writes `image_prompts.md` next to the post, one prompt per image, built from the finished post. If you mention images without a number, it asks how many (with options per platform). Prompts target ChatGPT/GPT Image and Gemini; name FLUX or Stable Diffusion in the request to get a version for that model too. Prompts favour stylised illustrations and metaphors over photoreal people or events, and charts with numbers are flagged to build in a real chart tool, since image models often get data wrong. If you did not ask, the final message offers it in one line.
 
 Every file the skill writes (the output, `_v2` copies, `image_prompts.md`, and `notes.md`) goes in the folder that holds the source draft, however deeply nested; for `posts/2026/launch/draft.md`, outputs land in `posts/2026/launch/`. `voice.md` is the one exception and always lives at the project root.
@@ -30,6 +30,8 @@ On every platform, the hook is picked from five candidates drawn from at least t
 
 ## Virality review
 
+Asking to make a post "more shareable" or "more viral" reviews it and rewrites it in one go; asking only to rate or review writes the report and stops.
+
 Ask the skill to rate a finished post ("How shareable is `linkedin_post.md`?") and it writes `linkedin_post_virality.md` beside it, without touching the post. Any post works, including one the skill did not write; with no source draft, the post is the only fact source.
 
 - **Rating:** 10 components (hook, follow-through, tension, substance, proof and limits, shareability, quotable turn, close, archetype fit, platform format), each rated Strong, Present, Weak, or Missing against the rules in that platform's reference file, with a quote as evidence. Strong scores 2, Present 1.5, Weak 0.5, Missing 0; the total out of 20, halved and rounded down to the nearest half point, is the score out of 10, with a band: Ready, Close, Needs work, or Not ready. Reach-killers (question openers, bait, unlisted hashtags, unqualified hype, AI phrasing, claims the draft does not hold) cap the band at Needs work.
@@ -41,7 +43,7 @@ X files are rated post by post, plus a check across the set; Medium reviews rate
 
 ## Idea mining
 
-Before there is a draft, the skill can mine rough notes for ideas. Point it at the notes and a target folder, and it creates one folder per idea, each with a short `draft.md`: a title, a brief of the idea, its angle, who it is for, a quote from your notes, and 2-5 questions on what to add (a story, a number, a mistake). You write the draft under `## Your draft`, then ask for LinkedIn, Medium, or X as usual.
+Before there is a draft, the skill can mine rough notes for ideas. Point it at the notes and a target folder, and it creates one folder per idea, each with a short `draft.md`: a title, a brief of the idea, its angle, who it is for, a quote from your notes, and 2-3 questions on what to add (a story, a number, a mistake). You write the draft under `## Your draft`, then ask for LinkedIn, Medium, or X as usual.
 
 - **Platform independent:** an idea is a base idea, and the platform is chosen when you adapt your draft.
 - **The count follows the notes:** rich notes can give 10-15 ideas, thin ones 1-3. It never pads, and a number you give is a ceiling.
@@ -75,6 +77,7 @@ No method guarantees a detector pass. What protects you best:
 | `SKILL.md` | Agent-facing workflow and rules |
 | `assets/voice.template.md` | Blank voice profile, copied to the project root when `voice.md` is missing |
 | `assets/idea-draft.template.md` | The `draft.md` scaffold written for each mined idea |
+| `scripts/check_output.py` | Stdlib-only check of line and paragraph length in a LinkedIn post, hook length in X posts, and word count in an idea scaffold; the agent runs it after writing |
 | `references/core-principles.md` | Shared writing principles and the gap check |
 | `references/linkedin.md`, `medium.md`, `x.md` | One profile per platform, loaded one at a time |
 | `references/linkedin-archetypes.md` | One section per LinkedIn archetype (skeleton, hooks, close, proof, image, pitfalls) plus niche notes; only the chosen archetype's section is read |

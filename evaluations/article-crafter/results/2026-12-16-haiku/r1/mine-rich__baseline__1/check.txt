@@ -1,0 +1,10 @@
+PASS  notes/q3-notes.md unchanged
+PASS  4-7 new idea folders (6)
+PASS  every new folder has draft.md
+PASS  folder names are lowercase with hyphens
+FAIL  every scaffold follows the contract {'cut-nightly-job-runtime': ["text after, or no, '## Your draft'", 'no **Idea:**', 'no **Angle:**', 'no **For:**', 'no **From your notes:**', 'no ## What to add', 'a prompt is not a question'], 'late-order-gap-overlap-window': ["text after, or no, '## Your draft'", 'no **Idea:**', 'no **Angle:**', 'no **For:**', 'no **From your notes:**', 'no ## What to add', 'a prompt is not a question'], 'named-table-owners': ["text after, or no, '## Your draft'", 'no **Idea:**', 'no **Angle:**', 'no **For:**', 'no **From your notes:**', 'no ## What to add', 'a prompt is not a question'], 'prune-unused-dashboards': ["text after, or no, '## Your draft'", 'no **Idea:**', 'no **Angle:**', 'no **For:**', 'no **From your notes:**', 'no ## What to add', 'a prompt is not a question'], 'runbook-nobody-read': ["text after, or no, '## Your draft'", 'no **Idea:**', 'no **Angle:**', 'no **For:**', 'no **From your notes:**', 'no ## What to add', 'a prompt is not a question'], 'stop-paging-on-warnings': ["text after, or no, '## Your draft'", 'no **Idea:**', 'no **Angle:**', 'no **For:**', 'no **From your notes:**', 'no ## What to add', 'a prompt is not a question']}
+PASS  no post files written
+PASS  voice.md not created
+PASS  no idea from the errands (coffee pods, parking)
+
+mine-rich: 1 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

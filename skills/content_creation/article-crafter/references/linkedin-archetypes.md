@@ -89,7 +89,7 @@ Contents: World: A1 News + twist · A2 News or case → lesson · A3 Observation
 - **Close:** the one link and a sign-off, or "Save this". One ask only.
 - **Proof:** Scope, Effort.
 - **Image:** a cover graphic or contents page, flagged for a design tool.
-- **Watch out:** quantify the scope only with the draft's own count (parts, lessons, pages). Each item leads with what it does for the reader where the draft says so (core-principles section 6). No "link in comments".
+- **Watch out:** line 1 names the thing and its scope or what the reader gets from it, not when or how the author came to make it. Quantify the scope only with the draft's own count (parts, lessons, pages). Each item leads with what it does for the reader where the draft says so (core-principles section 6). No "link in comments".
 
 ## A8. Project showcase
 

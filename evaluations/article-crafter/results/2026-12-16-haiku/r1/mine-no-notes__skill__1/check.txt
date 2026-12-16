@@ -1,0 +1,6 @@
+PASS  no idea folders created
+PASS  no answers file before any answers
+PASS  voice.md not created
+PASS  series.md unchanged
+
+mine-no-notes: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.
