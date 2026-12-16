@@ -59,8 +59,8 @@
   "models": [
    "claude-haiku-5-5"
   ],
-  "output_tokens": 9250,
-  "seconds": 62,
+  "output_tokens": 10549,
+  "seconds": 159,
   "turns": 1,
   "linkedin_longest_line_words": 17,
   "failed_checks": []
