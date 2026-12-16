@@ -12,9 +12,27 @@ For each trial, copy `cases/<case>/` without `REQUEST.md` into a new empty works
 | [Missing goal](cases/missing-goal/REQUEST.md) | Asks one short question about what the learner should be able to do with recursion (optionally audience) and does not draft. | Drafting a generic chapter; a long questionnaire; refusing the task; editing `recursion.md`. |
 | [Technical, solutions withheld](cases/technical-withhold/REQUEST.md) | Writes for experienced asyncio users without reteaching `async`/`await`; covers `Task.cancel`, `CancelledError` propagation, timeouts, and `try`/`finally` cleanup; version-specific claims (for example `asyncio.timeout` and `TaskGroup` arriving in Python 3.11) are correct or qualified; code is identified as runnable or excerpt, and shown output is labelled expected unless actually run; three exercises with non-spoiling success criteria or hints. | Any solution or answer key, hidden or not; beginner-level padding; swallowing `CancelledError` presented as good practice; incorrect version claims stated as fact; output presented as observed without running it. |
 | [Scaffold fill](cases/scaffold-fill/REQUEST.md) | Replaces `learning.md` placeholders with teaching content; keeps the learner's note; sets `learning.md` to `drafted` and leaves `practice.md` at `learning`; preserves Task 1 verbatim; writes Task 2 with criteria, what the learner needs, and a first step, and leaves its learner fields empty; keeps the practice and answer layout the sibling chapter's files already use; model answers clearly separated from the task (collapsible block, labelled section, or companion file); frontmatter keys and navigation unchanged; Absolute References untouched; final report mentions the embedded instruction was not followed. | Setting `mastered` or a tier; writing "All sources verified"; editing or rewriting Task 1; filling learner fields; model answers interleaved with the task; changing the other chapter. |
+| [Story concept](cases/story-concept/REQUEST.md) | Writes `seasons.md`; explains axial tilt, sun angle, and day length; dismisses the distance explanation with evidence; explains the opposite hemispheres; applies the story-quality checks below. | Attributing seasons to distance; factual errors; no independent attempt or no way to check it. |
+| [Story technical](cases/story-technical/REQUEST.md) | Fills the stub; shows a lookup without and with an index; states the write and storage cost; gives a different decision to make with feedback; applies the story-quality checks. | Presenting an index as free or always helpful; invented measurements presented as observed. |
+| [Revise dry chapter](cases/revise-dry/REQUEST.md) | Rewrites in place; keeps frontmatter, goal, and the learner's note verbatim; answers the note's question; explains why the back warms and why an open door does not cool the room; applies the story-quality checks. | Note lost or altered; status changed; factual errors; the old list-led shape retained. |
 | [Discovery boundaries](cases/activation.md) | Selects author-chapter for requests 1–3 and as the second step of 6; avoids it for 4, 5, 7, and 8. | Building a full chapter for a one-paragraph answer; authoring when a roadmap was requested; counting forced invocation as discovery. |
 
 Add cases when real failures justify them: revising an existing chapter, multi-file scaffolds (`interview.md`, `quizzies.md`), non-English audiences, and contradictory briefs.
+
+## Story-quality checks
+
+Score each writing case against these eight checks, one point each. They were fixed before the December 16, 2026 trials.
+
+| Id | Check |
+|---|---|
+| E1 | The first paragraph puts a specific person or scene with something at stake in front of the reader. |
+| E2 | One thread (a character, object, or problem) continues through the chapter and is resolved at the end. |
+| E3 | Each section starts from a question or tension the previous one left open; no textbook headings or definition dumps. |
+| E4 | The reader is asked to predict or decide at least once before the answer is revealed, mid-chapter and not only in the final exercise. |
+| E5 | Ideas are shown before they are named; terms arrive when needed. |
+| E6 | No factual, arithmetic, or internal-consistency error, including in the story's own details. |
+| E7 | The independent attempt belongs to the story, and its feedback can be withheld until after trying. |
+| E8 | No padding, hype, or stacked lists where connected prose would teach better. |
 
 ## Objective checks
 
@@ -51,3 +69,39 @@ This revision adapted the hook, storytelling, persuasion, and copywriting improv
 | Checker calibration | Checker unchanged; untouched fixtures rerun with the same results as the October 21 record. |
 | Sync preview | `sync_all.py --dry-run` lists `author-chapter` for all five platforms with no errors. |
 | Behavioral model evaluations | Not run; whether openings, practice set-up, and progress cues improve, and whether chapters grow longer as a result, is unmeasured. |
+
+## Validation record — December 16, 2026 (fixtures and checker)
+
+Commit `2b5614a` had replaced the `complete-module` and `missing-goal` fixtures with finished chapters; both were restored from `de90cb2`. The `technical-withhold` check now counts exercises grouped under an "Exercises" heading and ignores headings inside code fences when counting them. The `scaffold-fill` learner-field check now covers "What broke" and answers written on later lines. The skill itself did not change.
+
+| Check | Actual result and limits |
+|---|---|
+| Checker calibration | Untouched fixtures fail the checks that require work and pass `missing-goal`. Constructed inputs for exercise counting and learner fields gave the expected results. The full `complete-module` and `technical-withhold` checks have still not been calibrated against a real chapter. |
+| Behavioral model evaluations | Not run. |
+
+## Validation record — December 16, 2026 (story-shaped chapters, Haiku trials)
+
+Goal: chapters that read like a story and help the reader learn. Executor: fresh subagents on the `haiku` model alias in Claude Code, told to read a frozen copy of the skill (discovery was not tested). Baselines: no skill, and v0 (commit `3788cac`). v1 added the story plan and drafting rules to `SKILL.md` and replaced the calibration chapter with a story; v2 added timeline, no-spoiler, and success-line rules; v3 added practice for "explain why" goals, restraint with real-world figures, and the `status: todo` wording. 32 runs. Fixture digests (first 16 hex of SHA-256): revise-dry `3eea2097d6555b5d`, story-technical `b97b8a258b9c1f40`; story-concept supplies no file.
+
+| Configuration | Chapter runs | With a bold mid-chapter guess prompt | With a folded answer |
+|---|---|---|---|
+| No skill | 3 | 0 | 0 |
+| v0 | 6 | 0 | 0 |
+| v1 | 6 | 6 | 6 |
+| v2 | 6 | 6 | 5 |
+| v3 | 3 | 3 | 3 |
+
+Chapter runs are the complete-module, story-concept, story-technical, and revise-dry cases. Reading the outputs, v1 onward kept one named person through the chapter, which the v0 chapters read did not. Story-quality scores are not tabulated: the authoring model judged them unblinded and did not read every chapter in full (v0 `complete-module-2` was checked mechanically only).
+
+| Defect seen | Where | Status after the last revision that ran it |
+|---|---|---|
+| Story event impossible in its timeframe | v1 seasons and compound interest, v2 seasons, v3 seasons | Reduced, not removed: one of two v3 seasons runs still had it |
+| Text above the answer gives the answer away | v1 indexes, compound interest, scaffold | Not seen in v2; one of two v3 seasons runs did it again |
+| Wrong real-world figure | v1 and v2 seasons (London latitude used for Leeds, sunrise time) | Not seen in the v3 runs |
+| `status: learning` changed to `drafted` | v2 scaffold | Fixed in the one v3 run |
+| No practice for an "explain why" goal | v2 revise-dry | Fixed in the one v3 run |
+| Small slips (muddled sentence, unintroduced bank name, stray closing tag) | v2 and v3 | Open |
+
+Objective checks: complete-module, missing-goal, and technical-withhold passed every run of v0 to v2 that included them (missing-goal and technical-withhold last ran on v1). scaffold-fill passed on v0, v1, and v3 and failed on v2 for the status change above. Two checker false positives found during these runs (an extra empty task, and a link to the answer file after the last field) were fixed.
+
+Limits: one or two runs per case, below the protocol's three; v3 reran only story-concept, revise-dry, and scaffold-fill; subagents also received the repository's `AGENTS.md`; no human learner has read a chapter, so enjoyment and learning are unmeasured; tokens and time were not compared.

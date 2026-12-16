@@ -8,7 +8,7 @@ Concrete examples often clarify abstractions; formal definitions or derivations 
 
 Choose prose for connected reasoning, lists for steps or parallel ideas, and tables for comparisons. Questions can make useful headings. Second person and active voice are helpful defaults, not requirements for every genre.
 
-For a complete chapter, aim for the continuity of a well-written explanatory blog post. Let each passage answer a question raised by the previous one, explain why the next idea matters, and use headings specific to the subject. Avoid a succession of disconnected definitions or identical teaching labels. A running example can provide continuity without forcing every idea into the same scenario.
+For a complete chapter, tell it as a story (`SKILL.md` steps 4 and 5): the voice of someone recounting what happened and why it mattered, not a manual listing what is true. Let each passage answer a question raised by the previous one, and use headings that name what happens.
 
 Remove filler, unsupported praise, and repetition that adds no teaching value. Use emphasis sparingly. Encouragement can help when it is specific and respectful; do not dismiss a learner's difficulty or promise effortless mastery.
 

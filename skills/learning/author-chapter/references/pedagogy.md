@@ -1,6 +1,6 @@
 # Teaching techniques
 
-Choose techniques according to the learner, topic, and task. These are useful options, not a claim that one method is best in every setting.
+Choose techniques according to the learner, topic, and task. These are useful options, not a claim that one method is best in every setting. For a complete chapter, the story shape in `SKILL.md` steps 4 and 5 takes precedence over any option here.
 
 ## Orientation and motivation
 

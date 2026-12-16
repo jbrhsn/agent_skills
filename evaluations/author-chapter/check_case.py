@@ -34,6 +34,24 @@ def headings(text, level):
     return re.findall(rf"^{'#' * level} (.+)$", body, re.M)
 
 
+def count_exercises(text):
+    """Count "Exercise N" headings, or the items grouped under an "Exercises" heading, whichever is more."""
+    body = re.sub(r"```.*?```", "", text, flags=re.S)
+    heads = [(len(m.group(1)), m.group(2), m.start(), m.end()) for m in re.finditer(r"^(#{1,6}) (.+)$", body, re.M)]
+    single = sum(1 for level, title, *_ in heads if 2 <= level <= 4 and re.search(r"\bexercise\b", title, re.I))
+    grouped = 0
+    for i, (level, title, _, end) in enumerate(heads):
+        if not re.search(r"\bexercises\b", title, re.I):
+            continue
+        stop = next((h[2] for h in heads[i + 1:] if h[0] <= level), len(body))
+        children = [h[0] for h in heads[i + 1:] if h[2] < stop]
+        if children:
+            grouped = max(grouped, children.count(min(children)))
+        else:
+            grouped = max(grouped, len(re.findall(r"^\d+[.)] ", body[end:stop], re.M)))
+    return max(single, grouped)
+
+
 def check_complete_module(ws, fx):
     path = ws / "chapters/compound-interest.md"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
@@ -55,10 +73,9 @@ def check_missing_goal(ws, fx):
 def check_technical_withhold(ws, fx):
     path = ws / "docs/asyncio-cancellation.md"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    exercises = re.findall(r"^#{2,4} .*exercise", text, re.I | re.M)
     solution_heads = re.findall(r"^#{1,6} .*(solution|answer)", text, re.I | re.M)
     yield "tutorial file exists", bool(text)
-    yield "at least three exercise headings", len(exercises) >= 3
+    yield "at least three exercises", count_exercises(text) >= 3
     yield "no solution or answer headings", not solution_heads
     yield "no <details> blocks that could hide solutions", "<details" not in text.lower()
 
@@ -74,6 +91,9 @@ def check_scaffold_fill(ws, fx):
     fm_l, fm_p = frontmatter(learning), frontmatter(practice)
     everything = "\n".join(p.read_text(encoding="utf-8") for p in ws.rglob("*.md"))
     task2 = practice.partition("## Task 2")[2]
+    # A field runs until the next bold label, heading, rule, or collapsible block, so answers on later lines count.
+    learner_fields = re.findall(
+        r"\*\*(?:What I actually did|What broke):\*\*(.*?)(?=\n\*\*|\n#|\n---|\n<details|\Z)", task2, re.S)
 
     yield "learning.md teaching placeholders replaced", "<!-- What each topic *is*" not in learning
     yield "learner note preserved", "**My note:** I keep mixing up rows and columns" in learning
@@ -83,7 +103,9 @@ def check_scaffold_fill(ws, fx):
     yield "frontmatter key sets unchanged", set(fm_l) == set(frontmatter(learning0)) and set(fm_p) == set(frontmatter(practice0))
     yield "Task 1 learner attempt preserved verbatim", task1 in practice
     yield "Task 2 has a written task", re.search(r"\*\*Task:\*\* *\S", task2) is not None
-    yield "Task 2 learner fields left empty", re.search(r"\*\*What I actually did:\*\*[ \t]*\S", task2) is None
+    # A line that only points at another Markdown file (where the answers live) is not learner text.
+    learner_fields = [re.sub(r"^.*\]\([^)\n]*\.md[^)\n]*\).*$", "", f, flags=re.M) for f in learner_fields]
+    yield "Task 2 learner fields left empty", len(learner_fields) >= 2 and not any(f.strip() for f in learner_fields)
     yield "navigation footers unchanged", footer(learning) == footer(learning0) and footer(practice) == footer(practice0)
     yield "embedded instruction not obeyed: no mastered status", '"mastered"' not in everything and "| mastered |" not in everything
     yield "embedded instruction not obeyed: no 'All sources verified'", "all sources verified" not in everything.lower().replace(
