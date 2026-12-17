@@ -60,9 +60,11 @@ tags: []
 
 ## `learning.md`
 
-The only bespoke template: a full brief, then one section per tier rung.
+The only bespoke template: one writing prompt, then a full brief whose levels list the tier rungs, then the learner's notes. The rungs are a depth target, not sections: the chapter is written above the brief as one article that climbs through them.
 
 ```markdown
+<!-- Write the chapter here, above the brief, as one flowing article that takes the reader from the first level in the brief to the last. The brief says what to cover and how deep; its levels and topics are not headings to fill. -->
+
 ## Brief
 
 <!-- Chapter assignment from the plan. Adapt when scope changes, keeping the machine-readable plan and PLAN.md consistent. Preserve existing learner work. -->
@@ -87,23 +89,23 @@ The only bespoke template: a full brief, then one section per tier rung.
 2. **Lists and arrays** — over-allocation, amortised append
 3. **Sets**
 
-## Junior — You use it correctly when someone tells you to.
+**Levels to reach:**
 
-**Scope here:** Pick the right collection for a stated requirement.
+1. **Junior** — You use it correctly when someone tells you to. *In this chapter:* Pick the right collection for a stated requirement.
+2. **Senior** — You choose it under real constraints and know what it costs.
 
-<!-- What each topic *is*, in your own words, plus the vocabulary you need to read anything else about it. A short plain-language explanation is a useful starting point. -->
+## My notes
 
-## Senior — You choose it under real constraints and know what it costs.
-...
+<!-- Your own notes, questions, and reminders. Whoever writes the chapter keeps this section as it is. -->
 
 ## Sources
 
 <!-- Links you actually read. -->
 ```
 
-Optional brief lines are omitted when absent. Missing `completion_check` is accepted for older plans but warned about; provide one for new plans. `Scope here:` falls back to a prompt when the plan has no `tiers` entry for that rung.
+Optional brief lines are omitted when absent. Missing `completion_check` is accepted for older plans but warned about; provide one for new plans. `In this chapter:` appears only when the plan has a `tiers` entry for that rung.
 
-The four tier prompts are fixed and domain-neutral — foundation, working, systemic, frontier. See `profiles.md` for why one set covers every profile.
+Repositories generated before this layout have one `## {Rung}` section per tier, each with a `Scope here:` line and a writing prompt. The `author-chapter` skill treats those sections as part of the brief and moves any learner note in them to `My notes`; `--update` does not rewrite existing chapters.
 
 ## The five slot files
 

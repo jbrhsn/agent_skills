@@ -17,9 +17,9 @@ profile: technical    # technical | craft | practice | exam | custom
 | `practice` | Productivity, time management, habits, fitness, money habits | Aware → Consistent → Adaptive → Designer |
 | `exam` | Certifications, licensing, academic exams | Recall → Applied → Scenario → Edge |
 
-## Why one set of prompts serves all four
+## Why one set of levels serves all four
 
-The rungs are worded differently but occupy the same four positions, so `learning.md` can carry one set of tier prompts regardless of profile:
+The rungs are worded differently but occupy the same four positions, so the levels listed in each `learning.md` brief mean the same depth regardless of profile:
 
 1. **Foundation** — you do it correctly when told to, and can explain what it is with no jargon.
 2. **Working** — you do it under real constraints, know what it costs, and have made the mistakes.

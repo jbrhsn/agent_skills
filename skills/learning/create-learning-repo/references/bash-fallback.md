@@ -55,6 +55,8 @@ tags: []
 >
 > **This chapter serves:** The coding screen's first fifteen minutes.
 
+<!-- Write the chapter here, above the brief, as one flowing article that takes the reader from the first level in the brief to the last. The brief says what to cover and how deep; its levels and topics are not headings to fill. -->
+
 ## Brief
 
 <!-- Chapter assignment from the plan. Adapt when scope changes, keeping the machine-readable plan and PLAN.md consistent. Preserve existing learner work. -->
@@ -70,11 +72,13 @@ tags: []
 1. **Dictionaries** — hashing, collision handling, insertion order
 2. **Lists and arrays** — over-allocation, amortised append
 
-## Junior — You use it correctly when someone tells you to.
+**Levels to reach:**
 
-**Scope here:** Pick the right collection for a stated requirement.
+1. **Junior** — You use it correctly when someone tells you to. *In this chapter:* Pick the right collection for a stated requirement.
 
-<!-- What each topic *is*, in your own words, plus the vocabulary you need to read anything else about it. A short plain-language explanation is a useful starting point. -->
+## My notes
+
+<!-- Your own notes, questions, and reminders. Whoever writes the chapter keeps this section as it is. -->
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # Teaching techniques
 
-Choose techniques according to the learner, topic, and task. These are useful options, not a claim that one method is best in every setting. For a complete chapter, the story shape in `SKILL.md` steps 4 and 5 takes precedence over any option here.
+Choose techniques according to the learner, topic, and task. These are useful options, not a claim that one method is best in every setting. For a complete chapter, the article shape in `SKILL.md` steps 4 and 5 takes precedence over any option here.
 
 ## Orientation and motivation
 
@@ -34,7 +34,7 @@ Set worked examples in a concrete situation: who needs the result, when, and wit
 
 ## Analogies and misconceptions
 
-Use an analogy when it clarifies a structural relationship. Explain a boundary where extending it would mislead. A second representation can help if its relationship to the first is clear; an analogy is not required for every concept.
+Analogies are one of the article's main carriers: reach for one whenever an idea is abstract, and pick one whose structure matches the idea (a call stack as a pile of plates where only the top one can be taken, not a vague "like a list"). Say where it stops working when extending it would mislead. Vary analogies with examples and short stories so the article doesn't repeat one move; a well-chosen story or surprising result can carry an idea as well as an analogy can.
 
 Address likely misconceptions with a counterexample or contrasting case. Do not invent a trap for every section simply to satisfy a template.
 

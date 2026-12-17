@@ -14,12 +14,15 @@ Use the checks relevant to the deliverable. Scale review to the size and stakes 
 
 ## Teaching quality
 
-- Does the opening drop the reader into a moment where someone has a problem, and does the chapter solve that problem?
-- Is that person still present in the middle and at the end, and does each section happen because of the previous one?
+- Does the opening drop the reader into a moment where someone has a problem, and does the chapter resolve that problem at the end?
+- Does each section pick up a question or problem the previous one left open?
+- Does every idea arrive with a concrete example and an analogy, short story, or surprising result, varied across the article?
+- Does the article climb from first contact to the depth the brief or the default in `SKILL.md` asks for, and does it tell the reader when the climb gets steeper?
+- Does it read like a conversational blog post (talking to the reader, plain words, short paragraphs) rather than a manual or a form?
 - Is the reader asked to guess or decide at least twice before an answer appears?
-- Do headings name events, not textbook topics?
-- Do the story's numbers and details agree with each other and with reality?
-- Could each event happen when the story says it does?
+- Do headings name questions or events, not textbook topics, tier names, or the stub's topic list?
+- Do each story's numbers and details agree with each other and with reality?
+- Could each event happen when its story says it does?
 - Is the answer to the independent attempt absent from everything shown before the answer block?
 - When each central concept appears, is it clear what it lets the learner do?
 - Can the reader follow the reasoning and identify the important ideas?
@@ -31,10 +34,11 @@ Use the checks relevant to the deliverable. Scale review to the size and stakes 
 - For a practical module, can the learner follow a demonstrated application, attempt a meaningfully different case with the supplied setup, and assess the result?
 - Does each practice task say what the learner needs, roughly how long it takes, and how to start, without giving the method away?
 - In a long chapter, can the learner tell where they are and how much is left?
-- In a repository, does the chapter keep its siblings' recurring layout while varying the kind of opening?
+- In a repository, does the chapter keep its siblings' recurring mechanics (activity numbering and labels, answer placement, navigation) while its outline and opening come from its own story?
+- In a scaffold, is the brief folded below the article, are tier sections gone, and is every learner note kept word for word under `My notes`?
 - Are sections, headings, and visuals useful at this document's length?
 - Do transitions explain the connections between ideas, with topic-specific headings instead of a repeated teaching formula?
-- Would removing a section, example, or caveat materially reduce understanding, application, or sound judgment? If not, cut or shorten it while preserving requested coverage and useful narrative connections.
+- Is anything padding: repetition, throat-clearing, generic caveats, or an example that repeats an earlier one without a new angle? Cut it, keeping requested coverage, examples and analogies that add a new angle, and the transitions between ideas. Length alone is not a defect.
 
 A takeaway, analogy, misconception, trade-off, glossary, or recall question is useful when it improves understanding. Its absence is not itself a defect.
 

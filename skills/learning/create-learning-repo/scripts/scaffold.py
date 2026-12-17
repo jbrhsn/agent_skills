@@ -24,7 +24,7 @@ DEFAULT_FILES = ["learning", "examples", "practice"]
 # ---------- profiles ----------
 # A profile is data: a tier ladder, plus label overrides for the five slot files.
 # The four rungs always occupy the same positions - foundation, working, systemic,
-# frontier - which is why one set of tier prompts serves every profile.
+# frontier - so learning.md lists them as one depth target whatever the profile.
 
 PROFILES = {
     "technical": {
@@ -132,17 +132,12 @@ FILES = [
     },
 ]
 
-# Tier prompts by ladder position, deliberately domain-neutral.
-TIER_PROMPTS = [
-    "What each topic *is*, in your own words, plus the vocabulary you need to read anything "
-    "else about it. A short plain-language explanation is a useful starting point.",
-    "How you actually use it under real constraints. What it costs, where it breaks, and the "
-    "mistakes to watch for. Distinguish real experience from illustrative cases.",
-    "How it fits into a whole system. What you would choose instead, and the trade-off you "
-    "would defend out loud to someone who disagrees.",
-    "Where the received wisdom is incomplete, contested, or wrong - and the evidence you have "
-    "for saying so. Established knowledge and open questions can both belong here.",
-]
+# The one writing prompt in learning.md, deliberately domain-neutral. Placed above the brief so the
+# finished article reads first; the brief and its levels are the assignment, not the outline.
+ARTICLE_PROMPT = (
+    "Write the chapter here, above the brief, as one flowing article that takes the reader from "
+    "the first level in the brief to the last. The brief says what to cover and how deep; its "
+    "levels and topics are not headings to fill.")
 
 
 # ---------- plan loading ----------
@@ -431,24 +426,35 @@ def brief_lite(ctx, spec):
     return out + "\n\nBefore filling this file, read the [full chapter brief](learning.md#brief) for topic coverage, depth, and prerequisites. Keep this activity within that assignment."
 
 
-def learning_stub(ctx):
-    tier_sections = []
-    for i, (name, definition) in enumerate(ctx["tiers"]):
+def levels_block(ctx):
+    """The tier ladder as a depth target inside the brief. Rungs are never headings: the chapter is one
+    article that climbs through them, so sections named after rungs would fix its outline in advance."""
+    lines = ["**Levels to reach:**", ""]
+    for i, (name, definition) in enumerate(ctx["tiers"], 1):
+        line = f"{i}. **{name}**" + (f" — {definition}" if definition else "")
         scope = ctx["tier_scope"].get(name.lower(), "")
-        head = f"## {name}" + (f" — {definition}" if definition else "")
-        body = f"**Scope here:** {scope}" if scope else \
-            "**Scope here:** <!-- What this tier means for this chapter specifically. -->"
-        tier_sections.append(f"{head}\n\n{body}\n\n<!-- {TIER_PROMPTS[i]} -->")
+        if scope:
+            line += f" *In this chapter:* {scope}"
+        lines.append(line)
+    return "\n".join(lines)
 
+
+def learning_stub(ctx):
     return f"""{frontmatter(ctx, 'learning')}
 
 # {ctx['chapter']}
 
 {breadcrumb(ctx)}
 
+<!-- {ARTICLE_PROMPT} -->
+
 {brief_block(ctx)}
 
-{(chr(10) * 2).join(tier_sections)}
+{levels_block(ctx)}
+
+## My notes
+
+<!-- Your own notes, questions, and reminders. Whoever writes the chapter keeps this section as it is. -->
 
 ## Sources
 
@@ -533,7 +539,7 @@ Every generated file starts as a **stub**. Its brief guides the content and dept
 
 {defs}
 
-Start with the linked roadmap in `PLAN.md`, then follow chapter order. `learning.md` has one section per selected rung. Use each chapter's completion check to decide when to move on; filled headings and activity slots alone do not demonstrate the capability. Where an older plan lacks a check, define one from its goal and depth before studying.
+Start with the linked roadmap in `PLAN.md`, then follow chapter order. Each `learning.md` brief lists the rungs the chapter should carry you through; the chapter itself is one article, not a section per rung. Keep your own notes under its `My notes` heading. Use each chapter's completion check to decide when to move on; filled headings and activity slots alone do not demonstrate the capability. Where an older plan lacks a check, define one from its goal and depth before studying.
 
 ## Tracking
 

@@ -1,6 +1,6 @@
 # From a small stub to a story chapter
 
-Read this before drafting a complete chapter. It is an original, constructed example of the story shape: one person, one problem, turns that cause each other, guesses before reveals, and an ending that returns to the person. Take those moves. Do not reuse its people, plot, headings, or sentences. A broader goal needs more turns, not a different shape.
+This is the single-story variant of the article shape in `SKILL.md`: one person and one problem carry a narrow concept from start to finish. Use it when the topic fits one short story; for a broader topic climbing from beginner to expert, follow `article-example.md`, where a thread opens and closes the article and other ideas get their own short stories. It is an original, constructed example: take its moves (turns that cause each other, guesses before reveals, an ending that returns to the person), not its people, plot, headings, or sentences.
 
 ## Input stub
 

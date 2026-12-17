@@ -4,7 +4,7 @@ These are the standard scaffold's file roles. Follow the requested deliverable a
 
 | File | Typical content |
 |---|---|
-| `learning.md` | Explanations, worked examples, and connections at the requested depth |
+| `learning.md` | The chapter itself: one conversational article, written above the folded brief (`SKILL.md` step 5) |
 | `examples.md` | Attributed specimens or clearly labelled original examples, with annotations |
 | `practice.md` | Tasks, success criteria, and optional hints or solutions |
 | `interview.md` | Questions, model answers, and useful follow-ups |
@@ -19,7 +19,9 @@ Do not invent the learner's attempts, annotations, measurements, experiences, ve
 
 ## Adapting each role
 
-For `examples.md`, explain what to notice and why it matters. Published specimens need attribution; original examples need a clear label, not a fabricated source.
+Every file a learner reads uses the article's voice. Activity files keep their numbered items and labelled fields so the learner can find and fill them, but the content inside reads like the chapter: a short opening paragraph, tasks set in small scenes, explanations that sound like a person. The scaffold rules in `SKILL.md` step 5 say which labels stay; `article-example.md` shows one task before and after.
+
+For `examples.md`, explain what to notice and why it matters, as connected prose rather than one-line answers per field. Published specimens need attribution; original examples need a clear label, not a fabricated source.
 
 For `interview.md`, match the interview or assessment format. Concise spoken answers are useful for oral interviews, while written exams, take-home tasks, and system design can require longer answers. Verify claims about official formats; label original practice questions accordingly.
 

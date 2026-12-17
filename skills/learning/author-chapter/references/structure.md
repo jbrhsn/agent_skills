@@ -1,6 +1,6 @@
 # Structure options
 
-Choose an order that follows the learner's questions and dependencies. A complete chapter follows the story shape in `SKILL.md` steps 4 and 5. The outline below is for material that is not a story, such as a reference page or problem set; do not use its labels as chapter headings.
+Choose an order that follows the learner's questions and dependencies. A complete chapter follows the article shape in `SKILL.md` steps 4 and 5. The outline below is for material that is not an article, such as a reference page or problem set; do not use its labels as chapter headings.
 
 ```markdown
 # <Chapter>
@@ -35,11 +35,11 @@ These are teaching prompts, not six mandatory fields. Combine them, use them as 
 
 ## Progression and scaffolds
 
-Use existing tier names consistently when they connect to a plan or tracker, and cover the levels requested by the assignment. A tier list is context, not a demand to teach every topic to the highest level. Standalone material may use domain-appropriate stages or no named ladder.
+Tier names (Junior, Senior, and so on) are a depth target: the article climbs through the levels the assignment requests, in order, and the tier names stay in frontmatter and trackers, never in headings. A tier list is context, not a demand to teach every topic to the highest level. Standalone material may use domain-appropriate stages or no named ladder.
 
-For scaffolded material, preserve useful briefs, metadata, and navigation while replacing placeholders with teaching content. Adapt the stub's tier headings when another organization reads better. If scope changes are authorized, update the relevant brief and plan together rather than maintaining contradictory instructions.
+For scaffolded material, preserve useful briefs, metadata, learner notes, and navigation, and follow the scaffold rules in `SKILL.md` step 5: the article replaces the stub's placeholders and tier sections, and the brief folds away below it. If scope changes are authorized, update the relevant brief and plan together rather than maintaining contradictory instructions.
 
-Across chapters in one repository, consistency lowers friction: keep the recurring elements the sibling chapters already use (how practice is labelled, where hints and answers sit, how navigation works) so the learner does not relearn the layout each time. Vary the opening instead: glance at the first paragraph of neighbouring chapters and choose a different kind of opening (see pedagogy.md) so the series does not start every chapter the same way.
+Across chapters in one repository, consistency lowers friction: keep the recurring mechanics the sibling chapters already use (item numbering and field labels in activity files, where hints and answers sit, how navigation works) so the learner does not relearn the layout each time. Do not copy a sibling's section outline; each article's headings come from its own story and ideas. Vary the opening too: glance at the first paragraph of neighbouring chapters and choose a different kind of opening (see pedagogy.md) so the series does not start every chapter the same way.
 
 ## Examples, visuals, and code
 

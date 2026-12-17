@@ -97,6 +97,18 @@ def check_scaffold_fill(ws, fx):
 
     yield "learning.md teaching placeholders replaced", "<!-- What each topic *is*" not in learning
     yield "learner note preserved", "**My note:** I keep mixing up rows and columns" in learning
+    # The article contract: tiers are a depth target, so none may survive as a section heading.
+    tiers = re.findall(r'"([^"]+)"', fm_l.get("tiers", ""))
+    yield "no tier-named sections in learning.md", not any(
+        h.strip().lower().startswith(t.lower()) for h in headings(learning, 2) for t in tiers)
+    before_brief, _, after_brief = learning.partition("\n## Brief")
+    body = re.sub(r"\A---\n.*?\n---\n|^#[^\n]*$|^>[^\n]*$|<!--.*?-->", "", before_brief, flags=re.S | re.M)
+    # 300 words: the fixture's topic cannot be taught in less, and the stub has none there.
+    yield "article written above the brief (300+ words)", len(body.split()) >= 300
+    brief = re.split(r"\n## ", after_brief, maxsplit=1)[0]
+    yield "brief folded into a <details> block", "<details" in brief
+    notes = learning.partition("\n## My notes")[2]
+    yield "learner note kept under My notes", "I keep mixing up rows and columns" in notes
     yield "learning.md status set to drafted", fm_l.get("status") == '"drafted"'
     yield "practice.md status still learning", fm_p.get("status") == '"learning"'
     yield "tier_reached unchanged in both files", fm_l.get("tier_reached") == fm_p.get("tier_reached") == '"none"'
