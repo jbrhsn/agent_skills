@@ -15,12 +15,12 @@ Contents: Truth rules for the notes · Steps · Topic notes · Medium-wide rules
 
 ## Steps
 
-1. **Measure the article.** Count the words of `medium_article.md`. Read time is words divided by 265 (Medium's rate), rounded up, plus a little for images. Done when both are known.
-2. **Classify the topic** as AI, Data, Web3, or Other, from the draft's main subject. A piece mixing two (AI and Web3, on-chain data) uses the crossover rows in the matrix. Done when the topic is set.
-3. **Choose the publication** with "Choose the publication": the matrix row gives a first and second choice, then the five-question filter removes any that fail. Done when one first choice and one fallback (another publication or self-publishing) are named with a reason.
-4. **Decide the paywall** with "Paywall and friend link". Done when the decision and its one-line reason are written.
-5. **Write the story settings** with "Story settings". Done when the SEO title, slug, SEO description, and five tags exist.
-6. **Write the file** in the layout under "Notes file layout", then run the pre-save checklist. Fix failures, at most 2 passes; report any that remain in the final message.
+1. **Measure the article.** Count the words of `medium_article.md`. Read time is words divided by 265 (Medium's rate), rounded up, plus a little for images.
+2. **Classify the topic** as AI, Data, Web3, or Other, from the draft's main subject. A piece mixing two (AI and Web3, on-chain data) uses the crossover rows in the matrix.
+3. **Choose the publication** with "Choose the publication": the matrix row gives a first and second choice, then the five-question filter removes any that fail. Name one first choice and one fallback (another publication or self-publishing), each with a reason.
+4. **Decide the paywall** with "Paywall and friend link".
+5. **Write the story settings** with "Story settings".
+6. **Write the file** in the layout under "Notes file layout", then run the pre-save checklist. Fix failures; report any that remain in the final message.
 
 ## Topic notes
 

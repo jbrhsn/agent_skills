@@ -1,6 +1,6 @@
 # Quality Control
 
-Run after writing, before saving. Answer each check pass/fail. No scores. Fix failures, re-check, maximum 2 revision passes. If a check still fails, deliver and report it in the final chat message.
+Run after writing, before saving. Answer each check pass/fail. No scores. Fix failures and re-check. If a check cannot pass with what the draft holds, deliver and report it in the final chat message rather than inventing material to pass it.
 
 ## Hard gates (any fail = must fix)
 

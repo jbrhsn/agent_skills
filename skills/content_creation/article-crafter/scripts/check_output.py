@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the limits that are hard to count by eye in a LinkedIn post, X posts, or an idea scaffold.
 
-Usage: python3 check_output.py FILE [FILE ...]
+Usage: uv run check_output.py FILE [FILE ...]
 A file named draft.md is checked as an idea scaffold, x_posts*.md as X posts, anything else as a LinkedIn post.
 Prints one line per problem, or OK. Exit status: 0 all OK, 1 problems found, 2 unreadable file.
 """
