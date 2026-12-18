@@ -9,6 +9,11 @@ Examples:
   uv run scripts/scaffold.py node-api notes-api
   uv run scripts/scaffold.py react my-web --flavor vite
   uv run scripts/scaffold.py dapp my-dapp --web next
+  uv run scripts/scaffold.py react web --flavor vite --dir development   # inside an existing repo
+
+Inside an existing git repository the project becomes a folder of that repository: no
+nested `git init`, and no CI or hook files, because GitHub and prek only read those at the
+repository root. The script prints what to add at the root instead.
 """
 
 from __future__ import annotations
@@ -45,6 +50,7 @@ class Project:
     values: dict[str, str]
     extras: set[str]
     dry_run: bool
+    in_repo: bool = False  # target sits inside an existing git work tree
 
     @property
     def name(self) -> str:
@@ -131,6 +137,20 @@ def need(*tools: str) -> None:
         sys.exit(f"Missing required tools:\n{hints}")
 
 
+def inside_git_repo(target: Path) -> bool:
+    """True when the nearest existing folder above `target` belongs to a git work tree."""
+    probe = target.parent
+    while not probe.exists() and probe != probe.parent:
+        probe = probe.parent
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(probe), "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True, check=False
+        )
+    except OSError:  # git missing: need() reports it later
+        return False
+    return result.returncode == 0 and result.stdout.strip() == "true"
+
+
 def ensure_line(text: str, line: str) -> str:
     return text if line in text.splitlines() else text.rstrip("\n") + f"\n{line}\n"
 
@@ -180,7 +200,8 @@ def drop_template_linters(p: Project) -> None:
 def python_ai(p: Project, args: argparse.Namespace) -> None:
     need("uv", "git")
     pkg_dir = p.root / "src" / p.values["__PKG__"]
-    p.run("uv", "init", "--package", "--python", args.python, p.name, cwd=p.root.parent)
+    vcs = ("--vcs", "none") if p.in_repo else ()
+    p.run("uv", "init", "--package", "--python", args.python, *vcs, p.name, cwd=p.root.parent)
     p.run("uv", "add", "fastapi[standard]", "pydantic-settings", LLM_SDK[args.llm])
     p.run("uv", "add", "--dev", "ruff", "pyright[nodejs]", "pytest", *(["prek"] if "hooks" in p.extras else []))
     p.copy("python-ai/base")
@@ -203,7 +224,8 @@ def node_api(p: Project, _: argparse.Namespace) -> None:
     need("node", "pnpm", "git")
     if not p.dry_run:
         p.root.mkdir(parents=True)
-    p.run("git", "init", "-q")
+    if not p.in_repo:
+        p.run("git", "init", "-q")
     p.copy("node-api/base")  # includes pnpm-workspace.yaml with the release-age guard
     p.run("pnpm", "add", "hono", "@hono/node-server", "zod", "@hono/zod-validator")
     hooks = ["@j178/prek"] if "hooks" in p.extras else []
@@ -255,7 +277,8 @@ def react(
     if "docker" in p.extras:
         p.copy(f"react/{args.flavor}/docker")
     if not nested:
-        p.run("git", "init", "-q")
+        if not p.in_repo:
+            p.run("git", "init", "-q")
         if "ci" in p.extras:
             p.copy("react/ci")
         if hooks:
@@ -270,7 +293,8 @@ def dapp(p: Project, args: argparse.Namespace) -> None:
     need("forge", "git", *(["node", "pnpm"] if has_web else []))
     if not p.dry_run:
         p.root.mkdir(parents=True)
-    p.run("git", "init", "-q")
+    if not p.in_repo:
+        p.run("git", "init", "-q")  # forge install needs a repo for its submodules
     contracts = p.root / "contracts"
     # Contracts live in a subfolder of one repo: init without a nested git repo, then
     # install dependencies as submodules registered in the root repo.
@@ -286,7 +310,7 @@ def dapp(p: Project, args: argparse.Namespace) -> None:
     for cmd in (["fmt"], ["build", "--sizes"], ["test"]):
         p.run("forge", *cmd, cwd=contracts)
     if has_web:
-        web = Project(p.root / "web", {**p.values, "__NAME__": f"{p.name}-web"}, p.extras, p.dry_run)
+        web = Project(p.root / "web", {**p.values, "__NAME__": f"{p.name}-web"}, p.extras, p.dry_run, p.in_repo)
         web_deps = ("wagmi", "viem", "@tanstack/react-query")
         web_dev = ("@wagmi/cli", *(["@j178/prek"] if "hooks" in p.extras else []))
         react(web, argparse.Namespace(flavor=args.web), nested=True, deps=web_deps, dev=web_dev)
@@ -351,9 +375,19 @@ def main() -> None:
         "__NODE__": getattr(args, "node", "26"),
     }
     extras = {e for e in EXTRAS if not getattr(args, f"no_{e}")}
+    in_repo = inside_git_repo(root)
+    if in_repo and extras & {"ci", "hooks"}:
+        extras -= {"ci", "hooks"}
+        print(
+            f"! {root.parent} is inside a git repository, so {args.name}/ becomes a folder of it: no nested\n"
+            "  git init, and no CI or hook files (GitHub and prek read them only at the repository root).\n"
+            "  Add them at the root: a CI job with `defaults.run.working-directory` set to this folder,\n"
+            "  and a root .pre-commit-config.yaml (assets/dapp/ci/web and assets/dapp/hooks/web show both).\n",
+            flush=True,
+        )
     stacks = {"python-ai": python_ai, "node-api": node_api, "react": react, "dapp": dapp}
     try:
-        stacks[args.stack](Project(root, values, extras, args.dry_run), args)
+        stacks[args.stack](Project(root, values, extras, args.dry_run, in_repo), args)
     except (subprocess.CalledProcessError, OSError) as err:
         failed = " ".join(err.cmd) if isinstance(err, subprocess.CalledProcessError) else str(err)
         partial = f"Partial project left at {root}; delete it before rerunning." if root.exists() else ""

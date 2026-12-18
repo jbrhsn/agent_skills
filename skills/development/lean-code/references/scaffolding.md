@@ -11,7 +11,7 @@ Confirm with the user (ask; don't guess):
 - **react:** `vite` (SPA, separate back end) or `next` (SSR/SEO, full-stack). See `react.md` §1.
 - **dapp:** web front end `vite`, `next` or `none`.
 - Opt-outs: Docker, CI, git hooks are on by default (`--no-docker`, `--no-ci`, `--no-hooks`).
-- Where: `--dir` (default: current directory). The target folder must not exist or must be empty.
+- Where: `--dir` (default: current directory). The target folder must not exist or must be empty. Repos planned with the `spec-plan` skill keep code under `development/`, so pass `--dir development` there.
 
 Run with `--dry-run` first if the user wants to see the plan.
 
@@ -75,19 +75,19 @@ Package versions are resolved at scaffold time (latest releases at least 24 h ol
 
 ## 5. Combining stacks
 
-Full-stack with a separate API: scaffold each into one parent repo folder, e.g. `api/` (python-ai or node-api) and `web/` (react vite):
+Full-stack with a separate API: scaffold each into a folder of one repo, e.g. `development/api/` (python-ai or node-api) and `development/web/` (react vite):
 
 ```bash
 mkdir product && cd product && git init
-uv run <skill>/scripts/scaffold.py python-ai api --llm openai --no-ci --no-hooks
-uv run <skill>/scripts/scaffold.py react web --flavor vite --no-ci --no-hooks
+uv run <skill>/scripts/scaffold.py react web --flavor vite --dir development
+uv run <skill>/scripts/scaffold.py python-ai api --llm openai --dir development
 ```
 
-Then remove any nested `.git` folder a generator created inside `api/` or `web/`, add one root CI workflow with a job per folder (`defaults.run.working-directory`), and one root `.pre-commit-config.yaml` (see `assets/dapp/hooks/web/` for a two-folder example).
+When the target sits inside an existing git repository, the script skips `git init`, CI, and hook files on its own and says so: GitHub reads workflows and prek reads its config only at the repository root, so copies inside a subfolder would never run. Add one root CI workflow with a job per folder (`defaults.run.working-directory: development/web`) and one root `.pre-commit-config.yaml`; `assets/dapp/ci/web/` and `assets/dapp/hooks/web/` show a two-folder example of each. Run checks for every folder with `verify.py development`, which looks one level down.
 
 ## 6. Existing repos
 
-Never run the scaffold inside an existing project. Copy only the pieces asked for from `assets/<stack>/` (e.g. `docker/Dockerfile`, `ci/dot_github/workflows/ci.yml`, `hooks/dot_pre-commit-config.yaml`; `dot_` means a leading dot), replacing `__NAME__`, `__PKG__`, `__PYTHON__`, `__NODE__` placeholders by hand.
+Never run the scaffold over an existing project's code. A new, empty folder inside an existing repo is fine (§5). Otherwise copy only the pieces asked for from `assets/<stack>/` (e.g. `docker/Dockerfile`, `ci/dot_github/workflows/ci.yml`, `hooks/dot_pre-commit-config.yaml`; `dot_` means a leading dot), replacing `__NAME__`, `__PKG__`, `__PYTHON__`, `__NODE__` placeholders by hand.
 
 ## 7. Troubleshooting
 

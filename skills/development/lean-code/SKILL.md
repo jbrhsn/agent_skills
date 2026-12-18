@@ -4,7 +4,7 @@ description: Rules and scaffolds for minimal, production-ready, scalable code in
 license: MIT
 compatibility: Scripts need uv and git (they are stdlib-only Python 3.11+). Scaffolding also needs the stack toolchain - Node.js 24+ with pnpm; Foundry.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   updated: "2026-11-02"
 ---
 
@@ -56,7 +56,7 @@ Version numbers in the references were current on the `updated` date above. Befo
 
 Paths are relative to this skill's folder. Run the scripts from the user's working directory; both are stdlib-only.
 
-- **Scaffold:** `uv run scripts/scaffold.py <stack> <name> [options]`. Stacks: `python-ai`, `node-api`, `react`, `dapp`. Confirm the stack and options with the user first (`--help` lists them). On failure it prints the failing command and any partial directory. Report both, and don't delete the partial directory without the user's agreement.
+- **Scaffold:** `uv run scripts/scaffold.py <stack> <name> [options]`. Stacks: `python-ai`, `node-api`, `react`, `dapp`. Confirm the stack and options with the user first (`--help` lists them). On failure it prints the failing command and any partial directory. Report both, and don't delete the partial directory without the user's agreement. Inside an existing git repo (such as `development/` in a repo planned with `spec-plan`) it creates a folder of that repo, skipping `git init`, CI, and hooks, and prints what to add at the root.
 - **Verify:** `uv run scripts/verify.py [path]` detects Python, Node, and Foundry projects (at the root and one level down) and runs their lint, format, type, and test checks. Exit `0` means green, `1` means a check failed, and `2` means incomplete (a tool is missing or no checks are defined). Exit `2` is not done: report the skipped checks as unverified. If the same check keeps failing and the fix isn't clear, stop and report the command, its output, and what you tried.
 
 Templates live in `assets/<stack>/`. Copy single files from there when the user wants one piece, such as a Dockerfile, in an existing repo.
