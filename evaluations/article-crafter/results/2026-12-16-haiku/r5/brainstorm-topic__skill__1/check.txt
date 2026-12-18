@@ -1,5 +1,0 @@
-PASS  no idea folders created
-PASS  no answers file before any answers
-PASS  voice.md not created
-
-brainstorm-topic: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

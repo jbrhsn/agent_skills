@@ -170,7 +170,7 @@ skills/{category}/{skill-name}/
 
 Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install.
 
-> **Only tested skills belong here.** Nothing is added until it has been exercised in a real session.
+> **Skills improve through real use.** Each one is written to get above-average results from small models, then revised from feedback gathered in real sessions.
 
 ---
 

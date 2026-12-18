@@ -32,5 +32,3 @@ Both are stdlib-only and run with `uv run`. The checker establishes structural t
 ## Templates
 
 `assets/PRD.md`, `assets/SPEC.md`, `assets/phase.md`, `assets/plan-README.md` and `assets/agents-pointer.md` are copied into the target repo by `init_docs.py`. The templates are a sensible default; the size tiers in `plan.md` decide which sections to fill.
-
-Evaluation cases live in `evaluations/spec-plan/`.

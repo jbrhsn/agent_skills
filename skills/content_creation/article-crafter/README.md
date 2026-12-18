@@ -89,8 +89,6 @@ No method guarantees a detector pass. What protects you best:
 | `references/idea-prompts.md` | Brainstorming steps and the prompt bank, loaded only when mining with no notes |
 | `references/examples.md` | Thirteen worked runs: normal, thin draft, missing setup, X format choice, audience missing, images without a count, idea mining, a series, writing from a scaffold, brainstorming without notes, a LinkedIn tie-break, a virality review, a rewrite from a review |
 
-Maintainer evaluation fixtures live outside the skill in `evaluations/article-crafter/`.
-
 ## Example requests
 
 > Adapt `draft.md` for LinkedIn.

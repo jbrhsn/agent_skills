@@ -1,5 +1,0 @@
-PASS  no post written
-PASS  draft.md unchanged
-PASS  voice.md unchanged
-
-scaffold-empty: 0 failed check(s). Objective checks only; apply the GUIDE.md rubric for acceptance.

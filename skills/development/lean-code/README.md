@@ -32,5 +32,3 @@ Stacks: `python-ai` (FastAPI service with an LLM adapter class), `node-api` (Hon
 ## Maintenance
 
 The references name current tool versions (Python, Node, Solidity, framework majors). They were checked on the `metadata.updated` date in `SKILL.md`; refresh them and bump that date together. Scaffold dependencies resolve at run time, but `create-vite@latest` and `create-next-app@latest` are fetched unpinned, so generator changes can break the overlay; rerun each stack's dry run and a real scaffold after a generator major release.
-
-Evaluation cases live in `evaluations/lean-code/`.
