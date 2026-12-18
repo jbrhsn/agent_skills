@@ -50,7 +50,7 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 
 | Skill | What it does |
 |---|---|
-| [**spec-plan**](./skills/development/spec-plan/README.md) | Turn a vague idea or a change to an existing codebase into a PRD, a technical SPEC and a phased plan of dependency-mapped units with test cases under `docs/`, with an approval gate after each — then execute the plan one unit at a time |
+| [**spec-plan**](./skills/development/spec-plan/README.md) | Turn a vague idea or a change to an existing codebase into a PRD, a UI/UX doc with styled single-file HTML mockups, a technical SPEC and a phased plan of dependency-mapped units with test cases under `docs/`, with an approval gate after each. Plans build the frontend first on mock data, so there is something to demo from phase 1, and new repos keep code in `development/` — then execute the plan one unit at a time |
 | [**lean-code**](./skills/development/lean-code/README.md) | Rules, references and scaffolds for minimal, typed, tested, deployable code in Python (uv, FastAPI), TypeScript/Node (pnpm, Hono), React (Vite or Next.js) and Solidity (Foundry) — scaffold a repo with CI, hooks and Docker, write or refactor code, or run a severity-ordered review |
 
 ### [Content Creation](./skills/content_creation/)
@@ -59,7 +59,7 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 
 | Skill | What it does |
 |---|---|
-| [**article-crafter**](./skills/content_creation/article-crafter/README.md) | Turn a source draft (`draft.md` by default) into `linkedin_post.md`, `medium_article.md` (with a `medium_notes.md` publishing guide), or `x_posts.md` (2-5 posts with posting notes) — checks the draft for gaps first (thesis, specifics, a real example) and asks rather than invents, then writes with shared core principles, one per-platform reference (LinkedIn adds one of 17 draft-matched archetypes, with a hook, close, visual suggestion, and metric to watch), and the author's `voice.md` from the project root (created from a template if missing), and runs a quality-control pass (max two revisions). Also mines rough notes into platform-independent ideas: one folder per idea, each with a `draft.md` scaffold for you to fill in, fitted to `series.md` when the target folder has one |
+| [**article-crafter**](./skills/content_creation/article-crafter/README.md) | Turn a source draft (`draft.md` by default) into `linkedin_post.md`, `medium_article.md` (with a `medium_notes.md` publishing guide), or `x_posts.md` (2-5 posts with posting notes) — checks the draft for gaps first (thesis, specifics, a real example) and asks rather than invents, then writes with shared core principles, one per-platform reference (LinkedIn adds one of 17 draft-matched archetypes, with a hook, close, visual suggestion, and metric to watch), and the author's `voice.md` from `content-creation/` or else the project root (created from a template if missing), and runs a quality-control pass (max two revisions). Also mines rough notes into platform-independent ideas: one folder per idea, each with a `draft.md` scaffold for you to fill in, fitted to `series.md` when the target folder has one |
 
 ---
 

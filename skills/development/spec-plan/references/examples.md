@@ -1,14 +1,14 @@
 # Worked examples
 
-Three requests showing which branch applies, what gets produced and what proves it is finished. They teach the decisions, not the wording; vary everything else to fit the real request.
+Four requests showing which branch applies, what gets produced and what proves it is finished. They teach the decisions, not the wording; vary everything else to fit the real request.
 
-Contents: 1 Bounded feature (normal) · 2 Migration with an unresolved decision (edge) · 3 Missing contract (blocked)
+Contents: 1 Bounded feature (normal) · 2 Migration with an unresolved decision (edge) · 3 Missing contract (blocked) · 4 New full-stack MVP, UI-first (normal)
 
 ## 1. Bounded feature in an existing repo (normal)
 
 **Request:** "Add CSV export to the invoices page of our Django app. Plan it first."
 
-**Branch:** existing repo → `existing-code.md` first (find the invoices view, the existing serializer, test style, verify command). Small tier: ≤ 3 Must FRs, one phase.
+**Branch:** existing repo → `existing-code.md` first (find the invoices view, the existing serializer, test style, verify command). Small tier: ≤ 3 Must FRs, one phase. No uiux.md or mockups: the change adds one button to an existing screen, so U02's Steps describe it. The repo keeps its own layout; moving a working Django app into `development/` for a CSV export would cost more than it gives, so the layout offer recommends against it.
 
 **Clarify (one round, 3 questions):** which columns (recommend: the ones the table shows); file encoding for non-ASCII names (recommend UTF-8 with BOM for Excel); row limit for large accounts (recommend streaming, no limit). The user answers "your recommendations".
 
@@ -49,3 +49,24 @@ Contents: 1 Bounded feature (normal) · 2 Migration with an unresolved decision 
 - Plan: `U01 · Shipping adapter interface and fake` and `U02 · Book shipment on payment (against the fake)` are `todo`; `U03 · Partner adapter` is `blocked: Q-001 (partner contract)`.
 
 **Done when:** the user sees which work can start now and what unblocks the rest. Do not invent endpoints, field names or retry semantics for the partner; a plan built on them would need rewriting and could ship wrong assumptions as facts.
+
+## 4. New full-stack MVP, built UI-first (normal)
+
+**Request:** "I'm building a class-booking app for a friend's yoga studio. Members book classes, the owner manages the schedule. I want to show her something soon."
+
+**Branch:** new idea, medium tier (6 Must FRs), with a UI and a backend to build, so UI-first and the full repository layout.
+
+**Clarify (two rounds):** round 1 restates the idea and asks four things: payments in the MVP (recommend no: pay at the studio, payments go to Later); member sign-in (recommend email magic link); devices (recommend phone-first for members, desktop for the owner); where the preview lives (recommend a static host for the mock-data web app). Round 2 is look and feel: the studio's logo is sage green on cream, the owner likes the calm feel of a meditation app she names, light theme, spacious. The builder also plans to post about the build on LinkedIn, so `content-creation/` is added.
+
+**Produced:**
+
+- `init_docs.py --name "Studio Booking" --ui --layout --agents-md --content-creation` (plus `--claude-md` in Claude Code), then one `--phase` per phase.
+- PRD: `FR-001 · Browse the week's classes` through `FR-006 · Owner edits the schedule`, each with a failure AC (a full class, an expired link).
+- uiux.md: `SCR-01 · Schedule`, `SCR-02 · Class detail`, `SCR-03 · Booking confirmed`, `SCR-04 · My bookings` (phone) and `SCR-05 · Schedule editor` (desktop). §7 takes sage and cream from the logo, but the logo's sage fails 4.5:1 as text on cream, so text uses a darker sage (`#3f6b4f`) and the logo sage becomes an accent; the note says so. §11 holds real-looking classes ("Slow Flow · Tue 07:00 · Maya · 3 spots left"), a full class, and an empty week.
+- wireframes.html: all five screens styled with those tokens; Book on SCR-02 links to SCR-03; SCR-02 has a "class full" error state, and SCR-04 an empty state.
+- SPEC: React (Vite) in `development/web`, FastAPI in `development/api`; the tokens become CSS variables behind the Tailwind theme; client data interface `classes.list(week)`, `bookings.create(classId)` raising `ClassFull`, `bookings.mine()`.
+- Plan: phase 1 UI foundation (U01 web scaffold and root CI, U02 tokens and app shell, U03 mock layer with Demo badge, U04 preview deploy); phase 2 Core screens on mocks (U05 SCR-01, U06 SCR-02 and SCR-03, U07 SCR-04, U08 SCR-05); phase 3 Backend foundation (U09 API scaffold, database and CI job, U10 magic-link auth); phase 4 Make it real (U11 classes API and switch, U12 bookings API with the capacity check and switch, U13 schedule-editor API and switch).
+
+**Decisions shown:** "all endpoints as phase 2" was rejected for the order above. No spike unit, because nothing in the backend is a blocking unknown: a capacity check is ordinary work. Payments stayed in Later instead of becoming a mocked payment screen, because a demo of a feature the plan won't build for months is a promise the client will remember.
+
+**Done when:** the checker reports 0 errors and no screen warnings; `--next` shows U01; the user approved the PRD, then uiux.md with the mockups (after opening the file), then the SPEC and the plan. The final message says the first client demo becomes possible when U04 is done.

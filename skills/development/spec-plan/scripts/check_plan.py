@@ -11,7 +11,10 @@
 
 Errors: duplicate IDs, missing unit fields, invalid status, unknown or later-phase dependencies,
 cycles, units without tests, uncovered Must/Should requirements, requirements without acceptance
-criteria, tests citing criteria that don't exist, status contradictions. Exit code 1 on errors.
+criteria, tests citing criteria that don't exist, units covering unknown screens (SCR-## from
+uiux.md), status contradictions. Exit code 1 on errors.
+Warnings include screens no unit covers, screens missing from wireframes.html, and mockups that
+load files from the network.
 """
 
 from __future__ import annotations
@@ -22,6 +25,7 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlparse
 
 STATUSES = ("todo", "in-progress", "blocked", "done", "dropped")
 REQ_HEADING = re.compile(r"^#{2,4}\s+((?:FR|NFR)-\d{3})\b\s*(?:[·:—-]\s*)?(.*)$")
@@ -34,6 +38,15 @@ SECTION = re.compile(r"^\*\*(Steps|Files|Tests|Verify|Done when)\*\*\s*:?\s*$")
 TEST_LINE = re.compile(r"^\s*-\s+(?:\[([ xX])\]\s*)?(.+)$")
 REQ_REF = re.compile(r"\b((?:FR|NFR)-\d{3})(?:/(AC\d+))?")
 UNIT_REF = re.compile(r"\bU\d{2,3}\b")
+SCREEN_HEADING = re.compile(r"^###\s+(SCR-\d{2,3})\b\s*(?:[·:—-]\s*)?(.*)$")
+SCREEN_REF = re.compile(r"\bSCR-\d{2,3}\b")
+SCREEN_ID = re.compile(r"""\bid\s*=\s*["']?(SCR-\d{2,3})\b""")
+EXTERNAL = re.compile(
+    r"""(?:<(?:script|img|iframe|source|video|audio|embed)\b[^>]*?\bsrc|<link\b[^>]*?\bhref)\s*=\s*["']?"""
+    r"""((?:https?:)?//[^"'\s>]+)|url\(\s*["']?((?:https?:)?//[^"')\s]+)|@import\s+["']((?:https?:)?//[^"']+)""",
+    re.IGNORECASE,
+)
+FONT_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}  # a fallback font stack covers offline use
 PHASE_FILE = re.compile(r"^phase-(\d+)")
 STATUS_START, STATUS_END = "<!-- plan-status:start -->", "<!-- plan-status:end -->"
 MAX_STEPS = 8
@@ -72,6 +85,10 @@ class Unit:
     @property
     def covers(self) -> list[str]:
         return [m.group(1) for m in REQ_REF.finditer(self.fields.get("Covers", ""))]
+
+    @property
+    def screens(self) -> list[str]:
+        return SCREEN_REF.findall(self.fields.get("Covers", ""))
 
     @property
     def active(self) -> bool:
@@ -125,6 +142,17 @@ def parse_prd(path: Path, report: Report) -> dict[str, Requirement]:
             elif a := AC_LINE.match(line):
                 current.acs.append(a.group(1))
     return reqs
+
+
+def parse_uiux(path: Path, report: Report) -> dict[str, int]:
+    """Screen IDs from `### SCR-## · Name` headings, with their line numbers."""
+    screens: dict[str, int] = {}
+    for n, line in unfenced(path.read_text().splitlines()):
+        if m := SCREEN_HEADING.match(line):
+            if m.group(1) in screens:
+                report.error(path, n, f"duplicate screen ID {m.group(1)}")
+            screens.setdefault(m.group(1), n)
+    return screens
 
 
 def parse_phase(path: Path, number: int, report: Report) -> Phase:
@@ -188,7 +216,9 @@ def placeholders(path: Path, report: Report) -> None:
 # ---------------------------------------------------------------- checks
 
 
-def check_units(units: dict[str, Unit], reqs: dict[str, Requirement], report: Report) -> None:
+def check_units(
+    units: dict[str, Unit], reqs: dict[str, Requirement], screens: dict[str, int], uiux: Path, report: Report
+) -> None:
     dependents: dict[str, list[str]] = {uid: [] for uid in units}
     for u in units.values():
         for dep in u.depends:
@@ -217,6 +247,10 @@ def check_units(units: dict[str, Unit], reqs: dict[str, Requirement], report: Re
         for rid in u.covers:
             if reqs and rid not in reqs:
                 report.error(u.file, u.line, f"{u.id}: covers unknown requirement {rid}")
+        for sid in u.screens:
+            if sid not in screens:
+                where = "" if uiux.exists() else f" ({uiux.name} is missing)"
+                report.error(u.file, u.line, f"{u.id}: covers unknown screen {sid}{where}")
         if not u.tests:
             report.error(u.file, u.line, f"{u.id}: no test cases under **Tests**")
         for _, text in u.tests:
@@ -232,8 +266,8 @@ def check_units(units: dict[str, Unit], reqs: dict[str, Requirement], report: Re
             report.warn(u.file, u.line, f"{u.id}: {u.steps} steps; consider splitting (> {MAX_STEPS})")
         if u.status == "done" and any(not ticked for ticked, _ in u.tests):
             report.warn(u.file, u.line, f"{u.id}: done but has unticked tests")
-        if not u.covers and not dependents[u.id]:
-            report.warn(u.file, u.line, f"{u.id}: covers no requirement and nothing depends on it")
+        if not (u.covers or u.screens) and not dependents[u.id]:
+            report.warn(u.file, u.line, f"{u.id}: covers no requirement or screen and nothing depends on it")
 
 
 def check_cycles(units: dict[str, Unit], report: Report) -> None:
@@ -274,6 +308,33 @@ def check_coverage(units: dict[str, Unit], reqs: dict[str, Requirement], prd: Pa
                 report.warn(prd, r.line, f"{r.id}/{ac}: no unit test cites it")
 
 
+def check_screens(units: dict[str, Unit], screens: dict[str, int], uiux: Path, report: Report) -> None:
+    active = [u for u in units.values() if u.active]
+    covered = {sid for u in active for sid in u.screens}
+    if active:
+        for sid, line in screens.items():
+            if sid not in covered:
+                report.warn(uiux, line, f"{sid}: no unit covers it (add it to a unit's Covers line)")
+    mockups = uiux.parent / "wireframes.html"
+    if not mockups.exists():
+        if screens:
+            report.warn(uiux, None, f"wireframes.html is missing; {uiux.name} lists {len(screens)} screen(s)")
+        return
+    html = mockups.read_text()
+    built = set(SCREEN_ID.findall(html))
+    for sid, line in screens.items():
+        if sid not in built:
+            report.warn(uiux, line, f"{sid}: no <section id=\"{sid}\"> in wireframes.html")
+    for sid in sorted(built - set(screens)):
+        report.warn(mockups, None, f"{sid}: section has no '### {sid} · Name' heading in {uiux.name}")
+    for m in EXTERNAL.finditer(html):
+        url = next(g for g in m.groups() if g)
+        host = urlparse(url if url.startswith("http") else f"https:{url}").hostname or ""
+        if host not in FONT_HOSTS:
+            line = html.count("\n", 0, m.start()) + 1
+            report.warn(mockups, line, f"loads {url} from the network; inline it so the file works offline")
+
+
 # ---------------------------------------------------------------- output
 
 
@@ -295,7 +356,7 @@ def status_block(phases: list[Phase], units: dict[str, Unit], plan: Path) -> str
         out += [f"#### Phase {ph.number}: {ph.name} ([{ph.file.name}]({ph.file.relative_to(plan).as_posix()}))", ""]
         out += ["| Unit | Title | Status | Depends on | Covers |", "|---|---|---|---|---|"]
         for u in ph.units:
-            deps, cov = ", ".join(u.depends) or "—", ", ".join(u.covers) or "—"
+            deps, cov = ", ".join(u.depends) or "—", ", ".join(u.covers + u.screens) or "—"
             out.append(f"| {u.id} | {u.title} | {u.status or '?'} | {deps} | {cov} |")
         out.append("")
     out += ["### Dependency graph", "", "```mermaid", "flowchart LR"]
@@ -354,6 +415,8 @@ def main() -> None:
         sys.exit(f"{docs} not found. Create it with scripts/init_docs.py --name <Project>.")
 
     reqs = parse_prd(prd, report) if prd.exists() else {}
+    uiux = docs / "uiux.md"
+    screens = parse_uiux(uiux, report) if uiux.exists() else {}
     if not prd.exists():
         report.warn(prd, None, "PRD.md is missing")
     files = sorted(plan.glob("phase-*.md"), key=lambda p: int(m.group(1)) if (m := PHASE_FILE.match(p.name)) else 0)
@@ -374,10 +437,12 @@ def main() -> None:
             print(f"{u.id}  {u.title}  ({report.where(u.file, u.line)})")
         return
 
-    check_units(units, reqs, report)
+    check_units(units, reqs, screens, uiux, report)
     check_cycles(units, report)
     check_coverage(units, reqs, prd, report)
-    for path in [prd, docs / "SPEC.md", *files]:
+    if uiux.exists():
+        check_screens(units, screens, uiux, report)
+    for path in [prd, uiux, docs / "wireframes.html", docs / "SPEC.md", *files]:
         if path.exists():
             placeholders(path, report)
     if not phases:
@@ -389,6 +454,8 @@ def main() -> None:
     summary = ", ".join(f"{s} {n}" for s, n in counts.items() if n)
     n_fr = sum(r.id.startswith("FR") for r in reqs.values())
     prd_counts = f"PRD: {n_fr} FR, {len(reqs) - n_fr} NFR"
+    if uiux.exists():
+        prd_counts += f" · UI: {len(screens)} screen(s)"
     print(f"Plan: {len(phases)} phase(s), {len(units)} unit(s) ({summary or 'none'}) · {prd_counts}")
     if args.strict:
         report.errors += report.warnings

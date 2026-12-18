@@ -60,7 +60,7 @@
 
 ## 9. User flows
 
-1. {{Key flow: numbered steps, including failure branches}}
+1. {{Key flow: numbered task steps, including failure branches. Screens and interactions belong in uiux.md.}}
 
 ## 10. Data and integrations
 

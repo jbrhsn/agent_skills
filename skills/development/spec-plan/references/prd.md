@@ -16,7 +16,7 @@ Contents: 1 Section guide · 2 Requirement format · 3 Acceptance criteria · 4 
 | 6 | Scope | MVP / Later / Out. MVP = the smallest release that proves value |
 | 7 | Functional requirements | `FR-###` (§2), grouped by capability, Must first |
 | 8 | Non-functional requirements | `NFR-###` (§4) |
-| 9 | User flows | The 2-5 key flows as numbered steps (or a mermaid flowchart) with failure branches; link designs |
+| 9 | User flows | The 2-5 key flows as task steps (or a mermaid flowchart) with failure branches. Screens, layout and interactions belong in `uiux.md`, which walks these flows screen by screen |
 | 10 | Data and integrations | What data exists, sensitivity, retention; which external systems, at product level |
 | 11 | Constraints and assumptions | Deadline, budget, platform, regulation; each assumption marked so it can be challenged |
 | 12 | Risks | Risk, likelihood, impact, mitigation |

@@ -52,10 +52,18 @@ Contents: 1 Rules · 2 Round procedure · 3 Question bank · 4 Recording answers
 - Budget limits for hosting, APIs, LLM tokens, gas.
 - Platforms: web, mobile, desktop, CLI? Browsers/devices? Accessibility level? Languages?
 
+**Look and feel (only if the product has a UI)**
+- Brand assets: logo, colours, fonts? A brand guide?
+- Two or three apps or sites whose feel they like, and what they like about them.
+- Mood in a few words (calm, playful, premium, no-nonsense); light, dark or both; compact or spacious?
+- Who will see the demo first (a client, investors, a portfolio), and on what device?
+- With no preference, offer two or three short style directions with a recommendation (`uiux-guide.md` §3) instead of an open question.
+
 **Delivery**
 - Deadline or milestones? Who builds it (solo, team, agents only)? Who reviews?
-- Hosting/deploy target and environments (staging, production)?
+- Hosting/deploy target and environments (staging, production)? Where should the mock-data preview live?
 - Must it fit an existing stack, repo or cloud account?
+- Does the project come with a learning track (`learnings/`) or posts about building it (`content-creation/`)?
 
 **AI features (only if the product uses LLMs)**
 - Which tasks does the model perform? What happens when it is wrong?
@@ -70,6 +78,7 @@ Contents: 1 Rules · 2 Round procedure · 3 Question bank · 4 Recording answers
 | Answer type | Where it goes |
 |---|---|
 | A requirement or scope decision | PRD: goals, scope, `FR-###`, `NFR-###` |
+| A screen, flow or visual-style answer | `uiux.md`: screens §4-§6, style §7 (the user's own words under Direction) |
 | A technical choice | SPEC: Decisions table `D-###` |
 | A "you decide" | Decision or assumption, marked as agent-chosen |
 | Still unknown, not blocking | PRD Open questions `Q-###` with the default being assumed |
@@ -82,3 +91,4 @@ Stop asking when all hold:
 - Every Must requirement has at least one Given/When/Then acceptance criterion you could test.
 - MVP scope and non-goals are explicit.
 - Load, data sensitivity, deploy target and budget are known or explicitly assumed.
+- For a product with a UI: the main devices are known, and the visual direction comes from the user or from a proposal they approved.

@@ -6,14 +6,14 @@ The skill's stance: the piece stays yours. It keeps your sentences where they wo
 
 ## How it works
 
-1. Reads the source draft (the file you name, else `draft.md` in the project root) and never modifies it.
-2. Reads `voice.md` from the project root. If it is missing it copies the template there and asks you to fill it in.
+1. Reads the source draft (the file you name, else `draft.md` in the content home: `content-creation/` when your project has that folder, else the project root) and never modifies it.
+2. Reads `voice.md` from the content home. If it is missing it copies the template there and asks you to fill it in.
 3. Makes sure it knows the reader and what they should do afterwards, offering suggestions built from your draft if not.
 4. Runs a gap check and asks up to 5 short questions if the draft lacks a clear point, concrete specifics, or a real story with some conflict. All questions go out in one message.
 5. Loads only the target platform's reference, writes the piece, runs the quality checks, and saves it. For LinkedIn and X, a small script also checks line and hook length.
 6. If you asked for images, writes `image_prompts.md` from the finished post.
 
-Everything it writes goes in the draft's folder; an existing file is never overwritten (`_v2`, `_v3` copies instead). `voice.md` always lives at the project root. Caveats, gaps, and the paragraphs worth rewriting in your own words come in the chat message, not the file.
+Everything it writes goes in the draft's folder; an existing file is never overwritten (`_v2`, `_v3` copies instead). `voice.md` always lives in the content home. Caveats, gaps, and the paragraphs worth rewriting in your own words come in the chat message, not the file.
 
 ## Platforms
 

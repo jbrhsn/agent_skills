@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Version:** 0.1
 - **Updated:** {{DATE}}
-- **Implements:** [PRD](PRD.md) v0.1
+- **Implements:** [PRD](PRD.md) v0.1 · [UI/UX](uiux.md) v0.1 (when the product has a UI)
 
 ## 1. Context and scope
 
@@ -37,8 +37,14 @@ flowchart LR
 ## 5. Project structure
 
 ```
-{{repo tree, feature-first, one comment per top-level folder}}
+docs/            planning: PRD, UI/UX, mockups, SPEC, plan
+development/
+  {{web/}}         {{frontend, feature-first; src/mocks/ holds the UI-first mock adapters and data}}
+  {{api/}}         {{backend, feature-first}}
+.github/         CI for every app (one job per folder)
 ```
+
+{{One line per folder that matters. For an existing repo that keeps its own layout, show the real tree.}}
 
 ## 6. Data model
 
@@ -58,6 +64,8 @@ erDiagram
 | Method | Path / function | Purpose (FR) | Auth | Request → Response | Errors |
 |---|---|---|---|---|---|
 | {{POST}} | {{/items}} | {{FR-001}} | {{role}} | {{shape}} | {{4xx cases}} |
+
+**Client data interface:** {{UI-first: one service module per feature (functions, types, errors) that screens call. A mock adapter implements it in the UI phases and the HTTP adapter later; `{{VITE_DATA_SOURCE=mock|api}}` picks one, per feature if needed.}}
 
 **External integrations:** {{system, purpose, timeout, retry, failure behaviour}}
 
@@ -91,12 +99,12 @@ sequenceDiagram
 |---|---|---|---|
 | Unit | {{tool}} | {{scope}} | {{CI}} |
 
-{{Test data, what is faked, how ACs map to tests (`FR-###/AC#` in test names).}}
+{{Test data, what is faked, how ACs map to tests (`FR-###/AC#` in test names). With UI-first, the same service tests run against the mock and the HTTP adapter, so the mocks can't drift from the real API.}}
 
 ## 12. Environments and deployment
 
 - **Local setup:** `{{command}}`
-- **Environments:** {{local, staging, production}}
+- **Environments:** {{local, preview (web app in mock mode, from phase 1, for client demos), staging, production}}
 - **Hosting:** {{where}}
 - **CI/CD:** {{pipeline}}
 - **Rollback:** {{how}}
@@ -107,7 +115,7 @@ sequenceDiagram
 - **Commands:** setup `{{cmd}}` · run `{{cmd}}` · test `{{cmd}}` · verify `{{cmd}}`
 - **Definition of done:** the unit's tests pass, verify is green, the unit's status and docs are updated, one commit per unit starting with its ID.
 - **Boundaries:** {{do-not-touch areas, when to stop and ask}}
-- **Docs protocol:** requirement changes go PRD → SPEC → plan before code.
+- **Docs protocol:** requirement changes go PRD → UI/UX → SPEC → plan before code.
 
 ## 14. Alternatives considered
 

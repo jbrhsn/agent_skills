@@ -42,14 +42,15 @@ These protect the author's name and work. Everything else in this skill is a def
 ## File locations
 
 - **Project root:** the root of the current Git repository, or the working directory outside one.
+- **Content home:** `<project root>/content-creation/` when that folder exists, else the project root. Repos laid out by the `spec-plan` skill keep docs, code, and content in separate top-level folders, and the author's writing belongs with the content, not beside the code.
 - **Draft folder:** the directory holding the source draft, however deep. For `posts/2026/launch/draft.md` it is `posts/2026/launch/`.
 - Everything this skill writes goes in the draft folder: the output, its `_v` copies, `image_prompts.md`, and `notes.md`.
-- `voice.md` is the one exception: it always lives at `<project root>/voice.md`, so it survives across drafts. Never look for it in, or copy it into, the draft folder.
+- `voice.md` is the one exception: it always lives in the content home, so it survives across drafts. Never look for it in, or copy it into, the draft folder. If `content-creation/` exists but `voice.md` is only at the project root (an older layout), read it from there and suggest moving it; never copy it.
 
 ## Inputs
 
-- **Source draft** (required): the file the user names, else `draft.md` in the project root.
-- **`voice.md`** in the project root (required). The template at `assets/voice.template.md` is not the author's voice; never read it as one.
+- **Source draft** (required): the file the user names, else `draft.md` in the content home.
+- **`voice.md`** in the content home (required). The template at `assets/voice.template.md` is not the author's voice; never read it as one.
 - **Target platform:** LinkedIn, Medium, or X (required).
 - **Audience and goal:** who the piece is for (a role in a situation) and what that reader should think, do, or save afterwards. From the request, else the draft; step 4 asks for what is missing.
 - Optional: length and other constraints.
@@ -88,8 +89,8 @@ Exceptions to clean output: in `x_posts.md` each post sits in its own code block
 
 Steps 1-5 may each need a question. Ask them all in one message, then wait; steps 4 and 5 need a draft that has been read. In a non-interactive run, list the step 1-3 questions in the final message, write the step 4-5 questions to `notes.md` in the draft folder, and stop.
 
-1. **Source draft.** The file the user named, else `draft.md` in the project root. If neither exists, ask which file to use or ask the user to write a first draft. If it has a `## Your draft` heading, apply "Idea scaffolds". Read it in full.
-2. **Voice.** Read `<project root>/voice.md` in full. If it is missing, copy `assets/voice.template.md` there, say you created it, and ask the user to fill it in. If its title still contains `TEMPLATE`, it is unfilled: ask the user to fill it in and remove `TEMPLATE`. Don't write without a filled voice profile; the piece would come out in a generic voice.
+1. **Source draft.** The file the user named, else `draft.md` in the content home. If neither exists, ask which file to use or ask the user to write a first draft. If it has a `## Your draft` heading, apply "Idea scaffolds". Read it in full.
+2. **Voice.** Read `voice.md` from the content home in full. If it is missing, copy `assets/voice.template.md` there, say you created it, and ask the user to fill it in. If its title still contains `TEMPLATE`, it is unfilled: ask the user to fill it in and remove `TEMPLATE`. Don't write without a filled voice profile; the piece would come out in a generic voice.
 3. **Platform and images.** If the user named no platform, ask. If they mentioned images without a number, ask how many, offering the options from the "Image count" table in `references/images.md` (read only that table now). Ask nothing about images they did not mention. Non-interactive: use the recommended count and say so.
 4. **Audience and goal.** Audience is known when the request or draft names a specific reader group: a role, a type of team, or a situation ("data teams weighing a cluster upgrade"). "Everyone" and "professionals" don't count. Goal is known when either states what the reader should think, do, or save, or the draft closes with explicit advice to a named reader. For each that is missing, offer your top 3 suggestions, best first and marked "(recommended)", plus "Other (tell me)", built only from what the draft says. Treat the answers as direction, not new facts about the author.
 5. **Gap check.** Read `references/core-principles.md` and apply its "Gap check" to the draft. If the draft is thin, ask up to 5 short, specific questions rather than writing around the gap. Test every condition: a story where everything went to plan is thin even with good numbers, so ask what went wrong or nearly did. Answers become source material alongside the draft.

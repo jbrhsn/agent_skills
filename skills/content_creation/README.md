@@ -15,5 +15,5 @@ uv run scripts/sync_all.py --dry-run
 uv run scripts/sync_all.py
 ```
 
-The skills operate directly in the user's workspace. Bundled reference guides and templates resolve relative to the skill directory; the author's voice profile, `voice.md`, lives in the project root.
+The skills operate directly in the user's workspace. Bundled reference guides and templates resolve relative to the skill directory; the author's voice profile, `voice.md`, lives in `content-creation/` when the project has that folder, else in the project root.
 

@@ -8,11 +8,11 @@ Contents: Inputs · Review steps · Components · Scoring · Report layout · Im
 
 ## Inputs
 
-- **Post:** the file the user names. Otherwise, the highest `_v` version of `linkedin_post`, `medium_article`, or `x_posts` in the draft folder; if several platforms have one, ask which. If the user pastes the post as text, save it verbatim as `<platform stem>.md` in the project root, following the no-overwrite rule, and say so. Never modify the post.
+- **Post:** the file the user names. Otherwise, the highest `_v` version of `linkedin_post`, `medium_article`, or `x_posts` in the draft folder; if several platforms have one, ask which. If the user pastes the post as text, save it verbatim as `<platform stem>.md` in the content home (SKILL.md, File locations), following the no-overwrite rule, and say so. Never modify the post.
 - **Platform:** from the file name (`linkedin_post` is LinkedIn, `medium_article` is Medium, `x_posts` is X), else from the request; else ask.
 - **Report name:** the post's file name with `_virality` before `.md`: `linkedin_post.md` gives `linkedin_post_virality.md`, and `linkedin_post_v2.md` gives `linkedin_post_v2_virality.md`. If that report exists, save `<report name>_v2.md`, then `_v3`.
 - **Source draft (optional):** the file the user names, else `draft.md` in the post's folder (only the text under `## Your draft` if it has that heading). It is the fact source for fixes. With no draft, the post itself is the only fact source, and the post may come from anywhere, not only from this skill.
-- **Voice:** `voice.md` in the project root. Review reads it if it exists and never creates it. Improve needs it filled, as SKILL.md step 2 sets out.
+- **Voice:** `voice.md` in the content home. Review reads it if it exists and never creates it. Improve needs it filled, as SKILL.md step 2 sets out.
 - **Audience and goal:** from the request, the draft, or a `**For:**` line. If none states them, Review infers them from the post and marks the "Built for" line "inferred"; it asks nothing.
 
 ## Review steps

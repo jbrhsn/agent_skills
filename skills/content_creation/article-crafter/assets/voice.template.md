@@ -1,6 +1,6 @@
 # Voice Guide (TEMPLATE: fill this in)
 
-The agent reads this file from your project root before writing. The more specific it is, the less the output sounds like generic AI.
+The agent reads this file before writing. It lives in `content-creation/` if your project has that folder, else in the project root. The more specific it is, the less the output sounds like generic AI.
 
 Replace every example below with your own. When done, delete this paragraph and remove "(TEMPLATE: fill this in)" from the title; the agent will not write until you do.
 

@@ -5,9 +5,9 @@ Contents: 1 Executing a unit · 2 When reality disagrees with the plan · 3 Chan
 ## 1. Executing a unit
 
 1. `check_plan.py --next` lists units whose dependencies are all `done`. Take the lowest ID unless the user picks another. Parallel agents each take a different ready unit.
-2. Read the unit, the FRs/NFRs it covers (PRD), and the SPEC sections it touches. Nothing else is required context.
+2. Read the unit, the FRs/NFRs it covers (PRD), the screens it covers (`uiux.md` §6 and the matching section of `wireframes.html`), and the SPEC sections it touches. Nothing else is required context.
 3. Set its status to `in-progress` (and run `check_plan.py --write` so the index shows it).
-4. Implement following the SPEC's engineering rules (§13). Write the unit's tests first when practical.
+4. Implement following the SPEC's engineering rules (§13), with code under `development/<app>/` when the repo uses that layout. Write the unit's tests first when practical. A screen unit matches its mockup: the tokens, the layout, the states, the copy.
 5. Run the unit's **Verify** commands. All tests listed in the unit must pass; tick them (`- [x]`).
 6. Set status `done`, run `check_plan.py --write`, commit with the unit ID first: `U07: reset password by email`.
 7. Report: what changed, tests added, anything deferred (as a new unit or `Q-###`, never silently).
@@ -23,15 +23,18 @@ Never start a unit whose dependencies aren't `done`. Never mark a unit `done` wi
 | A step turns out unnecessary | Remove the step; note it in the unit's Done-when line |
 | Design doesn't work | Stop coding. Propose the SPEC change to the user, record it as a decision (`D-###`, superseding the old one), then update affected units |
 | Test reveals an ambiguous AC | Ask the user; record the answer in the PRD AC, then continue |
+| Client feedback on the demo changes a screen | Treat it as a requirement change (§3): `uiux.md` and the mockups first, then the units |
+| The real API can't meet the client data interface | Stop. Propose the interface change as a decision (`D-###`); update the mock adapter and its tests in the same unit as the HTTP adapter, so they never disagree |
 
 ## 3. Changing requirements
 
 Change flows top-down. Never edit code first.
 
 1. **PRD:** edit or add `FR`/`NFR`/`AC`; removed requirements get priority `Won't` with a reason, not deletion. Add a Changelog line (date, version bump, what, why).
-2. **SPEC:** update affected sections; add a decision if the "how" changed.
-3. **Plan:** add new units (new IDs at the end of the numbering), edit `todo` units, mark obsolete ones `dropped`. Done units that need rework get a new follow-up unit; don't reopen history.
-4. `check_plan.py --write`, and tell the user what changed in the plan (units added, dropped, re-ordered).
+2. **UI/UX:** update the affected screens, flows or style in `uiux.md` (Changelog line), then the matching sections of `wireframes.html`.
+3. **SPEC:** update affected sections; add a decision if the "how" changed.
+4. **Plan:** add new units (new IDs at the end of the numbering), edit `todo` units, mark obsolete ones `dropped`. Done units that need rework get a new follow-up unit; don't reopen history.
+5. `check_plan.py --write`, and tell the user what changed in the plan (units added, dropped, re-ordered).
 
 ## 4. Keeping docs honest
 
