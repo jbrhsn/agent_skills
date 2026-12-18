@@ -113,4 +113,4 @@ U02 and U03 can run in parallel once U01 is done. `check_plan.py --next` reports
 
 ## 8. Validation
 
-Run `scripts/check_plan.py` until it reports 0 errors (stop after three runs stuck on the same error, per SKILL.md rule 6), then `--write` to refresh `docs/plan/README.md` (status table, progress, dependency graph, ready units). Warnings are judgment calls: fix them or state in the unit why they don't apply.
+Run `scripts/check_plan.py` until it reports 0 errors (if it keeps failing on something only the user can settle, ask), then `--write` to refresh `docs/plan/README.md` (status table, progress, dependency graph, ready units). Warnings are judgment calls: fix them or state in the unit why they don't apply.

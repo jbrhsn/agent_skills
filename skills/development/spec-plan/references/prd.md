@@ -62,7 +62,7 @@ Contents: 1 Section guide · 2 Requirement format · 3 Acceptance criteria · 4 
 
 Categories to consider: performance, scalability, availability, security, privacy, compliance, accessibility, observability, cost, maintainability, portability. Only write the ones that constrain this product; each needs a number and a verification method.
 
-## 5. Quality bar (check before the gate)
+## 5. Quality bar (check before asking for approval)
 
 - [ ] A newcomer understands the problem and MVP from §1-§6 alone.
 - [ ] Every Must/Should FR has a story and ≥1 testable AC with a failure path.

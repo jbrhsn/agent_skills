@@ -4,7 +4,7 @@ Rules, references and scaffolds for writing the least code that is correct, type
 
 ## Approach
 
-`SKILL.md` holds ten non-negotiables that apply to every code change (ask before costly choices, smallest correct change, classes only for stateful units, validation at the edge, config from the environment, loud failures, tests for behaviour, few dependencies, green before done) and a load map that routes each task to the one or two references it needs. In an existing codebase, its conventions win; migrations are proposed separately.
+`SKILL.md` states the outcome (the least code that is correct, typed, tested, and deployable, with verification green), what good code looks like, nine opinionated defaults each with its reason, the mediocre moves to avoid, and a load map that routes each task to the one or two references it needs. Two hard rules: no secrets in code, logs, or git, and a task is done only when `verify.py` exits 0. In an existing codebase, its conventions win; migrations are proposed separately.
 
 ## Bundled helpers
 

@@ -40,7 +40,7 @@ Contents: 1 Bounded feature (normal) · 2 Migration with an unresolved decision 
 
 **Request:** "Plan the integration with the partner's new shipping API. Docs aren't out yet."
 
-**Branch:** no API contract exists, so endpoints, payloads and failure modes cannot be designed. Rule 7 applies.
+**Branch:** no API contract exists, so endpoints, payloads and failure modes cannot be designed. Firm rule 3 applies: plan around the unknown instead of inventing it.
 
 **Produced:**
 

@@ -56,7 +56,7 @@ This section is the project's standing instructions for coding agents. Keep it s
 - Boundaries: files or areas agents must not modify, secrets handling, when to stop and ask (new dependency with cost, schema change outside the unit, failing test they didn't cause).
 - Docs protocol: requirement changes go PRD → SPEC → plan before code (`execute-and-change.md`).
 
-## 6. Quality bar (check before the gate)
+## 6. Quality bar (check before asking for approval)
 
 - [ ] Every Must FR and every NFR appears in §3, §8 or §9 (where it is handled).
 - [ ] Every entity in §6 is used by some FR; every endpoint in §7 serves some FR.

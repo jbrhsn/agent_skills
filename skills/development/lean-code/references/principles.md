@@ -1,13 +1,15 @@
 # Principles (all languages)
 
+Defaults with their reasons. Break one when the code is clearer for it; an existing codebase's conventions win.
+
 Contents: 1 Minimal code · 2 Structure that scales · 3 Classes vs functions · 4 Naming · 5 Types and validation · 6 Errors · 7 Config and secrets · 8 Logging · 9 Testing · 10 Dependencies · 11 Comments · 12 Performance · 13 Security baseline · 14 Bloat patterns to delete
 
 ## 1. Minimal code
 
 - Solve the stated problem only. No "might need later" parameters, flags, hooks, base classes or plugin systems.
-- Abstract on the **second** real use. Three similar lines beat one premature helper.
+- Abstract on the **second** real use. Three similar lines beat one premature helper: until the second use you are guessing what varies, and a wrong abstraction is harder to undo than duplication.
 - Delete dead code, commented-out code, unused imports, unused parameters. Git remembers.
-- No pass-through wrappers (a function or class that only forwards to another).
+- No pass-through wrappers (a function or class that only forwards to another): they add a hop to every read and protect against nothing.
 - No getters/setters around plain data. Use data classes / plain objects.
 - Guard clauses and early returns over nested `if`/`else`. Max nesting depth 2-3.
 - Use the language's built-ins (comprehensions, `map`/`filter`, `Object.groupBy`, `itertools`, OpenZeppelin) before writing your own.
@@ -23,9 +25,9 @@ Scale comes from **boundaries**, not from layers you don't need yet.
   1. *Edges*: HTTP routes, CLI, UI, contract entry points. Parse input, call logic, format output. No business rules.
   2. *Logic*: plain functions and services. No framework imports where avoidable.
   3. *Adapters*: database, LLM, HTTP, chain clients. One class per external system.
-- **One composition root.** `main` / `app` factory builds clients once and passes them in. No hidden globals, no import-time side effects, no singletons reached for from deep inside.
+- **One composition root.** `main` / `app` factory builds clients once and passes them in. No hidden globals, no import-time side effects, no singletons reached for from deep inside, because those make tests order-dependent and hide what a function really needs.
 - **Shared code** lives in `lib/` (or `core/`) only once two features use it. No `utils.py` junk drawer: name modules by what they do (`slug.py`, `money.ts`).
-- **No barrel/index re-export files** unless a framework requires them; import from the defining module.
+- **No barrel/index re-export files** unless a framework requires them; import from the defining module. Barrels hide where code lives and invite import cycles.
 
 ## 3. Classes vs functions
 
@@ -49,7 +51,7 @@ Class rules: dependencies passed through the constructor; no work in the constru
 - Annotate every public function signature. Let inference handle locals.
 - No `Any` / `any`. Use `unknown` / `object` and narrow.
 - Model data with types that make invalid states unrepresentable: enums/literal unions over strings, discriminated unions over optional-field soup.
-- Validate untrusted input **once** at the edge with a schema (pydantic, zod), then pass the typed result inward. Never re-validate inside.
+- Validate untrusted input **once** at the edge with a schema (pydantic, zod), then pass the typed result inward. Don't re-validate inside: duplicated checks drift apart and blur which layer owns the rule.
 
 ## 6. Errors
 
@@ -76,7 +78,7 @@ Class rules: dependencies passed through the constructor; no work in the constru
 ## 9. Testing
 
 - Test public behaviour through the public interface: endpoints, exported functions, contract methods. Not private helpers.
-- Prefer real objects and in-memory fakes over mocks. Mock only at process boundaries (network, LLM, chain), and do it by passing a fake into the constructor.
+- Prefer real objects and in-memory fakes over mocks. Mocks test that you called something, not that the code works, and they break on every refactor. Fake only at process boundaries (network, LLM, chain), by passing the fake into the constructor.
 - One behaviour per test; name tests as sentences (`test_rejects_expired_token`).
 - Pyramid: many unit tests, some integration tests (real DB in a container when one exists), few end-to-end.
 - A bug fix starts with a failing test.

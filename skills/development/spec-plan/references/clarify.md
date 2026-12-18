@@ -73,7 +73,7 @@ Contents: 1 Rules · 2 Round procedure · 3 Question bank · 4 Recording answers
 | A technical choice | SPEC: Decisions table `D-###` |
 | A "you decide" | Decision or assumption, marked as agent-chosen |
 | Still unknown, not blocking | PRD Open questions `Q-###` with the default being assumed |
-| Still unknown and blocking | Don't proceed past the PRD gate; ask again or narrow the scope |
+| Still unknown and blocking | Don't move past PRD approval; ask again or narrow the scope |
 
 ## 5. Stop condition
 
