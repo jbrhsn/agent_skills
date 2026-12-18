@@ -1,0 +1,6 @@
+# Supply-chain guard (Cargo 1.100+): never resolve crate versions published less than 24 hours
+# ago, so a hijacked release is usually yanked before it reaches you. Versions already in
+# Cargo.lock are unaffected. For a vetted urgent fix:
+#   CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow cargo update <crate> --precise <version>
+[registry]
+global-min-publish-age = "24 hours"

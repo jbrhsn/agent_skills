@@ -8,7 +8,7 @@ Contents: 1 Map the codebase · 2 Record it · 3 Differences from a new project 
 
 Spend effort proportional to the change. For a small feature, only the touched area.
 
-1. **Stack and commands:** manifests (`pyproject.toml`, `package.json`, `foundry.toml`, `go.mod`, Dockerfiles, CI workflows). Note how to install, run, test, lint, deploy. Run the test suite once to learn the baseline (record failures; don't fix them unasked).
+1. **Stack and commands:** manifests (`pyproject.toml`, `package.json`, `foundry.toml`, `Cargo.toml`, `go.mod`, Dockerfiles, CI workflows). Note how to install, run, test, lint, deploy. Run the test suite once to learn the baseline (record failures; don't fix them unasked).
 2. **Structure:** top-level folders, entry points, how features are organized, where config and secrets come from.
 3. **Domain:** main entities/models, API routes, background jobs, contracts. Grep for the nouns in the user's idea.
 4. **Conventions:** naming, error handling, test style, patterns already used for similar features. New units must follow them (existing conventions win over `lean-code` defaults).

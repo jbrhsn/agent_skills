@@ -51,7 +51,7 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 | Skill | What it does |
 |---|---|
 | [**spec-plan**](./skills/development/spec-plan/README.md) | Turn a vague idea or a change to an existing codebase into a PRD, a UI/UX doc with styled single-file HTML mockups, a technical SPEC and a phased plan of dependency-mapped units with test cases under `docs/`, with an approval gate after each. Plans build the frontend first on mock data, so there is something to demo from phase 1, and new repos keep code in `development/` — then execute the plan one unit at a time |
-| [**lean-code**](./skills/development/lean-code/README.md) | Rules, references and scaffolds for minimal, typed, tested, deployable code in Python (uv, FastAPI), TypeScript/Node (pnpm, Hono), React (Vite or Next.js) and Solidity (Foundry) — scaffold a repo with CI, hooks and Docker, write or refactor code, or run a severity-ordered review |
+| [**lean-code**](./skills/development/lean-code/README.md) | Rules, references and scaffolds for minimal, typed, tested, deployable code in Python (uv, FastAPI), TypeScript/Node (pnpm, Hono), React (Vite or Next.js), Solidity (Foundry) and Rust (Cargo, axum, clap) — write features and fixes as the smallest correct diff, simplify bloated code with dead-code tools and a net line count, scaffold a repo with CI, hooks and Docker, or run a severity-ordered review |
 
 ### [Content Creation](./skills/content_creation/)
 

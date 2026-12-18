@@ -9,6 +9,7 @@ Examples:
   uv run scripts/scaffold.py node-api notes-api
   uv run scripts/scaffold.py react my-web --flavor vite
   uv run scripts/scaffold.py dapp my-dapp --web next
+  uv run scripts/scaffold.py rust ledger-api --kind api
   uv run scripts/scaffold.py react web --flavor vite --dir development   # inside an existing repo
 
 Inside an existing git repository the project becomes a folder of that repository: no
@@ -32,11 +33,26 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 EXTRAS = ("docker", "ci", "hooks")
 LLM_SDK = {"anthropic": "anthropic", "openai": "openai"}
+RUST_DEFAULT = "1.100"  # used when rustc is missing (dry runs); otherwise the installed major.minor
+# `cargo add` arguments per --kind: only the features the template uses.
+RUST_DEPS = {
+    "api": (
+        ("axum", "thiserror", "tracing"),
+        ("tokio", "--features", "macros,rt-multi-thread,net,signal"),
+        ("serde", "--features", "derive"),
+        ("tracing-subscriber", "--features", "env-filter,json"),
+        ("tower-http", "--features", "trace"),
+        ("--dev", "serde_json"),
+        ("--dev", "tower", "--features", "util"),
+    ),
+    "cli": (("anyhow",), ("clap", "--features", "derive")),
+}
 INSTALL_HINTS = {
     "uv": "https://docs.astral.sh/uv/getting-started/installation/",
     "node": "https://nodejs.org (current LTS)",
     "pnpm": "https://pnpm.io/installation",
     "forge": "https://getfoundry.sh (curl -L https://foundry.paradigm.xyz | bash && foundryup)",
+    "cargo": "https://rustup.rs (installs rustup, cargo and the stable toolchain)",
     "git": "https://git-scm.com/downloads",
     "prek": "uv tool install prek  (or brew install prek)",
 }
@@ -149,6 +165,24 @@ def inside_git_repo(target: Path) -> bool:
     except OSError:  # git missing: need() reports it later
         return False
     return result.returncode == 0 and result.stdout.strip() == "true"
+
+
+def rust_version() -> str:
+    """The installed compiler's major.minor (pinned in rust-toolchain.toml and the Docker image)."""
+    try:
+        out = subprocess.run(["rustc", "--version"], capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return RUST_DEFAULT
+    match = re.search(r"(\d+\.\d+)\.\d+", out)
+    return match.group(1) if match else RUST_DEFAULT
+
+
+def install_prek(p: Project) -> None:
+    """prek is not a project dependency here (no package.json or pyproject), so use the global one."""
+    if shutil.which("prek"):
+        p.run("prek", "install")
+    else:
+        print(f"! prek not found; install it ({INSTALL_HINTS['prek']}) and run `prek install`.")
 
 
 def ensure_line(text: str, line: str) -> str:
@@ -322,10 +356,33 @@ def dapp(p: Project, args: argparse.Namespace) -> None:
             web.scripts(prepare="cd .. && prek install")
             web.run("pnpm", "run", "prepare")
     elif "hooks" in p.extras:
-        if shutil.which("prek"):
-            p.run("prek", "install")
-        else:
-            print(f"! prek not found; install it ({INSTALL_HINTS['prek']}) and run `prek install`.")
+        install_prek(p)
+
+
+def rust(p: Project, args: argparse.Namespace) -> None:
+    need("cargo", "git")
+    if args.kind == "cli":
+        p.extras.discard("docker")  # a CLI ships as a binary (`cargo install`), not a container
+    if not p.dry_run:
+        p.root.mkdir(parents=True, exist_ok=True)
+    p.run("cargo", "init", "--vcs", "none" if p.in_repo else "git", "--name", p.name)
+    # Toolchain pin and the 24 h release-age guard go in before the first dependency resolves.
+    p.copy("rust/shared")
+    for crate in RUST_DEPS[args.kind]:
+        p.run("cargo", "add", *crate)
+    p.copy(f"rust/{args.kind}")
+    lints = p.render((ASSETS / "rust/cargo-lints.toml").read_text())
+    p.edit(
+        "Cargo.toml",
+        lambda t: re.sub(r"(?m)^(edition = .*)$", r"\1\npublish = false", t, count=1).rstrip("\n") + "\n\n" + lints,
+    )
+    p.edit(".gitignore", lambda t: ensure_line(ensure_line(t, "/target"), ".env"))
+    p.copy_extras("rust")
+    if "hooks" in p.extras:
+        install_prek(p)
+    p.run("cargo", "fmt")
+    p.run("cargo", "clippy", "--all-targets", "--", "-D", "warnings")
+    p.run("cargo", "test")
 
 
 # ---------------------------------------------------------------- cli
@@ -358,6 +415,9 @@ def parse(argv: list[str]) -> argparse.Namespace:
             sp.add_argument("--flavor", choices=["vite", "next"], required=True, help="ask the user")
         if name == "dapp":
             sp.add_argument("--web", choices=["vite", "next", "none"], required=True, help="ask the user")
+    rs = stack("rust", "Rust crate: api (axum, tokio, tracing) or cli (clap, anyhow); clippy pedantic, cargo-deny")
+    rs.add_argument("--kind", choices=["api", "cli"], required=True, help="ask the user")
+    rs.add_argument("--rust", help="toolchain major.minor to pin (default: the installed rustc)")
     return root.parse_args(argv)
 
 
@@ -373,6 +433,7 @@ def main() -> None:
         "__PKG__": args.name.replace("-", "_"),
         "__PYTHON__": getattr(args, "python", "3.14"),
         "__NODE__": getattr(args, "node", "26"),
+        "__RUST__": (args.rust or rust_version()) if args.stack == "rust" else RUST_DEFAULT,
     }
     extras = {e for e in EXTRAS if not getattr(args, f"no_{e}")}
     in_repo = inside_git_repo(root)
@@ -385,7 +446,7 @@ def main() -> None:
             "  and a root .pre-commit-config.yaml (assets/dapp/ci/web and assets/dapp/hooks/web show both).\n",
             flush=True,
         )
-    stacks = {"python-ai": python_ai, "node-api": node_api, "react": react, "dapp": dapp}
+    stacks = {"python-ai": python_ai, "node-api": node_api, "react": react, "dapp": dapp, "rust": rust}
     try:
         stacks[args.stack](Project(root, values, extras, args.dry_run, in_repo), args)
     except (subprocess.CalledProcessError, OSError) as err:

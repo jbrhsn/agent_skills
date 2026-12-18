@@ -1,0 +1,6 @@
+# Pins the compiler for everyone: rustup, CI (setup-rust-toolchain) and the Docker build read it.
+# Bump it on purpose every few releases (https://releases.rs), in its own commit.
+[toolchain]
+channel = "__RUST__"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

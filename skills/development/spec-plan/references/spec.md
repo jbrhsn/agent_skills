@@ -28,7 +28,7 @@ Contents: 1 Section guide · 2 Choosing the stack · 3 Diagrams · 4 Decisions �
 ## 2. Choosing the stack
 
 - If the user mandated a stack, record it and move on.
-- If the `lean-code` skill is installed, use its defaults (Python: uv/FastAPI; TypeScript: Node LTS, pnpm, Hono; React: Vite or Next.js; Solidity: Foundry) and its scaffold commands for Phase 1 (with `--dir development`). Don't restate its coding rules; reference them.
+- If the `lean-code` skill is installed, use its defaults (Python: uv/FastAPI; TypeScript: Node LTS, pnpm, Hono; React: Vite or Next.js; Solidity: Foundry; Rust: Cargo with axum or clap) and its scaffold commands for Phase 1 (with `--dir development`). Don't restate its coding rules; reference them.
 - Pick a styling approach that expresses the `uiux.md` §7 tokens directly (CSS variables, or a Tailwind theme built from them), so the built UI matches the approved mockups instead of drifting toward a library's default look.
 - Otherwise choose mainstream, well-maintained options and ask the user about any choice that is costly to reverse: database, auth provider, hosting, LLM provider, chain, monorepo vs separate repos.
 - Prefer fewer moving parts: one deployable, one database, managed services over self-hosted until NFRs demand otherwise.
