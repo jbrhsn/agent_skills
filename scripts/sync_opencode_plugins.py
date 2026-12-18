@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
 # ///
-"""Sync OpenCode plugin runtime files to ~/.config/opencode/plugin."""
+"""Sync OpenCode plugin runtime files to ~/.config/opencode/plugins."""
 
 import argparse
 import shutil
@@ -42,6 +42,7 @@ def sync_plugins(dest_dir: Path, selected: list[dict], dry_run: bool = False) ->
         print(f"{'→ Would remove' if dry_run else '🗑  Removed'} (deselected): {stale}")
     if not dry_run:
         plug.write_manifest(dest_dir, [src.name for _, src in files])
+    plug.retire_legacy(dest_dir.parent / "plugin", dest_dir, dry_run)
 
     mode_str = "🔍 DRY RUN: No files were modified" if dry_run else "✅ Sync complete!"
     print(f"\n{mode_str}\n  Synced:  {synced} plugins\n  Skipped: {skipped} plugins\n")
@@ -54,7 +55,7 @@ def sync_plugins(dest_dir: Path, selected: list[dict], dry_run: bool = False) ->
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sync OpenCode plugins to ~/.config/opencode/plugin")
+    parser = argparse.ArgumentParser(description="Sync OpenCode plugins to ~/.config/opencode/plugins")
     parser.add_argument("--dry-run", action="store_true", help="Preview without modifying files")
     parser.add_argument("--plugins", default="", help="Comma-separated plugin names to install")
     args = parser.parse_args()
@@ -67,7 +68,7 @@ def main() -> int:
         print(f"✗ {e}")
         return 1
 
-    return sync_plugins(get_dest("OPENCODE_PLUGINS", ".config/opencode/plugin"), selected, args.dry_run)
+    return sync_plugins(get_dest("OPENCODE_PLUGINS", ".config/opencode/plugins"), selected, args.dry_run)
 
 
 if __name__ == "__main__":

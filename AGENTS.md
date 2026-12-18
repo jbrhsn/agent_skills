@@ -42,4 +42,4 @@ Single-platform flags: `--opencode-only`, `--claude-only`, `--codex-only`, `--bo
 - `~/.claude/` and `~/.gemini/config/` hold settings and history. Never wipe them. Pruning is limited to the folders listed in each destination's manifest, so keep it that way and don't replace it with a directory wipe.
 - Destinations also hold skills this repo doesn't manage. Leave them alone.
 - An OpenCode plugin's tool is available to every agent unless an overlay denies it, so the plugin's runtime file and its overlays must install together. `--plugins` handles both, and omitting it uninstalls plugins.
-- OpenCode reads the singular paths `~/.config/opencode/agent` and `~/.config/opencode/plugin`, even though its docs say plural. Don't "fix" them.
+- Each destination follows its platform's documented location and format, recorded with sources under "Platform standards" in `scripts/README.md`. Check that table before changing a path, and update it when a platform changes.

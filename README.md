@@ -73,7 +73,7 @@ Three base definitions in [`agents/`](./agents/), built around a safety split: t
 | **executor** | `subagent` | Implements *and verifies* one unit end-to-end. Edit + bash, with `rm -rf`, `git push`, `sudo` and friends behind `ask` |
 | **ask** | `primary` | Read-only conversational exploration. No edit, bash, or delegation |
 
-Only `executor` translates to a Claude Code subagent (`~/.claude/agents/`) — Claude Code's own top-level session is the primary-agent equivalent. Antigravity has no per-mode agent files, so [`agents/ANTIGRAVITY_AGENTS.md`](./agents/ANTIGRAVITY_AGENTS.md) carries the equivalent standing rules into its one global instructions file. See [`agents/README.md`](./agents/README.md).
+Only `executor` translates to a Claude Code subagent (`~/.claude/agents/`) — Claude Code's own top-level session is the primary-agent equivalent. For Antigravity, [`agents/ANTIGRAVITY_AGENTS.md`](./agents/ANTIGRAVITY_AGENTS.md) carries the equivalent standing rules into its global instructions file. See [`agents/README.md`](./agents/README.md).
 
 ## Plugins
 
@@ -106,8 +106,8 @@ uv run scripts/sync_all.py                                      # omit --plugins
 | What | Destination | Env override |
 |---|---|---|
 | OpenCode skills | `~/.config/opencode/skills/` | `OPENCODE_SKILLS` |
-| OpenCode agents | `~/.config/opencode/agent/` (singular) | `OPENCODE_AGENTS` |
-| OpenCode plugins | `~/.config/opencode/plugin/` (singular) | `OPENCODE_PLUGINS` |
+| OpenCode agents | `~/.config/opencode/agents/` | `OPENCODE_AGENTS` |
+| OpenCode plugins | `~/.config/opencode/plugins/` | `OPENCODE_PLUGINS` |
 | Claude Code skills | `~/.claude/skills/` | `CLAUDE_SKILLS` |
 | Claude Code agents | `~/.claude/agents/` | `CLAUDE_AGENTS` |
 | Codex / ChatGPT skills | `~/.agents/skills/` | `CODEX_SKILLS` |
@@ -140,7 +140,7 @@ Agents are one level deeper, under `agents/orchestrator_mode_agents/` and `agent
 cp agents/orchestrator_mode_agents/orchestrator.md \
    agents/orchestrator_mode_agents/executor.md \
    agents/ask_mode_agents/ask.md \
-   ~/.config/opencode/agent/
+   ~/.config/opencode/agents/
 ```
 
 ### Other harnesses

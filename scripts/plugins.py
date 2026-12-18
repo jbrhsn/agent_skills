@@ -169,6 +169,24 @@ def write_manifest(dest: Path, files: list[str]) -> None:
     (dest / MANIFEST_NAME).write_text(json.dumps(payload, indent=2) + "\n")
 
 
+def retire_legacy(legacy: Path, dest: Path, dry_run: bool = False) -> None:
+    """Remove files an older sync wrote to a legacy folder (OpenCode's singular `agent/`, `plugin/`).
+
+    OpenCode reads both the singular and plural folders, so leaving our old copies
+    behind would load every agent or plugin twice. Only manifest-owned files go;
+    anything else in the folder is left alone, and the folder is removed only if empty.
+    """
+    if legacy.resolve() == dest.resolve() or not (legacy / MANIFEST_NAME).is_file():
+        return
+    for stale in prune(legacy, set(), dry_run):
+        print(f"{'→ Would remove' if dry_run else '🗑  Removed'} (moved to {legacy.name}s/): {legacy / stale}")
+    if dry_run:
+        return
+    (legacy / MANIFEST_NAME).unlink()
+    if not any(legacy.iterdir()):
+        legacy.rmdir()
+
+
 def prune(dest: Path, keep: set[str], dry_run: bool = False) -> list[str]:
     """Remove files this tooling wrote previously that are no longer selected.
 

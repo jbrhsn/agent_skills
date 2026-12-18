@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
 # ///
-"""Sync OpenCode agents to ~/.config/opencode/agent, composing selected plugin overlays."""
+"""Sync OpenCode agents to ~/.config/opencode/agents, composing selected plugin overlays."""
 
 import argparse
 import json
@@ -72,6 +72,7 @@ def sync_agents(dest_dir: Path, selected: list[dict], dry_run: bool = False, ver
         print("🔍 DRY RUN MODE (no files will be modified)\n")
 
     synced, skipped = plug.install(dest_dir, composed, dry_run)
+    plug.retire_legacy(dest_dir.parent / "agent", dest_dir, dry_run)
 
     mode_str = "🔍 DRY RUN: No files were modified" if dry_run else "✅ Sync complete!"
     print(f"\n{mode_str}\n  Synced:  {synced} agents\n  Skipped: {skipped} agents\n")
@@ -83,7 +84,7 @@ def sync_agents(dest_dir: Path, selected: list[dict], dry_run: bool = False, ver
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sync OpenCode agents to ~/.config/opencode/agent")
+    parser = argparse.ArgumentParser(description="Sync OpenCode agents to ~/.config/opencode/agents")
     parser.add_argument("--dry-run", action="store_true", help="Preview without modifying files")
     parser.add_argument("--plugins", default="", help="Comma-separated plugin names whose overlays to apply")
     parser.add_argument("--verify", action="store_true", help="Check resolved config via `opencode debug agent`")
@@ -104,7 +105,7 @@ def main() -> int:
             print(composed[key], end="")
             return 0
 
-        return sync_agents(get_dest("OPENCODE_AGENTS", ".config/opencode/agent"), selected, args.dry_run, args.verify)
+        return sync_agents(get_dest("OPENCODE_AGENTS", ".config/opencode/agents"), selected, args.dry_run, args.verify)
     except ValueError as e:
         print(f"✗ {e}")
         return 1

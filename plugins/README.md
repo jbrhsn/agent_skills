@@ -43,7 +43,7 @@ plugins/<name>/
 - **Frontmatter** is deep-merged into the base agent's.
 - **Body** is appended as a titled `## Capability: <plugin>` section — never spliced into the middle. The base can be rewritten freely without breaking overlays.
 - Composition is **order-independent** (plugins apply sorted). If two plugins set the same key to different values, the sync **fails loudly** rather than silently picking one — permissions are security-relevant.
-- Nothing composed is written back into the repo; merged files exist only in `~/.config/opencode/agent/`.
+- Nothing composed is written back into the repo; merged files exist only in `~/.config/opencode/agents/`.
 
 ### Why runtime and overlays install together
 

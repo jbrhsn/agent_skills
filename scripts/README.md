@@ -77,10 +77,10 @@ uv run scripts/sync_codex_skills.py --skills author-chapter
 **Environment variables:**
 - `CODEX_SKILLS` — Override destination (default: `~/.agents/skills`)
 
-This sync intentionally does not translate the Markdown files under `agents/`. Codex custom subagents are declared through TOML config layers, so mapping the OpenCode permission frontmatter would be lossy. Repository-specific working rules remain available through the repo's `AGENTS.md`.
+This sync does not translate the Markdown files under `agents/`. Codex custom agents are TOML files in `~/.codex/agents/` that inherit the parent's sandbox and approval policy, so the per-command permission gates can't carry over; see "Platform standards".
 
 ### `sync_opencode_agents.py`
-Composes and syncs agent definitions to the OpenCode global agent directory (`~/.config/opencode/agent` — note the singular `agent`). The `agents/README.md` is not synced.
+Composes and syncs agent definitions to the OpenCode global agent directory (`~/.config/opencode/agents`). The `agents/README.md` is not synced. An older sync wrote to the singular `agent/` folder, which OpenCode also reads; this sync removes its own files from there so no agent loads twice.
 
 Base agents come from `agents/*/*.md`. When `--plugins` is passed, each selected plugin's overlays are merged in: frontmatter is deep-merged, and the overlay body is appended as a `## Capability: <plugin>` section. Agents with no overlay are copied verbatim. Composition happens in memory — nothing is written back into the repo.
 
@@ -94,10 +94,10 @@ uv run scripts/sync_opencode_agents.py --plugins search-internet \
 ```
 
 **Environment variables:**
-- `OPENCODE_AGENTS` — Override destination (default: `~/.config/opencode/agent`)
+- `OPENCODE_AGENTS` — Override destination (default: `~/.config/opencode/agents`)
 
 ### `sync_opencode_plugins.py`
-Syncs the runtime files (e.g. `web-search.js`) of the plugins named in `--plugins` to `~/.config/opencode/plugin` (singular). Reads each plugin's `plugin.json` manifest; with no `--plugins`, installs nothing and prunes anything previously installed.
+Syncs the runtime files (e.g. `web-search.js`) of the plugins named in `--plugins` to `~/.config/opencode/plugins`. Reads each plugin's `plugin.json` manifest; with no `--plugins`, installs nothing and prunes anything previously installed.
 
 Running this alone installs a tool **without** the agent overlays that constrain it — the script warns about this. Prefer `sync_all.py`, which drives both.
 
@@ -108,7 +108,7 @@ uv run scripts/sync_opencode_plugins.py --dry-run
 ```
 
 **Environment variables:**
-- `OPENCODE_PLUGINS` — Override destination (default: `~/.config/opencode/plugin`)
+- `OPENCODE_PLUGINS` — Override destination (default: `~/.config/opencode/plugins`)
 
 ### `plugins.py`
 Not a sync script — the composition engine imported by the two above. Handles plugin discovery and manifest validation, frontmatter deep-merge with cross-plugin conflict detection, body-section appending, and manifest-scoped pruning.
@@ -170,7 +170,7 @@ uv run scripts/sync_claude_agents.py --dry-run # Preview
 - `CLAUDE_AGENTS` — Override destination (default: `~/.claude/agents`)
 
 ### `sync_antigravity_agents.py`
-Copies the canonical `agents/ANTIGRAVITY_AGENTS.md` to Antigravity's single global instructions file (`~/.gemini/config/AGENTS.md`), fully overwriting it. Antigravity has no per-mode agent files the way OpenCode/Claude Code do — one flat file governs every agent session in the workspace, so it carries the same execution/verification standards as `executor.md`, phrased as standing rules rather than a per-agent prompt.
+Copies the canonical `agents/ANTIGRAVITY_AGENTS.md` to Antigravity's single global instructions file (`~/.gemini/config/AGENTS.md`), fully overwriting it. Antigravity also supports custom subagents (`~/.gemini/config/agents/`), which this repo does not sync yet; the global file governs every agent session in the workspace, so it carries the same execution/verification standards as `executor.md`, phrased as standing rules rather than a per-agent prompt.
 
 **Usage:**
 ```bash
@@ -180,6 +180,28 @@ uv run scripts/sync_antigravity_agents.py --dry-run # Preview
 
 **Environment variables:**
 - `ANTIGRAVITY_AGENTS` — Override destination (default: `~/.gemini/config/AGENTS.md`)
+
+## Platform standards
+
+Checked against each platform's official docs on 2026-12-18. Skills use the shared Agent Skills format everywhere; agents and plugins differ by platform.
+
+| Platform | Skills | Agents | Plugins | Global instructions |
+|---|---|---|---|---|
+| OpenCode (V1, V2) | `~/.config/opencode/skills/` ✓ | `~/.config/opencode/agents/*.md` ✓ (V1 `permission` map; V2 translates it in memory) | `~/.config/opencode/plugins/*.{js,ts}` ✓ | not synced |
+| Claude Code | `~/.claude/skills/` ✓ | `~/.claude/agents/*.md`, `name` and `description` required ✓ | own plugin format, not synced | `~/.claude/CLAUDE.md`, not synced |
+| Codex / ChatGPT | `~/.agents/skills/` ✓ | `~/.codex/agents/*.toml`, not synced | not synced | `~/.codex/AGENTS.md`, not synced |
+| Antigravity | `~/.gemini/config/skills/` ✓ (App and CLI) | `~/.gemini/config/agents/*.md`, not synced | `~/.gemini/config/plugins/`, not synced | `~/.gemini/config/AGENTS.md` ✓ (App and CLI; the IDE reads `~/.gemini/AGENTS.md`) |
+| IBM Bob | `~/.bob/skills/` ✓ | custom modes in `~/.bob/settings/custom_modes.yaml`, not synced | none | not synced |
+
+✓ marks what this repo syncs. Notes:
+
+- OpenCode reads both the singular (`agent/`, `plugin/`) and plural folders; the docs use plural, so the sync writes there and removes its own older copies from the singular folders (`retire_legacy` in `plugins.py`), leaving any other file alone.
+- OpenCode V2 does not run V1 plugins. `search-internet` uses the V1 plugin API, so it needs porting before you upgrade to OpenCode 2.
+- `~/.agents/skills/` is also read by OpenCode and Antigravity, at lower priority than their own folders. The copies are identical, so this only matters if one platform is synced with an older version.
+- Codex agents (TOML) and Antigravity subagents (Markdown with `name`, `description`, `tools`, `model`) are documented targets that `executor` could be translated to. Like the Claude Code translation, neither can carry the per-command bash gates; Codex agents inherit the parent's sandbox and approval policy.
+- Bob's custom modes live in one shared YAML file, so writing them would mean merging into a user's file rather than owning our own; it stays out of scope.
+
+Sources: [OpenCode agents](https://opencode.ai/docs/agents/), [OpenCode plugins](https://opencode.ai/docs/plugins/), [OpenCode V1 migration](https://opencode.ai/docs/migrate-v1/), [Claude Code subagents](https://code.claude.com/docs/en/sub-agents), [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Antigravity customization discovery](https://antigravity.google/docs/customization-discovery/), [Antigravity subagents](https://antigravity.google/docs/subagents/), [Bob skills](https://bob.ibm.com/docs/ide/features/skills), [Bob custom modes](https://bob.ibm.com/docs/ide/configuration/custom-modes).
 
 ## What Gets Synced
 
@@ -193,7 +215,7 @@ All 7 skills from the repository are discovered from `skills/**/SKILL.md` and sy
 
 ### Agents
 
-**OpenCode** — base agents, always synced → `~/.config/opencode/agent/`:
+**OpenCode** — base agents, always synced → `~/.config/opencode/agents/`:
 - `orchestrator.md` (primary), `executor.md` (subagent), `ask.md` (primary)
 
 Plus, when a plugin is selected, that plugin's net-new agents and its overlays merged into the base agents above.
@@ -202,7 +224,7 @@ Plus, when a plugin is selected, that plugin's net-new agents and its overlays m
 
 **Antigravity** — one global file, `agents/ANTIGRAVITY_AGENTS.md`, synced verbatim → `~/.gemini/config/AGENTS.md`.
 
-**IBM Bob** — not synced. Bob's custom-agent config format isn't documented publicly enough to target confidently; only skills sync there today.
+**IBM Bob** — not synced. Bob's agents are custom modes in one shared `custom_modes.yaml`, which this sync would have to merge into rather than own; only skills sync there.
 
 ### Plugins (OpenCode only, opt-in)
 
@@ -240,7 +262,7 @@ Every script supports `--dry-run`.
 4. **Verify installation** in all locations:
    ```bash
    ls ~/.config/opencode/skills/
-   ls ~/.config/opencode/agent/
+   ls ~/.config/opencode/agents/
    ls ~/.bob/skills/
    ls ~/.gemini/config/skills/ && cat ~/.gemini/config/AGENTS.md
    ls ~/.claude/skills/ && ls ~/.claude/agents/
@@ -255,8 +277,8 @@ Edit skills, agents, and plugins directly in this repository, then sync.
 ### For Users
 After syncing, content is available in:
 - OpenCode skills: `~/.config/opencode/skills/`
-- OpenCode agents: `~/.config/opencode/agent/`
-- OpenCode plugins: `~/.config/opencode/plugin/`
+- OpenCode agents: `~/.config/opencode/agents/`
+- OpenCode plugins: `~/.config/opencode/plugins/`
 - IBM Bob skills: `~/.bob/skills/`
 - Antigravity skills: `~/.gemini/config/skills/`
 - Antigravity global agent instructions: `~/.gemini/config/AGENTS.md`
@@ -279,7 +301,7 @@ A bare `python3` invocation fails with `ModuleNotFoundError: yaml` unless `pyyam
 ### A plugin's tool isn't available in OpenCode
 Confirm the runtime file landed and the agent resolves it:
 ```bash
-ls ~/.config/opencode/plugin/
+ls ~/.config/opencode/plugins/
 opencode debug agent researcher   # look for tools.web_search_tool
 ```
 `@opencode-ai/plugin` must be resolvable from `~/.config/opencode/package.json`.
@@ -290,7 +312,7 @@ Scripts automatically create destination directories if they don't exist. If you
 ### Shared Parent Directories Caution
 `~/.gemini/config/` and `~/.claude/` are **not** skills-only directories — they hold configs, history, and state used by other tooling. Sync scripts therefore only ever remove *individual* destination skill folders immediately before re-copying each skill. Never add a "clean" step that deletes the whole `~/.gemini/config/skills/` or `~/.claude/skills/` parent tree indiscriminately.
 
-The same applies to agent and plugin pruning: each agent destination (`~/.config/opencode/agent/`, `~/.claude/agents/`) holds a `.agent_skills_manifest.json` recording only the files this tooling wrote, and pruning is restricted to that list. Nothing you or another tool placed there is ever touched.
+The same applies to agent and plugin pruning: each agent destination (`~/.config/opencode/agents/`, `~/.claude/agents/`) holds a `.agent_skills_manifest.json` recording only the files this tooling wrote, and pruning is restricted to that list. Nothing you or another tool placed there is ever touched.
 
 `~/.gemini/config/AGENTS.md` is the one exception: it's a single file, not a directory of many, and syncing it is a full overwrite by design (a deliberate choice — see `sync_antigravity_agents.py`). If you hand-edit that file directly, your edits will be lost on the next sync; edit `agents/ANTIGRAVITY_AGENTS.md` in this repo instead.
 

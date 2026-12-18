@@ -13,9 +13,9 @@ This installs, as one unit:
 
 | File | Destination |
 |---|---|
-| `plugin/web-search.js` | `~/.config/opencode/plugin/` |
-| `researcher.md` (net-new agent) | `~/.config/opencode/agent/` |
-| overlays merged into `orchestrator` / `executor` / `ask` | `~/.config/opencode/agent/` |
+| `plugin/web-search.js` | `~/.config/opencode/plugins/` |
+| `researcher.md` (net-new agent) | `~/.config/opencode/agents/` |
+| overlays merged into `orchestrator` / `executor` / `ask` | `~/.config/opencode/agents/` |
 
 To uninstall, sync without the flag — the plugin's files are pruned automatically:
 
