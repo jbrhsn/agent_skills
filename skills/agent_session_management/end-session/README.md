@@ -1,26 +1,11 @@
 # end-session
 
-Maintains project memory plus the current session and two previous sessions in `.agent_docs/handoff.md`, then creates a local Git commit for session changes. Pair with [init-session](../init-session/README.md) to resume. Use for wrapping up, checkpoints, and context resets; checkpoints do not stop ongoing work.
+Saves project memory to `.agent_docs/handoff.md`: a project snapshot, cumulative learnings, the current session, and the two sessions before it. Then it commits the session's changes locally. Pair it with [init-session](../init-session/README.md) to resume.
 
-See [SKILL.md](SKILL.md) for memory selection and Python execution guidance. Python commands use `uv run` with the target project's `.venv`; generated payloads and scripts belong under the project `.temp/`. If uv is absent, the agent asks for installation confirmation before installing it; file tools remain available while installation is pending or declined.
+Use it when wrapping up, when you want a checkpoint, or before a context reset. A checkpoint saves and then keeps working.
 
-## Helper contract
+- `scripts/handoff_write.py` writes the file, rotates session history, and archives the previous version to `.agent_docs/archive/`. It is stdlib-only and runs with `uv run`; if uv is missing, the agent edits the file directly.
+- `references/payload-schema.md` describes the JSON payload, rotation versus `--checkpoint`, and exit codes.
+- `assets/handoff_template.md` gives the section layout, for when the file is written by hand.
 
-Resolve the script from the installed skill directory. Run from any project subdirectory or specify `--repo-root`:
-
-```bash
-uv run --python /absolute/project/.venv/bin/python python /absolute/path/to/end-session/scripts/handoff_write.py --repo-root /absolute/project --input /absolute/project/.temp/handoff_payload.json --dry-run
-uv run --python /absolute/project/.venv/bin/python python /absolute/path/to/end-session/scripts/handoff_write.py --repo-root /absolute/project --input /absolute/project/.temp/handoff_payload.json
-```
-
-The stdlib-only helper requires Python 3.8+ via uv. The payload schema, rotation and `--checkpoint` rules, archive behavior, and exit codes are in [references/payload-schema.md](references/payload-schema.md), which the agent reads when writing a handoff.
-
-On the first save for a project, the agent starts from `assets/handoff_template.md`, which defines the five-section layout the helper expects.
-
-Read archives only for relevant older evidence. Keep the main file compact by deduplicating and correcting durable facts, retaining actionable project state, and linking detailed references. Choose whether to commit `.agent_docs/` according to project conventions; this skill does not change ignore rules.
-
-## Git commit
-
-The agent commits the session's relevant changes after saving memory; the Python helper does not execute Git. This also applies to checkpoints unless the user asks for a memory-only save or no commit. The agent reviews the commit scope, preserves unrelated edits and staging, follows project checks and commit-message conventions, and reports the resulting hash. Incomplete work can be recorded as a checkpoint with outstanding validation clearly documented.
-
-Ignored memory stays local while eligible project changes are committed. A clean tree produces no empty commit, and a non-Git project receives only the saved memory. Commit blockers are reported without bypassing hooks or changing identity. Pushing and amending require a separate request. See [SKILL.md](SKILL.md) for the complete workflow.
+The commit includes only the session's work: unrelated edits and existing staging are left alone. It never pushes, amends, bypasses hooks, or force-adds an ignored `.agent_docs/`. Whether `.agent_docs/` is committed follows the project's existing ignore rules.

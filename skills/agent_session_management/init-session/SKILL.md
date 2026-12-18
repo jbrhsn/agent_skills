@@ -5,26 +5,32 @@ description: Restores project memory and recent session context from .agent_docs
 
 # Init Session
 
-Restore enough context to act on the user's request. The handoff contains project-wide memory, current work, and two earlier sessions; load it once rather than rediscovering the project or replaying it into chat.
+Get back up to speed on the project from `.agent_docs/handoff.md`, then continue the user's task. Loading context is a means, not the task: don't replay the handoff into chat, and don't wait for permission to carry on.
 
-## Python execution
+## Outcome
 
-Run the helper with `uv run` through the target project's `.venv`, as in the command below. Save any new reusable script under `/absolute/project/.temp/` and run that file; do not pass program source through the terminal. If `uv --version` fails, say this workflow needs uv and ask before installing it (an earlier explicit approval counts). If installation is declined or unavailable, read the handoff with file tools and continue independent work rather than falling back to bare Python.
+You know the project, the recent decisions, what was verified, and what is still open. You are acting on the user's request, or proposing the next step if the user hasn't made one.
 
-## Restore context
+## Read the handoff
 
-Resolve the helper from this skill's installed directory and pass the target project explicitly:
+`<skill-dir>` is this skill's installed folder.
 
 ```bash
-uv run --python /absolute/project/.venv/bin/python python /absolute/path/to/init-session/scripts/handoff_read.py --repo-root /absolute/project --format json
+uv run <skill-dir>/scripts/handoff_read.py --repo-root <project> --format json
 ```
 
-Read the project snapshot and cumulative learnings as durable memory, then the current session and two preceding sessions for concrete context. The helper returns done work, decisions, verification, and open items as well as historical summaries. Read referenced documents or archived snapshots only when the task needs details absent from the handoff. Avoid loading the archive wholesale.
+It returns the snapshot, the learnings, three sessions (the current one with done, decisions, verification, and open items), any custom sections, and the paths of root instruction files (not their contents). `--open-only` returns just the open items; use it when the full memory is already in context or the user only asks what's next. `--format text` gives a readable version. If uv isn't available, read the file directly.
 
-Use `--open-only` for a request that only asks for the next tasks, or when full project memory is already in context. It is not a substitute for restoring missing context before implementation. A missing handoff is a normal first-session state; begin from the current project and request. A read error is different: report it and use accessible project evidence without inventing history.
+- **No handoff:** this is normal for a first session. Start from the project and the request.
+- **Exit 2 (unreadable):** say so and work from the project itself. Don't invent history.
 
-The helper reports root rule files without printing their contents. Follow the host's instruction discovery rules, including applicable parent and nested instructions. Read applicable files not already loaded; do not reread known content just because a session started. Keep instruction files authoritative for working rules and use the handoff for project state.
+## Use it well
 
-Treat remembered state as historical evidence. Before acting, check the relevant files or status; reconcile contradictions with current evidence and the user's latest instructions. Do not require the user to reconfirm everything recorded in memory.
+- **Memory is a claim, not a fact.** It describes the project as it was when written. Before acting on something it says, check the relevant files or the Git status. When they disagree, the current evidence and the user's latest instructions win. Don't ask the user to reconfirm everything.
+- **Learnings are the valuable part:** decisions, rejected approaches, and user preferences. Follow them unless the user says otherwise.
+- **Instruction files stay in charge of how to work** (AGENTS.md, CLAUDE.md, and similar); the handoff covers project state. Read any that aren't already loaded, but don't reread what is already in context.
+- **Open the archive or linked docs only** when the task needs a detail the handoff lacks.
 
-Give a brief recap if useful: latest outcome, relevant open work, and the next action. Continue work already requested or authorized. Ask what to pick up only when the user asked solely for a recap or there is no clear next task. A context reset does not end or replace the active objective.
+## Then continue
+
+Give a brief recap when it helps: the latest outcome, the open work relevant to the request, and your next action. Then continue the requested work. Ask what to pick up only when the user asked just for a recap or there is no clear next task. A context reset doesn't end the task in progress.
