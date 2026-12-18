@@ -5,106 +5,66 @@ description: Designs or reviews a learning roadmap, organizes a syllabus, or sca
 
 # Create Learning Repo
 
-Turn a learning goal into a usable path with clear chapter purposes, appropriate depth, and meaningful ways to assess progress. Deliver a plan, review, or repository according to the request.
+Turn a learning goal into a path the learner can actually follow: chapters with clear purposes, the right depth, and honest ways to check progress.
 
-## Scope and deliverable
+## Outcome
 
-Decide the deliverable from the request before doing anything else:
+Decide the deliverable from the request before anything else:
 
-| Request | Deliverable | Stop after |
-|---|---|---|
-| “Plan / roadmap / syllabus for X” | A plan in chat or a plan file; no repository | Step 3 |
-| “Review / critique my plan” | Findings only; no edits | Step 2 |
-| “Improve my plan” | Edited plan, preserving what works | Step 3 |
-| “Create / scaffold a learning repo” | Plan file plus generated repository | Step 6 |
-| Repository plus teaching content | Repository, then authored chapters | Step 7 |
-| “Explain X” with no plan or structure wanted | Not this skill: answer directly or load the `author-chapter` skill | — |
+| Request | Deliverable |
+|---|---|
+| "Plan / roadmap / syllabus for X" | A plan in chat or a plan file; no repository |
+| "Review / critique my plan" | Findings only, each with its effect and a correction; no edits |
+| "Improve my plan" | The edited plan, keeping what works |
+| "Create / scaffold a learning repo" | A plan file plus the generated repository |
+| Repository plus teaching content | The repository, then chapters written with the `author-chapter` skill |
+| "Explain X", with no plan wanted | Not this skill: answer directly, or load the `author-chapter` skill |
 
-A request to create a repository authorizes routine file creation within that scope; this skill adds no separate approval round. If the user asks to review the plan first, present it at step 3 and wait. Preserve existing work and explicit scope choices. [examples.md](references/examples.md) shows representative requests and outcomes.
+A request to create a repository authorizes the routine file creation it implies, so there is no separate approval round unless the user asks to see the plan first. Preserve existing work and explicit scope choices. [examples.md](references/examples.md) shows representative requests and their outcomes.
+
+## What a good plan looks like
+
+- **Chapters are capabilities, not nouns.** "Filter rows and explain how NULL behaves" is a chapter; "WHERE clause" is a topic inside it.
+- **It is the smallest path to the goal:** the essential capabilities and their prerequisites, in an order where nothing is used before it is taught. Enrichment is deferred and named, not silently dropped.
+- **Every chapter has an observable completion check.** "Given an unfamiliar table, write a filtered query and explain how it treats NULL values" is a check; "understand filtering" is not. The plan also states a `goal_check` for the whole goal.
+- **It fits the time the learner has.** Estimate study plus practice per chapter. If the total exceeds the budget, cut or defer the lowest-priority chapters and say so, rather than promising mastery the time can't support.
+- **Briefs say what to cover and how deep,** not the lesson itself.
+
+Mediocre moves to avoid: dumping a textbook's table of contents; a chapter for every topic a source mentions; "understand X" completion checks; adding every optional file and the full tier ladder by reflex; replacing the user's direction with a bigger curriculum they didn't ask for; inventing sources.
 
 ## Workflow
 
-### 1. Establish the goal
+**1. Establish the goal.** Work out the desired outcome, the starting level, and any constraints (deadline, time budget, required syllabus). A broad, exploratory interest is a valid goal; a job title or deadline isn't required. If the outcome is missing and nothing in the request suggests one, ask one batched question using [interview.md](references/interview.md). Otherwise infer the gaps and record each material assumption in the plan's `assumptions`.
 
-Identify the desired outcome, starting level, constraints (deadline, time budget, required syllabus), and any supplied plan. A broad interest is a valid goal; a deadline, job title, or detailed interview is not a prerequisite.
+**2. Review an existing plan (only when one is supplied).** Use [gap-analysis.md](references/gap-analysis.md). For a review, report the findings and stop. For an improvement, keep what works and carry the findings into step 3.
 
-- If the outcome is missing and the request gives no direction to infer one, ask one batched question using [interview.md](references/interview.md). Ask only questions whose answers would change the plan.
-- Otherwise infer the missing details and record each material assumption in the plan's `assumptions`.
+**3. Build the plan.** Organize it around capabilities and prerequisites, as described above. Pick a profile from [profiles.md](references/profiles.md). For each chapter, give its coverage, a depth boundary, what it contributes to the goal, and a completion check. Research when currency, exam formats, or role expectations need checking, or when the user asks ([research.md](references/research.md)). Without search access, record the uncertainty as an assumption.
 
-Done when the outcome, starting level, and constraints are known or recorded as assumptions.
+**4. Write the plan file** (for a repository): `plan.json`, following [plan-schema.md](references/plan-schema.md). Prefer JSON, because YAML reads words such as `NULL`, `yes`, and `no` as non-text. Use `plan.yaml` only if the user prefers it, and quote such words. By default each chapter gets three files (`learning`, `examples`, `practice`) and two tiers. Add others only when they serve the goal:
 
-### 2. Review an existing plan (only when one is supplied)
-
-Use [gap-analysis.md](references/gap-analysis.md). For a review request, report findings with effect and suggested correction, then stop. For an improvement request, keep the parts that work and carry the findings into step 3. Do not replace the user's direction with a larger curriculum they did not request.
-
-Done when each finding names a concrete gap, its effect on the learner, and a correction.
-
-### 3. Build the plan
-
-Organize topics around capabilities and prerequisites. Choose the smallest path that achieves the goal: include essential capabilities and their prerequisites; defer enrichment unless requested. Pick a profile from [profiles.md](references/profiles.md).
-
-For each chapter, specify coverage, a depth boundary, its contribution to the goal, and one observable completion check. “Given an unfamiliar table, write a filtered query and explain how it treats NULL values” is a completion check; “understand filtering” is not. State a `goal_check` for the overall goal. These are briefs, not lessons or solutions.
-
-With a time budget, estimate study plus practice effort per chapter. If the total exceeds the budget, cut or defer the lowest-priority chapters and record the trade-off; never promise mastery the time cannot support.
-
-Research when currency, exam formats, or role expectations need verification or the user requests it, using [research.md](references/research.md). Without search access, record the uncertainty as an assumption; never invent sources.
-
-Done when every requested capability maps to a chapter and a check, every chapter maps to the goal or a prerequisite, and effort fits any stated budget.
-
-### 4. Write the machine-readable plan
-
-For the standard layout, write `plan.json` following [plan-schema.md](references/plan-schema.md). Prefer JSON: it needs no extra dependency and avoids YAML reading words such as `NULL`, `yes`, or `no` as non-text. Use `plan.yaml` only when the user prefers it, and quote such words.
-
-Choose files, tiers, and counts for the goal. The default is three files per chapter (`learning`, `examples`, `practice`) and two tiers; add others only when they serve the goal:
-
-| File | Intended use |
+| File | Use |
 |---|---|
-| `learning.md` | Explanation of chapter topics (always included) |
+| `learning.md` | The chapter's explanation (always included) |
 | `examples.md` | Worked examples or specimens to study |
 | `practice.md` | Tasks, success criteria, and learner reflections |
 | `interview.md` | Interview, peer, or examiner questions |
 | `thought_leadership.md` | Optional writing angles and supporting evidence |
 | `quizzies.md` | Self-assessment and recall |
 
-For a different directory layout, skip the helper: create files directly from [templates.md](references/templates.md), keep links and tracking consistent, and go to step 6.
+For a different directory layout, skip the helper: create the files directly from [templates.md](references/templates.md), and keep the links and tracking consistent.
 
-Done when the plan file exists and contains every chapter from step 3.
-
-### 5. Generate the repository
-
-Resolve `scripts/scaffold.py` from this skill's installed directory. Run it through the target learning project's `.venv`, never the skill directory or a global interpreter. If the `.venv` is absent, create it with `uv venv`; for a YAML plan, also run `uv pip install --python /path/to/learning-repo/.venv/bin/python pyyaml`.
+**5. Generate the repository.** `<skill-dir>` is this skill's installed folder. Dry-run first:
 
 ```bash
-uv run --python /path/to/learning-repo/.venv/bin/python python /absolute/path/to/create-learning-repo/scripts/scaffold.py /path/to/plan.json --out /path/to/learning-repo --dry-run
+uv run <skill-dir>/scripts/scaffold.py <plan.json> --out <learning-repo> --dry-run
 ```
 
-1. Run with `--dry-run`. On `error: invalid plan` or `invalid dependencies`, fix the named fields in the plan file and rerun. After three failed attempts, stop and report the remaining errors.
-2. Review the warnings. Fill missing `completion_check` and `goal_check` from the plan; other warnings may stand if deliberate.
-3. Run the same command without `--dry-run`.
+Fix any `invalid plan` or `invalid dependencies` errors in the plan file (each one names the field) and rerun. Fill in missing `completion_check` and `goal_check` values; other warnings can stand if they are deliberate. Then run the same command without `--dry-run`.
 
-For an existing repository whose plan changed, add `--update` instead. It creates new chapters, regenerates `README.md` and `PLAN.md`, merges `progress.md` (keeping status, tier, and ticked checkboxes), and refreshes `position`, `prev`, `next`, breadcrumb, and footer links in existing chapter files without touching learner content. Files listed under “needs manual update” had their generated markers edited; fix their navigation with targeted edits. Never use `--force` on a repository with learner work: it overwrites everything. Neither mode deletes files for chapters removed from the plan; report them to the user.
+For an existing repository whose plan changed, use `--update`. It creates new chapters, regenerates `README.md` and `PLAN.md`, merges `progress.md` (keeping statuses, tiers, and ticked boxes), and refreshes navigation in existing chapter files without touching learner content. Fix files listed under "needs manual update" with targeted edits. **Never use `--force` on a repository that has learner work:** it overwrites everything. No mode deletes chapters removed from the plan, so report those to the user.
 
-If the helper cannot run, create the files directly using [templates.md](references/templates.md), or read the shell option in [bash-fallback.md](references/bash-fallback.md).
+If uv isn't available, create the files directly from [templates.md](references/templates.md), or use [bash-fallback.md](references/bash-fallback.md).
 
-Done when the helper exits 0 and the summary shows the expected chapter count.
+**6. Check the result.** A successful script run doesn't prove the plan is complete. Open `PLAN.md`, `progress.md`, and one representative chapter. Check that every requested capability has coverage and a completion check, that prerequisites come first, that exclusions and assumptions appear in `PLAN.md`, and that the effort fits any time budget. Fix defects in the plan file and rerun with `--update`.
 
-### 6. Check the result
-
-- Open `PLAN.md`, `progress.md`, and one representative chapter: briefs, completion checks, and links are present and correct.
-- Every requested capability has coverage and a completion check; prerequisites come before dependent chapters.
-- Deliberate exclusions and assumptions appear in `PLAN.md`.
-- With a time budget, the total effort fits or the trade-off is stated.
-
-Script success alone does not prove the plan is complete. Repair defects by editing the plan file and rerunning with `--update`.
-
-Done when every check holds or a remaining defect is recorded for the report.
-
-### 7. Continue to the requested outcome
-
-Scaffolding produces briefs and empty study slots. If the request also asks for teaching content, author it now, loading the `author-chapter` skill when available. Report:
-
-- what was created or changed, with the locations of the plan file, `PLAN.md`, and `progress.md`;
-- material assumptions, exclusions, and effort trade-offs;
-- any unresolved warnings, manual-update files, orphaned chapter folders, or blocked steps, with the input needed to proceed.
-
-Include a tree and counts when they help the user navigate.
+**7. Continue and report.** If the request also asks for teaching content, write it now with the `author-chapter` skill. Report what was created or changed (with the locations of the plan file, `PLAN.md`, and `progress.md`), material assumptions, exclusions and effort trade-offs, and anything unresolved: remaining warnings, files needing manual updates, orphaned chapter folders, or blocked steps. Include a tree when it helps the user find their way around.
