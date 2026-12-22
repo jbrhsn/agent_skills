@@ -1,4 +1,4 @@
-# article-crafter
+# content-crafter
 
 Turns your finished draft into a LinkedIn post, a Medium article, or a set of X posts in your own voice, written next to the draft. It also rates a finished post's virality and rewrites it from that review, and mines rough notes into post ideas before you have a draft.
 

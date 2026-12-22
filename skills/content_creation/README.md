@@ -4,7 +4,7 @@ Skills that turn a finished draft into platform-native writing for professional 
 
 | Skill | Use for | Typical output |
 |---|---|---|
-| [article-crafter](article-crafter/README.md) | Adapting a `draft.md` into a LinkedIn post, Medium article, or a set of X posts in the author's voice; rating and rewriting a post for virality; mining rough notes into post ideas | `linkedin_post.md`, `medium_article.md` with `medium_notes.md`, or `x_posts.md` next to the draft, with unsupported claims and gaps reported in chat; for mining, one folder per idea with a `draft.md` scaffold |
+| [content-crafter](content-crafter/README.md) | Adapting a `draft.md` into a LinkedIn post, Medium article, or a set of X posts in the author's voice; rating and rewriting a post for virality; mining rough notes into post ideas | `linkedin_post.md`, `medium_article.md` with `medium_notes.md`, or `x_posts.md` next to the draft, with unsupported claims and gaps reported in chat; for mining, one folder per idea with a `draft.md` scaffold |
 
 ## Installation
 

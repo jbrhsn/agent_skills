@@ -10,7 +10,7 @@ The agent maps the codebase (for an existing repo), restates and sizes the idea,
 
 **Mockups.** `docs/wireframes.html` is one self-contained file, styled from your brand and taste and filled with realistic content. It opens offline in any browser, with a screen index, clickable flows, desktop and mobile frames, a switcher for empty, loading, and error states, and presenter notes you can hide.
 
-**Repository layout.** A new repo gets `docs/` for planning, `development/` for all source code (one folder per app), and optionally `learnings/` (made with create-learning-repo) and `content-creation/` (posts made with article-crafter, plus `voice.md`). A root `README.md` and `AGENTS.md` tell people and agents what goes where. An existing repo is offered the layout; code is never moved without your yes.
+**Repository layout.** A new repo gets `docs/` for planning, `development/` for all source code (one folder per app), and optionally `learnings/` (made with create-learning-repo) and `content-creation/` (posts made with content-crafter, plus `voice.md`). A root `README.md` and `AGENTS.md` tell people and agents what goes where. An existing repo is offered the layout; code is never moved without your yes.
 
 After planning, the same skill executes units one at a time (`check_plan.py --next`) and routes changes top-down through PRD → UI/UX → SPEC → plan before any code.
 

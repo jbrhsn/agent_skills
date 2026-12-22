@@ -1,9 +1,9 @@
 ---
-name: article-crafter
+name: content-crafter
 description: Turn a source draft (draft.md by default) into a platform-native LinkedIn post, Medium article, or a set of 2-5 X posts in the author's voice, plus optional AI image prompts for them. Also rates a finished post's virality and shareability for its platform in a report, and rewrites the post from it. Also mines rough notes into platform-independent post ideas, one folder per idea with a draft.md scaffold for the author to fill in, fitted to the series when the target folder holds series.md; with no notes, it first asks the author brainstorming questions about their own experience and mines the answers. Use when asked to write, rewrite, or adapt a draft for LinkedIn, Medium, or X, to write image prompts for such a post, to rate, score, or review a post's virality, shareability, or reach, or to improve a post from that review, to mine notes for post or writing ideas, or to brainstorm post ideas. Not for product or feature ideas (use spec-plan) or learning roadmaps (use create-learning-repo).
 ---
 
-# Article Crafter
+# Content Crafter
 
 ## Outcome
 
