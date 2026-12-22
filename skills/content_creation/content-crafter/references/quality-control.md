@@ -22,9 +22,11 @@ Run after writing, before saving. Answer each check pass/fail. No scores. Fix fa
 13. **Ending:** One clear takeaway or a real question the reader can answer from experience. Not a recap, and no bait ("comment X", "Agree?").
 14. **Readability:** Short paragraphs, no sentence the reader must reread, no filler words that can be deleted.
 
+15. **Story:** The story level still looks right now that the piece exists. For Spine or Touch, the piece passes the "Check" list in `storytelling.md`, above all the removal test. For None, no scene delays what the reader came for.
+
 ## X output
 
-`x_posts.md` holds the number of posts `references/x.md` sets. Run checks 1-14 on every post. With two or more posts, add one check across the set: no two posts share an angle, hook type, body structure, or closer. Report a failure by post number.
+`x_posts.md` holds the number of posts `references/x.md` sets. Run checks 1-15 on every post; each post has its own story level, and None is common. With two or more posts, add one check across the set: no two posts share an angle, hook type, body structure, or closer. Report a failure by post number.
 
 ## Report format (final chat message only)
 

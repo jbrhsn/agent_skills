@@ -4,7 +4,7 @@ Output: `image_prompts.md` in the draft folder. Load this file only when the use
 
 Reviewed October 2026. Image models change fast; the rules below keep what holds across GPT Image, Gemini (Nano Banana), FLUX, and Stable Diffusion XL.
 
-Contents: Image count · Brief · Job · Placement and format · Prompt template · Truth and safety · Avoid · Other models · File layout · Pre-save checklist
+Contents: Image count · Brief · Tell a story · Job · Placement and format · Prompt template · Truth and safety · Avoid · Other models · File layout · Pre-save checklist
 
 ## Image count
 
@@ -22,9 +22,27 @@ For each image, write down, from the post only:
 
 1. The one claim the image carries, in 12 words or fewer. With several images, each carries a different section's idea, never a variant of the same idea.
 2. The one feeling it should create: surprise, relief, tension, or curiosity, whichever the post's truth supports.
-3. Three concepts: (a) a literal scene, (b) a visual metaphor built on one concrete everyday object, (c) a simple diagram of 4 elements or fewer. Pick the one that makes the claim clearest at phone size. A metaphor usually beats a diagram in a feed.
+3. Three concepts: (a) a story moment (next section), (b) a visual metaphor built on one concrete everyday object, (c) a simple diagram of 4 elements or fewer. Pick the one that makes the claim clearest at phone size. A story moment or metaphor usually beats a diagram in a feed. When the post has no moment, use a plain literal scene for (a).
 
 The brief is working material. Only the chosen concept goes in the file.
+
+## Tell a story
+
+A picture can't show a sequence, so it has to make the viewer supply the rest. Draw the instant just before or just after the turn, and leave one clue to what happened. The viewer asks "what happened here?", and the post answers.
+
+- **Choose the instant from the post.** Before the turn gives dread (the hand about to press send). After it gives consequence (the empty chair).
+- **One clue, one contradiction.** Something ordinary with one thing wrong beats a dramatic scene. Say in the prompt exactly what is wrong and where, because models tidy it away.
+- **Let objects carry the feeling.** A pushed-back chair and a cold mug say more than a worried face, and they avoid the problem of drawing real people.
+- **Light and space do the mood.** One lit object in a dim room is lonely; the same object in morning light is relief. Match the feeling in the brief.
+- **Across several images,** bring back the same object changed: closed on the cover, open further down. Each image still carries its own claim.
+
+| Mood only | Tells a story |
+|---|---|
+| A stressed engineer at a desk | An office at night, one screen lit, the chair pushed back at an angle, a full mug gone cold |
+| A shield protecting data | A row of labelled archive boxes with green stickers; the nearest has its lid off, and it is empty |
+| A happy team celebrating | A whiteboard wiped clean except for one circled word, marker still uncapped |
+
+The scene is an illustration of the post's idea, so keep it drawn rather than photoreal when it could be taken for a record of the event. Skip this for explainers and charts, where a clear structure is the job.
 
 ## Job
 
@@ -108,6 +126,7 @@ Add a second block under the main prompt for that model:
 
 - [ ] The number of images matches the user's answer (for X, capped at the number of posts), and no more than 4
 - [ ] Each image carries a different claim from the finished post
+- [ ] A story image shows one instant and one clue, and the post answers the question it raises
 - [ ] Every prompt states placement, one subject, style, constraints, and aspect ratio
 - [ ] On-image text is 6 words or fewer, from the post, with numbers only from the draft
 - [ ] No photoreal people or events, no fake screenshots or result charts, no logos, no cliché from "Avoid"

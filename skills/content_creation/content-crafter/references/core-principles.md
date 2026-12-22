@@ -1,6 +1,6 @@
 # Core Principles
 
-Applies to every post platform (LinkedIn, Medium, X). Read fully before writing. YouTube scripts follow `youtube.md` and take only the pattern list in section 9 from here.
+Applies to every post platform (LinkedIn, Medium, X). Read fully before writing. YouTube scripts follow `youtube.md` and take only the pattern list in section 9 from here, plus `storytelling.md` when the story check calls for it.
 
 Contents: Precedence · Gap check · 1 Audience and goal · 2 Thesis and promise · 3 Hook · 4 Structure · 5 Story · 6 Value and specifics · 7 Emotion and shareability · 8 Ending · 9 Keep it the author's · 10 Persuasion, honestly
 
@@ -92,13 +92,12 @@ Banned openings: "In today's world", "Have you ever wondered", "I'm excited to s
 
 ## 5. Story
 
-- Start inside the action (a scene or a stake), not with an announcement.
-- One specific detail beats three adjectives: a number, a tool, a date, a quoted line from the draft.
-- Place it: keep the most concrete when or where the draft gives ("on a Tuesday at 6 a.m.", "in the second sprint"). Never blur it to "one day" or "recently".
-- It needs a conflict: something went wrong, nearly did, or pushed back. Without one it is a status update (see the gap check).
-- The turn must be a real change of mind or plan, not a humblebrag dressed as a lesson.
-- The lesson must transfer to the reader's work. If it only flatters the author, it is a status update.
-- Everything must be true and checkable. No invented parables or composite characters. Credit team members by role and what they did.
+The "Story check" in SKILL.md decides how much story a piece carries, and `storytelling.md` holds the craft. Whatever the level, these hold wherever a story appears:
+
+- It is true and checkable. No invented parables, dialogue, or composite characters. Credit team members by role and what they did.
+- It has a conflict: something went wrong, nearly did, or pushed back. Without one it is a status update (see the gap check).
+- It keeps the most concrete when or where the draft gives ("on a Tuesday at 6 a.m."), never blurred to "one day" or "recently".
+- The turn is a real change of mind or plan, not a humblebrag, and the lesson transfers to the reader's work.
 
 ## 6. Value and specifics
 

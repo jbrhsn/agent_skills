@@ -4,6 +4,12 @@ Turns your finished draft into a LinkedIn post, a Medium article, a set of X pos
 
 The skill's stance: the piece stays yours. It keeps your sentences where they work, rewrites only what fails a named rule, and never invents a fact, number, quote, or story. When the draft is thin, it asks you instead of filling the gap.
 
+## Storytelling
+
+Every piece gets a story check. **Spine** means a change is the point, so the whole piece is told as a story. **Touch** means one real moment opens or proves an informational piece. **None** means a story would only delay the reader, as in a checklist. The final message says which it used; ask for more or less.
+
+For Spine and Touch it uses `references/storytelling.md`: slow down for one moment, show it through a detail, keep a question open, and return to the opening at the end. If your draft has the event but not the moment, it asks what you saw or did. It never makes up a scene, a quote, or a feeling. Image prompts, thumbnails, visuals, mining questions, and virality fixes use the same idea.
+
 ## How it works
 
 These steps are for posts. YouTube has its own flow, below.
@@ -61,9 +67,10 @@ The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: t
 | `references/core-principles.md` | Shared writing principles and the gap check |
 | `references/linkedin.md`, `linkedin-archetypes.md`, `medium.md`, `medium-publishing.md`, `x.md` | Platform research, loaded one platform at a time |
 | `references/youtube.md`, `youtube-production.md` | The video flow and script craft; visuals and SEO |
+| `references/storytelling.md` | Story craft for every format, loaded when the story check calls for it |
 | `references/quality-control.md` | Checks run before saving a post |
 | `references/images.md`, `virality.md`, `idea-mining.md`, `idea-prompts.md` | Loaded only for images, review, or mining |
-| `references/examples.md` | Fifteen worked runs |
+| `references/examples.md` | Seventeen worked runs |
 | `assets/` | Templates for `voice.md` and idea scaffolds |
 | `scripts/check_output.py` | Line, paragraph, and hook lengths; script runtime and start times; visuals coverage; chapter rules |
 
@@ -78,6 +85,8 @@ The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: t
 > Turn `draft.md` into a faceless YouTube video.
 
 > Write a 40-second Short from `medium_article.md`.
+
+> Make `linkedin_post.md` read more like a story.
 
 > Rate `linkedin_post.md` for virality, then rewrite it from the review.
 

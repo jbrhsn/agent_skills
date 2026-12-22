@@ -29,6 +29,7 @@ Category names match the idea categories in `references/idea-mining.md`.
 **Turning points**
 - What decision, project, or person changed how you work in (topic)?
 - Where were you with (topic) a year ago, and what changed since?
+- When did you realise you were wrong about something in (topic), and what were you looking at right then?
 - Why did you start working on (topic)?
 
 **Opinions**

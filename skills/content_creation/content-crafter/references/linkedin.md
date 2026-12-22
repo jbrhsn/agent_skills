@@ -123,6 +123,7 @@ Every post runs on the same five beats. The archetype section's skeleton says ho
 | Turn | One line someone could quote back | The quotable line of core-principles section 7; it states something the body has not, in the draft's own meaning |
 | Close | The one ask, or the last line | Step 9 |
 
+- When the story check gives Spine or Touch, the beats stay and the telling changes: the scene carries the hook or line 2, and the tension comes from the event. Naming the tension in words means naming the gap or the cost, not explaining the feeling. One moment and one turn is all a feed post holds.
 - Name the problem or the turn in words the reader can repeat. Do not coin a label the draft does not use.
 - If the turn only restates the post, cut it and end on the strongest payload line.
 - Parallel paragraphs in pattern repetition (A6) are the one place where evenly built paragraphs are the point. Keep every other post uneven (core-principles section 9).

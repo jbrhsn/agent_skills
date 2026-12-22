@@ -98,6 +98,7 @@ Rules:
 - One sentence per line, a blank line between beats.
 - Lists: strongest item first, and leave room for the reader to add more.
 - Put the turn late.
+- Story fits one post when it is one moment and its turn: start at the moment, and stop when it lands. In a set, let one angle carry the story and keep the others plain, so the same scene isn't told twice.
 - Cut the explaining when a screenshot or link does it.
 
 ## Step 4: Add proof

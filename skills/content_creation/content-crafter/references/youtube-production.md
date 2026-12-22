@@ -11,6 +11,7 @@ An editor who never spoke to the user should be able to build the video from thi
 - **Show the subject, not a mood.** A stock clip of someone typing explains nothing. One row splitting into three explains the whole idea.
 - **Change the picture when the idea changes,** not every two seconds. People need time to read code, so hold it and move a highlight instead.
 - **Say it and show it together.** The visual lands on the word, not after it.
+- **Plant an image, then bring it back changed.** Show the thing at the centre of the story early (the green tick, the full bin), and frame it the same way at the turn or the close. The viewer sees the change before the voice explains it.
 - **Give the biggest moment silence.** Mark a hold of one or two seconds after the main surprise.
 - **Match the type.** Faceless has no talking head and no presenter in any beat; use diagrams, screen recordings, and text in those places. On camera, the face carries the hook, mistakes, and opinions. For a mix, say at each beat which one is full frame.
 - **Ask only for what the user can make.** Don't direct footage of events that may not have been filmed; offer a diagram or a recreation labelled as one.
@@ -93,7 +94,7 @@ The score compares titles with each other on traits that tend to earn clicks and
 
 ## Thumbnail
 
-Give two or three concepts that differ in idea, not colour. For each: one subject, where it sits, at most 4 words of text, the colours, and the feeling. The text adds to the title and never repeats it: the title says "This SQL Query Doubled Our Revenue", the thumbnail says "$750?" beside a small "$350". It has to read at the size of a postage stamp. Keep the bottom-right corner clear for the runtime badge. A face helps only if it shows a real reaction, and a faceless channel uses an object, a number, or a before and after.
+Give two or three concepts that differ in idea, not colour. For each: one subject, where it sits, at most 4 words of text, the colours, and the feeling. The text adds to the title and never repeats it: the title says "This SQL Query Doubled Our Revenue", the thumbnail says "$750?" beside a small "$350". It has to read at the size of a postage stamp. Keep the bottom-right corner clear for the runtime badge. The strongest concept often freezes a story: the instant before or after it goes wrong, with one clue that makes people ask what happened. Offer one like that when the video has such a moment. A face helps only if it shows a real reaction, and a faceless channel uses an object, a number, or a before and after.
 
 Size: 3840×2160 for videos, 2160×3840 for Shorts, JPG or PNG. If the user wants AI image prompts, use the prompt template in `images.md` with this format and save them in `image_prompts.md`.
 

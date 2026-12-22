@@ -133,6 +133,8 @@ Lines 1-2 are a concrete moment from the draft: a scene, a line the draft quotes
 3. The thesis, and who it is for and what they get.
 4. For an explainer, tutorial, numbered reference, correction, or paradox: an open loop that says what the reader will be able to do by the end. The body must close it.
 
+For Spine or Touch, plant something in the scene that the ending can return to: an object, a line, a question nobody could answer.
+
 A reader who leaves before 30 seconds lowers the story's read ratio, so the opening must not warm up.
 
 ## Step 4: Body
@@ -146,6 +148,8 @@ Subheads:
 - Skim test: the headline, subtitle, and subheads read alone must give the whole argument or method. If not, rewrite the subheads.
 
 Running example: when the draft has one example, case, or dataset that recurs, thread it through the sections and bring it back at the end. Never split one example into several invented ones.
+
+Section ends (Spine and most essays): a finished section is where readers leave. Where the draft has a next complication, let the last line open it ("I understood more, and I missed two action items"), and let the next subhead state it. Two or three times in a piece is plenty, and never where the draft has no turn.
 
 Trust devices. Use every one the draft supplies; aim for at least two:
 
@@ -188,6 +192,8 @@ Use the ending the game sets (Step 1), if the draft can support it; otherwise pi
 | Keepsake | A short checklist, table, function, or summary card of the draft's own steps that the reader keeps; for the Saves game, and never a recap of the argument |
 | Hedged scenarios | "Maybe A. Maybe not." for a contrarian take, plus what would settle it |
 | One concrete next step | The single action the draft recommends; "what to do now" for the Moment game |
+
+A piece that opened on a scene should touch it again here. The callback can carry the game's ending: return to the scene, changed, then ask the question or name the step.
 
 A `## Resources` list, when the draft supplies one, comes after the ending.
 

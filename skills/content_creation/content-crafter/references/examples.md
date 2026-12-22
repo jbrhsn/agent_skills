@@ -1,8 +1,8 @@
 # Worked Examples
 
-Fifteen runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+Seventeen runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
 
-Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review · 14 YouTube, faceless · 15 YouTube, the user overrides
+Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review · 14 YouTube, faceless · 15 YouTube, the user overrides · 16 Story check, a how-to with a moment · 17 Story check, none
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -161,3 +161,23 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 **Branches taken:** "Just write it" skips the setup message. The greeting and the title are the user's choices, so both are used as given. The wobble goes straight after the greeting, so the opening still shows something specific early. With no `voice.md`, the script uses the phrasing in the notes.
 
 **Result:** All three files, with the greeting intact and talking-head framing in the visuals. The user's title is in the ratings table with an honest 6 beside four alternatives, and it stays the working title. The final message mentions once that the greeting delays the hook by about two seconds, and offers to set up `voice.md`. It doesn't ask the user to reconsider.
+
+## 16. Story check: a how-to with a moment in it
+
+**Request:** "Turn `draft.md` into a Medium article with a cover image."
+
+**State:** `draft.md` is a school librarian's guide to choosing books with reluctant readers: five steps, with results from one term. Halfway down: "One boy returned the same book three times unread before I asked him about it." A filled `voice.md` exists.
+
+**Branches taken:** The reader wants the method, so the story can't be the Spine. But without the boy, "ask before you recommend" is a tip anyone could write, so it passes the removal test: Touch. The draft has the event and not the moment, so one gap-check question is "What did he say when you asked?" The author answers: "He said, 'I like carrying it.'" `references/storytelling.md` is read with `references/medium.md`. "He looked down, embarrassed" was rejected, because the author never said it.
+
+**Result:** The article opens on the third return and his line, states the method by paragraph 4, keeps the five steps as they were, and closes on him, using what the draft says he borrowed next. The cover shows a book with an uncracked spine beside a return slip stamped three times. The final message says "Story: opens and closes on the boy; the steps stay a guide".
+
+## 17. Story check: none
+
+**Request:** "Adapt `draft.md` for LinkedIn."
+
+**State:** `draft.md` lists 12 free datasets for practising SQL, one line each on what it is good for. It opens with a paragraph on how the author fell in love with data at university.
+
+**Branches taken:** The archetype is row 7 (resource drop). Readers came for the list, and the university paragraph explains nothing about these datasets, so removing it costs nothing: None. `references/storytelling.md` isn't read, and no question is asked to dig for a story.
+
+**Result:** The post opens on the count and who it is for. The final message says "Story: none, since readers want the list; I left out the university paragraph". If the author replies "keep it", it goes back in.

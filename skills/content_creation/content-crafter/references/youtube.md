@@ -35,7 +35,7 @@ One message, short enough to answer in a line ("faceless, B, but with C's title"
 
 1. **Video type:** on camera, faceless, or a mix of camera and screen; long video or Short. Recommend one from the material: demos suit a mix, a concept that can be drawn suits faceless, a single surprise suits a Short.
 2. **Viewer and promise:** one line to confirm. "For an analyst whose total doesn't match finance's. Afterwards they can spot a double-counted sum." A viewer is a person at a moment, not "developers". If the promise needs "and" twice, it is two videos; say so.
-3. **Three directions.** Each has a working title, the first spoken line, the shape, and the extra: what they get beyond what the title made them expect. Make the three truly different, not one idea reworded. Mark one as recommended, with the reason.
+3. **Three directions.** Each has a working title, the first spoken line, the shape, and the extra: what they get beyond what the title made them expect. Make the three truly different, not one idea reworded. When the source holds a real change or failure, make one of them story-led. Mark one as recommended, with the reason.
 4. **Up to 3 questions** about gaps only the user can fill, such as a real number or what went wrong.
 
 Settle the working title before writing: the script has to keep a promise, so the promise comes first.
@@ -56,6 +56,8 @@ The extra usually comes from a test the user ran, a failure they lived through, 
 | Experiment | question, method, results, verdict | comparisons |
 | List | independent points | tips, tools |
 | Story | normal, disruption, change | failures, career |
+
+**Story.** Run the "Story check" in SKILL.md once the direction is settled. Most videos earn at least a Touch: a cold open on the moment it broke, or one failure in the middle. For Spine or Touch, read `references/storytelling.md` before writing. A tutorial with no first-hand moment can still borrow the pull of a story by treating the problem as the obstacle: it resists, one fix fails, the next one holds.
 
 **Order.** Could a viewer watch point 4 without point 2? If yes, put strong points early: second best, then best, then the rest. If no, keep the logical order and tease the ending early.
 
@@ -143,6 +145,7 @@ Read the script once as the viewer and once aloud in your head. Fix what fails, 
 - Does the viewer get something the title didn't lead them to expect?
 - Does each point have a claim, something to see, and a meaning?
 - Is every loop closed, and is any idea explained twice?
+- If it tells a story, is there one moment the viewer could picture, and does the ending return to the opening?
 - Is every fact from the source or the user, or listed for checking? Has the code been run, or is it flagged as not run?
 - Does every spoken line have a visual? Does each title hold up against what the script delivers?
 
