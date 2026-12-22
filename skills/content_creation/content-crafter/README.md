@@ -1,10 +1,12 @@
 # content-crafter
 
-Turns your finished draft into a LinkedIn post, a Medium article, or a set of X posts in your own voice, written next to the draft. It also rates a finished post's virality and rewrites it from that review, and mines rough notes into post ideas before you have a draft.
+Turns your finished draft into a LinkedIn post, a Medium article, a set of X posts, or a YouTube video package (script, visual direction, SEO) in your own voice, written next to the draft. It also rates a finished post's virality and rewrites it from that review, and mines rough notes into post ideas before you have a draft.
 
 The skill's stance: the piece stays yours. It keeps your sentences where they work, rewrites only what fails a named rule, and never invents a fact, number, quote, or story. When the draft is thin, it asks you instead of filling the gap.
 
 ## How it works
+
+These steps are for posts. YouTube has its own flow, below.
 
 1. Reads the source draft (the file you name, else `draft.md` in the content home: `content-creation/` when your project has that folder, else the project root) and never modifies it.
 2. Reads `voice.md` from the content home. If it is missing it copies the template there and asks you to fill it in.
@@ -23,7 +25,19 @@ Everything it writes goes in the draft's folder; an existing file is never overw
 
 The platform rules come from November 2026 teardowns of top posts and publication guidelines, kept in `references/`.
 
+The research covers the three post platforms.
+
 **Tracking LinkedIn posts.** Note the goal and archetype before posting, then at 24 hours and 7 days record impressions, reactions, comments, reposts, saves, profile views, follower change, and messages. Engagement ratio is (reactions + comments) ÷ followers; in the small-account sample, 5% was good and 15% a breakout. Every 10 posts, keep the top 3 archetype and hook combinations and drop the bottom 3. Judge offers and showcases by messages and profile views, not comments.
+
+## YouTube videos
+
+Ask for a video from a draft, notes, a finished post, or just an idea. It sends one setup message (video type, viewer and promise, three directions with a title and first line), you pick or change anything, and it writes:
+
+- `youtube_script.md`: only the spoken words, so you can paste it into a voice generator or read it from a teleprompter.
+- `youtube_visuals.md`: what is on screen for every line, and where: talking head, screen recording, diagrams, text overlays, sound. Faceless videos get no talking head. It also holds demo code and pronunciation notes.
+- `youtube_seo.md`: five titles rated out of 10, thumbnail concepts, a description with chapters, tags, and upload settings. The ratings compare titles; they don't predict views.
+
+You drive. The craft advice is all defaults: if you want a greeting, a question hook, or a title it rated low, it uses yours and mentions any cost once. It only won't make up your results or stories; it asks for them. Say "just write it" to skip the setup message. YouTube's limits in the references were checked in December 2026.
 
 ## Virality review
 
@@ -46,11 +60,12 @@ The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: t
 | `SKILL.md` | Agent-facing outcome, firm rules, and workflow |
 | `references/core-principles.md` | Shared writing principles and the gap check |
 | `references/linkedin.md`, `linkedin-archetypes.md`, `medium.md`, `medium-publishing.md`, `x.md` | Platform research, loaded one platform at a time |
-| `references/quality-control.md` | Checks run before saving |
+| `references/youtube.md`, `youtube-production.md` | The video flow and script craft; visuals and SEO |
+| `references/quality-control.md` | Checks run before saving a post |
 | `references/images.md`, `virality.md`, `idea-mining.md`, `idea-prompts.md` | Loaded only for images, review, or mining |
-| `references/examples.md` | Thirteen worked runs |
+| `references/examples.md` | Fifteen worked runs |
 | `assets/` | Templates for `voice.md` and idea scaffolds |
-| `scripts/check_output.py` | Line, paragraph, and hook length checks |
+| `scripts/check_output.py` | Line, paragraph, and hook lengths; script runtime and start times; visuals coverage; chapter rules |
 
 ## Example requests
 
@@ -59,6 +74,10 @@ The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: t
 > Turn `notes/launch-retro.md` into a Medium article.
 
 > Make X posts from `draft.md`.
+
+> Turn `draft.md` into a faceless YouTube video.
+
+> Write a 40-second Short from `medium_article.md`.
 
 > Rate `linkedin_post.md` for virality, then rewrite it from the review.
 

@@ -1,6 +1,6 @@
 # Core Principles
 
-Applies to every platform. Read fully before writing.
+Applies to every post platform (LinkedIn, Medium, X). Read fully before writing. YouTube scripts follow `youtube.md` and take only the pattern list in section 9 from here.
 
 Contents: Precedence · Gap check · 1 Audience and goal · 2 Thesis and promise · 3 Hook · 4 Structure · 5 Story · 6 Value and specifics · 7 Emotion and shareability · 8 Ending · 9 Keep it the author's · 10 Persuasion, honestly
 

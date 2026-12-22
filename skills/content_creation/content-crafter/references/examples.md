@@ -1,8 +1,8 @@
 # Worked Examples
 
-Thirteen runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+Fifteen runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
 
-Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review
+Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review · 14 YouTube, faceless · 15 YouTube, the user overrides
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -141,3 +141,23 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 **Branches taken:** Improve, in `references/virality.md`. The request says to skip the questions, so nothing is asked. The 5 Ready fixes are applied, and every other sentence stays as written. A Ready fix that restores the $12,000 bug from the draft passes the truth check, because the draft holds it.
 
 **Result:** Writes `linkedin_post_v2.md` and leaves the post and the review untouched. No new review is written. The final message lists fixes 1-5 as applied, the open question, and the offer to review the new version.
+
+## 14. YouTube: faceless video from a draft
+
+**Request:** "Turn `draft.md` into a faceless YouTube video."
+
+**State:** `draft.md` is a bakery owner on why the busiest day lost money: Saturday sales were the highest of the week, but they baked for a queue that left at 11 and binned 60 loaves. A filled `voice.md` exists.
+
+**Branches taken:** YouTube mode, so `references/youtube.md` applies and the post workflow does not. The type is known, so the setup message skips it. It confirms the viewer (a small food business owner who judges days by sales) and offers three directions: a mystery ("Our Best Day Was Losing Us Money", recommended because the draft holds the clues in order), a problem to fix (how to count waste by the hour), and a Short on the 60 loaves alone. It asks one question: what did you change, and what happened the next Saturday? The user replies "the mystery, and we cut the last bake, waste fell to 12 loaves".
+
+**Result:** `youtube_script.md` holds only spoken paragraphs and opens on the full bin, not on the bakery's history. The check script gives 610 words, about 4 minutes, and the start times. `youtube_visuals.md` covers every line with no presenter in any beat: a till total climbing in the left half while a bin fills in the right, then a clock stopping at 11. `youtube_seo.md` rates five titles, from 9 down to 5, with the plain search phrase at 5 and used in the description instead. The final message says the chapter times are estimates.
+
+## 15. YouTube: the user overrides the advice
+
+**Request:** "Write a talking-head script from `notes.md`. Start with 'Hey everyone, welcome back', and call it 'My Honest Review of Standing Desks'. Just write it."
+
+**State:** `notes.md` holds six months of the author's own notes on one desk, including a wobble above 110 cm. `voice.md` is missing.
+
+**Branches taken:** "Just write it" skips the setup message. The greeting and the title are the user's choices, so both are used as given. The wobble goes straight after the greeting, so the opening still shows something specific early. With no `voice.md`, the script uses the phrasing in the notes.
+
+**Result:** All three files, with the greeting intact and talking-head framing in the visuals. The user's title is in the ratings table with an honest 6 beside four alternatives, and it stays the working title. The final message mentions once that the greeting delays the hook by about two seconds, and offers to set up `voice.md`. It doesn't ask the user to reconsider.
