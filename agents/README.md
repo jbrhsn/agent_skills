@@ -1,5 +1,9 @@
 # Agents
 
+<p align="center">
+  <img src="../assets/readme/hero-agents.svg" alt="Power, split on purpose: the orchestrator plans, the executor builds and verifies, ask reads and explains" width="100%">
+</p>
+
 Canonical per-mode agent definitions — a Markdown file with YAML frontmatter (mode + permissions) followed by the agent's prompt body, written for **OpenCode** and always synced there.
 
 | Agent | Mode | Role |
@@ -19,6 +23,10 @@ The orchestrator/executor pair splits power deliberately:
 Each has `steps: 20` (`ask`: 10).
 
 ## How they work together
+
+<p align="center">
+  <img src="../assets/readme/diagram-agents.svg" alt="A request goes to the orchestrator, which sends units to parallel executors; each builds, verifies and returns a short summary" width="100%">
+</p>
 
 1. The orchestrator splits the request into **independent units** — fewer, larger units beat many small ones; split further only when it buys real parallelism.
 2. It dispatches them to executors — **in parallel** when independent (≤4 concurrent, in waves beyond that), sequentially when dependent. Every task is self-contained: goal, the files already identified while planning, an explicit scope boundary that never overlaps a concurrent executor, and how to verify.

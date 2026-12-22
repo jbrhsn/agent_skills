@@ -1,6 +1,19 @@
 # Learning Skills
 
+<p align="center">
+  <img src="../../assets/readme/hero-learning.svg" alt="Map the path, then walk it" width="100%">
+</p>
+
 Two complementary skills for learning projects. Use either alone, or both when a request spans planning and teaching.
+
+<p align="center">
+  <a href="create-learning-repo/README.md"><img src="../../assets/readme/card-create-learning-repo.svg" alt="create-learning-repo: Turns a goal into a roadmap or a repository with chapter briefs and progress tracking." width="49%"></a>
+  <a href="author-chapter/README.md"><img src="../../assets/readme/card-author-chapter.svg" alt="author-chapter: Writes chapters that read like a blog post and take a learner from first contact to expert." width="49%"></a>
+</p>
+
+<p align="center">
+  <img src="../../assets/readme/diagram-learning.svg" alt="Goal, create-learning-repo, repository, author-chapter" width="100%">
+</p>
 
 | Skill | Use for | Typical output |
 |---|---|---|

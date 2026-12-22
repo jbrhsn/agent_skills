@@ -1,8 +1,16 @@
 # Lean Code
 
+<p align="center">
+  <img src="../../../assets/readme/hero-lean-code.svg" alt="The least code that's correct: typed, tested, deployable and nothing extra" width="100%">
+</p>
+
 Rules, references and scaffolds for writing the least code that is correct, typed, tested and deployable in Python (uv, FastAPI), TypeScript/Node.js (pnpm, Hono), React (Vite or Next.js), Solidity (Foundry) and Rust (Cargo, axum, clap).
 
 ## Approach
+
+<p align="center">
+  <img src="../../../assets/readme/diagram-lean-code.svg" alt="Pin down the task, search for reuse, plan the smallest diff, write, subtract, verify and report" width="100%">
+</p>
 
 `SKILL.md` states the outcome (the least code that is correct, typed, tested, and deployable), what good code looks like, and a six-step workflow built for small models: pin down the task, search for code to reuse before writing, plan the smallest diff, write, run a yes/no subtraction pass over the diff, then verify and report, with ideas parked in a "Not added" list instead of the code. It adds a table for sizing the structure to the task, nine opinionated defaults each with its reason, the ten kinds of bloat models add most, and a load map that routes each task to the one or two references it needs. Two hard rules: no secrets in code, logs, or git, and no task is done without `verify.py` passing or failing only where it failed before the change. In an existing codebase, its conventions win; migrations are proposed separately.
 

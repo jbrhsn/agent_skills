@@ -1,8 +1,16 @@
 # Author Chapter
 
+<p align="center">
+  <img src="../../../assets/readme/hero-author-chapter.svg" alt="Chapters you'll actually finish: one connected story with examples, analogies and guesses" width="100%">
+</p>
+
 Turns a small note or stub into a complete learning chapter that reads like an engaging, conversational blog post, or revises teaching material at the depth the learner needs. It also handles standalone tutorials, guides, assessments, and the files in a learning repository.
 
 ## Approach
+
+<p align="center">
+  <img src="../../../assets/readme/diagram-author-chapter.svg" alt="A chapter opens on a scene, shows examples, asks for a guess, applies the idea, and closes the loop" width="100%">
+</p>
 
 The chapter is one connected article. It opens on a concrete scene or problem, climbs from first contact to what an experienced practitioner knows, carries every idea with an example plus an analogy, story, or surprise, asks the reader to guess before revealing, and ends by resolving the opening. Practical chapters include a worked application, a different case for the learner to attempt, and a folded-away answer.
 

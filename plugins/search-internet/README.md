@@ -1,5 +1,9 @@
 # search-internet
 
+<p align="center">
+  <img src="../../assets/readme/hero-search-internet.svg" alt="Live web search, quiet context: the orchestrator only sees the researcher's brief" width="100%">
+</p>
+
 Live web search for OpenCode agents, exposed as the **`web_search_tool`** tool, with a multi-tier fallback chain and a `researcher` subagent that keeps raw search output out of the orchestrator's context window.
 
 ## Install
@@ -24,6 +28,10 @@ uv run scripts/sync_all.py --opencode-only
 ```
 
 ## Fallback chain
+
+<p align="center">
+  <img src="../../assets/readme/diagram-search.svg" alt="An answer comes from the cache, then cloud search, then the self-hosted fallback, and is filtered into a short brief" width="100%">
+</p>
 
 ```
 web_search_tool(query)

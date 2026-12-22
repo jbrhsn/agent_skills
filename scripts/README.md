@@ -1,6 +1,16 @@
 # Sync Scripts
 
+<p align="center">
+  <img src="../assets/readme/hero-scripts.svg" alt="Edit once, install everywhere: one command syncs to five platforms" width="100%">
+</p>
+
 Automated scripts to sync skills, agents, and plugins from this repository to global OpenCode, IBM Bob, Antigravity, Claude Code, and Codex/ChatGPT configurations.
+
+**Jump to:** [Scripts](#scripts) · [Platform standards](#platform-standards) · [What gets synced](#what-gets-synced) · [Typical workflow](#typical-workflow) · [Troubleshooting](#troubleshooting) · [Maintenance](#maintenance)
+
+<p align="center">
+  <img src="../assets/readme/diagram-sync.svg" alt="skills, agents and plugins flow through sync_all.py to OpenCode, Claude Code, Antigravity, Codex/ChatGPT and IBM Bob" width="100%">
+</p>
 
 ## Scripts
 

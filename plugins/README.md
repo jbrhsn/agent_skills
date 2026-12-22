@@ -1,5 +1,9 @@
 # Plugins
 
+<p align="center">
+  <img src="../assets/readme/hero-plugins.svg" alt="New powers, with guardrails: a runtime tool, an agent overlay and an unedited base agent" width="100%">
+</p>
+
 Optional OpenCode plugins. Each one bundles a **runtime tool** with the **agent instructions** that tell agents how to use it responsibly — installed together, as one unit, or not at all.
 
 Skills and base agents sync by default. Plugins never do: you opt in per sync with `--plugins`.
@@ -28,6 +32,10 @@ uv run scripts/sync_all.py --opencode-only
 ```
 
 ## How agent composition works
+
+<p align="center">
+  <img src="../assets/readme/diagram-overlay.svg" alt="Base agent, then overlay, then conflict check, then composed agent" width="100%">
+</p>
 
 The base agents in [`agents/`](../agents/) are canonical and are **never edited by a plugin**. A plugin instead ships small *overlays* that are merged into a base agent in memory at sync time:
 

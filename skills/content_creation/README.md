@@ -1,6 +1,14 @@
 # Content Creation Skills
 
+<p align="center">
+  <img src="../../assets/readme/hero-content.svg" alt="Your draft, ready to publish as an article, a post or a video" width="100%">
+</p>
+
 Skills that turn a finished draft into platform-native posts and YouTube videos for professional audiences, and mine rough notes into ideas for new drafts.
+
+<p align="center">
+  <a href="content-crafter/README.md"><img src="../../assets/readme/card-content-crafter.svg" alt="content-crafter: Adapts your draft for LinkedIn, Medium, X or YouTube, in your own voice." width="49%"></a>
+</p>
 
 | Skill | Use for | Typical output |
 |---|---|---|

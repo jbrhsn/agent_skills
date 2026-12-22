@@ -1,5 +1,9 @@
 # Create Learning Repo
 
+<p align="center">
+  <img src="../../../assets/readme/hero-create-learning-repo.svg" alt="A learning goal, turned into a route: chapters, a roadmap and progress tracking" width="100%">
+</p>
+
 Designs or reviews a learning path, organizes a syllabus, or creates a repository with chapter briefs and progress tracking. A plan request produces a plan; a repository request goes straight to file creation unless the user asks to review the plan first.
 
 ## Approach
@@ -7,6 +11,10 @@ Designs or reviews a learning path, organizes a syllabus, or creates a repositor
 `SKILL.md` routes the request to a deliverable (plan, review, improved plan, repository, or repository plus content), then builds the smallest path to the goal. Chapters are capabilities in prerequisite order, each with a depth boundary and an observable completion check, and the plan states how to demonstrate the overall goal. Effort is checked against any time budget. A broad, exploratory goal is enough to begin.
 
 ## Bundled helper
+
+<p align="center">
+  <img src="../../../assets/readme/diagram-create-learning-repo.svg" alt="Goal, plan.json, scaffold.py, repository" width="100%">
+</p>
 
 `scripts/scaffold.py` turns `plan.json` (preferred) or `plan.yaml` into sections → modules → chapters, plus `README.md`, a linked `PLAN.md` roadmap, and `progress.md`. It runs with `uv run` (its inline header pulls in `pyyaml` for YAML plans). It rejects invalid plans and dependency order with field-level errors, and warns about missing depth or completion checks.
 

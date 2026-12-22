@@ -1,8 +1,16 @@
 # Spec Plan
 
+<p align="center">
+  <img src="../../../assets/readme/hero-spec-plan.svg" alt="From vague idea to buildable plan: requirements, mockups and ordered units" width="100%">
+</p>
+
 Turns a vague product idea, or a change to an existing codebase, into docs that coding agents can execute: a PRD (what and why), a UI/UX doc with styled HTML mockups (when there is a UI), a technical SPEC (how), and a phased plan of dependency-mapped units with test cases, all committed under `docs/`, with the code under `development/`.
 
 ## How it works
+
+<p align="center">
+  <img src="../../../assets/readme/diagram-spec-plan.svg" alt="PRD, UI/UX, SPEC, plan, then build one ready unit at a time" width="100%">
+</p>
 
 The agent maps the codebase (for an existing repo), restates and sizes the idea, and asks clarifying questions in rounds of up to five, each with a recommended answer, including the look and feel you want. It then writes the PRD, the UI/UX doc and mockups, the SPEC, and the plan, getting your approval along the way. Requirements get stable IDs (`FR-###`, `NFR-###`) with Given/When/Then acceptance criteria; screens get `SCR-##`; units (`U##`) cover requirements and screens; tests cite `FR-###/AC#`. Anything unresolved becomes a `Q-###` with an owner rather than a guess, and units that wait on it are marked `blocked`.
 

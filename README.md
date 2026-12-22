@@ -2,13 +2,17 @@
 
 # Agent Skills
 
-**Skills, agents, and plugins for AI coding agents — tested in real sessions, ready to install.**
+<img src="./assets/readme/hero-root.svg" alt="Expert judgment for every agent: skills, agents and plugins that carry a stronger model's reasoning to the small one doing the work" width="100%">
+
+**Skills, agents, and plugins for AI coding agents, tested in real sessions and ready to install.**
 
 Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Google Antigravity, and IBM Bob. One repo is the source of truth; sync scripts push it to every platform.
 
 **7 skills** · **3 base agents** · **1 opt-in plugin**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6D45EE.svg)](./LICENSE)
+
+[Skills](#skills) · [Agents](#agents) · [Plugins](#plugins) · [Getting started](#getting-started) · [Layout](#layout)
 
 </div>
 
@@ -26,46 +30,52 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 
 ## Skills
 
+Click a card to open its guide.
+
 ### [Session Management](./skills/agent_session_management/)
 
-> Load and save project context across agent sessions.
+Load and save project context across agent sessions.
 
-| Skill | What it does |
-|---|---|
-| [**init-session**](./skills/agent_session_management/init-session/README.md) | Restore project context at session start — reads the handoff log and delivers a concise briefing of open items and last state |
-| [**end-session**](./skills/agent_session_management/end-session/README.md) | Write a high-signal handoff at session end — compacted on every write, never appended to, so read cost stays flat |
+<p align="center">
+  <a href="./skills/agent_session_management/init-session/README.md"><img src="./assets/readme/card-init-session.svg" alt="init-session: Restores project memory, checks it against the current files, and continues your task." width="49%"></a>
+  <a href="./skills/agent_session_management/end-session/README.md"><img src="./assets/readme/card-end-session.svg" alt="end-session: Saves a compact handoff, archives the older version, and commits the session's work locally." width="49%"></a>
+</p>
 
 ### [Learning](./skills/learning/)
 
-> Scaffold a learning repository, then fill it in chapter by chapter.
+Scaffold a learning repository, then fill it in chapter by chapter.
 
-| Skill | What it does |
-|---|---|
-| [**create-learning-repo**](./skills/learning/create-learning-repo/README.md) | Turn a learning goal into a folder structure of briefed stubs — interviews, researches gaps, drafts a plan (sections → modules → chapters), shows the tree for approval, then scaffolds six files per chapter on a domain-matched tier ladder. Structure and assignment only, no content |
-| [**author-chapter**](./skills/learning/author-chapter/README.md) | Populate one Markdown file that teaches a topic to expert level — takeaway first, the vital 20% marked, cut into self-contained ~5-minute units, with evidence standards and a tier ladder matched to the domain rather than forced into one format |
+<p align="center">
+  <a href="./skills/learning/create-learning-repo/README.md"><img src="./assets/readme/card-create-learning-repo.svg" alt="create-learning-repo: Turns a goal into a roadmap or a repository with chapter briefs and progress tracking." width="49%"></a>
+  <a href="./skills/learning/author-chapter/README.md"><img src="./assets/readme/card-author-chapter.svg" alt="author-chapter: Writes chapters that read like a blog post and take a learner from first contact to expert." width="49%"></a>
+</p>
 
 ### [Development](./skills/development/)
 
-> Plan a build as spec-driven docs, then write the code lean.
+Plan a build as spec-driven docs, then write the code lean. lean-code covers Python (uv, FastAPI), TypeScript/Node (pnpm, Hono), React (Vite or Next.js), Solidity (Foundry), and Rust (Cargo, axum, clap).
 
-| Skill | What it does |
-|---|---|
-| [**spec-plan**](./skills/development/spec-plan/README.md) | Turn a vague idea or a change to an existing codebase into a PRD, a UI/UX doc with styled single-file HTML mockups, a technical SPEC and a phased plan of dependency-mapped units with test cases under `docs/`, with an approval gate after each. Plans build the frontend first on mock data, so there is something to demo from phase 1, and new repos keep code in `development/` — then execute the plan one unit at a time |
-| [**lean-code**](./skills/development/lean-code/README.md) | Rules, references and scaffolds for minimal, typed, tested, deployable code in Python (uv, FastAPI), TypeScript/Node (pnpm, Hono), React (Vite or Next.js), Solidity (Foundry) and Rust (Cargo, axum, clap) — write features and fixes as the smallest correct diff, simplify bloated code with dead-code tools and a net line count, scaffold a repo with CI, hooks and Docker, or run a severity-ordered review |
+<p align="center">
+  <a href="./skills/development/spec-plan/README.md"><img src="./assets/readme/card-spec-plan.svg" alt="spec-plan: Turns an idea into a PRD, styled mockups, a technical spec and a phased, UI-first plan." width="49%"></a>
+  <a href="./skills/development/lean-code/README.md"><img src="./assets/readme/card-lean-code.svg" alt="lean-code: Writes, simplifies, scaffolds and reviews code. The smallest correct diff wins." width="49%"></a>
+</p>
 
 ### [Content Creation](./skills/content_creation/)
 
-> Turn a finished draft into a platform-native LinkedIn post, Medium article, set of X posts, or YouTube video package in the author's own voice.
+Turn a draft into a LinkedIn post, a Medium article, X posts, or a YouTube video package. It can also rate a post's virality and mine rough notes for ideas.
 
-| Skill | What it does |
-|---|---|
-| [**content-crafter**](./skills/content_creation/content-crafter/README.md) | Turn a source draft (`draft.md` by default) into `linkedin_post.md`, `medium_article.md` (with a `medium_notes.md` publishing guide), or `x_posts.md` (2-5 posts with posting notes) — checks the draft for gaps first (thesis, specifics, a real example) and asks rather than invents, then writes with shared core principles, one per-platform reference (LinkedIn adds one of 17 draft-matched archetypes, with a hook, close, visual suggestion, and metric to watch), and the author's `voice.md` from `content-creation/` or else the project root (created from a template if missing), and runs a quality-control pass (max two revisions). A story check decides how much storytelling each piece carries (all, one moment, or none), using only the author's real moments. For YouTube, a separate user-driven flow writes `youtube_script.md` (spoken words only), `youtube_visuals.md` (what is on screen for every line; on-camera, faceless, or Shorts), and `youtube_seo.md` (rated titles, thumbnail concepts, description, chapters). Also mines rough notes into platform-independent ideas: one folder per idea, each with a `draft.md` scaffold for you to fill in, fitted to `series.md` when the target folder has one |
+<p align="center">
+  <a href="./skills/content_creation/content-crafter/README.md"><img src="./assets/readme/card-content-crafter.svg" alt="content-crafter: Adapts your draft for LinkedIn, Medium, X or YouTube, in your own voice." width="49%"></a>
+</p>
 
 ---
 
 ## Agents
 
 Three base definitions in [`agents/`](./agents/), built around a safety split: the planner holds no edit or bash power, the implementer does and gates destructive commands.
+
+<p align="center">
+  <img src="./assets/readme/diagram-agents.svg" alt="A request goes to the orchestrator, which sends units to parallel executors; each builds, verifies and returns a short summary" width="100%">
+</p>
 
 | Agent | Mode | Role |
 |---|---|---|
@@ -88,6 +98,10 @@ Base agents are never edited by a plugin — overlays are merged in memory at sy
 ---
 
 ## Getting started
+
+<p align="center">
+  <img src="./assets/readme/diagram-sync.svg" alt="skills, agents and plugins flow through sync_all.py to OpenCode, Claude Code, Antigravity, Codex/ChatGPT and IBM Bob" width="100%">
+</p>
 
 Requires [`uv`](https://docs.astral.sh/uv/) — the scripts carry PEP 723 headers and resolve their own dependencies. A bare `python3` invocation fails on `ModuleNotFoundError: yaml`.
 
@@ -167,6 +181,8 @@ skills/{category}/{skill-name}/
 ├── assets/         ← optional: templates the skill writes from
 └── scripts/        ← optional: stdlib-only Python the skill runs
 ```
+
+Banners and diagrams used by the READMEs live in [`assets/readme/`](./assets/readme/), outside the skill folders so they never sync.
 
 Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install.
 

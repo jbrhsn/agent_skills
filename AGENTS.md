@@ -9,6 +9,7 @@ A curated collection of skills, agents, and one plugin for coding agents. Every 
 - `skills/{category}/{name}/`: 7 skills, each with a `SKILL.md`, a `README.md`, and optional `references/`, `scripts/`, and `assets/`.
 - `agents/`: `orchestrator.md` and `executor.md` in `orchestrator_mode_agents/`, `ask.md` in `ask_mode_agents/`, and a hand-written `ANTIGRAVITY_AGENTS.md`.
 - `plugins/search-internet/`: OpenCode only, opt-in.
+- `assets/readme/`: SVG banners, cards, and diagrams for the READMEs, never synced. Their text repeats README facts, so update both together.
 - `scripts/`: sync tooling. Run `sync_all.py` for everything, or a per-platform script.
 
 ## Rules

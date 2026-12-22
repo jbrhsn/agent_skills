@@ -1,6 +1,19 @@
 # Development Skills
 
+<p align="center">
+  <img src="../../assets/readme/hero-development.svg" alt="Plan it well with spec-plan, build it lean with lean-code" width="100%">
+</p>
+
 Two complementary skills for building software with coding agents. Use either alone, or plan with spec-plan and then build each unit with lean-code.
+
+<p align="center">
+  <a href="spec-plan/README.md"><img src="../../assets/readme/card-spec-plan.svg" alt="spec-plan: Turns an idea into a PRD, styled mockups, a technical spec and a phased, UI-first plan." width="49%"></a>
+  <a href="lean-code/README.md"><img src="../../assets/readme/card-lean-code.svg" alt="lean-code: Writes, simplifies, scaffolds and reviews code. The smallest correct diff wins." width="49%"></a>
+</p>
+
+<p align="center">
+  <img src="../../assets/readme/diagram-development.svg" alt="Idea, spec-plan, units, lean-code, verified" width="100%">
+</p>
 
 | Skill | Use for | Typical output |
 |---|---|---|
