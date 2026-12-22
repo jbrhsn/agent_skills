@@ -1,6 +1,6 @@
 <div align="center">
 
-# Agent Skills
+# Agent Skills 
 
 <img src="./assets/readme/hero-root.svg" alt="Expert judgment for every agent: skills, agents and plugins that carry a stronger model's reasoning to the small one doing the work" width="100%">
 
