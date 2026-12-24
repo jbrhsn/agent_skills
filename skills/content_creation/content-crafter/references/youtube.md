@@ -8,7 +8,7 @@ Turns a draft, rough notes, a finished post, or just an idea into three files th
 | `youtube_visuals.md` | What is on screen for every spoken line, and where | Whoever records and edits |
 | `youtube_seo.md` | Rated titles, thumbnail concepts, description, chapters, tags, upload settings | Whoever uploads |
 
-This file covers the flow and the script. `references/youtube-production.md` covers the other two files; read it at step 5.
+This file covers the flow and the script. `references/youtube-production.md` covers the other two files; read it at step 6.
 
 Contents: The user drives · Flow · Setup message · What makes a script work · Opening · Body · Ending · Writing for the ear · By video type · Script file · Check · Final message
 
@@ -20,12 +20,13 @@ The one thing you can't supply is the user's life. Their results, stories, and n
 
 ## Flow
 
-1. **Read the source:** the file the user names, else `draft.md` in the content home. Notes, a finished post or article, or pasted text also work. For a `## Your draft` scaffold, SKILL.md "Idea scaffolds" applies. With only a topic, ask in the setup message for a two-minute brain dump: what they know, got wrong, and disagree with. That is the part no other video has. If they would rather go without, write from general knowledge and list the claims to check.
-2. **Read `voice.md`** in the content home. If it is missing or unfilled, say so and offer two ways on: fill in the template, or paste a paragraph that sounds like them. If they want neither, write in a plain spoken voice.
-3. **Send the setup message** below, unless the request already settles it or says to just write. In a non-interactive run, take your recommended options and say so.
-4. **Write the script** to `youtube_script.md`, then run `uv run <skill-dir>/scripts/check_output.py <file>`. It flags anything a voice generator would read out by mistake, and prints the runtime and the start time of each paragraph.
-5. **Read `references/youtube-production.md`**, then write `youtube_visuals.md` and `youtube_seo.md`, using those start times.
-6. **Check** all three files (see "Check"), and run the same script on the other two: it finds spoken lines with no visual, and chapters YouTube would ignore. Without uv, compare by eye. Then send the final message.
+1. **Read the source:** the file the user names, else `draft.md` in the content home. Notes, a finished post or article, or pasted text also work. For a `## Your draft` scaffold, SKILL.md "Idea scaffolds" applies. With only a topic, the interview supplies the source.
+2. **Look for the author.** If the source lacks an experience of theirs or a point of view, read `references/author-interview.md` and follow it. Send a full interview before the setup message, with the video type question in it, because directions built from their answers are ones no other channel can offer. For a question or two, use the setup message. Append the answers to the draft and write from that file. If they would rather go without, or said to just write it, carry on: with only a topic, write from general knowledge and list the claims to check.
+3. **Read `voice.md`** in the content home. If it is missing or unfilled, say so and offer two ways on: fill in the template, or paste a paragraph that sounds like them. If they want neither, write in a plain spoken voice.
+4. **Send the setup message** below, unless the request already settles it or says to just write. In a non-interactive run, take your recommended options and say so.
+5. **Write the script** to `youtube_script.md`, then run `uv run <skill-dir>/scripts/check_output.py <file>`. It flags anything a voice generator would read out by mistake, and prints the runtime and the start time of each paragraph.
+6. **Read `references/youtube-production.md`**, then write `youtube_visuals.md` and `youtube_seo.md`, using those start times.
+7. **Check** all three files (see "Check"), and run the same script on the other two: it finds spoken lines with no visual, and chapters YouTube would ignore. Without uv, compare by eye. Then send the final message.
 
 All three go in the draft folder and share one version suffix (`_v2`, `_v3`) when earlier ones exist. If the user wants only one of the files, write only that one. For an edit to a file from this session, change what they asked for and update the other two where they no longer match.
 
@@ -36,7 +37,7 @@ One message, short enough to answer in a line ("faceless, B, but with C's title"
 1. **Video type:** on camera, faceless, or a mix of camera and screen; long video or Short. Recommend one from the material: demos suit a mix, a concept that can be drawn suits faceless, a single surprise suits a Short.
 2. **Viewer and promise:** one line to confirm. "For an analyst whose total doesn't match finance's. Afterwards they can spot a double-counted sum." A viewer is a person at a moment, not "developers". If the promise needs "and" twice, it is two videos; say so.
 3. **Three directions.** Each has a working title, the first spoken line, the shape, and the extra: what they get beyond what the title made them expect. Make the three truly different, not one idea reworded. When the source holds a real change or failure, make one of them story-led. Mark one as recommended, with the reason.
-4. **Up to 3 questions** about gaps only the user can fill, such as a real number or what went wrong.
+4. **Up to 3 questions** about gaps only the user can fill, such as a real number or what went wrong. After a full interview, leave these out.
 
 Settle the working title before writing: the script has to keep a promise, so the promise comes first.
 
@@ -142,6 +143,7 @@ Read the script once as the viewer and once aloud in your head. Fix what fails, 
 
 - Do the title, the opening, and the ending describe the same video?
 - Could the first line open only this video?
+- Could someone who has never done this have written it? If the author gave answers, is one of them in the opening, the turn, or the extra?
 - Does the viewer get something the title didn't lead them to expect?
 - Does each point have a claim, something to see, and a meaning?
 - Is every loop closed, and is any idea explained twice?
@@ -155,7 +157,7 @@ If the user brings a finished script and asks for a rating or review, answer the
 
 Short, dropping empty items:
 
-1. **Saved:** the three paths, the word count, and the estimated runtime.
+1. **Saved:** the three paths, anything added to the draft, the word count, and the estimated runtime.
 2. **Choices I made:** anything you decided that the user may want to change, such as the video type or the title.
 3. **Check before recording:** facts from general knowledge, code not run, gaps.
 4. **Next:** one line offering the most useful follow-up, such as a Short cut from this video or AI image prompts for the thumbnail.

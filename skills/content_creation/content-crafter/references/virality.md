@@ -76,7 +76,7 @@ Reach-killers cap the band at Needs work, whatever the score, because the platfo
 - A pattern from the AI list in core-principles §9 that neither the draft nor `voice.md` uses
 - With a draft: a number, name, or claim in the post that the draft does not hold, or a meaning the draft does not support
 
-For X, score each post, then give the file the mean of the post scores, rounded down to the nearest 0.5. A reach-killer in any post caps the file's band. Two posts that share an angle, hook type, or closer add an improvement under "Across the set" but do not change a score.
+For X, score each post, then give the file the mean of the post scores, rounded down to the nearest 0.5. A reach-killer in any post caps the file's band. Two posts that share a hook type or closer, or an angle when the draft supports more than one, add an improvement under "Across the set" but do not change a score.
 
 ## Report layout
 
@@ -158,7 +158,7 @@ The single-post layout:
 
 1. **Find the review.** Use the report the user names, else `<post stem>_virality.md` beside the post. If none exists, run Review first and write it. Read the report and the post it names in full.
 2. **Check the setup.** Read `voice.md` as SKILL.md step 2 directs, and the source draft if present. Read `references/core-principles.md` and the platform file in full, and for LinkedIn the archetype section the report names. If the report has a story fix, read `references/storytelling.md` too.
-3. **Ask the Needs you questions.** Ask every one in one message, then wait, unless the request already answers them or says to skip them. Ask nothing else: a fix the report does not list is not offered or applied, even when the draft supports it, and a reply such as "apply the rest" means the rest of the report. In a non-interactive run, skip them and list them in the final message. Answers are new source material for this rewrite only.
+3. **Ask the Needs you questions.** Ask every one in one message, then wait, unless the request already answers them or says to skip them. Ask nothing else: a fix the report does not list is not offered or applied, even when the draft supports it, and a reply such as "apply the rest" means the rest of the report. In a non-interactive run, skip them and list them in the final message. Answers are new source material: when there is a source draft, append them to it as "Adding to the draft" in `references/author-interview.md` describes.
 4. **Rewrite.** Apply every Ready fix and every answered question, and nothing else. Keep every other sentence as it is (core-principles §9). A sentence a fix adds replaces the weaker one that says the same thing: afterwards no sentence, subhead, or subtitle repeats another. If a fix conflicts with a rule in the platform file, follow the rule and report the fix as skipped. One addition is always allowed: a Medium rewrite with no `### ` subtitle gets one from the draft's or article's own words. Every improvement ends up applied, skipped with a reason, or left for an unanswered question.
 5. **Check.** Run `references/quality-control.md`, with the draft, the post, and the answers as the truth source. Fix failures.
 6. **Save** as the next free `_v` copy of the post: `linkedin_post.md` gives `linkedin_post_v2.md`, then `_v3`. Never overwrite the post or the report. For Medium, also write the paired `medium_notes_vN.md` from the rewritten article, as SKILL.md step 9 directs.

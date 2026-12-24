@@ -140,7 +140,7 @@ Medium sets these under the story's settings, separately from the display headli
 ## Distribution and series
 
 - **Submit:** follow the chosen publication's route, as an unpublished draft where it asks for one, and add any private note it asks for.
-- **Cross-post the hook:** a LinkedIn post that carries the article's hook, with the link in the first comment, and the author's newsletter if `voice.md` or the draft mentions one. The author can ask this skill to adapt the draft for LinkedIn or X.
+- **Cross-post the hook:** a LinkedIn post that carries the article's hook, with the link once at the end of the post, and the author's newsletter if `voice.md` or the draft mentions one. The author can ask this skill to adapt the draft for LinkedIn or X.
 - **Answer every response in the first 48 hours.**
 - **Check the stats after about a week:** read ratio, and internal versus external views. Boost status is not visible from outside, so the stats page is the only way to see which lever moved the story.
 - **Series:** the same format, published again and again in the same publication, is the clearest growth signal for small accounts. List 1-3 follow-up ideas, each from a section, example, or open question in this draft, in the article's format. Never invent a follow-up topic the draft does not touch; to find more, suggest idea mining on the author's notes. If the draft has a `**Series:**` line, say which number comes next instead.
@@ -198,7 +198,7 @@ Medium sets these under the story's settings, separately from the display headli
 
 ## After publishing
 
-- Share the hook on LinkedIn with the link in the first comment<, and in your newsletter (only if the draft or voice.md mentions one)>
+- Share the hook on LinkedIn with the link once at the end of the post<, and in your newsletter (only if the draft or voice.md mentions one)>
 - Share the friend link off Medium, not at the top of the story
 - Answer every response in the first 48 hours
 - After about a week, check read ratio and external versus internal views

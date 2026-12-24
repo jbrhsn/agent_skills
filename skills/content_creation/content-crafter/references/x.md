@@ -31,7 +31,7 @@ JOB -> HOOK (12 words or fewer) -> ONE IDEA, MADE SPECIFIC -> PROOF -> PAYOFF CL
 - By default, write 2-5 posts. The count equals the number of distinct angles the draft supports: a different claim, result, lesson, or piece of proof. Use the count the user gave, if any, up to 5; "On explicit request" sets the count for other formats.
 - Before writing, list the draft's angles in one line each. Drop any angle that needs an invented fact or that only restates another.
 - The problem, the change, and the result of one change are one angle, not three. A second angle needs its own result, failure, or claim: a draft with one change and one figure supports one angle, so write exactly 2 posts.
-- Every post differs from the others in angle, hook type, and body structure. Where the draft allows, vary the job too (one save, one share, one reply). No two posts open the same way or close the same way.
+- Every post differs from the others in angle (except in a one-angle draft, below), hook type, and body structure. Where the draft allows, vary the job too (one save, one share, one reply). No two posts open the same way or close the same way.
 - Each post stands alone: it makes sense to a reader who has seen none of the others. Do not number them, reference each other, or write a thread.
 - If the draft supports only one angle, write 2 posts that take it through different structures and say so in the final message. Do not stretch a thin angle to reach 5.
 - Each post can run from a one-liner to about 1,000 characters, whatever the idea needs, and stays under 1,200 characters: from there it is a long post, written only on explicit request. Length follows the draft's substance; never pad.
@@ -294,14 +294,14 @@ Choose the format from the user's request, never from the draft, and never ask w
 - Narrate an image, or write a teaser whose point is behind a link.
 - Copy a common list or paste text that circulates elsewhere. Use the author's own picks and reasons.
 - Write generic motivation that names nothing.
-- Write two posts that make the same point in different words.
+- Write two posts that make the same point in different words. In a one-angle draft, the second post needs a different structure and a different lead detail, not a paraphrase.
 - Use Markdown inside posts: no `**bold**`, `#` headers, or `[text](url)` links. Write any URL bare. Plain `-` list lines are fine.
 
 ## Pre-save checklist
 
 - [ ] The file holds 2-5 posts (or the count asked for), each in its own `text` code block, with notes below it
 - [ ] Each post has one named job and one idea that sums up in one sentence
-- [ ] With two or more posts, no two share an angle, hook type, body structure, or closer
+- [ ] With two or more posts, no two share a hook type, body structure, or closer, and no two share an angle unless the draft supports only one
 - [ ] Each hook is 12 words or fewer, makes sense alone, holds the most specific noun or number, and is not a question
 - [ ] In a post of two or more lines, line 2 raises the stakes or turns the claim
 - [ ] One sentence per line, a blank line between beats
