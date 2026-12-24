@@ -59,4 +59,4 @@ Every prompt is a question. Never state that something happened, and use only nu
 - If brainstorming ran, the path of the saved answers file
 - The new folders, strongest first, with each title and its idea category; if every idea shares one category, say so
 - Ideas left out and why: failed a test, repeated an existing idea, or did not fit the series. Leave out obvious non-ideas such as shopping items
-- One line on the next step: write under `## Your draft`, then ask for LinkedIn, Medium, X, or a YouTube video; if they ask with it still empty, the skill interviews them first
+- One line on the next step: write under `## Your draft`, then ask for LinkedIn, Medium, or X here, or for a video with the video-studio skill; if they ask with it still empty, the skill interviews them first

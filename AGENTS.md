@@ -6,7 +6,7 @@ Always loaded, so it holds only what applies on every turn. Details live in `scr
 
 A curated collection of skills, agents, and one plugin for coding agents. Every skill aims to let small, cheap models (Haiku, small Gemini models) produce above-average work. Skills are written with a stronger model and the maintainer so their reasoning and opinions reach the executor. The maintainer tests skills in real use and revises them from feedback. The repo holds no evaluation suites or test scripts.
 
-- `skills/{category}/{name}/`: 7 skills, each with a `SKILL.md`, a `README.md`, and optional `references/`, `scripts/`, and `assets/`.
+- `skills/{category}/{name}/`: 8 skills, each with a `SKILL.md`, a `README.md`, and optional `references/`, `scripts/`, and `assets/`.
 - `agents/`: `orchestrator.md` and `executor.md` in `orchestrator_mode_agents/`, `ask.md` in `ask_mode_agents/`, and a hand-written `ANTIGRAVITY_AGENTS.md`.
 - `plugins/search-internet/`: OpenCode only, opt-in.
 - `assets/readme/`: SVG banners, cards, and diagrams for the READMEs, never synced. Their text repeats README facts, so update both together.
@@ -20,6 +20,7 @@ A curated collection of skills, agents, and one plugin for coding agents. Every 
 - No secrets in skills, agents, or scripts. Check any new script or `allowed-tools` entry for side effects its description doesn't imply.
 - Run Python with `uv run`, using the project's `.venv`. Save one-off programs under `.temp/` (gitignored) and run the saved file.
 - Keep Markdown unwrapped: one line per paragraph or list item. Leave frontmatter, tables, and code fences as they are. Put a blank line between lines that must render separately.
+- Your work here is to read, edit, and sync. Never test a skill: don't run its workflow, its scripts, or its setup, and don't install what it needs, not even in a temporary folder. The user tests skills in real use and brings back feedback. Rereading your edits, checking links and syntax without running anything, and the sync commands below are fine. In your report, say what is untested.
 - Don't add evaluation suites, fixtures, or test scripts. Scripts a skill runs while in use belong in its own `scripts/`.
 
 ## Sync

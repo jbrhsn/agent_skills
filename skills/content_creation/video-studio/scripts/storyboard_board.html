@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root { --bg:#f4f4f2; --card:#fff; --text:#1c1c1a; --soft:#64645f; --line:#dcdcd6; --mark:#0b62d6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171716; --card:#222220; --text:#eeeeea; --soft:#a3a39c; --line:#3a3a36; --mark:#78aefc; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,sans-serif; }
+main { max-width:1500px; margin:auto; padding:24px 20px 80px; }
+h1 { font-size:26px; line-height:1.25; margin:0 0 4px; }
+p { margin:0; } .soft { color:var(--soft); }
+.swatches { display:flex; flex-wrap:wrap; gap:8px 16px; margin:14px 0 20px; font-size:13px; }
+.swatches span { display:flex; align-items:center; gap:6px; }
+.swatches i { width:18px; height:18px; border-radius:4px; border:1px solid var(--line); }
+#player { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr); gap:20px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+#player audio { width:100%; margin-top:12px; }
+#now h2 { font-size:18px; margin:0 0 6px; } #now dt { color:var(--soft); font-size:13px; margin-top:10px; } #now dd { margin:0; }
+#say { font-size:17px; } #say b { background:var(--mark); color:var(--card); border-radius:3px; font-weight:inherit; padding:0 2px; }
+.frame { position:relative; overflow:hidden; border-radius:6px; container-type:size; width:100%; }
+#stage { margin:auto; max-width:calc(70vh * var(--shape)); }
+.pick .frame { margin:auto; max-width:calc(320px * var(--shape)); }
+.frame { outline:1px solid var(--line); }
+.scene { position:absolute; inset:0; }
+.layer { position:absolute; display:flex; align-items:center; justify-content:center; line-height:1.15; }
+.layer svg { overflow:visible; }
+.layer img, .layer video { width:100%; height:100%; object-fit:contain; }
+.stand { width:100%; height:100%; border:max(1px,.3cqh) dashed currentColor; border-radius:1cqh; display:flex; align-items:center; justify-content:center; text-align:center; font-family:system-ui,sans-serif; font-size:max(9px,2.3cqh); line-height:1.2; padding:1cqh; overflow:hidden; opacity:.75; }
+#grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; margin-top:24px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:left; }
+.card.on { outline:2px solid var(--mark); }
+.card h3 { font-size:15px; margin:10px 0 2px; display:flex; justify-content:space-between; gap:10px; }
+.card h3 time { color:var(--soft); font-weight:400; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.pick { display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; border-radius:6px; }
+.pick:focus-visible { outline:3px solid var(--mark); outline-offset:2px; }
+ul.cues { list-style:none; margin:10px 0 0; padding:8px 0 0; border-top:1px solid var(--line); font-size:13px; }
+.cues li { display:grid; grid-template-columns:50px 1fr; gap:8px; padding:2px 0; } .cues time { color:var(--soft); font-variant-numeric:tabular-nums; }
+.vo { margin:6px 0; font-size:14px; }
+.only main { padding:0; max-width:none; } .only main > :not(#player), .only #now, .only audio { display:none; } .only #player { display:block; border:0; padding:0; } .only #stage { max-width:none; }
+@media (max-width:820px) { #player { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="soft" id="about"></p>
+  <div class="swatches" id="swatches"></div>
+  <section id="player">
+    <div><div class="frame" id="stage"></div><audio id="audio" controls preload="metadata"></audio></div>
+    <div id="now"></div>
+  </section>
+  <p class="soft" style="margin-top:12px">These are layout sketches, not finished pictures. Press play to see them in time with the <span id="lead">voice</span>, or pick a beat below. Dashed boxes are files or drawings that do not exist yet.</p>
+  <section id="grid"></section>
+</main>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id), col = n => D.palette[n] || "transparent";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const mmss = t => Math.floor(t / 60) + ":" + (t % 60).toFixed(1).padStart(4, "0");
+const ease = p => 1 - Math.pow(1 - p, 3), mix = (a, b, p) => a + (b - a) * p;
+
+function stateAt(layer, beat, t) {
+  const s = { show: t >= layer.from, o: layer.dim ? .3 : 1, x: 0, y: 0, sx: 1, sy: 1, org: "50% 50%", clip: "", box: layer.box, fill: layer.style.fill, text: layer.content, chars: 1, strike: 0, mark: layer.mark, html: layer.html, items: new Set(layer.shown || []) };
+  for (const e of beat.events) {
+    if (e.layer !== layer.name || t < e.t || e.move.name === "view-to") continue;
+    const m = e.move, p = m.sec ? Math.min(1, (t - e.t) / m.sec) : 1, q = ease(p), n = m.name;
+    if (n === "fade-in") s.o = p; else if (n === "rise-in") { s.o = q; s.y = 6 * (1 - q); }
+    else if (n === "drop-in") { s.o = q; s.y = -15 * (1 - q); } else if (n === "speak-in") s.count_words = m.times.filter(x => t - e.t >= x).length; else if (n === "highlight") s.mark = m.line; else if (n === "lift-out") s.o *= 1 - p; else if (n === "lift-in") s.words = p; else if (n === "add") s.items.add(m.item); else if (n === "pose-to") s.html = e.html;
+    else if (n === "pop-in") { s.o = q; s.sx = s.sy = mix(.6, 1, q); }
+    else if (n === "slide-in-left") s.x = -100 * (1 - q); else if (n === "slide-in-right") s.x = 100 * (1 - q);
+    else if (n === "wipe-in" || n === "draw-in") s.clip = `inset(0 ${100 * (1 - q)}% 0 0)`;
+    else if (n === "type-in") s.chars = p; else if (n === "words-in") s.words = p; else if (n === "count-up") s.count = q;
+    else if (n === "grow-up") { s.sy = q; s.org = "50% 100%"; } else if (n === "grow-down") { s.sy = q; s.org = "50% 0"; }
+    else if (n === "grow-right") { s.sx = q; s.org = "0 50%"; }
+    else if (n === "move-to" || n === "walk-to") s.box = s.box.map((v, i) => mix(v, m.box[i], q)); else if (n === "color-to") s.fill = m.fill;
+    else if (n === "text-to") s.text = m.text; else if (n === "dim") s.o = mix(1, .3, q); else if (n === "undim") s.o = mix(.3, 1, q);
+    else if (n === "strike") { s.strike = q; s.line = m.line || "ink"; } else if (n === "pulse") s.sx = s.sy = 1 + .08 * Math.sin(Math.PI * p);
+    else if (n === "shake") s.x = Math.sin(p * 18) * .6 * (1 - p);
+    else if (n === "cut-out") s.show = false; else if (n === "fade-out") { s.o *= 1 - p; } else if (n === "shrink-out") { s.o *= 1 - p; s.sx = s.sy = 1 - .6 * p; }
+    else if (n === "slide-out-left") s.x = -100 * p * p; else if (n === "slide-out-right") s.x = 100 * p * p; else if (n === "drop-out") s.y = 100 * p * p;
+    if (m.group === "exit" && p >= 1) s.show = false;
+  }
+  return s;
+}
+
+function drawLayer(layer, beat, t) {
+  const s = stateAt(layer, beat, t); if (!s.show) return null;
+  const st = layer.style, d = el("div", "layer"), [x, y, w, h] = s.box;
+  Object.assign(d.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%", opacity: s.o, clipPath: s.clip || "none", transformOrigin: s.org,
+    transform: `translate(${s.x}cqw, ${s.y}cqh) scale(${s.sx}, ${s.sy})`, color: col("ink") });
+  if (st.stroke && st.stroke !== "none") d.style.border = `max(1px,.4cqh) solid ${col(st.stroke)}`;
+  if (layer.kind === "text") {
+    let text = s.text.replace(/<br>/g, "\n").replace(/\*/g, ""); if (s.mark) d.style.background = col(s.mark);
+    if (s.count != null) text = text.replace(/\d[\d,]*(?:\.\d+)?/, v => (Number(v.replace(/,/g, "")) * s.count).toLocaleString("en", { useGrouping: v.includes(","), minimumFractionDigits: (v.split(".")[1] || "").length, maximumFractionDigits: (v.split(".")[1] || "").length }));
+    const w = text.split(/(?<=\s)/);
+    d.textContent = s.count_words != null ? w.slice(0, s.count_words).join("") : s.words == null ? text.slice(0, Math.ceil(text.length * s.chars)) : w.slice(0, Math.ceil(w.length * s.words)).join("");
+    const side = { left: "flex-start", right: "flex-end" }[st.align] || "center";
+    Object.assign(d.style, { fontSize: st.size + "cqh", color: col(s.fill), fontWeight: st.weight || 600, justifyContent: side, textAlign: st.align || "center",
+      whiteSpace: "pre-wrap", fontFamily: `"${D.fonts[st.font || "body"] || ""}", system-ui, sans-serif` });
+  } else if (["rect", "circle", "line"].includes(layer.kind)) {
+    d.style.background = col(s.fill); d.style.borderRadius = layer.kind === "circle" ? "50%" : (st.radius || 0) + "cqh";
+  } else if (s.html) {
+    d.style.border = "none"; d.innerHTML = s.html; for (const [k, f] of [["display", "display"], ["body", "body"]]) d.style.setProperty("--font-" + k, `"${D.fonts[f] || ""}", system-ui, sans-serif`);
+    if (layer.shown) d.querySelectorAll("[data-item]").forEach(i => i.style.visibility = s.items.has(+i.dataset.item) ? "" : "hidden");
+  } else if (layer.kind === "image" && D.assets[layer.content]) {
+    const i = el("img"); i.src = "assets/" + layer.content; i.alt = ""; d.append(i);
+  } else {
+    d.append(el("div", "stand", (layer.kind === "camera" ? "Presenter: " : "") + layer.content));
+  }
+  if (s.strike) { const b = el("i"); Object.assign(b.style, { position: "absolute", left: 0, top: "50%", height: ".8cqh", width: 100 * s.strike + "%", background: col(s.line) }); d.append(b); }
+  return d;
+}
+
+function viewAt(beat, t) {
+  let v = beat.view || [0, 0, 100, 100];
+  for (const e of beat.events) if (e.move && e.move.name === "view-to" && t >= e.t) { const q = ease(e.move.sec ? Math.min(1, (t - e.t) / e.move.sec) : 1); v = v.map((a, i) => mix(a, e.move.box[i], q)); }
+  const z = Math.min(100 / v[2], 100 / v[3]); return z === 1 ? "none" : `translate(${50 - z * (v[0] + v[2] / 2)}cqw, ${50 - z * (v[1] + v[3] / 2)}cqh) scale(${z})`;
+}
+
+function drawBeat(frame, beat, t, prev) {
+  frame.style.aspectRatio = D.size.join("/"); frame.replaceChildren();
+  const p = beat.enterSec ? Math.min(1, (t - beat.start) / beat.enterSec) : 1, q = ease(p);
+  const scene = (b, at) => { const s = el("div", "scene"); s.style.background = col(b.back); const v = el("div", "scene"); v.style.transform = viewAt(b, at); v.style.transformOrigin = "0 0"; s.append(v); for (const l of b.layers) { const n = drawLayer(l, b, at); if (n) v.append(n); } frame.append(s); return s; };
+  const old = p < 1 && prev ? scene(prev, prev.end - .01) : null, now = scene(beat, t);
+  if (D.captions) { const [[x, y, w, h], size] = D.captionsBox, c = el("div", "layer", "captions"); Object.assign(c.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%", fontSize: size * .7 + "cqh", border: "max(1px,.2cqh) dashed", opacity: .45 }); frame.append(c); }
+  if (!old) return;
+  const k = beat.enter;
+  if (k === "push-left") { old.style.transform = `translateX(${-100 * q}%)`; now.style.transform = `translateX(${100 * (1 - q)}%)`; }
+  else if (k === "push-up") { old.style.transform = `translateY(${-100 * q}%)`; now.style.transform = `translateY(${100 * (1 - q)}%)`; }
+  else if (k === "wipe-left") now.style.clipPath = `inset(0 0 0 ${100 * (1 - q)}%)`;
+  else if (k === "color-flood") now.style.clipPath = `circle(${75 * q}% at 50% 50%)`;
+  else { now.style.opacity = p; if (k === "zoom-through") old.style.transform = `scale(${1 + 1.5 * p})`; }
+}
+
+document.documentElement.style.setProperty("--shape", D.size[0] / D.size[1]);
+const audio = $("audio"), cards = []; let shown = -1;
+function info(b) {
+  const box = $("now"), dl = el("dl"); box.replaceChildren(el("h2", "", `${b.n}. ${b.title}`), el("p", "soft", `${mmss(b.start)} to ${mmss(b.end)}, enters with ${b.enter}`));
+  const say = el("p"); say.id = "say"; say.style.marginTop = "10px";
+  b.words.forEach(([w, t]) => { const s = el("span", "", w); s.dataset.t = t; say.append(s, " "); }); if (!b.words.length) say.textContent = "(no voice)"; if (!D.mute) box.append(say);
+  for (const [k, v] of [["What we see", b.scene], ["Look at", b.focus], ["Right when", b.done], ["Notes", b.notes.join(" ").replace(/\*\*/g, "")]]) if (v) dl.append(el("dt", "", k), el("dd", "", v));
+  box.append(dl);
+}
+function render(t) {
+  let i = D.beats.findIndex(b => t < b.end); if (i < 0) i = D.beats.length - 1; const b = D.beats[i]; t = Math.max(t, b.start);
+  drawBeat($("stage"), b, t, D.beats[i - 1]);
+  if (i !== shown) { shown = i; info(b); cards.forEach((c, k) => c.classList.toggle("on", k === i)); }
+  let last = null; document.querySelectorAll("#say span").forEach(s => { const w = Number(s.dataset.t) <= t; if (s.firstChild.nodeName === "B") s.textContent = s.textContent; if (w) last = s; });
+  if (last) { const m = el("b", "", last.textContent); last.replaceChildren(m); }
+}
+function loop() { render(audio.currentTime); if (!audio.paused) requestAnimationFrame(loop); }
+
+if (D.mute) $("lead").textContent = "music"; $("title").textContent = D.title; $("about").textContent = [D.type, `${D.beats.length} beats`, mmss(D.end), D.sample ? "sample beats only" : "", D.style].filter(Boolean).join(" · ");
+for (const [n, c] of Object.entries(D.palette)) { const s = el("span"), i = el("i"); i.style.background = c; s.append(i, `${n} ${c}`); $("swatches").append(s); }
+for (const [n, f] of Object.entries(D.fonts)) $("swatches").append(el("span", "soft", `${n} font: ${f}`));
+if (D.voice) audio.src = D.voice; audio.addEventListener("play", loop); audio.addEventListener("seeked", () => render(audio.currentTime));
+D.beats.forEach(b => {
+  const c = el("article", "card"), pick = el("button", "pick"), f = el("div", "frame"), h = el("h3", "", ""), ul = el("ul", "cues");
+  pick.setAttribute("aria-label", `Show beat ${b.n}, ${b.title}`); pick.append(f); pick.onclick = () => { if (audio.src) audio.currentTime = b.start + .01; render(b.poster); scrollTo({ top: 0, behavior: "smooth" }); };
+  drawBeat(f, b, b.poster); h.append(el("span", "", `${b.n}. ${b.title}`), el("time", "", mmss(b.start)));
+  for (const e of b.events) { const li = el("li"); li.append(el("time", "", mmss(e.t)), el("span", "", [e.move ? `${e.layer}: ${e.move.name}` : "", e.sound ? `♪ ${e.sound}` : ""].filter(Boolean).join("  "))); ul.append(li); }
+  c.append(pick, h, el("p", "vo soft", b.words.length ? `“${b.words.map(w => w[0]).join(" ")}”` : D.mute ? "" : "(no voice)"), el("p", "", b.scene)); if (b.events.length) c.append(ul);
+  $("grid").append(c); cards.push(c);
+});
+// storyboard.html#t=12.5 opens at that second; #t=12.5&only shows nothing but the frame, for other pages to embed.
+function jump() { const m = location.hash.match(/^#t=([\d.]+)(&only)?$/); document.body.classList.toggle("only", !!(m && m[2])); render(m ? m[1] * 1 : D.beats[0].poster); }
+addEventListener("hashchange", jump); jump();
+</script>
+</body>
+</html>

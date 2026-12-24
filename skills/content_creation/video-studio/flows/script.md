@@ -1,40 +1,43 @@
-# YouTube Video Flow
+# Video script
 
-Turns a draft, rough notes, a finished post, or just an idea into three files the user can record, edit, and upload from:
+Turns a draft, rough notes, a finished post, a chosen topic or just an idea into words worth saying aloud, in the author's own voice. In the video's folder:
 
 | File | Holds | Used by |
 |---|---|---|
-| `youtube_script.md` | Only the words to be spoken, start to finish | Pasted into a voice generator, or read from a teleprompter |
-| `youtube_visuals.md` | What is on screen for every spoken line, and where | Whoever records and edits |
-| `youtube_seo.md` | Rated titles, thumbnail concepts, description, chapters, tags, upload settings | Whoever uploads |
+| `youtube_script.md` | only the words to be spoken, start to finish | the voice and own-voice flows, or a teleprompter |
+| `youtube_visuals.md` | what is on screen for every line; only when the user films or edits by hand | whoever records and edits |
 
-This file covers the flow and the script. `references/youtube-production.md` covers the other two files; read it at step 6.
+No setup is needed. A film that is rendered here gets its pictures from the storyboard flow instead of `youtube_visuals.md`. Titles, description and chapters belong to the publish flow.
 
-Contents: The user drives · Flow · Setup message · What makes a script work · Opening · Body · Ending · Writing for the ear · By video type · Script file · Check · Final message
+Contents: The user drives · Steps · Setup message · What makes a script work · Opening · Body · Ending · Writing for the ear · By kind of video · Script file · Check · Two runs · Hand over
 
 ## The user drives
 
-Everything here is a default with a reason, not a rule. Offer options, recommend one, and say why in a line. Then do what the user picks, including a choice this file argues against: a greeting, a question hook, a long recap, a 20-minute runtime, a title you rated low. If you see a real cost, say it once in one sentence and carry on with their version. Don't refuse, don't argue twice, and don't quietly "correct" it in the files. They know their channel; this file knows averages.
+Almost everything here is a default with a reason, not a rule. Offer options, recommend one, and say why in a line. Then do what the user picks, including a choice this guide argues against: a greeting, a question hook, a long recap, a 20-minute runtime, a title you rated low. If you see a real cost, say it once in one sentence and carry on with their version. They know their channel; this guide knows averages.
 
-The one thing you can't supply is the user's life. Their results, stories, and numbers come from them. When the video needs one, ask, or write it as an open example ("say you have three orders"). A made-up teaching example is fine when it is plainly an example and its arithmetic is right.
+The one firm rule is truth. Results, stories, numbers and quotes come from the user. When the video needs one, ask, or write it as an open example ("say you have three orders"). A made-up teaching example is fine when it is plainly an example and its arithmetic is right.
 
-## Flow
+## Steps
 
-1. **Read the source:** the file the user names, else `draft.md` in the content home. Notes, a finished post or article, or pasted text also work. For a `## Your draft` scaffold, SKILL.md "Idea scaffolds" applies. With only a topic, the interview supplies the source.
-2. **Look for the author.** If the source lacks an experience of theirs or a point of view, read `references/author-interview.md` and follow it. Send a full interview before the setup message, with the video type question in it, because directions built from their answers are ones no other channel can offer. For a question or two, use the setup message. Append the answers to the draft and write from that file. If they would rather go without, or said to just write it, carry on: with only a topic, write from general knowledge and list the claims to check.
-3. **Read `voice.md`** in the content home. If it is missing or unfilled, say so and offer two ways on: fill in the template, or paste a paragraph that sounds like them. If they want neither, write in a plain spoken voice.
-4. **Send the setup message** below, unless the request already settles it or says to just write. In a non-interactive run, take your recommended options and say so.
-5. **Write the script** to `youtube_script.md`, then run `uv run <skill-dir>/scripts/check_output.py <file>`. It flags anything a voice generator would read out by mistake, and prints the runtime and the start time of each paragraph.
-6. **Read `references/youtube-production.md`**, then write `youtube_visuals.md` and `youtube_seo.md`, using those start times.
-7. **Check** all three files (see "Check"), and run the same script on the other two: it finds spoken lines with no visual, and chapters YouTube would ignore. Without uv, compare by eye. Then send the final message.
+1. **Read the source:** the file the user names, else `topic.md` or a draft in the video's folder. In an idea scaffold made by the content-crafter skill, only the text under `## Your draft` is the user's; what stands above it is direction.
+2. **Look for the author.** Does the source hold something they did, and something they believe? If either is missing, or a true moment needs telling, read `references/script_author.md`. Ask before the setup message, because directions built from their answers are ones no other channel can offer. If they would rather go without, or said to just write it, carry on from general knowledge and list the claims to check.
+3. **Read the author's `voice.md`,** in `content-creation/` at the root of the repo or else at the root itself. If it is missing or still says `TEMPLATE`, ask for a paragraph that sounds like them. If they want neither, write in a plain spoken voice.
+4. **Send the setup message** below, unless the request already settles it or says to just write.
+5. **Write `youtube_script.md`,** then check it. Never write over an earlier one: save `youtube_script_v2.md`, then `_v3`.
 
-All three go in the draft folder and share one version suffix (`_v2`, `_v3`) when earlier ones exist. If the user wants only one of the files, write only that one. For an edit to a file from this session, change what they asked for and update the other two where they no longer match.
+   ```bash
+   uv run SKILL/scripts/check_script.py VIDEO/youtube_script.md
+   ```
+
+   It names what a voice would read aloud by mistake, and prints the runtime and the start of each paragraph. Without `uv` on the computer, use `assets/tools/venv/bin/python` in place of `uv run`.
+6. **Only if the user films or edits by hand:** read `references/script_shots.md` and write `youtube_visuals.md`.
+7. **Read it through** (see "Check") and hand over.
 
 ## Setup message
 
 One message, short enough to answer in a line ("faceless, B, but with C's title"). Leave out what you already know.
 
-1. **Video type:** on camera, faceless, or a mix of camera and screen; long video or Short. Recommend one from the material: demos suit a mix, a concept that can be drawn suits faceless, a single surprise suits a Short.
+1. **Kind of video:** on camera, faceless, or a mix of camera and screen; long or Short. Recommend one from the material: demos suit a mix, a concept that can be drawn suits faceless, a single surprise suits a Short.
 2. **Viewer and promise:** one line to confirm. "For an analyst whose total doesn't match finance's. Afterwards they can spot a double-counted sum." A viewer is a person at a moment, not "developers". If the promise needs "and" twice, it is two videos; say so.
 3. **Three directions.** Each has a working title, the first spoken line, the shape, and the extra: what they get beyond what the title made them expect. Make the three truly different, not one idea reworded. When the source holds a real change or failure, make one of them story-led. Mark one as recommended, with the reason.
 4. **Up to 3 questions** about gaps only the user can fill, such as a real number or what went wrong. After a full interview, leave these out.
@@ -58,7 +61,7 @@ The extra usually comes from a test the user ran, a failure they lived through, 
 | List | independent points | tips, tools |
 | Story | normal, disruption, change | failures, career |
 
-**Story.** Run the "Story check" in SKILL.md once the direction is settled. Most videos earn at least a Touch: a cold open on the moment it broke, or one failure in the middle. For Spine or Touch, read `references/storytelling.md` before writing. A tutorial with no first-hand moment can still borrow the pull of a story by treating the problem as the obstacle: it resists, one fix fails, the next one holds.
+**Story.** Most videos earn at least one true moment: a cold open on the moment it broke, or one failure in the middle. `references/script_author.md` shows how to tell one. A tutorial with no first-hand moment can still borrow the pull of a story by treating the problem as the obstacle: it resists, one fix fails, the next one holds. Leave a story out when the video is just as clear and convincing without it.
 
 **Order.** Could a viewer watch point 4 without point 2? If yes, put strong points early: second best, then best, then the rest. If no, keep the logical order and tease the ending early.
 
@@ -103,7 +106,7 @@ Deliver the promised result, compress the lesson into one line worth remembering
 
 ## Writing for the ear
 
-The viewer can't reread, so a draft's sentences usually need reshaping even when they were good on the page. Keep the user's opinions, examples, and favourite phrases; change the sentence, not the claim.
+The viewer can't reread, so a draft's sentences usually need reshaping even when they were good on the page. Keep the user's opinions, examples and favourite phrases; change the sentence, not the claim.
 
 | Move | Page | Ear |
 |---|---|---|
@@ -115,49 +118,48 @@ The viewer can't reread, so a draft's sentences usually need reshaping even when
 
 - Say what code does, never its syntax: "Take every order. Attach its items. Add up the totals." The screen shows the rest.
 - Vary sentence length. A run of equal short sentences sounds as robotic as a run of long ones.
-- Cut what makes text sound generated: the pattern list in `core-principles.md` section 9 applies here too.
+- Cut what makes text sound generated, unless the author talks like that: "delve", "unlock", "game-changer", "seamless"; "Let's dive in", "Here's the thing", "The result?" followed by its answer; more than one "it's not X, it's Y"; lists of three by reflex; a tidy moral that repeats the video.
 
-## By video type
+## By kind of video
 
-| Type | What carries it | Script note |
+| Kind | What carries it | Script note |
 |---|---|---|
-| On camera | Presence and judgment | Leave room for reactions ("That's... not right."). If the user goes stiff when reading, offer bullets for the demos and full sentences for the opening, turns, and ending |
-| Faceless | Words and visuals | Every line needs something to draw. Put opinions in the writing, since there is no face to carry them; interchangeable, template-like videos also risk YouTube's monetisation policy |
-| Camera and screen | Trust, then proof | Face for the hook, the mistake, and the opinion; screen for whatever must be seen |
+| On camera | Presence and judgment | Leave room for reactions ("That's... not right."). If the user goes stiff when reading, offer bullets for the demos and full sentences for the opening, turns and ending |
+| Faceless | Words and pictures | Every line needs something to draw. Put opinions in the writing, since there is no face to carry them; interchangeable, template-like videos also risk YouTube's monetisation policy |
+| Camera and screen | Trust, then proof | Face for the hook, the mistake and the opinion; screen for whatever must be seen |
 | Short (up to 3 minutes) | First line and one idea | 30-45 seconds is about 75-110 words. Surprise, proof, reason, takeaway, close. Start mid-situation. A last line that runs into the first is a bonus, not a goal |
 
 About 150 spoken words fill a minute: 5 minutes is 750 words, 8 minutes is 1,200. Demos need silence, so plan fewer. Let the promise set the length unless the user sets it.
 
 ## Script file
 
-`youtube_script.md` is spoken words and nothing else: no title, headings, speaker labels, timestamps, stage directions, brackets, bold, links, or code. A voice generator reads all of those aloud. Everything else lives in the visuals file.
+`youtube_script.md` is spoken words and nothing else: no title, headings, speaker labels, timestamps, stage directions, brackets, bold, links or code. A voice generator reads all of those aloud.
 
-- Break paragraphs where a speaker would breathe or the picture would change. A blank line is the only pause mark.
+- Write each paragraph on one line, with a blank line between paragraphs. The voice flows make one clip per line, so break where a speaker would breathe or the picture would change.
 - Write what the mouth says: "dot env", "ninety-eight percent", "three times faster".
-- Leave names and acronyms in normal spelling, and put hard ones under "Voice notes" in the visuals file.
+- Leave names and acronyms in normal spelling, and name the hard ones when you hand over.
 - If a gap is still open, write around it and report it. Never leave a placeholder that could be read out.
 
 ## Check
 
 Read the script once as the viewer and once aloud in your head. Fix what fails, unless the user chose it.
 
-- Do the title, the opening, and the ending describe the same video?
+- Do the title, the opening and the ending describe the same video?
 - Could the first line open only this video?
-- Could someone who has never done this have written it? If the author gave answers, is one of them in the opening, the turn, or the extra?
+- Could someone who has never done this have written it? If the author gave answers, is one of them in the opening, the turn or the extra?
 - Does the viewer get something the title didn't lead them to expect?
 - Does each point have a claim, something to see, and a meaning?
 - Is every loop closed, and is any idea explained twice?
-- If it tells a story, is there one moment the viewer could picture, and does the ending return to the opening?
 - Is every fact from the source or the user, or listed for checking? Has the code been run, or is it flagged as not run?
-- Does every spoken line have a visual? Does each title hold up against what the script delivers?
 
-If the user brings a finished script and asks for a rating or review, answer these questions about it in chat, quote the weakest lines, and suggest the three changes that matter most. `virality.md` is for posts.
+**A finished script to review or rate:** answer these questions about it in chat, quote the weakest lines, and suggest the three changes that matter most.
 
-## Final message
+## Two runs
 
-Short, dropping empty items:
+**A mystery from a draft.** A bakery owner writes about why the busiest day lost money: Saturday sales were the highest of the week, but they baked for a queue that left at 11 and binned 60 loaves. "Turn it into a faceless video." The setup message skips the kind and offers a mystery ("Our Best Day Was Losing Us Money", recommended because the draft holds the clues in order), a problem to fix (count waste by the hour), and a Short on the 60 loaves alone. It asks one thing: what did you change, and what happened the next Saturday? The script opens on the full bin, not on the bakery's history, and ends on the answer: 12 loaves.
 
-1. **Saved:** the three paths, anything added to the draft, the word count, and the estimated runtime.
-2. **Choices I made:** anything you decided that the user may want to change, such as the video type or the title.
-3. **Check before recording:** facts from general knowledge, code not run, gaps.
-4. **Next:** one line offering the most useful follow-up, such as a Short cut from this video or AI image prompts for the thumbnail.
+**The user overrides.** "Write a talking-head script from `notes.md`. Start with 'Hey everyone, welcome back', and call it 'My Honest Review of Standing Desks'. Just write it." No setup message. Greeting and title stay as given. The notes hold a wobble above 110 cm, so it comes straight after the greeting, and the opening still shows something specific. The hand-over says once that the greeting delays the hook by about two seconds.
+
+## Hand over
+
+Short: the path, word count and estimated runtime; choices you made that they may want to change; facts to check, code not run, open gaps, and words a voice may say wrongly. Then name the next step in a line: the voice or own-voice flow, or recording it and the edit flow.

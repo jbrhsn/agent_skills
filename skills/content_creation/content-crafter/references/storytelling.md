@@ -1,10 +1,10 @@
 # Storytelling
 
-How to make a true moment felt, and keep a reader or viewer to the end. Read this when the story check in SKILL.md gives Spine or Touch, for any platform. It adds craft to the platform file; where they conflict on length, format, or shape, the platform file wins.
+How to make a true moment felt, and keep a reader to the end. Read this when the story check in SKILL.md gives Spine or Touch, for any platform. It adds craft to the platform file; where they conflict on length, format, or shape, the platform file wins.
 
 Everything here is a default except one thing: the moment, the words spoken, and the feelings are the author's. Never invent them. If a scene needs a detail the source lacks, ask for it or leave it out.
 
-Contents: What makes it a story · Plan · Make the moment felt · Hold them to the end · End on what changed · Without adding to the draft · Fit by format · One moment, five formats · Check
+Contents: What makes it a story · Plan · Make the moment felt · Hold them to the end · End on what changed · Without adding to the draft · Fit by format · One moment, four formats · Check
 
 ## What makes it a story
 
@@ -76,11 +76,9 @@ If the moment isn't there and the author doesn't supply it, drop a level (Spine 
 | LinkedIn | One moment, one turn, one lesson, laid over the archetype's skeleton. The scene is the hook or line 2 | A two-line moment as the hook or the proof |
 | Medium | Opening scene, a new complication per section, callback at the end. Subheads still state the claims, so suspense sits in how and why, not in what the piece says | Opening scene and callback; the middle stays an explainer |
 | X | One post is one moment and its turn, with the turn last. No setup | The hook, or one line of proof |
-| Long video | One big question from the first 30 seconds to the end, two to four obstacles, and an image planted early that returns changed | A cold open, or one failure in the middle |
-| Short | One person, one tension, one turn, one meaning. A second of any is another Short | The first line |
 | Image | The instant just before or after the turn, with one clue (`images.md`) | Same, if the picture carries the claim |
 
-## One moment, five formats
+## One moment, four formats
 
 Invented for illustration; learn the move, never reuse the content.
 
@@ -111,8 +109,6 @@ Invented for illustration; learn the move, never reuse the content.
 > Then we needed it.
 >
 > 0 bytes.
-
-**Short, first lines:** "This backup has been green for eight months. Watch what happens when I open it." The green tick is on screen from the first frame and returns at the end, beside a row count.
 
 **Image:** a row of neatly labelled archive boxes, each with a green sticker. The nearest has its lid off, and it is empty.
 

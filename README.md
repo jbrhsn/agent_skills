@@ -8,7 +8,7 @@
 
 Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Google Antigravity, and IBM Bob. One repo is the source of truth; sync scripts push it to every platform.
 
-**7 skills** · **3 base agents** · **1 opt-in plugin**
+**8 skills** · **3 base agents** · **1 opt-in plugin**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6D45EE.svg)](./LICENSE)
 
@@ -61,10 +61,11 @@ Plan a build as spec-driven docs, then write the code lean. lean-code covers Pyt
 
 ### [Content Creation](./skills/content_creation/)
 
-Turn a draft into a LinkedIn post, a Medium article, X posts, or a YouTube video package. It can also rate a post's virality and mine rough notes for ideas.
+content-crafter turns a draft into a LinkedIn post, a Medium article, or X posts, rates a post's virality, and mines rough notes for ideas. video-studio does everything for video: topic, script, voice, storyboard, film, Shorts, titles, and thumbnail.
 
 <p align="center">
-  <a href="./skills/content_creation/content-crafter/README.md"><img src="./assets/readme/card-content-crafter.svg" alt="content-crafter: Adapts your draft for LinkedIn, Medium, X or YouTube, in your own voice." width="49%"></a>
+  <a href="./skills/content_creation/content-crafter/README.md"><img src="./assets/readme/card-content-crafter.svg" alt="content-crafter: Adapts your draft for LinkedIn, Medium or X, in your own voice." width="49%"></a>
+  <a href="./skills/content_creation/video-studio/README.md"><img src="./assets/readme/card-video-studio.svg" alt="video-studio: Makes videos on your computer, from idea and script to film, Shorts and thumbnail." width="49%"></a>
 </p>
 
 ---
@@ -179,12 +180,12 @@ skills/{category}/{skill-name}/
 ├── README.md       ← human guide: triggers, workflow, limitations
 ├── references/     ← optional: guides, checklists, rubrics the skill loads on demand
 ├── assets/         ← optional: templates the skill writes from
-└── scripts/        ← optional: stdlib-only Python the skill runs
+└── scripts/        ← optional: programs the skill runs
 ```
 
 Banners and diagrams used by the READMEs live in [`assets/readme/`](./assets/readme/), outside the skill folders so they never sync.
 
-Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install.
+Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install. `video-studio` is the exception: its setup downloads pinned tools and models into `assets/tools/` and `assets/models/` at the root of the repo you use it in, and asks before it does.
 
 > **Skills improve through real use.** Each one is written to get above-average results from small models, then revised from feedback gathered in real sessions.
 

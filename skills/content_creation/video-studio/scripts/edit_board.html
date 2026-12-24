@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__: direction</title>
+<style>
+:root { --bg:#f4f4f2; --card:#fff; --text:#1c1c1a; --soft:#64645f; --line:#dcdcd6; --mark:#0b62d6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171716; --card:#222220; --text:#eeeeea; --soft:#a3a39c; --line:#3a3a36; --mark:#78aefc; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,sans-serif; }
+main { max-width:1400px; margin:auto; padding:28px 20px 120px; }
+h1 { font-size:30px; line-height:1.2; margin:0 0 4px; } h2 { font-size:20px; margin:44px 0 10px; } h3 { font-size:16px; margin:18px 0 4px; }
+p { margin:0 0 10px; max-width:76ch; } ul { margin:0 0 10px; padding-left:20px; max-width:76ch; } .soft { color:var(--soft); }
+table { border-collapse:collapse; width:100%; font-size:14px; } th,td { text-align:left; vertical-align:top; padding:7px 12px 7px 0; border-bottom:1px solid var(--line); } th { color:var(--soft); font-weight:500; }
+.wide { overflow-x:auto; }
+.frames { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:18px; }
+.tall .frames { grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+figure img { display:block; width:100%; cursor:zoom-in; } figcaption { padding:10px 12px 12px; font-size:14px; } figcaption b { font-size:15px; } figcaption q { display:block; color:var(--soft); margin:2px 0 6px; }
+textarea { width:100%; min-height:38px; margin-top:8px; font:inherit; font-size:14px; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:7px 9px; resize:vertical; }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:20px; align-items:start; } video,.shot { width:100%; max-height:70vh; border-radius:8px; background:#000; } audio { width:100%; }
+.swatches { display:flex; flex-wrap:wrap; gap:10px 18px; } .swatches span { display:flex; align-items:center; gap:7px; font-size:14px; } .swatches i { width:28px; height:28px; border-radius:6px; border:1px solid var(--line); }
+#answer { position:fixed; inset:auto 0 0; background:var(--card); border-top:1px solid var(--line); padding:10px 20px; display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; }
+button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:inherit; cursor:pointer; } button.main { background:var(--mark); color:var(--card); border-color:var(--mark); } :focus-visible { outline:3px solid var(--mark); outline-offset:2px; }
+dialog { border:0; padding:0; background:none; max-width:96vw; } dialog img { max-width:96vw; max-height:92vh; display:block; } dialog::backdrop { background:#000c; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1><p class="soft" id="about"></p>
+  <h2>How it will look</h2>
+  <p class="soft">Real pictures from your footage, made the way the film will be made. Write under any of them what should change.</p>
+  <section class="frames" id="frames"></section>
+  <section id="text"></section>
+  <h2>The cut</h2>
+  <div class="two"><div><video id="rough" controls preload="metadata"></video><p class="soft">Only the cut, in a small quick version: no graphics or colours yet.</p></div><div class="wide"><h3>What was taken out</h3><table id="removed"></table></div></div>
+  <section id="sound"><h2>Your voice</h2><div class="two" id="pair"></div></section>
+  <section id="rooms"><h2>The room</h2><img class="shot" alt="The same moment in different rooms"></section>
+  <section id="need"><h2>Footage I need from you</h2><div></div></section>
+  <h2>Colours</h2><div class="swatches" id="swatches"></div>
+  <h2>Anything else</h2><textarea id="other" aria-label="Anything else"></textarea>
+</main>
+<div id="answer"><button class="main" data-kind="yes">Copy "approved"</button><button data-kind="notes">Copy my changes</button><span class="soft" id="done">Then paste it into the chat.</span></div>
+<dialog id="big"><img alt=""></dialog>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const clock = s => Math.floor(s / 60) + ":" + (s % 60).toFixed(1).padStart(4, "0");
+function rich(e, s) { s.split(/(\*\*.+?\*\*|`.+?`)/).forEach(p => e.append(p.startsWith("**") ? el("b", p.slice(2, -2)) : p.startsWith("`") ? el("code", p.slice(1, -1)) : p)); return e; }
+function markdown(text, into) {
+  let list, table;
+  for (const line of text.replace(/^---[\s\S]*?---\n/, "").replace(/^# .*$/m, "").split("\n")) {
+    const row = line.startsWith("|") && line.split("|").slice(1, -1).map(c => c.trim());
+    if (!line.startsWith("- ")) list = null;
+    if (!row) table = null;
+    if (row) {
+      if (row.every(c => /^:?-+:?$/.test(c))) continue;
+      const head = !table;
+      if (head) { const w = el("div", null, "wide"); table = el("table"); w.append(table); into.append(w); }
+      const tr = el("tr"); row.forEach(c => tr.append(rich(el(head ? "th" : "td"), c))); table.append(tr);
+    } else if (line.startsWith("- ")) { if (!list) into.append(list = el("ul")); list.append(rich(el("li"), line.slice(2))); }
+    else if (line.startsWith("### ")) into.append(el("h3", line.slice(4)));
+    else if (line.startsWith("## ")) into.append(el("h2", line.slice(3)));
+    else if (line.trim()) into.append(rich(el("p"), line));
+  }
+}
+$("title").textContent = D.title;
+$("about").textContent = `${clock(D.before)} of footage became ${clock(D.after)}. ${D.shape[0]}x${D.shape[1]}.`;
+if (D.shape[1] > D.shape[0]) document.body.className = "tall";
+for (const s of D.stills) {
+  const f = el("figure"), i = el("img"), c = el("figcaption"), t = el("textarea");
+  i.src = s.src; i.alt = s.scene; i.onclick = () => { $("big").firstChild.src = s.src; $("big").showModal(); };
+  t.placeholder = "Change..."; t.setAttribute("aria-label", "Change for picture " + s.n); t.dataset.n = `Picture ${s.n} (${s.title})`;
+  c.append(el("b", `${s.n}. ${s.title}`), el("span", "  " + s.at, "soft"));
+  if (s.say) c.append(el("q", s.say));
+  c.append(el("span", s.scene), t); f.append(i, c); $("frames").append(f);
+}
+$("big").onclick = () => $("big").close();
+markdown(D.text, $("text"));
+$("rough").src = D.rough;
+const head = el("tr"); ["Where", "What was said", "Why"].forEach(x => head.append(el("th", x))); $("removed").append(head);
+for (const r of D.removed) { const tr = el("tr"); [`${r.file}, words ${r.words.replace(/^(\d+)-\1$/, "$1")}`, r.text, r.why].forEach(x => tr.append(el("td", x))); $("removed").append(tr); }
+if (D.sound.length === 2) ["As recorded", "Cleaned"].forEach((n, i) => { const d = el("div"), a = el("audio"); a.controls = true; a.src = D.sound[i]; d.append(el("h3", n), a); $("pair").append(d); }); else $("sound").remove();
+if (D.rooms) $("rooms").querySelector("img").src = D.rooms; else $("rooms").remove();
+if (D.need.trim()) markdown(D.need, $("need").lastElementChild); else $("need").remove();
+for (const [n, v] of Object.entries(D.palette)) { const s = el("span"), i = el("i"); i.style.background = v; s.append(i, `${n} ${v}`); $("swatches").append(s); }
+$("answer").onclick = async e => {
+  if (!e.target.dataset.kind) return;
+  const notes = [...document.querySelectorAll("textarea[data-n]")].filter(t => t.value.trim()).map(t => `- ${t.dataset.n}: ${t.value.trim()}`);
+  if ($("other").value.trim()) notes.push("- " + $("other").value.trim());
+  const text = e.target.dataset.kind === "yes" ? "I approve the direction." + (notes.length ? " With these notes:\n" + notes.join("\n") : "") : "Change the direction:\n" + (notes.join("\n") || "- ");
+  try { await navigator.clipboard.writeText(text); $("done").textContent = "Copied. Paste it into the chat."; } catch { prompt("Copy this:", text); }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>__TITLE__</title>
+<style>
+:root { --bg:#f4f4f2; --card:#fff; --text:#1c1c1a; --soft:#64645f; --line:#dcdcd6; --mark:#0b62d6; --good:#1b7f3b; --bad:#a94500; color-scheme:light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171716; --card:#222220; --text:#eeeeea; --soft:#a3a39c; --line:#3a3a36; --mark:#78aefc; --good:#6fd08c; --bad:#f0a066; } }
+* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,sans-serif; }
+main { max-width:1320px; margin:auto; padding:20px 20px 150px; } h1 { font-size:22px; margin:0; } h2 { font-size:21px; line-height:1.25; margin:0 0 4px; } h3 { font-size:15px; margin:22px 0 8px; } p { margin:0; } .soft { color:var(--soft); }
+button { font:inherit; padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; } button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:3px solid var(--mark); outline-offset:2px; }
+#tabs { position:sticky; top:0; z-index:5; display:flex; gap:6px; overflow-x:auto; padding:10px 0; margin-top:8px; background:var(--bg); }
+#tabs button { flex:0 0 auto; max-width:230px; text-align:left; display:grid; padding:7px 12px; } #tabs b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; } #tabs small { color:var(--soft); }
+#tabs [aria-selected=true] { border-color:var(--mark); box-shadow:inset 0 0 0 1px var(--mark); } #tabs .yes small { color:var(--good); } #tabs .no small, #tabs .edit small { color:var(--bad); }
+#panel { display:grid; grid-template-columns:minmax(240px,340px) minmax(0,1fr); gap:28px; margin-top:6px; } @media (max-width:760px) { #panel { grid-template-columns:1fr; } #left { max-width:340px; margin:auto; } }
+#phone { position:relative; container-type:size; aspect-ratio:9/16; background:#000; border-radius:14px; overflow:hidden; cursor:pointer; } #phone video, #phone img { width:100%; height:100%; display:block; object-fit:cover; }
+#head { position:absolute; left:8%; width:78%; top:11.6%; display:grid; place-items:center; text-align:center; background:#fff; color:#0b0d12; font:800 3cqh/1.15 Montserrat,"Avenir Next","Arial Black",system-ui,sans-serif; padding:1.3cqh 2cqw; border-radius:1.4cqh; }
+#cap { position:absolute; left:15%; width:70%; top:61%; height:13%; display:grid; place-items:center; text-align:center; font:800 4.6cqh/1.08 Montserrat,"Avenir Next","Arial Black",system-ui,sans-serif; color:#fff; -webkit-text-stroke:.14em #0b0d12; paint-order:stroke fill; pointer-events:none; } #cap p { text-wrap:balance; } #cap .key { color:var(--accent); font-size:1.2em; } #cap .wait { visibility:hidden; }
+#apps { position:absolute; inset:0; pointer-events:none; } #apps i { position:absolute; background:#ff3b3055; } #apps i:nth-child(1) { inset:0 0 auto; height:11.4%; } #apps i:nth-child(2) { inset:auto 0 0; height:22.9%; } #apps i:nth-child(3) { right:0; width:14.8%; top:50%; bottom:22.9%; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } #under { margin-top:8px; justify-content:space-between; font-size:13px; }
+dl { display:grid; grid-template-columns:minmax(120px,auto) 1fr; gap:6px 16px; margin:14px 0 0; } dt { color:var(--soft); } dd { margin:0; max-width:68ch; } @media (max-width:760px) { dl { grid-template-columns:1fr; gap:0; } dd { margin-bottom:8px; } }
+#points { margin-top:10px; font-size:14px; }
+#answer { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:18px; } #answer textarea { min-height:64px; margin-top:10px; }
+#answer button[aria-pressed=true] { color:var(--card); } #yes[aria-pressed=true] { background:var(--good); border-color:var(--good); } #no[aria-pressed=true] { background:var(--bad); border-color:var(--bad); }
+textarea { width:100%; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); resize:vertical; }
+#rows { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; } #rows article { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; display:flex; flex-direction:column; }
+#rows .pic { padding:0; border:0; border-radius:0; display:block; background:#000; } #rows img { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; } #rows .in { padding:10px 12px 12px; display:grid; gap:6px; flex:1; align-content:start; } #rows textarea { min-height:36px; font-size:13px; margin-top:auto; } #rows .on { outline:2px solid var(--mark); }
+#source { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; max-width:80ch; } #source s { color:var(--soft); } #source em { color:var(--bad); font-style:normal; font-size:13px; }
+#heads { display:grid; gap:4px; justify-items:start; } #heads label { cursor:pointer; }
+#send { position:fixed; inset:auto 0 0; background:var(--card); border-top:1px solid var(--line); padding:12px 20px; z-index:6; } #send div { max-width:1280px; margin:auto; display:flex; gap:14px; align-items:center; } #message { flex:1; max-height:84px; overflow:auto; white-space:pre-wrap; font-size:14px; } #copy { border-color:var(--mark); background:var(--mark); color:var(--card); }
+</style></head><body><main>
+<h1 id="title"></h1><p class="soft" id="lead"></p>
+<div id="tabs" role="tablist" aria-label="Ideas"></div>
+<section id="panel" role="tabpanel"><div id="left"><div id="phone"><video id="film" playsinline preload="metadata"></video><div id="head"></div><div id="cap"></div><div id="apps" hidden><i></i><i></i><i></i></div></div>
+<div class="row" id="under"><button id="play">Play</button><span id="time" class="soft"></span><label><input type="checkbox" id="safe"> App buttons</label></div><p class="soft" id="rough" style="font-size:13px;margin-top:6px"></p></div>
+<div><h2 id="name"></h2><p class="soft" id="where"></p><p id="points"></p><dl id="facts"></dl><div id="more"><h3>Words on screen at the start</h3><div id="heads"></div></div>
+<div id="answer"><div class="row"><button id="yes" aria-pressed="false">Approve</button><button id="no" aria-pressed="false">Leave it out</button><span class="soft" id="was"></span></div>
+<textarea id="note" aria-label="What to change" placeholder="Or write what to change: another start or end, other words on screen, another look ..."></textarea></div></div></section>
+<h3 id="plan"></h3><div id="rows"></div>
+<div id="said"><h3>What was said there, and what is left out</h3><p id="source"></p></div></main>
+<div id="send"><div><p id="message" aria-live="polite"></p><button id="copy">Copy for Claude</button></div></div>
+<script>
+const D = __DATA__, $ = id => document.getElementById(id), ideas = D.stage === "ideas", thing = ideas ? "idea" : "storyboard";
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+document.documentElement.style.setProperty("--accent", D.accent);
+const store = "shorts:" + D.stage + ":" + D.name; let picks = {}; try { picks = JSON.parse(localStorage.getItem(store)) || {}; } catch {}
+const mine = t => picks[t.n] && picks[t.n].v === t.v ? picks[t.n] : {};      // an answer counts only for the version it was given to
+const keep = (t, x) => { picks[t.n] = { ...mine(t), ...x, v: t.v }; try { localStorage.setItem(store, JSON.stringify(picks)); } catch {} draw(); };
+let at = Math.max(0, D.tabs.findIndex(t => !["approved", "dropped"].includes(t.state))), T = D.tabs[at];
+const wishes = t => { const m = mine(t), o = []; if (m.head) o.push(`headline: "${m.head}"`); if ((m.note || "").trim()) o.push(m.note.trim()); Object.entries(m.rows || {}).forEach(([i, v]) => v.trim() && o.push(`${ideas ? "part" : "beat"} ${+i + 1}: ${v.trim()}`)); return o.join("; "); };
+const stateOf = t => mine(t).pick === "no" ? ["no", "You leave it out"] : wishes(t) ? ["edit", mine(t).pick === "yes" ? "Approved with changes" : "You want a change"] : mine(t).pick === "yes" ? ["yes", "You approve"] : t.state === "approved" ? ["yes", "Approved"] : t.state === "dropped" ? ["no", "Left out"] : t.state === "new version" ? ["", "Changed, please look again"] : ["", "Waiting for you"];
+function message() {
+  const yes = D.tabs.filter(t => mine(t).pick === "yes" && !wishes(t)).map(t => t.n), no = D.tabs.filter(t => mine(t).pick === "no").map(t => t.n), rest = D.tabs.filter(t => mine(t).pick !== "no" && wishes(t)), many = l => l.length > 1 ? thing + "s" : thing;
+  return [yes.length ? `Approve ${many(yes)} ${yes.join(", ")}.` : "", no.length ? `Leave out ${many(no)} ${no.join(", ")}.` : "", ...rest.map(t => mine(t).pick === "yes" ? `Approve ${thing} ${t.n} with this change: ${wishes(t)}` : `Change ${thing} ${t.n}: ${wishes(t)}`)].filter(Boolean).join("\n");
+}
+// captions as in the film: a few words at a time, each when it is spoken
+const LEAN = new Set("a an the of to in on at for and or but with by from as is was are were be been it its their his her your my our that this than".split(" "));
+function groups(words) {
+  const size = g => g.reduce((n, i) => n + words[i][0].length + 1, -1), out = []; let now = [];
+  const split = g => { if (size(g) <= 18 || g.length < 2) return [g]; const cost = i => { const l = words[g[i - 1]][0].toLowerCase(); return Math.abs(size(g.slice(0, i)) - size(g) / 2) - (/[,;:]$/.test(l) ? 8 : 0) + (LEAN.has(l) ? 6 : 0); }; let c = 1; for (let i = 2; i < g.length; i++) if (cost(i) < cost(c)) c = i; return [...split(g.slice(0, c)), ...split(g.slice(c))]; };
+  words.forEach((w, i) => { now.push(i); const x = words[i + 1]; if (!x || /[.!?]["'”]?$/.test(w[0]) || x[1] - w[2] > .5) { out.push(...split(now)); now = []; } }); return out;
+}
+function tick() {
+  const t = $("film").currentTime; let k = -1; T.groups.forEach((g, i) => { if (T.words[g[0]][1] <= t + .02) k = i; });
+  const g = T.groups[k], end = g ? T.words[g.at(-1)][2] + .5 : 0;
+  if (g && t < end) { const p = el("p"); g.forEach(i => { p.append(el("span", T.words[i][0], (T.keys.includes(i) ? "key" : "") + (T.words[i][1] > t + .02 ? " wait" : "")), " "); }); $("cap").replaceChildren(p); } else $("cap").replaceChildren();
+  $("head").hidden = t > 3.4; $("head").style.display = t > 3.4 ? "none" : ""; $("time").textContent = `${clock(t)} / ${clock(T.length)}`;
+  let r = 0; T.rows.forEach((x, i) => { if (x.at <= t + .05) r = i; }); [...$("rows").children].forEach((c, i) => c.classList.toggle("on", i === r && t > 0));
+  if (!$("film").paused) requestAnimationFrame(tick);
+}
+function draw() {
+  $("tabs").replaceChildren(...D.tabs.map((t, i) => { const [c, s] = stateOf(t), b = el("button", null, c); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", i === at); b.append(el("b", `${t.n}. ${t.title}`), el("small", s)); b.onclick = () => go(i); return b; }));
+  const m = mine(T); $("yes").setAttribute("aria-pressed", m.pick === "yes"); $("no").setAttribute("aria-pressed", m.pick === "no"); $("was").textContent = T.wish ? `You asked before: ${T.wish}` : "";
+  $("head").textContent = m.head || T.headline;
+  const text = message(); $("message").textContent = text || `Approve ${thing}s, leave them out or write what to change. Your answer is put together here.`; $("message").classList.toggle("soft", !text); $("copy").disabled = !text;
+}
+function go(i) {
+  at = i; T = D.tabs[i]; T.groups = T.groups || groups(T.words); $("cap").style.top = (T.captop || 61) + "%"; const m = mine(T);
+  $("film").pause(); $("film").src = T.video; $("film").poster = T.rows[0].img; $("name").textContent = `${T.n}. ${T.title}`; $("where").textContent = `${Math.round(T.length)} seconds` + (T.from ? `, from ${T.from} of the video` : "");
+  const sum = Object.values(T.points).reduce((a, b) => a + b, 0); $("points").textContent = sum ? `${sum} of 10: ` + Object.entries(T.points).map(([k, v]) => `${k} ${v}`).join(", ") : "";
+  $("facts").replaceChildren(...T.facts.flatMap(([k, v]) => [el("dt", k), el("dd", v)])); if (T.link) { const d = el("dd"), a = el("a", "Open the sketch that plays with the voice"); a.href = T.link; a.target = "_blank"; d.append(a); $("facts").append(el("dt", "Sketch"), d); }
+  $("more").hidden = !T.other.length; $("heads").replaceChildren(...[T.headline, ...T.other].map((h, k) => { const l = el("label"), r = el("input"); r.type = "radio"; r.name = "head"; r.checked = m.head ? m.head === h : !k; r.onchange = () => keep(T, { head: k ? h : "" }); l.append(r, " " + h); return l; }));
+  $("note").value = m.note || "";
+  $("rows").replaceChildren(...T.rows.map((r, k) => { const a = el("article"), p = el("button", null, "pic"), img = el("img"), d = el("div", null, "in"), n = el("textarea"); img.src = r.img; img.alt = r.screen || r.view; p.append(img); p.setAttribute("aria-label", `Play from ${clock(r.at)}`); p.onclick = () => { $("film").currentTime = r.at + .02; $("film").play(); scrollTo({ top: 0, behavior: "smooth" }); };
+    d.append(el("p", `${clock(r.at)}  ${r.view}`, "soft"), el("p", `“${r.say}”`)); if (r.screen) d.append(el("p", r.screen)); if (r.sound && r.sound !== "-") d.append(el("p", ideas ? `Sound: ${r.sound}` : r.sound, "soft"));
+    n.placeholder = "Change..."; n.setAttribute("aria-label", `Change for part ${k + 1}`); n.value = (m.rows || {})[k] || ""; n.oninput = () => keep(T, { rows: { ...(mine(T).rows || {}), [k]: n.value } }); d.append(n); a.append(p, d); return a; }));
+  $("said").hidden = !T.source.length; $("source").replaceChildren(...T.source.flatMap(([k, s]) => [k === 1 ? el("s", s) : k === 2 ? el("em", `(${s})`) : el("span", s), " "]));
+  draw(); tick(); $("tabs").children[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+$("yes").onclick = () => keep(T, { pick: mine(T).pick === "yes" ? "" : "yes" }); $("no").onclick = () => keep(T, { pick: mine(T).pick === "no" ? "" : "no" }); $("note").oninput = e => keep(T, { note: e.target.value });
+const toggle = () => $("film").paused ? $("film").play() : $("film").pause(); $("play").onclick = toggle; $("phone").onclick = toggle; $("film").onplay = () => { $("play").textContent = "Pause"; tick(); }; $("film").onpause = () => { $("play").textContent = "Play"; }; $("film").onseeked = tick;
+$("safe").onchange = e => { $("apps").hidden = !e.target.checked; };
+addEventListener("keydown", e => { if (/TEXTAREA|INPUT|BUTTON/.test(e.target.tagName) && !(e.target.getAttribute("role") === "tab" && /Arrow/.test(e.key)) || e.metaKey || e.ctrlKey) return; if (e.key === " ") { e.preventDefault(); toggle(); } else if (e.key === "ArrowRight" && D.tabs[at + 1]) go(at + 1); else if (e.key === "ArrowLeft" && at) go(at - 1); });
+$("copy").onclick = async () => { const text = message(); try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; } catch { getSelection().selectAllChildren($("message")); $("copy").textContent = "Press Cmd/Ctrl+C"; } setTimeout(() => $("copy").textContent = "Copy for Claude", 2500); };
+$("title").textContent = `${D.name}: ${D.tabs.length} ${thing}${D.tabs.length > 1 ? "s" : ""}`; $("lead").textContent = ideas ? "One tab for each moment. Watch it, then approve it, leave it out, or write what to change." : "One tab for each approved clip. The pictures below are finished frames of the film.";
+$("plan").textContent = ideas ? "Rough storyboard" : "Storyboard, beat by beat"; $("rough").textContent = ideas ? "A quick cut in low quality. Drawings, effects and sounds come in the storyboard." : "The rough cut with its words. Drawings and sounds are in the pictures below, not in this preview.";
+go(at);
+</script></body></html>

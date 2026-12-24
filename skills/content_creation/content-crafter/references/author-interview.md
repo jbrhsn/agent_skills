@@ -1,6 +1,6 @@
 # Author Interview
 
-How to get the author into a piece before writing it, and how to save what they say, so the draft stays the one source. SKILL.md step 5 (posts) and `youtube.md` step 2 (videos) send you here.
+How to get the author into a piece before writing it, and how to save what they say, so the draft stays the one source. SKILL.md step 5 sends you here.
 
 Contents: Why · What to look for · Choosing the questions · The message · Example · Reading the answers · Adding to the draft · When they skip · Check
 
@@ -133,10 +133,9 @@ A new `draft.md` goes in the content home. If one is already there about somethi
 The user can always decline ("skip the questions", "just write it"). Don't ask twice.
 
 - **There is a draft:** write a shorter piece from what it holds, and say in the final message that it reads as general because it has no experience or opinion of theirs.
-- **Only a topic, for a post:** write nothing and say why: there would be nothing of theirs in it. One answered question is enough for a short post.
-- **Only a topic, for a video:** if they still want it, write it from general knowledge and list the claims to check.
+- **Only a topic:** write nothing and say why: there would be nothing of theirs in it. One answered question is enough for a short post.
 
-In a non-interactive run nobody can answer. SKILL.md's workflow says where the questions go for a post; a video goes ahead as if they had skipped, with the questions listed in the final message.
+In a non-interactive run nobody can answer. SKILL.md's workflow says where the questions go.
 
 Partial answers are normal. Write from what came back, and let the length follow.
 

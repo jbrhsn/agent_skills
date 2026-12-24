@@ -1,6 +1,6 @@
 ---
 name: content-crafter
-description: Turns a draft (draft.md by default) or just a topic into a LinkedIn post, Medium article, set of X posts, or YouTube video package in the author's voice, interviewing them when it lacks their experience. The YouTube flow writes a clean voice-ready script, visual direction (on-camera, faceless, or Shorts), and SEO with rated titles, thumbnail concepts, description, and chapters. Also writes AI image prompts for posts, rates a post's virality and rewrites it from that review, and mines rough notes or brainstorming answers into post ideas. Use when asked to write, rewrite, or adapt content for LinkedIn, Medium, X, or YouTube; to write a video script, voiceover, shot list, YouTube title, description, or thumbnail idea; to make a piece read like a story; to rate or improve a post's virality, shareability, or reach; or to mine notes or brainstorm for post or video ideas. Not for product or feature ideas (use spec-plan), teaching chapters (use author-chapter), or learning roadmaps (use create-learning-repo).
+description: Turns a draft (draft.md by default) or just a topic into a LinkedIn post, Medium article, or set of X posts in the author's voice, interviewing them when it lacks their experience. Also writes AI image prompts for posts, rates a post's virality and rewrites it from that review, and mines rough notes or brainstorming answers into post ideas. Use when asked to write, rewrite, or adapt content for LinkedIn, Medium, or X; to make a post or article read like a story; to rate or improve a post's virality, shareability, or reach; or to mine notes or brainstorm for post ideas. Not for anything about a video, such as its script, title, description, or thumbnail (use video-studio), product or feature ideas (use spec-plan), teaching chapters (use author-chapter), or learning roadmaps (use create-learning-repo).
 ---
 
 # Content Crafter
@@ -9,11 +9,9 @@ description: Turns a draft (draft.md by default) or just a topic into a LinkedIn
 
 A piece the author would publish under their own name without rewriting it: `linkedin_post.md`, `medium_article.md` with `medium_notes.md` (the author's publishing guide), or `x_posts.md` (2-5 distinct posts by default, each with posting notes), saved in the draft folder and written in the voice `voice.md` defines. When the request mentions images, also `image_prompts.md`. The final chat message names any gap the draft could not fill.
 
-For YouTube, the output is three files: `youtube_script.md` (spoken words only), `youtube_visuals.md`, and `youtube_seo.md`.
-
 The same skill mines notes into post ideas, and rates a finished post's virality and then rewrites it on request (see "Modes").
 
-**Out of scope:** other platforms (Substack, newsletters, blogs, Threads, Bluesky) and proofreading. For another platform, say this skill supports only LinkedIn, Medium, X, and YouTube, and help with ordinary writing if the user still wants it. Proofread without this skill.
+**Out of scope:** video, other platforms (Substack, newsletters, blogs, Threads, Bluesky), and proofreading. Everything about a video, from the idea and script to the title and thumbnail, belongs to the video-studio skill, also when it starts from a draft or post made here. For another platform, say this skill supports only LinkedIn, Medium, and X, and help with ordinary writing if the user still wants it. Proofread without this skill.
 
 ## What a good piece looks like
 
@@ -31,7 +29,7 @@ Mediocre moves to avoid: smoothing the author into generic "LinkedIn voice"; pad
 
 These protect the author's name and work. Everything else in this skill is a default you can depart from when the draft gives you a reason.
 
-- **Truth.** Never invent statistics, quotes, results, names, or experiences, and never work out a new figure (a count, total, ratio, or duration) from the draft's numbers, in the piece or in chat. Example content in the voice template is not the author's. A teaching video may use made-up example numbers when they are plainly an example. When a check would need material the draft lacks, ask or report the gap; don't fill it.
+- **Truth.** Never invent statistics, quotes, results, names, or experiences, and never work out a new figure (a count, total, ratio, or duration) from the draft's numbers, in the piece or in chat. Example content in the voice template is not the author's. When a check would need material the draft lacks, ask or report the gap; don't fill it.
 - **Meaning.** Keep the author's claims no stronger and no weaker than the draft supports. Improve delivery, not meaning.
 - **The author's files.** Never change or delete anything already in the source draft. You may only append to its end: the author's answers, corrections, and sourced research, as "Adding to the draft" in `references/author-interview.md` describes. Never overwrite a file this skill wrote earlier: save the next `_v2`, `_v3` copy instead (see "Output mapping").
 - **Clean output.** The output file holds publishable text only (exceptions under "Output mapping"). Caveats, scores, and gaps go in the final chat message.
@@ -41,12 +39,11 @@ These protect the author's name and work. Everything else in this skill is a def
 
 - **Idea mining:** the user asks to mine notes, or to come up with or brainstorm post or writing ideas, with or without notes. Read `references/idea-mining.md` in full and follow it; with no notes, also read `references/idea-prompts.md`, which asks the author questions and saves the answers as notes. Nothing below applies. Mining never writes a post, even if the request asks for one: the author writes the draft first, so say that in the final message.
 - **Review:** the user asks to rate, score, or review a post for virality, shareability, or reach, to make a post more viral or shareable, or to rewrite a post from such a review. Read `references/virality.md` in full and follow it. "Make it more shareable" wants the rewritten post, so run Review and then Improve in the same turn; "rate it" stops after Review. Proofreading or fact-checking a post is not a review.
-- **YouTube:** the user asks for a video, script, voiceover, Short, shot list, or YouTube title, description, or thumbnail, or to review a video script. Read `references/youtube.md` in full and follow it; it sends you to `references/youtube-production.md` for the visuals and SEO files. The user drives this flow: offer options, then do what they choose. The firm rules, "File locations", and "Idea scaffolds" still apply; the workflow and final message below don't, because rules for posts make stiff narration.
 - **Writing:** every other request, including loose notes the user asks to turn into a post, and a finished post the user wants told as more of a story (the post, plus its draft if there is one, is then the source). Follow the rest of this file.
 
 ## Story check
 
-Run this on everything the skill writes, including videos and images. Ask what a story would do for this reader, then pick a level:
+Run this on everything the skill writes, including images. Ask what a story would do for this reader, then pick a level:
 
 | Level | When | Example |
 |---|---|---|
@@ -64,7 +61,7 @@ Run this on everything the skill writes, including videos and images. Ask what a
 - **Project root:** the root of the current Git repository, or the working directory outside one.
 - **Content home:** `<project root>/content-creation/` when that folder exists, else the project root. Repos laid out by the `spec-plan` skill keep docs, code, and content in separate top-level folders, and the author's writing belongs with the content, not beside the code.
 - **Draft folder:** the directory holding the source draft, however deep. For `posts/2026/launch/draft.md` it is `posts/2026/launch/`.
-- Everything this skill writes goes in the draft folder: the output, its `_v` copies, `image_prompts.md`, `notes.md`, and the three `youtube_*.md` files.
+- Everything this skill writes goes in the draft folder: the output, its `_v` copies, `image_prompts.md`, and `notes.md`.
 - `voice.md` is the one exception: it always lives in the content home, so it survives across drafts. Never look for it in, or copy it into, the draft folder. If `content-creation/` exists but `voice.md` is only at the project root (an older layout), read it from there and suggest moving it; never copy it.
 
 ## Inputs
@@ -97,19 +94,18 @@ A draft without that heading is an ordinary draft.
 | LinkedIn | `linkedin_post.md` | `references/linkedin.md`, then only the chosen archetype's section of `references/linkedin-archetypes.md` |
 | Medium   | `medium_article.md` and `medium_notes.md` | `references/medium.md`, then `references/medium-publishing.md` at step 9 |
 | X        | `x_posts.md`       | `references/x.md`        |
-| YouTube  | `youtube_script.md`, `youtube_visuals.md`, `youtube_seo.md` | `references/youtube.md`, then `references/youtube-production.md` |
 
 Image prompts go in `image_prompts.md` (`references/images.md`). A virality review goes in `<post stem>_virality.md` beside the post, and its rewrite in the post's next `_v` copy (`references/virality.md`).
 
-If a file this skill writes already exists in the draft folder, save `<name>_v2.md` (then `_v3`) and say so. Medium's two files share one suffix, the lowest free for both, so they stay paired: `medium_article_v2.md` with `medium_notes_v2.md`. YouTube's three files do the same.
+If a file this skill writes already exists in the draft folder, save `<name>_v2.md` (then `_v3`) and say so. Medium's two files share one suffix, the lowest free for both, so they stay paired: `medium_article_v2.md` with `medium_notes_v2.md`.
 
 `references/storytelling.md` is loaded alongside any of these when the story check gives Spine or Touch.
 
-Exceptions to clean output: in `x_posts.md` each post sits in its own code block, with the note block `references/x.md` defines (job, evidence to attach, image, warm-up search) outside it. `medium_notes.md`, `youtube_visuals.md`, `youtube_seo.md`, and `_virality.md` reports are guidance, never publishable text. Notes never state facts the draft does not support.
+Exceptions to clean output: in `x_posts.md` each post sits in its own code block, with the note block `references/x.md` defines (job, evidence to attach, image, warm-up search) outside it. `medium_notes.md` and `_virality.md` reports are guidance, never publishable text. Notes never state facts the draft does not support.
 
 ## Workflow
 
-`references/examples.md` has nineteen worked runs; read it when a branch below is unclear.
+`references/examples.md` has seventeen worked runs; read it when a branch below is unclear.
 
 Steps 1-5 may each need a question. Ask them all in one message, then wait; steps 4 and 5 need a draft that has been read. In a non-interactive run, list the step 1-3 questions in the final message, write the step 4-5 questions to `notes.md` in the draft folder, and stop. With only a topic there is no draft folder yet, so put the interview in the final message and create nothing but `voice.md`.
 
@@ -128,7 +124,7 @@ Write only the requested platform. When several are requested, write and check e
 
 ## Final message
 
-Review, idea mining, and YouTube use the final message their reference sets. After writing a post, give these lines in order, short, dropping any with nothing to report except the last:
+Review and idea mining use the final message their reference sets. After writing a post, give these lines in order, short, dropping any with nothing to report except the last:
 
 1. **Saved:** the output path, relative to the project root, and in one short line how story was used and why ("Story: opens on the failed restore; the rest stays a how-to"), so the author can ask for more or less. If you added to the draft, name the file and what was added ("Added your answers and one correction to `draft.md`").
 2. **Gaps:** a piece that reads as general because the author skipped the interview, facts corrected against the draft, unsupported claims, factual gaps, and any mismatch between the draft's topic and the expertise in `voice.md`.

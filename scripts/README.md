@@ -217,9 +217,9 @@ Sources: [OpenCode agents](https://opencode.ai/docs/agents/), [OpenCode plugins]
 
 ### Skills
 
-All 7 skills from the repository are discovered from `skills/**/SKILL.md` and synced to OpenCode, Bob, Antigravity, Claude Code, and Codex/ChatGPT:
+All 8 skills from the repository are discovered from `skills/**/SKILL.md` and synced to OpenCode, Bob, Antigravity, Claude Code, and Codex/ChatGPT:
 - **2 Agent Session Management**: end-session, init-session
-- **1 Content Creation**: content-crafter
+- **2 Content Creation**: content-crafter, video-studio
 - **2 Development**: lean-code, spec-plan
 - **2 Learning**: author-chapter, create-learning-repo
 

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review clips</title>
+<style>
+:root { --bg:#f4f4f2; --card:#fff; --text:#1c1c1a; --soft:#64645f; --line:#dcdcd6; --mark:#0b62d6; --good:#1b7f3b; --bad:#a94500; color-scheme:light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171716; --card:#222220; --text:#eeeeea; --soft:#a3a39c; --line:#3a3a36; --mark:#78aefc; --good:#6fd08c; --bad:#f0a066; } }
+* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,sans-serif; }
+main { max-width:1500px; margin:auto; padding:20px 20px 130px; } h1 { font-size:24px; margin:0; } h2 { font-size:19px; margin:0; } p { margin:0; } .soft { color:var(--soft); }
+#top { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; }
+figure { margin:0; } figcaption { color:var(--soft); font-size:13px; margin-bottom:4px; }
+#clip, #sketch { display:block; width:100%; aspect-ratio:var(--shape); max-height:62vh; border:1px solid var(--line); border-radius:8px; background:#000; } #sketch { background:var(--card); }
+.tall #clip, .tall #sketch { width:auto; height:62vh; margin:auto; }
+#panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:14px; display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,420px); gap:20px; }
+button { font:inherit; padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
+button:focus-visible, textarea:focus-visible { outline:3px solid var(--mark); outline-offset:2px; }
+button.on { border-color:var(--good); background:var(--good); color:var(--card); } button.go { border-color:var(--mark); background:var(--mark); color:var(--card); }
+textarea { width:100%; min-height:62px; font:inherit; margin-top:10px; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } dl { margin:8px 0 0; } dt { font-size:13px; color:var(--soft); margin-top:8px; } dd { margin:0; }
+#list { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; margin-top:18px; }
+#list button { text-align:left; display:grid; gap:2px; padding:9px 11px; } #list button[aria-current=true] { outline:2px solid var(--mark); } #list button:disabled { opacity:.5; cursor:default; }
+#list small { color:var(--soft); } .approved small { color:var(--good) !important; } .change small, .outdated small { color:var(--bad) !important; }
+#send { position:fixed; inset:auto 0 0; background:var(--card); border-top:1px solid var(--line); padding:12px 20px; } #send div { max-width:1460px; margin:auto; display:flex; gap:14px; align-items:center; }
+#message { flex:1; max-height:76px; overflow:auto; white-space:pre-wrap; font-size:14px; }
+#draft { margin-top:16px; } #draft video { width:100%; max-height:76vh; background:#000; border-radius:8px; }
+@media (max-width:900px) { #top, #panel { grid-template-columns:1fr; } }
+</style></head><body><main>
+<h1 id="title"></h1><p class="soft" id="sum"></p>
+<section id="draft" hidden><h2>The whole film (draft)</h2><video controls preload="metadata"></video></section>
+<div id="top"><figure><figcaption>Rendered clip</figcaption><video id="clip" controls playsinline></video></figure>
+<figure><figcaption>Storyboard sketch</figcaption><iframe id="sketch" title="Storyboard sketch of this beat"></iframe></figure></div>
+<section id="panel"><div><h2 id="name"></h2><p id="say"></p><dl><dt>What we see</dt><dd id="scene"></dd><dt>It is right when</dt><dd id="done"></dd></dl><p id="did" class="soft"></p></div>
+<div><div class="row"><button id="yes" aria-pressed="false">Approve</button><button id="prev">Previous</button><button id="next">Next</button><label><input type="checkbox" id="auto"> Play on</label></div>
+<textarea id="note" aria-label="What to change" placeholder="Or write what to change in this beat"></textarea>
+<p class="soft" style="font-size:13px;margin-top:6px">Keys: space plays, A approves and goes on, arrows change the beat. <span id="hear">Clips have voice and effects; music comes with the whole film.</span></p></div></section>
+<nav id="list" aria-label="Beats"></nav></main>
+<div id="send"><div><p id="message" aria-live="polite"></p><button class="go" id="copy">Copy for Claude</button></div></div>
+<script>
+const D = __DATA__, $ = id => document.getElementById(id);
+document.documentElement.style.setProperty("--shape", D.shape.join("/")); if (D.shape[1] > D.shape[0]) document.body.classList.add("tall");
+const seen = D.beats.filter(b => b.state !== "missing"), file = b => `clips/beat_${String(b.n).padStart(2, "0")}.mp4?${b.v}`;
+const store = "review:" + D.title; let picks = {}; try { picks = JSON.parse(localStorage.getItem(store)) || {}; } catch {}
+const mine = b => picks[b.n] && picks[b.n].v === b.v ? picks[b.n] : {}; // a pick counts only for the clip it was made on
+const keep = (b, x) => { picks[b.n] = { ...mine(b), ...x, v: b.v }; try { localStorage.setItem(store, JSON.stringify(picks)); } catch {} draw(); };
+const names = { approved: "Approved", waiting: "Waiting for you", change: "Change asked for", outdated: "Out of date", missing: "Not rendered yet" };
+let at = Math.max(0, seen.findIndex(b => b.state === "waiting"));
+function span(ns) { const o = []; ns.forEach(n => o.length && o.at(-1)[1] === n - 1 ? o.at(-1)[1] = n : o.push([n, n])); return o.map(([a, b]) => a === b ? a : a + "-" + b).join(", "); }
+function message() {
+  const yes = seen.filter(b => mine(b).yes).map(b => b.n), no = seen.filter(b => (mine(b).note || "").trim());
+  return [yes.length ? `Approve ${yes.length > 1 ? "beats" : "beat"} ${span(yes)}.` : "", ...no.map(b => `Change beat ${b.n}: ${mine(b).note.trim()}`)].filter(Boolean).join("\n");
+}
+function draw() {
+  $("list").replaceChildren(...D.beats.map(b => {
+    const e = document.createElement("button"), m = mine(b), s = document.createElement("small"), t = document.createElement("span");
+    t.textContent = `${b.n}. ${b.title}`; s.textContent = m.yes ? "You approve" : (m.note || "").trim() ? "You want a change" : names[b.state];
+    e.className = m.yes ? "approved" : (m.note || "").trim() ? "change" : b.state; e.append(t, s); e.disabled = b.state === "missing";
+    e.setAttribute("aria-current", seen[at] === b); e.onclick = () => go(seen.indexOf(b), true); return e; }));
+  const b = seen[at]; if (b) { $("yes").classList.toggle("on", !!mine(b).yes); $("yes").setAttribute("aria-pressed", !!mine(b).yes); $("yes").textContent = mine(b).yes || b.state === "approved" ? "Approved" : "Approve"; }
+  const text = message(); $("message").textContent = text || "Approve beats or write what to change. Your answer is put together here."; $("message").classList.toggle("soft", !text); $("copy").disabled = !text;
+}
+function go(i, play) {
+  if (!seen[i]) return; at = i; const b = seen[i];
+  $("clip").src = file(b); $("sketch").src = "about:blank"; setTimeout(() => $("sketch").src = `${D.board}#t=${b.poster}&only`); if (play) $("clip").play().catch(() => {});
+  $("name").textContent = `${b.n}. ${b.title}`; $("say").textContent = b.say ? `“${b.say}”` : D.mute ? "" : "(no voice)"; $("scene").textContent = b.scene; $("done").textContent = b.done;
+  $("did").textContent = b.did ? `Changed since last time: ${b.did}` : ""; $("note").value = mine(b).note || (b.state === "change" ? b.note : ""); draw();
+}
+const yes = on => keep(seen[at], on ? { yes: true, note: "" } : { yes: false });
+$("yes").onclick = () => { yes(!mine(seen[at]).yes); $("note").value = mine(seen[at]).note || ""; };
+$("note").oninput = e => keep(seen[at], { note: e.target.value, yes: false });
+$("prev").onclick = () => go(at - 1, true); $("next").onclick = () => go(at + 1, true);
+$("clip").onended = () => { if ($("auto").checked) go(at + 1, true); };
+addEventListener("keydown", e => { if (/TEXTAREA|INPUT|BUTTON|VIDEO/.test(e.target.tagName) && e.key === " " || e.target.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey) return;
+  if (e.key === " ") { e.preventDefault(); $("clip").paused ? $("clip").play() : $("clip").pause(); } else if (e.key === "ArrowRight") go(at + 1, true); else if (e.key === "ArrowLeft") go(at - 1, true);
+  else if (e.key.toLowerCase() === "a") { yes(true); go(at + 1, true); } });
+$("copy").onclick = async () => { const text = message(); try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; } catch { getSelection().selectAllChildren($("message")); $("copy").textContent = "Press Cmd/Ctrl+C"; } setTimeout(() => $("copy").textContent = "Copy for Claude", 2500); };
+$("title").textContent = D.title; if (D.mute) $("hear").textContent = "Clips have the effects and their part of the music; the film sets the final loudness.";
+$("sum").textContent = Object.entries(names).map(([k, v]) => [D.beats.filter(b => b.state === k).length, v]).filter(x => x[0]).map(([n, v]) => `${v}: ${n}`).join(" · ");
+if (D.draft) { $("draft").hidden = false; $("draft").querySelector("video").src = "draft.mp4?" + D.draft; }
+go(at);
+</script></body></html>

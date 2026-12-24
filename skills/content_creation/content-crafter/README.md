@@ -1,10 +1,10 @@
 # content-crafter
 
 <p align="center">
-  <img src="../../../assets/readme/hero-content-crafter.svg" alt="One draft, four platforms: LinkedIn, Medium, X and YouTube" width="100%">
+  <img src="../../../assets/readme/hero-content-crafter.svg" alt="One draft, three platforms: LinkedIn, Medium and X" width="100%">
 </p>
 
-Turns your draft, or just a topic and your answers to a few questions, into a LinkedIn post, a Medium article, a set of X posts, or a YouTube video package (script, visual direction, SEO) in your own voice, written next to the draft. It also rates a finished post's virality and rewrites it from that review, and mines rough notes into post ideas before you have a draft.
+Turns your draft, or just a topic and your answers to a few questions, into a LinkedIn post, a Medium article, or a set of X posts in your own voice, written next to the draft. It also rates a finished post's virality and rewrites it from that review, and mines rough notes into post ideas before you have a draft. Everything about videos, from script to thumbnail, is in the [video-studio](../video-studio/README.md) skill.
 
 The skill's stance: the piece stays yours. It keeps your sentences where they work, rewrites only what fails a named rule, and never invents a fact, number, quote, or story. When there is nothing of you in the source, or the draft is thin, it asks you instead of filling the gap.
 
@@ -22,15 +22,13 @@ Your answers go at the end of your draft, word for word, and the piece is writte
 
 Every piece gets a story check. **Spine** means a change is the point, so the whole piece is told as a story. **Touch** means one real moment opens or proves an informational piece. **None** means a story would only delay the reader, as in a checklist. The final message says which it used; ask for more or less.
 
-For Spine and Touch it uses `references/storytelling.md`: slow down for one moment, show it through a detail, keep a question open, and return to the opening at the end. If your draft has the event but not the moment, it asks what you saw or did. It never makes up a scene, a quote, or a feeling. Image prompts, thumbnails, visuals, mining questions, and virality fixes use the same idea.
+For Spine and Touch it uses `references/storytelling.md`: slow down for one moment, show it through a detail, keep a question open, and return to the opening at the end. If your draft has the event but not the moment, it asks what you saw or did. It never makes up a scene, a quote, or a feeling. Image prompts, mining questions, and virality fixes use the same idea.
 
 ## How it works
 
 <p align="center">
   <img src="../../../assets/readme/diagram-content.svg" alt="Read the draft, ask what is missing, write for the platform, check and save" width="100%">
 </p>
-
-These steps are for posts. YouTube has its own flow, below.
 
 1. Reads the source draft (the file you name, else `draft.md` in the content home: `content-creation/` when your project has that folder, else the project root). It never changes what you wrote; it only adds your answers, corrections, and sourced research at the end.
 2. Reads `voice.md` from the content home. If it is missing it copies the template there and asks you to fill it in.
@@ -49,19 +47,7 @@ Everything it writes goes in the draft's folder; an existing file is never overw
 
 The platform rules come from November 2026 teardowns of top posts and publication guidelines, kept in `references/`.
 
-The research covers the three post platforms.
-
 **Tracking LinkedIn posts.** Note the goal and archetype before posting, then at 24 hours and 7 days record impressions, reactions, comments, reposts, saves, profile views, follower change, and messages. Engagement ratio is (reactions + comments) ÷ followers; in the small-account sample, 5% was good and 15% a breakout. Every 10 posts, keep the top 3 archetype and hook combinations and drop the bottom 3. Judge offers and showcases by messages and profile views, not comments.
-
-## YouTube videos
-
-Ask for a video from a draft, notes, a finished post, or just an idea. If the source has nothing of you in it, the interview comes first. Then it sends one setup message (video type, viewer and promise, three directions with a title and first line), you pick or change anything, and it writes:
-
-- `youtube_script.md`: only the spoken words, so you can paste it into a voice generator or read it from a teleprompter.
-- `youtube_visuals.md`: what is on screen for every line, and where: talking head, screen recording, diagrams, text overlays, sound. Faceless videos get no talking head. It also holds demo code and pronunciation notes.
-- `youtube_seo.md`: five titles rated out of 10, thumbnail concepts, a description with chapters, tags, and upload settings. The ratings compare titles; they don't predict views.
-
-You drive. The craft advice is all defaults: if you want a greeting, a question hook, or a title it rated low, it uses yours and mentions any cost once. It only won't make up your results or stories; it asks for them. Say "just write it" to skip the setup message. YouTube's limits in the references were checked in December 2026.
 
 ## Virality review
 
@@ -84,14 +70,13 @@ The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: t
 | `SKILL.md` | Agent-facing outcome, firm rules, and workflow |
 | `references/core-principles.md` | Shared writing principles and the gap check |
 | `references/linkedin.md`, `linkedin-archetypes.md`, `medium.md`, `medium-publishing.md`, `x.md` | Platform research, loaded one platform at a time |
-| `references/youtube.md`, `youtube-production.md` | The video flow and script craft; visuals and SEO |
 | `references/author-interview.md` | Interview questions, and the rules for adding to a draft |
 | `references/storytelling.md` | Story craft for every format, loaded when the story check calls for it |
 | `references/quality-control.md` | Checks run before saving a post |
 | `references/images.md`, `virality.md`, `idea-mining.md`, `idea-prompts.md` | Loaded only for images, review, or mining |
-| `references/examples.md` | Nineteen worked runs |
+| `references/examples.md` | Seventeen worked runs |
 | `assets/` | Templates for `voice.md` and idea scaffolds |
-| `scripts/check_output.py` | Line, paragraph, hook, and X post lengths; script runtime and start times; visuals coverage; chapter rules |
+| `scripts/check_output.py` | Line, paragraph, hook, and X post lengths; scaffold length |
 
 ## Example requests
 
@@ -102,10 +87,6 @@ The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: t
 > Make X posts from `draft.md`.
 
 > Write a LinkedIn post about running a book club at work.
-
-> Turn `draft.md` into a faceless YouTube video.
-
-> Write a 40-second Short from `medium_article.md`.
 
 > Make `linkedin_post.md` read more like a story.
 

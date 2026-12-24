@@ -1,0 +1,55 @@
+{
+  "moves": {
+    "cut-in":      {"group": "enter", "sec": 0,    "what": "appears at once", "gsap": "tl.set(el, {autoAlpha: 1}, T)"},
+    "fade-in":     {"group": "enter", "sec": 0.4,  "what": "fades in, no movement", "gsap": "tl.fromTo(el, {autoAlpha: 0}, {autoAlpha: 1, duration: D, ease: 'power2.out'}, T)"},
+    "rise-in":     {"group": "enter", "sec": 0.5,  "what": "comes up 6% of the frame height and lands still", "gsap": "tl.fromTo(el, {autoAlpha: 0, y: 0.06 * H}, {autoAlpha: 1, y: 0, duration: D, ease: 'power4.out'}, T)"},
+    "drop-in":     {"group": "enter", "sec": 0.45, "what": "falls 15% of the frame height and settles", "gsap": "tl.fromTo(el, {autoAlpha: 0, y: -0.15 * H}, {autoAlpha: 1, y: 0, duration: D, ease: 'back.out(1.4)'}, T)"},
+    "pop-in":      {"group": "enter", "sec": 0.35, "what": "scales up from 60% with a small overshoot", "gsap": "tl.fromTo(el, {autoAlpha: 0, scale: 0.6}, {autoAlpha: 1, scale: 1, duration: D, ease: 'back.out(1.7)'}, T)"},
+    "slide-in-left":  {"group": "enter", "sec": 0.5, "what": "enters from beyond the left edge", "gsap": "tl.fromTo(el, {autoAlpha: 1, x: -W}, {x: 0, duration: D, ease: 'expo.out'}, T)"},
+    "slide-in-right": {"group": "enter", "sec": 0.5, "what": "enters from beyond the right edge", "gsap": "tl.fromTo(el, {autoAlpha: 1, x: W}, {x: 0, duration: D, ease: 'expo.out'}, T)"},
+    "wipe-in":     {"group": "enter", "sec": 0.5,  "what": "is uncovered from left to right", "gsap": "tl.fromTo(el, {autoAlpha: 1, clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: D, ease: 'power2.inOut'}, T)"},
+    "draw-in":     {"group": "enter", "sec": 0.8,  "what": "its outline draws itself", "gsap": "each path has pathLength=1 and stroke-dasharray 1; tl.fromTo(paths, {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: D, ease: 'power1.inOut'}, T), with tl.set(el, {autoAlpha: 1}, T)"},
+    "type-in":     {"group": "enter", "sec": 1.2,  "what": "letters appear one after another", "gsap": "each letter in a span; tl.set(el, {autoAlpha: 1}, T); tl.fromTo(letters, {autoAlpha: 0}, {autoAlpha: 1, duration: 0.01, stagger: D / letters.length}, T)"},
+    "words-in":    {"group": "enter", "sec": 0.5,  "what": "words appear one after another, no movement", "gsap": "each word in a span; tl.set(el, {autoAlpha: 1}, T); tl.fromTo(words, {autoAlpha: 0, filter: 'blur(6px)'}, {autoAlpha: 1, filter: 'blur(0px)', duration: 0.13, stagger: D / words.length}, T)"},
+    "grow-up":     {"group": "enter", "sec": 0.7,  "what": "grows upwards from its bottom edge, as a chart bar", "gsap": "tl.fromTo(el, {autoAlpha: 1, scaleY: 0, transformOrigin: '50% 100%'}, {scaleY: 1, duration: D, ease: 'power4.out'}, T)"},
+    "grow-down":   {"group": "enter", "sec": 0.7,  "what": "grows downwards from its top edge, as a negative bar", "gsap": "tl.fromTo(el, {autoAlpha: 1, scaleY: 0, transformOrigin: '50% 0%'}, {scaleY: 1, duration: D, ease: 'power4.out'}, T)"},
+    "grow-right":  {"group": "enter", "sec": 0.7,  "what": "grows to the right from its left edge", "gsap": "tl.fromTo(el, {autoAlpha: 1, scaleX: 0, transformOrigin: '0% 50%'}, {scaleX: 1, duration: D, ease: 'power4.out'}, T)"},
+    "count-up":    {"group": "enter", "sec": 0.8,  "what": "the number in the text counts from 0 to its value; signs and units around it stay (+0% to +48%)", "gsap": "tl.set(el, {autoAlpha: 1}, T); const n = {v: 0}; tl.to(n, {v: VALUE, duration: D, ease: 'power2.out', onUpdate: () => write Math.round(n.v) into the text}, T)"},
+    "speak-in":    {"group": "enter", "sec": 0.35, "what": "each word rises from behind its own baseline at the moment the voice says it; words that are not spoken come with the ones around them. Its length follows the voice", "gsap": "each word in a span inside a box with overflow hidden; tl.set(el, {autoAlpha: 1}, T); for each word tl.fromTo(word, {yPercent: 125}, {yPercent: 0, duration: 0.35, ease: 'expo.out'}, time that word is spoken)"},
+    "lift-in":     {"group": "enter", "sec": 0.6,  "what": "each word rises from behind its own baseline, one after another", "gsap": "each word in a span inside a box with overflow hidden; tl.set(el, {autoAlpha: 1}, T); tl.fromTo(words, {yPercent: 110}, {yPercent: 0, duration: D * 0.6, stagger: D * 0.4 / words.length, ease: 'expo.out'}, T)"},
+
+    "add":         {"group": "change", "sec": 0.6, "what": "brings in one item of a chart or chat; it is hidden until then: a bar grows from zero while its number counts, a line is drawn to its point, a message pops up", "args": ["item"], "gsap": "for item N: bar tl.fromTo(bar, {scaleY: 0}, {scaleY: 1, duration: D, ease: 'power4.out'}, T); message tl.fromTo(msg, {autoAlpha: 0, scale: 0.6}, {autoAlpha: 1, scale: 1, duration: D, ease: 'back.out(1.7)'}, T)"},
+    "pose-to":     {"group": "change", "sec": 0.4, "what": "the figure moves into another pose, all joints together", "args": ["pose"], "gsap": "tl.to each joint's rotation, duration: D, ease: 'power2.inOut', at T"},
+    "walk-to":     {"group": "change", "sec": 1.5, "what": "the figure walks to a new box at an even pace, legs and arms swinging, and stands", "args": ["box"], "gsap": "tl.to(el, {left: X, top: Y, width: W2, height: H2, duration: D, ease: 'none'}, T), with the legs swinging 26 degrees each way, two steps a second"},
+    "view-to":     {"group": "change", "sec": 0.8, "what": "the camera moves: the box fills the frame; `0 0 100 100` is the whole picture again. Its layer is `frame`", "args": ["box"], "gsap": "tl.to(everything in the beat, {scale: 100 / max(w, h), x and y so that the box is centred, transformOrigin: '0 0', duration: D, ease: 'power2.inOut'}, T)"},
+
+    "move-to":     {"group": "change", "sec": 0.6, "what": "moves and resizes to a new box", "args": ["box"], "gsap": "tl.to(el, {left: X, top: Y, width: W2, height: H2, duration: D, ease: 'power2.inOut'}, T)"},
+    "color-to":    {"group": "change", "sec": 0.3, "what": "changes to another palette colour", "args": ["fill"], "gsap": "tl.to(el, {backgroundColor (text: color) : 'var(--color-NAME)', duration: D, ease: 'power2.inOut'}, T)"},
+    "text-to":     {"group": "change", "sec": 0.3, "what": "its words are replaced", "args": ["text"], "gsap": "two stacked spans; tl.to(old, {autoAlpha: 0, duration: D / 2}, T); tl.fromTo(next, {autoAlpha: 0}, {autoAlpha: 1, duration: D / 2}, T + D / 2)"},
+    "dim":         {"group": "change", "sec": 0.3, "what": "drops to 30% opacity so that something else leads", "gsap": "tl.to(el, {autoAlpha: 0.3, duration: D, ease: 'power2.out'}, T)"},
+    "undim":       {"group": "change", "sec": 0.3, "what": "returns to full opacity", "gsap": "tl.to(el, {autoAlpha: 1, duration: D, ease: 'power2.out'}, T)"},
+    "strike":      {"group": "change", "sec": 0.3, "what": "a line crosses it out, in the ink colour or the one given as fill=", "optional": ["fill"], "gsap": "a line 0.8% of the frame height thick (on text at most a tenth of its size) across the middle of el; tl.fromTo(line, {scaleX: 0, transformOrigin: '0% 50%'}, {scaleX: 1, duration: D, ease: 'power3.out'}, T)"},
+    "highlight":   {"group": "change", "sec": 0.4, "what": "a flat bar of the colour given as fill= sweeps in behind the words, left to right, and stays", "optional": ["fill"], "gsap": "a bar behind the words; tl.fromTo(bar, {scaleX: 0, transformOrigin: '0% 50%'}, {scaleX: 1, duration: D, ease: 'power3.out'}, T)"},
+    "pulse":       {"group": "change", "sec": 0.4, "what": "one swell to 108% and back, once", "gsap": "tl.to(el, {scale: 1.08, duration: D / 2, ease: 'power2.out', yoyo: true, repeat: 1}, T)"},
+    "shake":       {"group": "change", "sec": 0.4, "what": "shakes sideways briefly, for a refusal or an error", "gsap": "tl.to(el, {keyframes: {x: [0, -10, 9, -6, 4, 0]}, duration: D, ease: 'none'}, T)"},
+
+    "cut-out":     {"group": "exit", "sec": 0,    "what": "disappears at once", "gsap": "tl.set(el, {autoAlpha: 0}, T)"},
+    "fade-out":    {"group": "exit", "sec": 0.25, "what": "fades out", "gsap": "tl.to(el, {autoAlpha: 0, duration: D, ease: 'power2.in'}, T)"},
+    "lift-out":    {"group": "exit", "sec": 0.35, "what": "all words rise out of sight behind their own top edge", "gsap": "each word in a span inside a box with overflow hidden; tl.to(words, {yPercent: -125, duration: D, ease: 'power3.in'}, T)"},
+    "slide-out-left":  {"group": "exit", "sec": 0.35, "what": "leaves beyond the left edge", "gsap": "tl.to(el, {x: -W, duration: D, ease: 'power3.in'}, T)"},
+    "slide-out-right": {"group": "exit", "sec": 0.35, "what": "leaves beyond the right edge", "gsap": "tl.to(el, {x: W, duration: D, ease: 'power3.in'}, T)"},
+    "drop-out":    {"group": "exit", "sec": 0.35, "what": "falls out below the frame", "gsap": "tl.to(el, {y: H, duration: D, ease: 'power3.in'}, T)"},
+    "shrink-out":  {"group": "exit", "sec": 0.25, "what": "shrinks to nothing", "gsap": "tl.to(el, {autoAlpha: 0, scale: 0.4, duration: D, ease: 'power3.in'}, T)"}
+  },
+  "transitions": {
+    "cut":          {"sec": 0,    "what": "hard cut", "gsap": "none"},
+    "carry":        {"sec": 0,    "what": "hard cut in which every `same` layer keeps its exact place, so it looks like one continuous shot", "gsap": "none; the 'same' layers must match the last frame of the beat before"},
+    "crossfade":    {"sec": 0.3,  "what": "the new beat fades in over the old one", "gsap": "tl.fromTo(next, {autoAlpha: 0}, {autoAlpha: 1, duration: D, ease: 'none'}, S)"},
+    "push-left":    {"sec": 0.4,  "what": "the new beat pushes the old one out to the left", "gsap": "tl.to(prev, {xPercent: -100, duration: D, ease: 'power3.inOut'}, S); tl.fromTo(next, {xPercent: 100}, {xPercent: 0, duration: D, ease: 'power3.inOut'}, S)"},
+    "push-up":      {"sec": 0.4,  "what": "the new beat pushes the old one out at the top", "gsap": "tl.to(prev, {yPercent: -100, duration: D, ease: 'power3.inOut'}, S); tl.fromTo(next, {yPercent: 100}, {yPercent: 0, duration: D, ease: 'power3.inOut'}, S)"},
+    "wipe-left":    {"sec": 0.4,  "what": "the new beat is uncovered from right to left, like a turned page", "gsap": "tl.fromTo(next, {clipPath: 'inset(0 0 0 100%)'}, {clipPath: 'inset(0 0 0 0%)', duration: D, ease: 'power2.inOut'}, S)"},
+    "zoom-through": {"sec": 0.35, "what": "the camera flies through the old beat into the new one", "gsap": "tl.to(prev, {scale: 2.5, autoAlpha: 0, duration: D, ease: 'power3.in'}, S); tl.fromTo(next, {scale: 0.7, autoAlpha: 0}, {scale: 1, autoAlpha: 1, duration: D, ease: 'power3.out'}, S)"},
+    "color-flood":  {"sec": 0.4,  "what": "a circle in the new background colour grows from the centre and becomes the new beat", "gsap": "tl.fromTo(next, {clipPath: 'circle(0% at 50% 50%)'}, {clipPath: 'circle(75% at 50% 50%)', duration: D, ease: 'power2.inOut'}, S)"},
+    "dip":          {"sec": 0.3,  "what": "the picture dips to the ink colour and comes back on the new beat", "gsap": "full-frame ink layer above both; tl.fromTo(ink, {autoAlpha: 0}, {autoAlpha: 1, duration: D / 2}, S - D / 2); tl.to(ink, {autoAlpha: 0, duration: D / 2}, S)"}
+  }
+}
