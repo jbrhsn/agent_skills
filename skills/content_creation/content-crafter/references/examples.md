@@ -1,8 +1,8 @@
 # Worked Examples
 
-Seventeen runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
+Nineteen runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
 
-Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review · 14 YouTube, faceless · 15 YouTube, the user overrides · 16 Story check, a how-to with a moment · 17 Story check, none
+Contents: 1 Normal run · 2 Thin draft · 3 No draft, no voice profile · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review · 14 YouTube, faceless · 15 YouTube, the user overrides · 16 Story check, a how-to with a moment · 17 Story check, none · 18 Only a topic · 19 One half missing, plus a correction
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -20,24 +20,36 @@ Contents: 1 Normal run · 2 Thin draft · 3 Setup failure · 4 X format choice �
 
 **State:** `draft.md` says remote work "changes everything about team culture" and "the data is clear", with no numbers, examples, or story. `voice.md` is filled.
 
-**Branches taken:** Step 4 finds no audience or goal and prepares option questions (see example 5). Step 5 marks the draft thin: no concrete specifics, no story, and "the data is clear" needs evidence the draft lacks.
+**Branches taken:** Step 5 looks for the author and finds neither an experience nor a point of view, so the full interview in `references/author-interview.md` replaces the gap-check questions. The vague lines become its material. Step 4 has no audience or goal, so the message states one assumption instead of asking two option questions.
 
-**Result:** No output file. The agent asks everything in one message, then waits:
+**Result:** No output file yet. The agent sends one message, then waits:
 
-1. What data are you referring to: a survey, your own team's numbers, or something else?
-2. Is there one moment where remote work clearly changed how your team worked?
-3. Who is this for? (a) Managers deciding on a remote policy (recommended), (b) Individual contributors, (c) Founders of small teams, (d) Other
-4. What should they do afterwards? (a) Rethink one team ritual (recommended), (b) Save it as a checklist, (c) Reply with their own experience, (d) Other
+Quick ones:
 
-## 3. Setup failure: no draft, no voice profile
+1. How long have you worked remotely, and in how big a team?
+2. "The data is clear": which data, your own team's or something you read?
+3. Which team ritual died first when you went remote?
+4. What do people say about remote culture that you disagree with?
+5. What would you never go back to?
+
+Open ones, a few rough sentences each:
+
+6. Tell me about one day when remote work clearly helped or hurt your team. What happened?
+7. What would you tell a manager about to decide on this?
+
+"I'm assuming this is for managers setting a remote policy, so they rethink one ritual. Correct me if not."
+
+The author answers five and skips two. The agent appends the five to the end of `draft.md` under `## From the author`, word for word, and writes from that file.
+
+## 3. No draft, no voice profile
 
 **Request:** "Write an X post about our launch."
 
 **State:** The project root has no `draft.md` and no `voice.md`.
 
-**Branches taken:** Step 1 finds no source draft. Step 2 finds no `voice.md`, so it copies `assets/voice.template.md` to `<project root>/voice.md`. Step 3 passes (X was named).
+**Branches taken:** Step 1 finds no draft, but the request gives a topic, so the run continues with only a topic. Step 2 finds no `voice.md`, so it copies `assets/voice.template.md` to `<project root>/voice.md`. Step 5 calls for the full interview.
 
-**Result:** One message, then stop: "I created `voice.md` in your project root; please fill it in and remove `TEMPLATE` from its title. I also need a source draft: which file should I use, or can you write a rough first draft in `draft.md`?" No `x_posts.md` is written, and nothing about the launch is invented.
+**Result:** One message, then wait: "I created `voice.md` in your project root; please fill it in and remove `TEMPLATE` from its title. And tell me about the launch:", followed by the interview (what launched and when, the number they watched that day, what nearly went wrong, what they cut, who it is for, then the open ones). No `x_posts.md` is written yet, and nothing about the launch is invented.
 
 ## 4. X format choice
 
@@ -80,9 +92,9 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 
 **State:** `notes/q3.md` has 9 lines: a real export failure with its fix, a vague line that data quality matters, a team offsite, and some errands. `ideas/` does not exist. There is no `series.md`.
 
-**Branches taken:** Mining mode, so `references/idea-mining.md` applies and `voice.md` is not read. The vague line fails Specific and the offsite and errands fail Traceable to any lesson. Only the export failure passes, and it holds one idea, so no padding toward 5.
+**Branches taken:** Mining mode, so `references/idea-mining.md` applies and `voice.md` is not read. The vague line fails Specific and the offsite and errands fail Traceable to any lesson. Only the export failure passes, and it holds one idea, so the count is one and nothing is padded.
 
-**Result:** Creates `ideas/` and one folder, `ideas/block-exports-when-row-counts-jump/draft.md`, with no platform named and nothing under `## Your draft`. The final message lists the folder, says only one idea passed and why the vague line was left out, and says to write the draft and then ask for LinkedIn, Medium, or X.
+**Result:** Creates `ideas/` and one folder, `ideas/block-exports-when-row-counts-jump/draft.md`, with no platform named and nothing under `## Your draft`. The final message lists the folder, says only one idea passed and why the vague line was left out, and says to write the draft and then ask for LinkedIn, Medium, X, or a YouTube video.
 
 ## 8. Idea mining: a series
 
@@ -98,7 +110,7 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 
 **Request:** "Adapt `series/day-12-late-rows/draft.md` for LinkedIn."
 
-**State A:** Nothing is written under `## Your draft`. **Result:** No output. The agent asks the user to write the draft there.
+**State A:** Nothing is written under `## Your draft`. **Result:** No post yet. The agent runs the full interview, starting from the scaffold's "What to add" questions, and offers to wait if the author would rather write the draft. Answers are appended under the heading, and the post is written from them.
 
 **State B:** The author wrote their story under the heading. The `**For:**` line names a reader and a goal, and `**Series:**` says Day 12. **Branches taken:** Step 4 asks nothing. The gap check runs on the author's text only. Step 7 reads `series/series.md` and follows its format. A figure that appears only in `**From your notes:**` stays out of the post. **Result:** Writes `linkedin_post.md` in the Day 12 folder and leaves `draft.md` unchanged.
 
@@ -181,3 +193,25 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 **Branches taken:** The archetype is row 7 (resource drop). Readers came for the list, and the university paragraph explains nothing about these datasets, so removing it costs nothing: None. `references/storytelling.md` isn't read, and no question is asked to dig for a story.
 
 **Result:** The post opens on the count and who it is for. The final message says "Story: none, since readers want the list; I left out the university paragraph". If the author replies "keep it", it goes back in.
+
+## 18. Only a topic
+
+**Request:** "Write a LinkedIn post about running a book club at work."
+
+**State:** No draft. A filled `voice.md` exists.
+
+**Branches taken:** Only a topic, so the full interview: 5 short questions, 2 open ones, and one assumed audience (someone about to start one). The answers are short, but one aside stands out: "nobody finishes the book. best session was the one where nobody had." The open answer names that session but not what happened in it, so one follow-up: "What did you talk about instead?"
+
+**Rejected:** asking "Did people enjoy it?", since "yes" gives nothing to write with; opening on "Book clubs build stronger teams", which anyone could write, and adding a figure on workplace reading from research, because the author's own point doesn't rest on one.
+
+**Result:** Creates `draft.md` with the topic as its title and the answers under `## From the author`, unedited. The post's thesis is the aside, not the topic: the club works because finishing is optional. The final message names both files. Had the author skipped every question, no post would be written, and the message would say why.
+
+## 19. One half missing, plus a correction
+
+**Request:** "Turn `draft.md` into a Medium article. Check my facts."
+
+**State:** `draft.md` is a nurse's account of a ward moving from paper to tablet charts, with good first-hand detail. It never says what they think of the change, and it dates a national guideline to 2019. A filled `voice.md` exists.
+
+**Branches taken:** Experience is there and a point of view is not, so no full interview: one question joins the gap check, "Would you go back to paper for anything, and why?" The user asked for a fact check, so the agent opens the guideline and finds it is from 2021. The date isn't the main point, so there is no need to stop and ask.
+
+**Result:** The answer goes under `## From the author` and the date, with its link, under `## Corrections`, both at the end of `draft.md`. The line that says 2019 stays as the author wrote it. The article uses 2021 and builds its verdict on the answer. The final message says what was added to the draft and which fact changed.

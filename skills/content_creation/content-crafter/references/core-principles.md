@@ -17,6 +17,8 @@ Example: a stronger hook that exaggerates a claim loses to the true, weaker hook
 
 ## Gap check (run before writing)
 
+SKILL.md step 5 first checks that the author is in the draft at all: an experience and a point of view. If both are missing, the interview in `author-interview.md` replaces the questions below.
+
 The draft is "thin" if any of these is true:
 - You cannot state its single point in one sentence.
 - It lacks the substance unit: at least one concrete detail (a number, date, tool, named situation, or outcome) and at least one first-hand element: something that happened to the author or their team, or something they built, tested, curated, or decided. A reference, tutorial, or resource draft can pass on what the author made or chose, without a personal story.
@@ -30,7 +32,7 @@ If thin, ask the user. Good questions are specific:
 - "What changed in how you or your team worked afterwards?"
 - "When and where did this happen?" (only when the story has no time or place and you are already asking)
 
-Max 5 questions. Never fill gaps with plausible-sounding fiction. Audience and goal are asked separately (see "Audience and goal" below), not counted in these 5.
+Max 5 questions, or the interview's set when it runs. Append the answers to the draft. Never fill gaps with plausible-sounding fiction. Audience and goal are asked separately (see "Audience and goal" below), not counted in these 5.
 
 ## 1. Audience and goal
 
@@ -135,7 +137,7 @@ Text reads as AI-written, to readers, to platform "AI slop" filters, and to AI d
 
 - **Reuse the draft's sentences.** Keep a sentence as written, or with only grammar, spelling, or trimming fixes, when it already serves the thesis and fits the platform. Rewrite it only when it fails a named rule: hook, clarity, length, platform format, or voice. "Smoother", "more engaging", or "more polished" is not a reason.
 - **Rewrite with the author's words.** When a sentence must change, take wording from the draft and from `voice.md` ("Words I use", writing samples) before using your own.
-- **Add nothing.** No new ideas, examples, transitions that make a new point, caveats, or conclusions that the draft does not contain. Short connective words between kept sentences are fine.
+- **Add nothing.** No new ideas, examples, transitions that make a new point, caveats, or conclusions that the draft does not contain. Sections appended to the draft count as the draft; anything under `## From research` or a sourced correction is credited to its source, never told as the author's own finding. Short connective words between kept sentences are fine.
 - **No padding.** Length follows the draft's substance, even when the platform allows more.
 - **Keep the author's punctuation and rhythm.** Do not introduce em dashes, semicolons, or colons that neither the draft nor the writing samples use. Do not even out paragraph lengths, and do not end every paragraph on a one-line punchline.
 - **Avoid patterns readers recognise as AI**, unless the draft or the writing samples use them (voice wins):

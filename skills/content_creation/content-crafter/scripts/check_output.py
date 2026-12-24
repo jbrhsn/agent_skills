@@ -16,6 +16,7 @@ MAX_PARAGRAPH_WORDS = 45  # roughly the 3 rendered lines a paragraph may take on
 MAX_POST_CHARS = 3000  # LinkedIn's hard limit
 MAX_SCAFFOLD_WORDS = 150  # references/idea-mining.md: one screen above "## Your draft"
 MAX_HOOK_WORDS = 12  # references/x.md Step 2: the first line of each post
+LONG_X_POST_CHARS = 1200  # references/x.md: from here it is a long post, written only on request
 WORDS_PER_MINUTE = 150  # references/youtube.md: a common speaking pace; pauses and demos come on top
 MAX_DESCRIPTION_CHARS = 5000  # YouTube's hard limit
 MIN_CHAPTER_SECONDS = 10  # YouTube ignores chapters shorter than this
@@ -50,11 +51,18 @@ def check_post(text):
 
 
 def check_x(text):
-    problems = []
-    for number, post in enumerate(re.findall(r"^```text\n(.*?)^```", text, re.M | re.S), 1):
-        hook = post.strip().split("\n")[0].split()
+    problems, number = [], 0
+    for block in re.finditer(r"^```text\n(.*?)^```", text, re.M | re.S):
+        before = text[:block.start()].rstrip().rsplit("\n", 1)[-1]
+        if "self-reply" in before.lower():  # a self-reply extends the post, so it needs no hook
+            continue
+        number += 1
+        post = block.group(1).strip()
+        hook = post.split("\n")[0].split()
         if len(hook) > MAX_HOOK_WORDS:
-            problems.append(f"code block {number}: first line is {len(hook)} words (max {MAX_HOOK_WORDS}): {' '.join(hook[:5])}...")
+            problems.append(f"post {number}: first line is {len(hook)} words (max {MAX_HOOK_WORDS}): {' '.join(hook[:5])}...")
+        if len(post) >= LONG_X_POST_CHARS:
+            problems.append(f"post {number}: {len(post)} characters (keep under {LONG_X_POST_CHARS} unless the user asked for a long post or article)")
     return problems
 
 
