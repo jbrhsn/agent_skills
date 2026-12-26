@@ -1,13 +1,13 @@
 ---
 name: author-chapter
-description: Writes or revises substantial teaching material such as chapters, tutorials, guides, and learning modules, or fills learning-repository stubs, adapting depth and format to the learner. Use when asked to write, expand, or rework teaching content a learner will read and work through. Not for roadmaps, syllabi, or repository scaffolding; use create-learning-repo for those.
+description: Writes or revises substantial teaching material such as chapters, tutorials, guides, and learning modules, or fills learning-repository stubs, adapting depth and format to the learner. Use when asked to write, expand, or rework teaching content a learner will read and work through. Not for roadmaps, syllabi, or repository scaffolding.
 ---
 
 # Author Chapter
 
 Turn a small note or brief into a complete learning chapter that reads like an engaging blog post: conversational, full of examples, analogies, and short stories. It takes a beginner from first contact to a confident grasp of what an experienced practitioner knows about the topic's core. Completeness is relative to the learning goal, not every related subject. Match explicit requests for another audience, format, or depth. Length is not a constraint: write as much as keeps the reader learning and engaged.
 
-For a roadmap, syllabus, or repository scaffold, load the `create-learning-repo` skill instead. For a quick answer or a few-sentence explanation in chat, just answer.
+For a roadmap, syllabus, or repository scaffold, check whether an available skill plans learning and use that instead; if there is none, say that this skill writes chapters and offer a short ordered outline in chat. For a quick answer or a few-sentence explanation in chat, just answer.
 
 ## Outcome
 
@@ -83,7 +83,7 @@ Build requirement 3 into the article. The demonstrated application is a section 
 
 For a long chapter, write incrementally. For existing material, use targeted edits unless the user asked for a rewrite. Keep a requested single-file deliverable intact.
 
-**Scaffolded `learning.md`** (from `create-learning-repo`):
+**Scaffolded `learning.md`** (a stub with a chapter brief):
 
 - Write the article directly under the H1 and breadcrumb, where the stub's writing prompt sits, and remove that prompt.
 - Keep the `## Brief` heading after the article, because sibling files link to `learning.md#brief`. Fold its content, unchanged, into `<details><summary>What this chapter was asked to cover</summary>` so the reader meets the article first.

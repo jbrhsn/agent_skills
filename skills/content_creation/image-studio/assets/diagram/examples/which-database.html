@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-size="portrait">
+<head>
+<meta charset="utf-8">
+<title>Which database should I start with?</title>
+<style>
+  #canvas { background: #0E6B5C; color: #F3FFE9; font-family: "Martian Mono"; font-stretch: 80% }
+  h1 { position: absolute; left: 64px; top: 60px; width: 960px; font-family: "Archivo"; font-stretch: 112%; font-size: 92px; line-height: .95; font-weight: 850; letter-spacing: -.03em; color: #D7FF5F }
+  .q { width: 250px; height: 250px; display: grid; place-content: center; text-align: center; font-family: "Archivo"; font-size: 36px; font-weight: 750; line-height: 1.1; color: #0B3B33; background: #D7FF5F; border-radius: 50% }
+  .a { width: 270px; padding: 18px 20px 20px; background: #0A4A40; border-left: 14px solid var(--c); font-size: 36px; font-weight: 700 } .a small { display: block; margin-top: 8px; font-family: "Archivo"; font-stretch: 100%; font-size: 27px; font-weight: 500; line-height: 1.2; color: #CFEDE2 }
+  .q, .a { position: absolute }
+  [data-link] { color: #D7FF5F; stroke-width: 6; --say: #F3FFE9 } .dg-say { font-family: "Archivo"; font-stretch: 100%; font-size: 31px; font-weight: 600; max-width: 7.5em }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <h1>Which database should I start with?</h1>
+  <div class="q" data-is="start" style="left:64px;top:560px">What do<br>you need<br>most?</div>
+  <div class="a" data-is="vector" style="right:64px;top:320px;--c:#FF9BD2">pgvector<small>inside PostgreSQL</small></div>
+  <div class="a" data-is="column" style="right:64px;top:510px;--c:#7FD4FF">DuckDB<small>reads whole columns</small></div>
+  <div class="a" data-is="lookup" style="right:64px;top:700px;--c:#FFB347">Redis<small>kept in memory</small></div>
+  <div class="q" data-is="everyday" style="left:64px;top:1010px">Who<br>writes<br>to it?</div>
+  <div class="a" data-is="sqlite" style="right:64px;top:950px;--c:#fff">SQLite<small>one file, no server</small></div>
+  <div class="a" data-is="postgres" style="right:64px;top:1150px;--c:#D7FF5F">PostgreSQL<small>the safe default</small></div>
+  <i data-link="start > vector" data-say="find by meaning"></i>
+  <i data-link="start > column" data-say="add up millions of rows"></i>
+  <i data-link="start > lookup" data-say="one key, very fast"></i>
+  <i data-link="start > everyday" data-say="save and change records" data-from="bottom" data-to="top" data-say-side="right"></i>
+  <i data-link="everyday > sqlite" data-say="one app on one machine"></i>
+  <i data-link="everyday > postgres" data-say="many users at once"></i>
+</main>
+</body>
+</html>

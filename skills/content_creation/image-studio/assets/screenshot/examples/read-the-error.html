@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-size="1080x1080">
+<head>
+<title>Read the E lines first</title>
+<style>
+#canvas { --mark:#111; --mark-ink:#ffd33d; background:#ffd33d; color:#111; font-family:"Bricolage Grotesque"; display:flex; flex-direction:column; justify-content:space-between; padding:60px 56px 70px; }
+h1 { font-size:98px; line-height:.95; font-weight:800; letter-spacing:-.03em; }
+[data-terminal] { margin:0 -56px; padding:36px 56px 40px 100px; background:#111; color:#ddd5bd; --mark:#ffd33d; --mark-ink:#111; }
+ol { display:grid; gap:26px; font-size:42px; line-height:1.25; font-weight:560; }
+li { display:grid; grid-template-columns:70px 1fr; align-items:start; }
+li b { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#111; color:#ffd33d; font-size:28px; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <h1>The test already says what is wrong</h1>
+  <div data-terminal="files/pytest.txt" data-lines="7-10" data-wrap="52">
+    <i data-on="200 == 120" data-mark="box number"></i>
+    <i data-on="&quot;refunded&quot;) near where" data-mark="underline number"></i>
+  </div>
+  <ol>
+    <li><b>1</b><span>The code answered 200. It should answer 120.</span></li>
+    <li><b>2</b><span>The extra 80 is the refunded order, which should not count.</span></li>
+  </ol>
+</main>
+</body>
+</html>

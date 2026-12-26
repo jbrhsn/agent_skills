@@ -1,0 +1,13 @@
+{
+  "about": "High key: light, soft and pale, with open shadows.",
+  "for": "weddings, babies, interiors, skincare, daylight portraits",
+  "avoid": "night scenes and photos with burnt skies",
+  "steps": [
+    {"op": "exposure", "ev": 0.3},
+    {"op": "tone", "mids": 60, "shadows": 38, "highlights": -22, "blacks": 26, "contrast": -10},
+    {"op": "color", "saturation": -14, "vibrance": 8},
+    {"op": "hsl", "green": [8, -25, 12], "yellow": [0, -12, 10], "orange": [0, -4, 8]},
+    {"op": "grade", "shadows": ["#9db4c8", 10], "highlights": ["#ffe9d6", 10]},
+    {"op": "glow", "value": 14}
+  ]
+}

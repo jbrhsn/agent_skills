@@ -1,0 +1,11 @@
+about: camera, photo, photography, video
+main: plastic
+box plastic: 13.6 8.4 4.6 at 0 4.2 0; round .8
+box leather: 13.8 4.8 4.75 at 0 3.7 0; round .7; color #2c2624
+box metal: 13.2 1.5 4.3 at 0 8.1 0; round .5
+box metal: 4.6 2 3.8 at 0 9.4 .1; round .6
+box glass: 2.6 1 .4 at 0 9.4 -1.8; round .1
+spin dark: 0 0, 3.7 0, 3.7 1.6, 3.4 1.7, 3.4 3.8, 3.1 4.4, 2.6 4.4, 2.4 3.4, 0 3.4; round .12; at .4 4.2 -2.2; turn -90 0 0
+ball gloss: 4.6 4.6 1.6 at .4 4.2 -5.5; color #1a2440
+spin metal: 0 0, 1.1 0, 1.1 .8, 0 .8; round .1; at 4.6 8.8 0
+spin gloss: 0 0, .7 0, .7 .6, 0 .6; round .1; at -4.8 8.8 -.4

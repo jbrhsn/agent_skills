@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-size="1080x1080">
+<head>
+<meta charset="utf-8">
+<title>The toilet drinks first</title>
+<style>
+  /* One day of indoor water as one roof tank, cut open. Layer height = share. 100% = 860 px. */
+  #canvas { background:#f2a88f; color:#2a1220; font-family:'Bricolage Grotesque'; font-size:28px; line-height:1.2; }
+  h1 { position:absolute; left:56px; top:44px; width:400px; font-size:138px; line-height:.86; font-weight:800; font-stretch:75%; letter-spacing:.004em; }
+  .lead { position:absolute; left:60px; top:548px; width:350px; font-size:32px; font-weight:500; }
+  .tank { position:absolute; left:470px; top:110px; width:560px; height:860px; border-radius:26px 26px 40px 40px; overflow:hidden; display:flex; flex-direction:column; }
+  .tank div { flex:var(--s) 0 0; display:flex; align-items:center; gap:22px; padding:0 34px; font-size:34px; font-weight:600; }
+  .tank b { font-size:calc(var(--s) * 5.2px + 8px); font-weight:800; font-stretch:75%; line-height:1; margin-left:auto; }
+  .tank i { font-size:calc(var(--s) * 3.2px + 16px); width:96px; text-align:center; }
+  .art { position:absolute; inset:0; }
+  .leak { position:absolute; left:60px; top:812px; width:320px; font-size:28px; font-weight:500; }
+  .leak b { font-weight:800; }
+  .src { position:absolute; left:60px; bottom:34px; font-size:20px; line-height:1.3; width:960px; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <svg class="art" viewBox="0 0 1080 1080" aria-hidden="true">
+    <path d="M690 112V62h120v50Z" fill="#2a1220"/><rect x="664" y="44" width="172" height="26" rx="13" fill="#2a1220"/>
+    <rect x="456" y="96" width="588" height="888" rx="46" fill="#2a1220"/>
+    <path d="M476 838 436 850 452 858 424 872 462 874 476 868Z" fill="#fff6ec"/>
+    <g fill="#fff6ec"><path id="d" d="M424 890c12 18 16 26 16 34a16 16 0 0 1-32 0c0-8 4-16 16-34Z"/><path d="M430 952c8 12 11 18 11 23a11 11 0 0 1-22 0c0-5 3-11 11-23Z"/></g>
+  </svg>
+  <h1>The toilet drinks first.</h1>
+  <p class="lead">One North American home uses 522 litres indoors every day. This tank is that water, split by where it goes.</p>
+  <div class="tank">
+    <div style="--s:24;background:#24439b;color:#fff"><i data-icon="toilet" data-look="fill"></i>Toilet<b>24%</b></div>
+    <div style="--s:20;background:#f6d7c3"><i data-icon="shower" data-look="fill"></i>Shower<b>20%</b></div>
+    <div style="--s:19;background:#e5532d;color:#210d17"><i><svg viewBox="0 0 100 100" width="80" height="80" fill="currentColor"><path d="M26 6H70V18H55V34H41V18H26ZM4 30H16V74H4ZM20 38H60C82 38 90 50 90 70H68C68 62 64 60 56 60H20ZM79 76C86 86 87 89 87 92A8 8 0 0 1 71 92C71 89 72 86 79 76Z"/></svg></i>Taps<b>19%</b></div>
+    <div style="--s:17;background:#f4b52e"><i data-icon="washing-machine" data-look="fill"></i>Laundry<b>17%</b></div>
+    <div id="leaks" style="--s:12;background:#fff6ec"><i data-icon="drop-half" data-look="fill"></i>Leaks<b>12%</b></div>
+    <div style="--s:8;background:#7b2f52;color:#fff"><i data-icon="fork-knife" data-look="fill"></i>All the rest<b>8%</b></div>
+  </div>
+  <p class="leak"><b>63 litres just leak away.</b> That is one more shower a day that nobody takes.</p>
+  <p class="src">Average of 762 homes in the US and Canada. Water Research Foundation, 2016.</p>
+</main>
+</body>
+</html>

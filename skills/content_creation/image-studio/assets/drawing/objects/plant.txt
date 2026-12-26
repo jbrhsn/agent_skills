@@ -1,0 +1,7 @@
+about: potted plant, house plant, leaves
+main: terracotta
+spin terracotta: 0 0, 5.6 0, 7.2 11, 8 11, 8.1 13.4, 7.3 13.4, 7 12, 0 12; round .2
+ball soil: 14 2 14 at 0 12 0
+slab leaf: 0 0, 2.2 5, 3 11, 2.2 17, 0 23, -2.2 17, -3 11, -2.2 5; smooth; thick .35; bend .022; at 0 12 0; turn 14 0 0; around 5
+slab leaf: 0 0, 2 4, 3 10, 2.4 15, 0 20, -2.4 15, -3 10, -2 4; smooth; thick .35; bend .03; at 0 12 0; turn 38 36 0; around 6
+slab leaf: 0 0, 1.6 4, 2.4 9, 1.8 13, 0 17, -1.8 13, -2.4 9, -1.6 4; smooth; thick .35; bend .02; at 0 12 0; turn 62 18 0; around 5

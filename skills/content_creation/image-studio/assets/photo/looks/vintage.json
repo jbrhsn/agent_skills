@@ -1,0 +1,13 @@
+{
+  "about": "An old print: faded, warm yellow lights and red-brown shadows.",
+  "for": "retro, music, family albums, cars",
+  "avoid": "clean brands",
+  "steps": [
+    {"op": "curve", "points": [[0, 0.11], [0.25, 0.27], [0.5, 0.515], [0.8, 0.77], [1, 0.92]]},
+    {"op": "curve", "points": [[0, 0.05], [0.5, 0.47], [1, 0.9]], "channel": "b"},
+    {"op": "color", "saturation": -20},
+    {"op": "hsl", "blue": [-28, -20, 4], "green": [-18, -20, 0]},
+    {"op": "grade", "shadows": ["#5a3a34", 13], "highlights": ["#f6d88a", 16]}
+  ],
+  "finish": {"grain": 34, "vignette": 14}
+}

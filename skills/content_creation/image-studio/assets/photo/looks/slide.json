@@ -1,0 +1,10 @@
+{
+  "about": "Slide film: deep, dense colour and hard light.",
+  "for": "landscape, flowers, markets, blue skies",
+  "avoid": "close portraits, red faces",
+  "steps": [
+    {"op": "curve", "points": [[0, 0], [0.18, 0.135], [0.46, 0.47], [0.78, 0.845], [1, 1]], "channel": "rgb"},
+    {"op": "hsl", "blue": [4, 16, -16], "green": [4, 12, -8], "red": [0, 8, -4], "orange": [0, -8, 2]},
+    {"op": "color", "vibrance": 18}
+  ]
+}

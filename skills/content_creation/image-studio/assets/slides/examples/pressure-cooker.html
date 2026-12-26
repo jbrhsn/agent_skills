@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-size="1920x1080" data-script="pressure-cooker.md" data-moves="push">
+<head>
+<title>Why a pressure cooker is faster</title>
+<style>
+/* Indian kitchen: turmeric, chilli, banana leaf, enamel blue, steel. One flat strong ground per scene. */
+:root{--ink:#2b1408;--haldi:#f6b91a;--chilli:#c9301c;--leaf:#0d6b46;--sky:#9fd3e6;--steel:#e9eeec;--water:#2f8fc4;--cream:#fff4d9}
+#canvas{font-family:'Archivo';font-weight:500;color:var(--ink);font-size:40px;line-height:1.2}
+h2{font-stretch:125%;font-weight:850;font-size:118px;line-height:.94;letter-spacing:-.025em}
+.abs,.scene>svg,.world>svg,.scene>canvas{position:absolute}
+.big{font-stretch:125%;font-weight:850;letter-spacing:-.04em;line-height:.8;font-variant-numeric:tabular-nums}
+.unit{font-size:.42em;letter-spacing:0;vertical-align:.72em;margin-left:.08em}
+.knob{width:150px;height:150px;border-radius:50%;background:var(--steel);border:12px solid var(--ink)}
+.knob::after{content:"";position:absolute;left:50%;top:6px;width:14px;height:50px;margin-left:-7px;border-radius:7px;background:var(--chilli)}
+.scene{--accent:var(--chilli)}
+</style>
+</head>
+<body>
+<!-- PLAN
+Sentence: more fire cannot make open water hotter; more pressure can.
+World: an Indian kitchen. Enamel colours, steel, condensed heavy type like a masala tin.
+hook   the water stops at 100 / pot on a flame / knob = flame; the number climbs, then refuses
+air    pressure sets the boiling point / air pressing on water / slider = pressure; curve, air and number follow
+guess  the viewer bets / closed cooker / three numbers to press, then the answer
+inside how pressure builds / cooker cut open / steps close the lid, build steam, zoom to the weight
+race   20 degrees = four times / two potatoes / slider = minutes; one is done at 5, the other at 20
+end    not fire, pressure / the cooker whistles when pressed
+-->
+<main id="canvas">
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="metal"><stop offset="0" stop-color="#8b9996"/><stop offset=".16" stop-color="#f7faf8"/><stop offset=".42" stop-color="#c3cdca"/><stop offset=".8" stop-color="#84928f"/><stop offset="1" stop-color="#aab6b3"/></linearGradient>
+  <symbol id="flame" overflow="visible"><path d="M0 0C-34 0-44-30-30-58-22-74-10-84-8-116 16-96 14-76 22-66 28-72 28-80 27-88 48-60 46 0 0 0Z" fill="#c9301c"/><path d="M0-4C-18-4-22-24-12-40-6-50 0-54 2-70 14-54 26-4 0-4Z" fill="#ffd23f"/></symbol>
+  <symbol id="cooker" viewBox="0 0 900 640" overflow="visible">
+    <ellipse cx="440" cy="612" rx="330" ry="20" fill="#000" opacity=".22"/>
+    <path d="M120 250H760V540Q760 606 694 606H186Q120 606 120 540Z" fill="url(#metal)"/>
+    <path d="M120 250H760V292H120Z" fill="#2b1408" opacity=".2"/>
+    <path d="M96 214H784Q800 214 800 232T784 252H96Q80 252 80 232T96 214Z" fill="#dfe6e3"/>
+    <path d="M120 214Q150 118 440 112 730 118 760 214Z" fill="url(#metal)"/>
+    <path d="M200 176Q280 140 420 134" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+    <path d="M740 206H1010Q1046 206 1046 236T1010 268H740Z" fill="#2b1408"/><path d="M780 222H1000" stroke="#74513f" stroke-width="8" stroke-linecap="round"/>
+    <path d="M120 300H64Q36 300 36 326T64 352H120Z" fill="#2b1408"/>
+    <rect x="418" y="78" width="44" height="40" fill="#84928f"/>
+    <circle cx="600" cy="150" r="17" fill="#c9301c"/>
+  </symbol>
+  <symbol id="weight" overflow="visible"><path d="M-46 0V-52Q-46-84-14-84H14Q46-84 46-52V0Z" fill="#2b1408"/><path d="M-22-14V-54" stroke="#8a6654" stroke-width="10" stroke-linecap="round"/><rect x="-12" y="-104" width="24" height="24" rx="6" fill="#2b1408"/></symbol>
+  <symbol id="potato" viewBox="0 0 400 300" overflow="visible"><path d="M58 96C96 18 200 4 282 34S400 140 372 210 240 300 150 284 20 180 58 96Z"/><g fill="#2b1408" opacity=".34"><ellipse cx="130" cy="110" rx="13" ry="7"/><ellipse cx="236" cy="86" rx="11" ry="6"/><ellipse cx="300" cy="180" rx="14" ry="7"/><ellipse cx="180" cy="214" rx="12" ry="6"/><ellipse cx="96" cy="190" rx="9" ry="5"/></g><path d="M92 110C120 60 180 44 226 46" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".5"/></symbol>
+</defs></svg>
+
+<!-- 1 -->
+<section class="scene" id="hook" style="background:var(--haldi)" data-lines="1-2 | 3" data-vars="flame=1; temp=0"
+  data-do="1: to('flame',10,1600)" data-tip="Turn the knob slowly. Let the number climb and get stuck at 100. Then click.">
+  <h2 class="abs" style="left:96px;top:92px;width:860px">Turn the flame up all you like.</h2>
+  <svg style="left:840px;top:180px" width="1080" height="900" viewBox="0 0 1080 900">
+    <path d="M-840 740H1080V900H-840Z" fill="#7e1a10"/>
+    <g transform="translate(500 730)" data-style="opacity: flame < .3 ? 0 : 1">
+      <g data-attr="transform: `scale(${.55 + flame*.05} ${.35 + flame*.075})`"><use href="#flame" x="-240"/><use href="#flame" x="-125"/><use href="#flame"/><use href="#flame" x="125"/><use href="#flame" x="240"/></g></g>
+    <path d="M150 740V716H850V740Z" fill="#2b1408"/>
+    <path d="M150 190H850V540Q850 610 780 610H220Q150 610 150 540Z" fill="#d9e2df"/>
+    <path d="M176 290H824V536Q824 586 774 586H226Q176 586 176 536Z" fill="var(--water)"/>
+    <path d="M126 176H874Q890 176 890 192T874 208H126Q110 208 110 192T126 176Z" fill="#fff"/>
+    <path d="M150 250H84Q50 250 50 282T84 314H150ZM850 250H916Q950 250 950 282T916 314H850Z" fill="#2b1408"/>
+  </svg>
+  <canvas id="bubbles" style="left:1016px;top:470px;width:648px;height:296px"></canvas>
+  <p class="abs big" style="left:84px;top:540px;font-size:285px" data-class="hot: flame>=6"><span data-text="fmt(Math.min(100, 40 + flame*10))"></span><span class="unit">°C</span></p>
+  <p class="abs" style="left:100px;top:826px;width:640px;font-size:44px;font-weight:650" data-step="1">Boiling water refuses to go past 100.</p>
+  <div class="knob" style="position:absolute;left:1265px;top:918px" data-turn="flame 0 10" aria-label="flame"></div>
+  <p class="abs" style="left:1450px;top:966px;color:var(--cream);font-weight:700">Flame</p>
+</section>
+
+<!-- 2 -->
+<section class="scene" id="air" data-lines="4-5 | 6 | 7 | 8" data-vars="p=1; boil=(p => 1/(1/373.15 - 0.00020447*Math.log(p)) - 273.15)"
+  data-style="background: mix('#1f5f8b', '#a9dcec', clamp(p,0.3,1.2)/1.2); color: p < .62 ? '#fff4d9' : '#2b1408'" data-do="2: to('p',.33,1500); 3: to('p',2,1800)" data-tip="Drag the air slider yourself between Everest and sea level before you click on.">
+  <h2 class="abs" style="left:96px;top:84px;width:1000px;font-size:104px">Air decides when water boils.</h2>
+  <canvas id="rain" style="left:0;top:380px;width:1920px;height:420px"></canvas>
+  <div class="abs" style="left:0;top:800px;width:1920px;height:280px;background:var(--water)"></div>
+  <p class="abs" style="left:96px;top:852px;color:#fff;font-weight:700;font-size:46px" data-text="p < .45 ? 'Top of Everest: thin air' : p < .85 ? 'High in the hills' : p < 1.2 ? 'At sea level' : 'Squeezed: twice the air pressure'"></p>
+  <p class="abs big" style="right:96px;top:84px;font-size:270px;text-align:right" data-step="1"><span data-text="fmt(boil(p))"></span><span class="unit">°C</span></p>
+  <div class="abs" data-step="1" style="left:900px;top:370px;width:924px;height:520px;box-sizing:content-box;margin:0;font-size:34px;font-weight:650;background:var(--ink);color:var(--cream);--c1:#f6b91a" data-plot="boil(x)" data-x="0.3 2 atm" data-y="60 130 °C where water boils" data-dot="p"></div>
+  <label class="abs" style="left:96px;top:930px;width:1728px;--thumb:var(--haldi);--thumb-edge:#2b1408;color:#fff"><input type="range" min="0.3" max="2" data-var="p" aria-label="air pressure" style="--accent:var(--haldi)"></label>
+</section>
+
+<!-- 3 -->
+<section class="scene" id="guess" style="background:var(--chilli);color:var(--cream)" data-lines="9-10 | 11" data-vars="pick=0" data-tip="Ask the viewer to guess. Press a number, wait two seconds, then click for the answer.">
+  <h2 class="abs" style="left:96px;top:92px;width:1000px">Lid on. How hot is the water?</h2>
+  <svg data-morph="cooker" style="left:800px;top:190px" width="1240" height="886" viewBox="0 0 1060 757"><use href="#cooker" width="900" height="640"/><use href="#weight" x="440" y="84"/></svg>
+  <div class="abs guess" data-ok="contrast" style="left:96px;top:480px;display:grid;gap:14px">
+    <button data-click="pick=105" data-class="on: pick==105; no: step>0">105</button>
+    <button data-click="pick=120" data-class="on: pick==120; yes: step>0">120</button>
+    <button data-click="pick=200" data-class="on: pick==200; no: step>0">200</button>
+  </div>
+  <style>.guess button{font-stretch:125%;font-weight:850;font-size:170px;line-height:.95;letter-spacing:-.04em;transition:scale .4s,opacity .4s,color .4s;transform-origin:0 50%}
+  .guess .on{color:var(--haldi)}.guess .no{opacity:.3}.guess .yes{color:var(--haldi);scale:1.16}</style>
+  <p class="abs" style="left:760px;top:948px;width:1000px;font-size:52px;font-weight:700" data-step="1" data-fx="left">About 120 °C, and it is still water.</p>
+</section>
+
+<!-- 4 -->
+<section class="scene" id="inside" style="background:var(--leaf);color:var(--cream)" data-lines="12 | 13 | 14 | 15-16" data-vars="lid=0; p=1; lift=0; boil=(p => 1/(1/373.15 - 0.00020447*Math.log(p)) - 273.15)"
+  data-do="1: to('lid',1,900); 2: to('p',2,2600); 3: to('lift',1,500)" data-cam="3: #zoomhere 2.1" data-tip="After the zoom, press the weight to let it drop and lift again.">
+  <div class="world">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+      <defs><clipPath id="in"><path d="M592 470H1328V860Q1328 920 1268 920H652Q592 920 592 860Z"/></clipPath></defs>
+      <path d="M560 440H1360V870Q1360 954 1276 954H644Q560 954 560 870Z" fill="url(#metal)"/>
+      <path d="M592 440H1328V860Q1328 920 1268 920H652Q592 920 592 860Z" fill="#083d29"/>
+      <g clip-path="url(#in)"><rect x="592" y="400" width="736" height="260" fill="#fff" data-style="opacity: (p-1)*.55"/><path d="M592 660H1328V930H592Z" fill="var(--water)"/></g>
+      <g data-attr="transform: `translate(0 ${-150*(1-lid)})`">
+        <path d="M530 440Q560 300 960 292 1360 300 1390 440H1340Q1310 346 960 340 610 346 580 440Z" fill="url(#metal)"/>
+        <rect x="526" y="424" width="868" height="34" rx="14" fill="#dfe6e3"/>
+        <rect x="592" y="444" width="736" height="12" fill="#c9301c"/>
+        <rect x="934" y="232" width="52" height="70" fill="#84928f"/><rect x="952" y="232" width="16" height="112" fill="#083d29"/>
+        <path d="M1380 428H1720Q1752 428 1752 456T1720 486H1394Z" fill="#2b1408"/>
+        <g id="valve" data-click="lift ? to('lift',0,250) : to('lift',1,250)" aria-label="weight" data-attr="transform: `translate(960 ${240 - lift*46})`"><use href="#weight" transform="scale(1.35)"/></g>
+      </g>
+      <g data-style="opacity: lift"><path id="outL" d="M950 226C880 226 850 184 836 104" fill="none"/><path id="outR" d="M970 226C1040 226 1070 184 1084 104" fill="none"/>
+        <g data-flow="#outL" data-count="9" data-grow="5" data-rate="lift*150" data-r="7" fill="#fff"></g><g data-flow="#outR" data-count="9" data-grow="5" data-rate="lift*150" data-r="7" fill="#fff"></g></g>
+      <circle id="zoomhere" cx="960" cy="230" r="10" fill="none"/>
+      <g fill="none" stroke="var(--haldi)" stroke-width="16" stroke-linecap="round" data-step="2" data-fx="fade" data-stagger="90"><path d="M700 530V620M676 596 700 622 724 596"/><path d="M873 530V620M849 596 873 622 897 596"/><path d="M1047 530V620M1023 596 1047 622 1071 596"/><path d="M1220 530V620M1196 596 1220 622 1244 596"/></g>
+    </svg>
+    <canvas id="steam" style="position:absolute;left:592px;top:470px;width:736px;height:190px"></canvas>
+    <p class="abs big" style="left:592px;width:736px;top:750px;text-align:center;font-size:150px;color:#fff"><span data-text="fmt(boil(p))"></span><span class="unit">°C</span></p>
+    <div class="abs" style="left:96px;top:500px;width:400px"><p class="big" style="font-size:150px;color:var(--haldi)"><span data-text="fmt(p,1)"></span>×</p><p style="margin-top:26px;font-weight:600">normal air pressure</p></div>
+  </div>
+  <h2 class="abs" style="left:96px;top:84px;width:420px;font-size:70px" data-step="0-2">Steam with nowhere to go</h2>
+  <h2 class="abs" style="left:96px;top:84px;width:560px;font-size:92px" data-step="3" data-fx="left">The whistle is the limit.</h2>
+</section>
+
+<!-- 5 -->
+<section class="scene" id="race" data-lines="17 | 18 | 19 | 20" data-vars="t=0" data-do="3: to('t',5,2600)" style="background:var(--haldi)" data-tip="After the click stops at 5 minutes, drag on to 20 so the open pot gets there too.">
+  <div class="abs" style="left:960px;top:0;width:960px;height:1080px;background:var(--chilli)"></div>
+  <h2 class="abs" style="left:96px;top:84px;width:760px;font-size:96px">Open pot<br>100 °C</h2>
+  <h2 class="abs" style="left:1056px;top:84px;width:780px;font-size:96px;color:var(--cream)">Cooker<br>120 °C</h2>
+  <svg style="left:110px;top:300px" width="720" height="540" viewBox="0 0 400 300" data-style="color: mix('#a5743b', '#ffe9a6', t/20)"><use href="#potato" fill="currentColor" stroke="#2b1408" stroke-width="7"/></svg>
+  <svg style="left:1070px;top:300px" width="720" height="540" viewBox="0 0 400 300" data-style="color: mix('#a5743b', '#ffe9a6', t/5)"><use href="#potato" fill="currentColor" stroke="#2b1408" stroke-width="7"/></svg>
+  <p class="abs big" style="left:170px;width:600px;top:520px;text-align:center;font-size:150px" data-text="t >= 19.95 ? 'done' : fmt(t/20*100) + '%'"></p>
+  <p class="abs big" style="left:1130px;width:600px;top:520px;text-align:center;font-size:150px" data-text="t >= 4.95 ? 'done' : fmt(t/5*100) + '%'"></p>
+  <div class="abs ladder" style="left:560px;top:850px;width:800px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:var(--cream);text-align:center;font-weight:650;padding:18px 0" data-step="1-2"><span>100 °C<b>1×</b></span><span>110 °C<b>2×</b></span><span><span data-step="2" data-fx="pop" style="display:block">120 °C<b>4×</b></span></span></div>
+  <style>.ladder b{display:block;font-size:92px;font-stretch:125%;font-weight:850;line-height:1;color:var(--haldi)}</style>
+  <div class="abs" data-step="3" style="left:96px;top:830px;width:1728px">
+    <p style="text-align:center;font-weight:800;font-size:64px;line-height:1"><span style="display:inline-block;background:var(--ink);color:var(--cream);padding:14px 34px" data-text="fmt(t) + ' min'"></span></p>
+    <input type="range" min="0" max="20" data-var="t" aria-label="minutes" style="margin-top:18px;--accent:var(--ink);--thumb:var(--cream);--thumb-edge:var(--ink);color:var(--ink)">
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="scene" id="end" style="background:var(--sky)" data-lines="21 | 22 | 23" data-vars="puff=0" data-do="2: puff=1" data-tip="Press the weight for a last whistle.">
+  <h2 class="abs" style="left:96px;top:80px;font-size:172px;white-space:nowrap" data-focus="0">Not more fire.</h2>
+  <h2 class="abs" style="left:96px;top:262px;font-size:172px;white-space:nowrap;color:var(--chilli)" data-step="1" data-fx="wipe">More pressure.</h2>
+  <svg style="left:420px;top:530px;overflow:visible" width="1180" height="843" viewBox="0 0 1060 757"><use href="#cooker" width="900" height="640"/>
+    <g data-style="opacity: puff"><path id="pl" d="M420 78C330 90 200 110 -120 60" fill="none"/><path id="pr" d="M460 78C550 90 700 110 1020 60" fill="none"/><g data-flow="#pl" data-count="12" data-grow="6" data-rate="puff*300" data-r="11" fill="#fff"></g><g data-flow="#pr" data-count="12" data-grow="6" data-rate="puff*300" data-r="11" fill="#fff"></g></g>
+    <g data-click="puff = puff ? 0 : 1" aria-label="whistle" data-attr="transform: `translate(440 ${84 - puff*26})`"><use href="#weight"/></g></svg>
+</section>
+
+</main>
+<script>
+/* moving air and bubbles: too many small things for attributes */
+const field = (s, id, n, speed, colour, up) => {
+  const { ctx, w, h } = s.canvas(id), a = Array.from({ length: 160 }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, r: 5 + i % 5 * 2, v: .7 + i % 7 / 10 }));
+  s.loop((t, dt) => { ctx.clearRect(0, 0, w, h); ctx.fillStyle = colour; const k = n(), v = speed(); a.slice(0, k).forEach(b => { b.y += (up ? -1 : 1) * b.v * v * dt; if (b.y < -20) b.y = h; if (b.y > h + 10) b.y = -10; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); }); });
+};
+Stage.scene('hook', s => field(s, '#bubbles', () => Math.max(0, s.vars.flame - 2) * 11, () => 60 + s.vars.flame * 40, 'rgb(255 255 255 / .75)', true));
+Stage.scene('air', s => field(s, '#rain', () => s.vars.p * 80, () => 420, '#fff4d9', false));
+Stage.scene('inside', s => field(s, '#steam', () => s.vars.lid * (s.vars.p - .8) * 110, () => 160, 'rgb(255 255 255 / .85)', true));
+</script>
+</body>
+</html>

@@ -111,7 +111,7 @@ sequenceDiagram
 
 ## 13. Engineering rules for agents
 
-- **Coding rules:** {{"Follow the lean-code skill" or project rules}}
+- **Coding rules:** {{5-10 project rules; if a coding skill is installed, "General rules: follow the installed coding skill" plus what is special here}}
 - **Commands:** setup `{{cmd}}` · run `{{cmd}}` · test `{{cmd}}` · verify `{{cmd}}`
 - **Definition of done:** the unit's tests pass, verify is green, the unit's status and docs are updated, one commit per unit starting with its ID.
 - **Boundaries:** {{do-not-touch areas, when to stop and ask}}

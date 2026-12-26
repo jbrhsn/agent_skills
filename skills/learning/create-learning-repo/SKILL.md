@@ -1,6 +1,6 @@
 ---
 name: create-learning-repo
-description: Designs or reviews a learning roadmap, organizes a syllabus, or scaffolds a learning repository with chapter briefs and progress tracking. Use when asked to plan or structure learning, interview preparation, or exam study. Not for writing the chapter content itself (use author-chapter) or for a plain explanation of a topic.
+description: Designs or reviews a learning roadmap, organizes a syllabus, or scaffolds a learning repository with chapter briefs and progress tracking. Use when asked to plan or structure learning, interview preparation, or exam study. Not for writing the chapter content itself or for a plain explanation of a topic.
 ---
 
 # Create Learning Repo
@@ -17,8 +17,8 @@ Decide the deliverable from the request before anything else:
 | "Review / critique my plan" | Findings only, each with its effect and a correction; no edits |
 | "Improve my plan" | The edited plan, keeping what works |
 | "Create / scaffold a learning repo" | A plan file plus the generated repository |
-| Repository plus teaching content | The repository, then chapters written with the `author-chapter` skill |
-| "Explain X", with no plan wanted | Not this skill: answer directly, or load the `author-chapter` skill |
+| Repository plus teaching content | The repository, then the chapters (step 7) |
+| "Explain X", with no plan wanted | Not this skill: answer directly, or, for a full chapter, check for an available skill that writes teaching material |
 
 A request to create a repository authorizes the routine file creation it implies, so there is no separate approval round unless the user asks to see the plan first. Preserve existing work and explicit scope choices. [examples.md](references/examples.md) shows representative requests and their outcomes.
 
@@ -67,4 +67,4 @@ If uv isn't available, create the files directly from [templates.md](references/
 
 **6. Check the result.** A successful script run doesn't prove the plan is complete. Open `PLAN.md`, `progress.md`, and one representative chapter. Check that every requested capability has coverage and a completion check, that prerequisites come first, that exclusions and assumptions appear in `PLAN.md`, and that the effort fits any time budget. Fix defects in the plan file and rerun with `--update`.
 
-**7. Continue and report.** If the request also asks for teaching content, write it now with the `author-chapter` skill. Report what was created or changed (with the locations of the plan file, `PLAN.md`, and `progress.md`), material assumptions, exclusions and effort trade-offs, and anything unresolved: remaining warnings, files needing manual updates, orphaned chapter folders, or blocked steps. Include a tree when it helps the user find their way around.
+**7. Continue and report.** If the request also asks for teaching content, write it now: check whether an available skill writes chapters or tutorials, and give it the path of each stub, whose brief it should follow. If there is none, write the chapters yourself from their briefs, one at a time. Report what was created or changed (with the locations of the plan file, `PLAN.md`, and `progress.md`), material assumptions, exclusions and effort trade-offs, and anything unresolved: remaining warnings, files needing manual updates, orphaned chapter folders, or blocked steps. Include a tree when it helps the user find their way around.

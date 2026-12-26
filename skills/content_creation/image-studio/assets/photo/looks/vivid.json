@@ -1,0 +1,11 @@
+{
+  "about": "Loud and clear: strong colour with skin left alone.",
+  "for": "travel, markets, sport, festivals, murals",
+  "avoid": "portraits in soft light",
+  "steps": [
+    {"op": "tone", "contrast": 18, "shadows": 16, "highlights": -22, "whites": 8},
+    {"op": "clarity", "value": 16},
+    {"op": "color", "vibrance": 38},
+    {"op": "hsl", "blue": [0, 8, -8]}
+  ]
+}

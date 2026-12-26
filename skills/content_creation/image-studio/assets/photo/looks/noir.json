@@ -1,0 +1,11 @@
+{
+  "about": "Hard black and white: deep black, bright light.",
+  "for": "faces with character, streets, side light, architecture",
+  "avoid": "flat light, happy families",
+  "steps": [
+    {"op": "bw", "red": 18, "orange": 14, "yellow": 6, "green": -18, "aqua": -24, "blue": -34},
+    {"op": "tone", "contrast": 40, "highlights": -8, "blacks": -18},
+    {"op": "clarity", "value": 22}
+  ],
+  "finish": {"vignette": 20, "grain": 26}
+}

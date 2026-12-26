@@ -1,0 +1,12 @@
+{
+  "about": "Night in the city: magenta light, cyan shadows.",
+  "for": "night streets, concerts, gaming, signs",
+  "avoid": "daylight, food, families",
+  "steps": [
+    {"op": "tone", "contrast": 22, "blacks": -14, "shadows": 8},
+    {"op": "hsl", "yellow": [-34, -10, -4], "orange": [-14, 6, 0], "green": [34, -10, -6], "blue": [8, 20, 0]},
+    {"op": "grade", "shadows": ["#123c8c", 34], "mids": ["#7a2fa0", 14], "highlights": ["#ff6fc0", 18]},
+    {"op": "glow", "value": 30}
+  ],
+  "finish": {"vignette": 16}
+}

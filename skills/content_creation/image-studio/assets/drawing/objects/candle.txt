@@ -1,0 +1,6 @@
+about: candle, flame, cozy light
+main: paper
+spin paper: 0 0, 3.4 0, 3.5 .2, 3.5 8.2, 3.2 8.6, 2.6 8.1, 0 7.9; round .15
+tube rubber: 0 7.8 0 .13, .1 9.2 0 .1
+spin light: 0 0, .5 .5, .62 1.1, .38 2, .1 3, 0 3.3; smooth; at .1 9 0
+glow: 0 11.5 0 power 420

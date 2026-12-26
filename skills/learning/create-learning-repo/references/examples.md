@@ -32,4 +32,4 @@ Request: “Here's my 12-week ML plan — what's wrong with it?”
 
 Request: “Explain how DNS works.”
 
-- Route: not this skill. No plan or repository is wanted; answer directly, or load the `author-chapter` skill for a full chapter. If the user later asks for a networking curriculum, that request returns here.
+- Route: not this skill. No plan or repository is wanted; answer directly, or, for a full chapter, use an available skill that writes teaching material. If the user later asks for a networking curriculum, that request returns here.

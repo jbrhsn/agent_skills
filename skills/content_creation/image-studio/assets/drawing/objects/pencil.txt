@@ -1,0 +1,7 @@
+about: pencil, writing, edit, draft
+main: gloss
+tube gloss: -8 .45 0 .42, 6.4 .45 0 .42; straight; color #e0a526
+tube wood: 6.4 .45 0 .41, 8.3 .45 0 .12; straight; color #dcb888
+tube rubber: 8.2 .45 0 .13, 8.9 .45 0 .03; straight
+tube metal: -8.9 .45 0 .45, -8 .45 0 .45; straight
+tube matte: -9.7 .45 0 .4, -8.9 .45 0 .42; straight; color #d98a8a

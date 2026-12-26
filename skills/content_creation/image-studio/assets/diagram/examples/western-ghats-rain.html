@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-size="landscape">
+<head>
+<meta charset="utf-8">
+<title>Rain on the Western Ghats</title>
+<style>
+  #canvas { background: #F6D9C4; font-family: "Newsreader"; color: #17323A }
+  h1 { position: absolute; left: 70px; top: 44px; width: 1000px; font-family: "Gloock"; font-weight: 400; font-size: 78px; line-height: 1.02 }
+  svg { position: absolute; inset: 0 } svg text { font-family: "Newsreader"; font-size: 42px; font-weight: 600; fill: #17323A } .on { fill: #fff }
+  .go { fill: none; stroke: #C2381F; stroke-width: 9; stroke-linecap: round; color: #C2381F } .wet { stroke: #0B5C86; color: #0B5C86 }
+  .say { position: absolute; font-size: 37px; line-height: 1.12; font-style: italic; font-weight: 500; color: #8E2412 } .b { color: #0A4A6D }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <svg viewBox="0 0 1920 1080" width="1920" height="1080">
+    <circle cx="1690" cy="190" r="86" fill="#EE7B4A"/>
+    <path d="M880 860C1040 700 1120 560 1230 470C1290 420 1340 470 1400 540C1500 640 1650 690 1920 700V1080H880z" fill="#E8B48F"/>
+    <g data-is="east"><path d="M1262 452C1310 420 1350 470 1410 545C1510 650 1660 712 1920 726V1080H1330z" fill="#C98B4E"/><path d="M1500 700q60 34 170 48M1560 800q110 34 260 36M1450 880q120 40 300 44" stroke="#A86D35" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g stroke="#6E5A2A" stroke-width="7" stroke-linecap="round" fill="none"><path d="M1720 740v-40M1720 722l-16 -16M1720 716l16 -18"/><path d="M1850 760v-34M1850 744l-14 -14M1850 740l14 -14"/></g><text x="1500" y="985" style="fill:#2B1A08">Dry side</text></g>
+    <g data-is="west"><path d="M640 1080C760 960 860 900 960 780C1060 650 1150 520 1262 452L1330 1080z" fill="#1F7A4D"/><path d="M1262 452C1300 600 1290 840 1330 1080H1130C1190 860 1170 640 1262 452z" fill="#16613C"/>
+      <g fill="#0F4A2D"><path d="M905 880l26 -62l26 62zM960 822l26 -62l26 62zM1016 850l28 -68l28 68zM1062 740l24 -58l24 58zM1110 800l28 -68l28 68zM1140 660l22 -54l22 54z"/></g><text x="960" y="1022" class="on">Western slope</text></g>
+    <g data-is="sea" data-ok="overlap"><path d="M0 850q60 -22 120 0t120 0t120 0t120 0t120 0q60 -18 130 10L650 1080H0z" fill="#0F6E9B"/><path d="M50 916q40 -16 80 0t80 0M300 940q40 -16 80 0t80 0" stroke="#7CC3DE" stroke-width="7" fill="none" stroke-linecap="round"/><text x="70" y="1022" class="on">Arabian Sea</text></g>
+    <g data-is="river"><path d="M1010 905C930 905 900 940 830 945C770 950 740 925 690 915L668 948C740 985 800 988 850 976C920 960 950 940 1012 935z" fill="#55B4DC"/><text x="776" y="1022" class="on">Rivers</text></g>
+    <g data-is="air" transform="translate(0 -34)"><g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M250 640h260q46 0 46 -40t-38 -40t-34 32"/><path d="M190 684h430"/><path d="M280 728h210q38 0 38 32t-32 30"/></g></g>
+    <g data-is="cloud"><path d="M960 380q-70 0 -70 -62t72 -64q20 -86 118 -86q82 0 108 60q24 -20 62 -14q58 8 62 62q58 6 56 56t-68 48z" fill="#42566B"/><text x="1128" y="336" text-anchor="middle" class="on">Rain cloud</text></g>
+    <path data-line="sea > air" class="go" d="M160 838C124 780 124 712 172 668"/>
+    <path data-line="air > cloud" class="go" d="M640 640C760 610 800 480 884 372"/>
+    <g class="wet"><path data-line="cloud > west" class="go wet" style="stroke-width:14" d="M1040 390C1034 460 1024 560 1016 700"/></g>
+    <g stroke="#0B5C86" stroke-width="6" stroke-linecap="round"><path d="M962 408l-10 60M950 520l-10 60M908 600l-10 60M1100 408l-10 60M1088 506l-8 50M974 640l-8 46"/></g>
+    <path data-line="west > river" class="go wet" data-ok="ends" d="M1100 846C1070 850 1050 868 1024 902"/>
+    <path data-line="river > sea" class="go wet" d="M720 958C690 980 660 975 622 962"/>
+    <path data-line="cloud > east" class="go wet" data-dash="4 20" d="M1300 392C1370 420 1440 480 1476 588"/>
+  </svg>
+  <p class="say" style="left:206px;top:456px;color:#17323A;font-style:normal;font-weight:600">Wet monsoon wind</p>
+  <p class="say" style="left:190px;top:772px">water turns to vapour</p>
+  <p class="say" style="left:560px;top:420px;width:230px">mountains push it up, it cools</p>
+  <p class="say b" style="left:842px;top:480px;width:90px">heavy rain</p>
+  <p class="say b" style="left:1450px;top:430px">little rain left</p>
+  <h1>Why does it rain so hard on one side of the Western Ghats?</h1>
+</main>
+</body>
+</html>

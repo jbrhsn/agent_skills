@@ -1,0 +1,8 @@
+about: laptop, notebook computer
+main: metal
+box metal: 31 1.3 21.5 at 0 .75 0; round .6
+box keys: 26.5 .3 10.4 at 0 1.32 2.6; round .12
+box dark: 10 .24 6 at 0 1.32 -6.8; round .1
+box metal: 31 20.5 .7 at 0 11.4 13.4; turn 14 0 0; round .3
+box plastic: 30.2 19.6 .3 at 0 11.4 13; turn 14 0 0; round .1
+box screen: 28.4 17.6 .3 at 0 11.6 12.93; turn 14 0 0; round .05

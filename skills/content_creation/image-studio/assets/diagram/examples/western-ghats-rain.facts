@@ -1,0 +1,13 @@
+question: Why does it rain so hard on one side of the Western Ghats?
+sea = Arabian Sea
+air = Wet monsoon wind
+cloud = Rain cloud
+west = Western slope
+river = Rivers
+east = Dry side
+sea > air : water turns to vapour
+air > cloud : mountains push it up, it cools
+cloud > west : heavy rain
+west > river : runs down
+river > sea : flows back
+cloud > east : little rain left

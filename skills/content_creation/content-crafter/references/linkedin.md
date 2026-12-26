@@ -179,7 +179,7 @@ After: "We gave an agent read access to our warehouse. It answered 61% of analys
 
 - A text post with a saveable image broke out more often than a text-only one, but text alone can win when the writing is itself the pattern (A4, A6).
 - The image should be the artifact people save: a diagram, a screenshot of the result, a chart, a cheat sheet, or a cover graphic for a resource. Not a stock photo or a selfie. The archetype section names the usual fit.
-- Use only images the draft supplies or the author can make from the draft's own data. Never add an image, link, or source the draft does not give. Remove personal data from any screenshot. Describe the suggestion in the final message; write detailed prompts only when the user asked for images (SKILL.md step 10).
+- Use only images the draft supplies or the author can make from the draft's own data. Never add an image, link, or source the draft does not give. Remove personal data from any screenshot. Describe the suggestion in the final message; making it is outside this skill (SKILL.md, "Work that belongs elsewhere").
 - Put the exact words a diagram or chart needs in the final-message suggestion, so the author can build it in a diagram tool.
 
 ## Step 9: Close

@@ -1,12 +1,12 @@
 ---
 name: video-studio
-description: Makes videos and their sound locally, from idea to finished film and upload text, or any single step. Finds proven topics and studies viral or reference videos; writes video scripts in the author's voice, shot lists, rated YouTube titles, descriptions, tags and chapters; voiceover or text to speech in ready-made voices or the user's own cloned voice (English, Malayalam, Tamil, Hindi and more), dubbing; transcripts; sound effects; storyboards; faceless or animated films with music; edits raw footage; cuts Shorts, Reels or TikToks from a long video or podcast; thumbnails. Use when the user wants to write, plan, create, edit, cut, caption or render a video, wants a video script, clips, narration, an audiobook, subtitles, a sound or SFX, a storyboard, a thumbnail, a YouTube title or description, or asks what to make a video about or why one went viral, even if they name only one step or no video at all, such as a click sound for an app. Not for written posts or articles (use content-crafter) or composing music.
+description: Makes videos and their sound locally, from idea to finished film and upload text, or any single step. Finds proven topics and studies viral or reference videos; writes video scripts in the author's voice, shot lists, rated YouTube titles, descriptions, tags and chapters; voiceover or text to speech in ready-made voices or the user's own cloned voice (English, Malayalam, Tamil, Hindi and more), dubbing; transcripts; sound effects; storyboards; faceless or animated films with music; edits raw footage; cuts Shorts, Reels or TikToks from a long video or podcast. Use when the user wants to write, plan, create, edit, cut, caption or render a video, wants a video script, clips, narration, an audiobook, subtitles, a sound or SFX, a storyboard, a YouTube title or description, or asks what to make a video about or why one went viral, even if they name only one step or no video, such as a click sound for an app. Not for thumbnails or other still pictures, written posts or articles, or composing music.
 argument-hint: "[flow] [file or folder]"
 ---
 
 # Video studio
 
-Twelve flows in one skill. Each works alone, and together they make a film from an idea. Everything runs on the user's computer; only setup, the topic flow and the search for free media use the internet.
+Eleven flows in one skill. Each works alone, and together they make a film from an idea. Everything runs on the user's computer; only setup, the topic flow and the search for free media use the internet.
 
 **This page only finds the flow. Read the flow's guide before you run anything:** the commands, their order and the places to stop stand there, not here. Read only the guides of the flows you use, each when its step begins.
 
@@ -25,24 +25,23 @@ Twelve flows in one skill. Each works alone, and together they make a film from 
 | their own raw footage or recording cut, cleaned or turned into a video | edit | `flows/edit.md` |
 | Shorts, Reels or clips from a finished long video | shorts | `flows/shorts.md` |
 | a YouTube title, description, chapters, tags or upload settings | publish | `flows/publish.md` |
-| a thumbnail or cover | thumbnail | `flows/thumbnail.md` |
 
 - **Called with a flow's name** ("shorts talk.mp4"): go to that guide at once.
 - **One step asked for, one step done.** Somebody who wants a voiceover gets a voiceover. Name what could come next in one sentence and do not start it.
 - **Two flows fit?** Raw footage that needs mistakes removed is `edit`; a finished talk from which parts are taken is `shorts`. No voice named: `voice`; "my voice": `own-voice`. A shot list for somebody who films or edits by hand is `script`; pictures that are to be rendered here are `storyboard`. Ask only if it stays unclear, with one question.
-- **Not here:** LinkedIn, Medium and X posts (the content-crafter skill) and composing music (the user brings it).
+- **Not here:** thumbnails, covers, logos and other still pictures; written posts and articles; composing music (the user brings it). See "Help from other skills" in section 3.
 
 ### A whole film
 
 | What is there | Order |
 |---|---|
-| only an idea | topic (if the subject is open), script, voice or own-voice, storyboard, render, publish, thumbnail |
-| a script | voice or own-voice, storyboard, render, publish, thumbnail |
-| an idea and music, no voice | storyboard, render, publish, thumbnail |
-| raw footage | edit (it leads through storyboard and render), publish, thumbnail |
+| only an idea | topic (if the subject is open), script, voice or own-voice, storyboard, render, publish |
+| a script | voice or own-voice, storyboard, render, publish |
+| an idea and music, no voice | storyboard, render, publish |
+| raw footage | edit (it leads through storyboard and render), publish |
 | a finished long video | shorts (it leads through storyboard and render) |
 
-Missing sounds are made with `sounds` along the way. One folder per video holds everything: `youtube_script.md`, `youtube_seo.md`, `voiceover/`, `edit/`, `storyboard/`, `production/`, `thumbnail/`, `shorts/`. Tell the user the order before you begin.
+Missing sounds are made with `sounds` along the way. One folder per video holds everything: `youtube_script.md`, `youtube_seo.md`, `voiceover/`, `edit/`, `storyboard/`, `production/`, `shorts/`. Tell the user the order before you begin.
 
 ## 2. Begin, or go on
 
@@ -76,6 +75,7 @@ It says how far each flow is, what comes next and which guide to read. Read that
 - **Keep it cheap.** Do not read scripts, logs, `.json` files or whole HTML pages: the commands print what matters. Look at the collages they name, not at single frames. Run what takes over a minute in the background and wait for its own message.
 - **Commands** stand in full in the guides; run them as they are, without shell variables, which a new shell forgets. Where a guide or a script's output gives only a step (`build`) or a short form (`storyboard.py build ...`), put `assets/tools/venv/bin/python SKILL/scripts/` and the script's name before it.
 - **`FIX` lines** must go. **`CHECK` lines** are solved, or you have a reason and tell the user.
+- **Help from other skills.** This skill can make a whole film alone: simple drawings as SVG, free pictures and sounds, or files from the user. When a beat needs more than that (painted scenery, a realistic object, a cut-out photo, a detailed diagram), or the user wants something this skill does not make (a thumbnail, a post about the film), look through the skills you have for one that does it, by what it does. Give it the subject, the size in pixels, the film's colours and drawing style, whether the ground must be see-through, and the path for the file. Look at what comes back in its place in the film. No such skill: go on with your own means, or tell the user in one line what is missing. Never hold up a film for it.
 - Changes go to the source (script, `cut.md`, `storyboard.md`, a drawing), never to the finished file. Collect the user's wishes and make them together.
 
 ## 4. All reference files
@@ -100,4 +100,3 @@ The guides say when each is needed; do not read them ahead.
 | edit | `references/edit_direction.md` | before the direction board |
 | shorts | `references/shorts_moments.md` | before choosing the moments |
 | shorts | `references/shorts_storyboard.md` | before finishing the storyboards |
-| thumbnail | `references/thumbnail_concepts.md` | before the concepts |

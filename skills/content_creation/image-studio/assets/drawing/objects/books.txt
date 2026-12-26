@@ -1,0 +1,10 @@
+about: stack of books, pile, reading, study
+main: fabric
+box fabric: 24 .35 17 at 0 .18 0; round .12
+box fabric: 24 .35 17 at 0 3.4 0; round .12
+box fabric: 24 3.4 .4 at 0 1.79 -8.3; round .15
+box paper: 23.2 3 16 at 0 1.79 .2; round .05
+box fabric: 22 2.6 15.5 at .6 4.9 .3; turn 0 6 0; round .5; color #a8452f
+box paper: 21.6 1.9 15.2 at 1 4.9 .7; turn 0 6 0
+box fabric: 20 3 14 at -.8 7.75 0; turn 0 -5 0; round .5; color #d8b25a
+box paper: 19.6 2.3 13.8 at -.4 7.75 .4; turn 0 -5 0

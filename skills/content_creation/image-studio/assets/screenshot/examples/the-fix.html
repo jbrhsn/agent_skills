@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-size="1920x1080">
+<head>
+<title>One changed line</title>
+<style>
+#canvas { --mark:#111; background:#fff; color:#111; font-family:Archivo;
+  display:flex; flex-direction:column; justify-content:space-between; padding:80px 100px 84px; }
+h1 { font-size:104px; line-height:.98; font-weight:800; font-stretch:80%; letter-spacing:-.02em; }
+.sc-ln { padding:.16em .5em; }
+.sc-del { background:#ffe1dc; } .sc-add { background:#cdf3d6; }
+.sc-chg { font-weight:750; } .sc-del .sc-chg { background:#ff9d8d; } .sc-add .sc-chg { background:#7be095; }
+.waits { display:grid; grid-template-columns:150px 1500px; row-gap:18px; align-items:center; font-size:36px; font-weight:600; }
+.row { display:flex; gap:8px; }
+.row b { height:60px; display:grid; place-items:center; font-weight:700; }
+.old b { background:#ff9d8d; } .new b { background:#7be095; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <h1>The retry never gave the server time to recover</h1>
+  <div data-code="files/retry.py" data-old="files/retry_before.py" data-context="1" data-max="50"></div>
+  <div class="waits">
+    <span>Before</span><div class="row old"><b style="width:90px">1 s</b><b style="width:90px">1 s</b><b style="width:90px">1 s</b><b style="width:90px">1 s</b></div>
+    <span>After</span><div class="row new"><b style="width:90px">1 s</b><b style="width:180px">2 s</b><b style="width:360px">4 s</b><b style="width:720px">8 s</b></div>
+  </div>
+</main>
+</body>
+</html>

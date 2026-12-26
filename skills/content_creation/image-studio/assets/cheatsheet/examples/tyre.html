@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-size="share">
+<head>
+<meta charset="utf-8">
+<title>Read the code on your tyre</title>
+<!--
+Idea in one line: you crouch beside the wheel. The tyre is larger than the page, its code is where it really stands, and the same code comes apart below.
+Page plan: tyre centre 540,860 outer radius 800, so its top arc fills y 60-560; code on an arc of radius 628; title on the ground colour is impossible there, so it sits on the hub at y 380-540;
+           six parts in a row 590-860; two code tables 890-1130; DOT date strip 1160-1350.
+-->
+<style>
+  .page { --hot:#ff5b26; --ink:#160d09; background:var(--hot); color:var(--ink); font-family:"Big Shoulders"; font-weight:700; font-size:31px; line-height:1.12 }
+  .page > svg { position:absolute; left:0; top:0 }
+  h1 { position:absolute; left:0; right:0; top:348px; text-align:center; font-size:112px; font-weight:900; line-height:.88 }
+  .parts { position:absolute; left:44px; right:44px; top:592px; display:grid; grid-template-columns:1.1fr 1.35fr 1.05fr 1fr 1.05fr 1.05fr; gap:26px }
+  .parts b { display:block; font-size:112px; font-weight:900; line-height:.86; border-bottom:8px solid var(--ink); padding-bottom:8px; margin-bottom:10px } h2 { font-size:42px; font-weight:900; line-height:1; margin-bottom:7px }
+  .codes { position:absolute; left:44px; right:44px; top:888px; display:grid; gap:18px }
+  .line { display:grid; grid-template-columns:200px 1fr; align-items:center; gap:20px } .line > div { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; background:#fff }
+  .line > div > div { padding:9px 0 10px; text-align:center; border-left:3px solid var(--ink) } .line b { display:block; font-size:50px; font-weight:900; line-height:.95; margin-bottom:3px } .line .on { background:var(--ink); color:#fff }
+  .dot { position:absolute; inset:auto 0 0; height:162px; background:var(--ink); color:#fff; display:flex; align-items:center; gap:44px; padding:0 44px }
+  .dot span { font-size:74px; font-weight:800; letter-spacing:.04em; border:5px solid #fff; border-radius:60px; padding:10px 40px; white-space:nowrap } .dot em { font-style:normal; color:#ffb199 }
+</style>
+</head>
+<body>
+<main id="sheet">
+<section class="page">
+  <svg viewBox="0 0 1080 570" width="1080" height="570">
+    <defs><path id="arc" d="M-120 860A660 660 0 0 1 1200 860"/><clipPath id="top"><rect width="1080" height="570"/></clipPath></defs>
+    <g clip-path="url(#top)">
+      <g transform="translate(540 860)"><g data-ring="96 822 -48 48"><rect x="-19" y="-24" width="38" height="60" rx="5" fill="#160d09"/></g></g>
+      <circle data-ok="clip" cx="540" cy="860" r="806" fill="#221813"/><circle data-ok="clip" cx="540" cy="860" r="770" fill="none" stroke="#3a2c25" stroke-width="5"/>
+      <circle data-ok="clip" cx="540" cy="860" r="626" fill="none" stroke="#3a2c25" stroke-width="5"/>
+      <circle data-ok="clip" cx="540" cy="860" r="560" fill="#ff5b26"/><circle data-ok="clip" cx="540" cy="860" r="566" fill="none" stroke="#cfd3d6" stroke-width="22"/><circle data-ok="clip" cx="540" cy="860" r="553" fill="none" stroke="#8d9498" stroke-width="6"/>
+      <text font-size="104" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="7" data-ok="edge"><textPath href="#arc" startOffset="50%">205/55 R16 91V</textPath></text>
+    </g>
+  </svg>
+  <h1>Read your<br>tyre’s code</h1>
+  <div class="parts"><div><b>205</b><h2>Width</h2><p>mm, side to side at the widest</p></div><div><b>55</b><h2>Side wall</h2><p>% of the width. 205 × 0.55 = 113 mm</p></div><div><b>R</b><h2>Radial</h2><p>how the layers inside run</p></div><div><b>16</b><h2>Rim</h2><p>diameter in inches</p></div><div><b>91</b><h2>Load</h2><p>615 kg for each tyre</p></div><div><b>V</b><h2>Speed</h2><p>240 km/h at most</p></div></div>
+  <div class="codes">
+    <div class="line"><p>Other loads, kg for each tyre</p><div><div><b>82</b><span>475</span></div><div><b>87</b><span>545</span></div><div class=on><b>91</b><span>615</span></div><div><b>95</b><span>690</span></div><div><b>100</b><span>800</span></div></div></div>
+    <div class="line"><p>Other speeds, up to km/h</p><div><div><b>Q</b><span>160</span></div><div><b>S</b><span>180</span></div><div><b>T</b><span>190</span></div><div><b>H</b><span>210</span></div><div class=on><b>V</b><span>240</span></div><div><b>W</b><span>270</span></div><div><b>Y</b><span>300</span></div></div></div>
+    <p>XL after the code means extra load.</p>
+  </div>
+  <div class="dot"><span>DOT … <em>2423</em></span><p>How old is it? The last four digits after DOT are week and year. 2423 is week 24 of 2023.</p></div>
+</section>
+</main>
+</body>
+</html>

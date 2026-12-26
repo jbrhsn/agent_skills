@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-size="1080x1350">
+<head>
+<title>Waiting longer each time</title>
+<style>
+#canvas { --mark:#c2410c; background:#bfe0ee; color:#10252f; font-family:Newsreader;
+  display:flex; flex-direction:column; gap:56px; padding:76px 70px 60px; }
+h1 { font-size:88px; line-height:1; font-weight:560; letter-spacing:-.02em; }
+[data-code] { flex:0 1 auto; min-height:0; }
+.says { display:grid; } .say { grid-area:1 / 1; }   /* the three sentences share one place */
+.tok-key { font-weight:700; } .tok-com, .tok-str { color:#34525f; }
+.sc-dim { opacity:.45; } .sc-lit { --lit:#fff2a8; }
+.says { padding-top:26px; border-top:3px solid #10252f; font-size:46px; line-height:1.22; }
+.count { margin-top:auto; font-size:30px; color:#34525f; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <h1>A busy server needs a pause that grows</h1>
+  <div data-code="files/retry.py" data-lines="16-25" data-wrap="50" data-lit="16-18|19-21|22-24"></div>
+  <div class="says">
+  <p class="say" data-step="1-1">First it simply asks. If the page arrives, the work is done.</p>
+  <p class="say" data-step="2-2">Only one answer means “too busy”: 429. Every other fault is passed on at once.</p>
+  <p class="say" data-step="3-3">Then it waits 1, 2, 4 and 8 seconds. Each pause gives the server twice the time.</p>
+  </div>
+  <p class="count">retry.py, lines 16 to 25</p>
+</main>
+</body>
+</html>

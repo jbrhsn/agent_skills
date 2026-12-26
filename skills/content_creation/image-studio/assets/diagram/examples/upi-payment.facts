@@ -1,0 +1,20 @@
+question: What happens after you enter your UPI PIN?
+payer phone = Asha's phone
+upi = UPI switch (NPCI)
+payer bank = Asha's bank
+shop bank = Shop's bank
+shop phone = Shop's phone
+payer phone > upi : pay ₹120, PIN locked
+upi > payer bank : check PIN, take ₹120
+payer bank > upi : taken
+upi > shop bank : add ₹120
+shop bank > upi : added
+upi > payer phone : paid
+shop bank > shop phone : ₹120 received
+# sources, read in December 2026: geeksforgeeks.org "How Does UPI Work?" (order of debit and credit), Oracle Banking Payments UPI guide (bank replies, notice to the shop), PCI Council talk on UPI (PIN is locked on the phone)
+# simplified: the banks that stand behind each payment app are left out
+
+step 1: payer phone, payer phone > upi "Asha's phone sends the request. The PIN travels locked."
+step 2: upi > payer bank, payer bank > upi "Her own bank checks the PIN and takes the money."
+step 3: upi > shop bank, shop bank > upi "Only then does the shop's bank add it."
+step 4: upi > payer phone, shop bank > shop phone "Both phones hear that it is done."

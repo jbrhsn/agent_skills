@@ -1,0 +1,5 @@
+about: rock, stone, boulder
+main: stone
+box stone: 21 13 16 at 0 4 0; turn 9 24 -8; round 1.6; rough 3.4; grain .05
+box stone: 13 13 15 at -5 5.5 3; turn -14 52 16; round 1.4; rough 3; grain .05
+box stone: 11 7 9 at 14 2 -5; turn 12 -31 9; round 1.2; rough 2.4; grain .05

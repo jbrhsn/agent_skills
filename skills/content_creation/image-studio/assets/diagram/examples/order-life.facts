@@ -1,0 +1,10 @@
+question: Where can an online order go?
+placed > paid : payment works
+placed > cancelled : payment fails
+paid > packed
+paid > refunded : you cancel in time
+packed > shipped
+shipped > delivered
+shipped > returned : nobody at home
+delivered > returned : sent back
+returned > refunded

@@ -67,7 +67,7 @@ Then reread `storyboard.md` as the builder would, knowing nothing else. Wherever
 
 Get each file in this order, and give it a row in the Assets table:
 
-1. **Draw it** as SVG: diagrams, icons, simple figures, stickers, interface mock-ups. Draw all of them in one style, with the palette's colours.
+1. **Draw it** as SVG: diagrams, icons, simple figures, stickers, interface mock-ups. Draw all of them in one style, with the palette's colours. For scenery, a realistic object or a cut-out photo that simple SVG cannot carry, check whether an available skill makes such pictures (SKILL.md, "Help from other skills"): ask for a PNG with a see-through ground for things, in the frame's size for backdrops, saved into `assets/`. If there is none, simplify the picture or go on to 3.
 2. **Make the sound** with the sounds flow, or go on to 3. The sounds that came with the look are often enough.
 3. **Find it free:** `assets/tools/venv/bin/python SKILL/scripts/storyboard.py find "door slam" --kind audio` (or `--kind images`), then `assets/tools/venv/bin/python SKILL/scripts/storyboard.py fetch ID --kind audio --dir VIDEO/storyboard --as sfx_door_slam.mp3`. Only CC0 and CC BY are offered, and the credit is recorded. You cannot hear a sound, so ask the user to listen to what you picked. Look at every picture before using it.
 4. **Ask the user:** real footage, photos of real people or places, music, and anything you could not find. Set `how` to `user: what to look for`.

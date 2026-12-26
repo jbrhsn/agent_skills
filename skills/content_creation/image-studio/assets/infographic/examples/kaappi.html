@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ml" data-size="1080x1350">
+<head>
+<meta charset="utf-8">
+<title>കാപ്പി: filter coffee, made by gravity</title>
+<style>
+  /* The brewer is cut open and pulled apart along one axis, x 810. The steps fall down it. */
+  #canvas { background:#123c30; color:#f8efd9; font-family:'Anek Malayalam'; font-size:30px; line-height:1.25; }
+  .art { position:absolute; inset:0; }
+  h1 { position:absolute; left:52px; top:36px; font-size:226px; line-height:1.05; font-weight:800; font-stretch:85%; color:#f3b23c; }
+  .sub { position:absolute; left:64px; top:304px; width:560px; font-size:44px; line-height:1.02; font-weight:700; font-stretch:85%; }
+  .step { position:absolute; left:64px; width:440px; }
+  .step b { display:block; font-size:42px; line-height:1.05; font-weight:700; color:#f3b23c; margin-bottom:6px; font-stretch:85%; }
+  .note { position:absolute; left:64px; bottom:40px; font-size:22px; width:620px; color:#bcd0c0; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <linearGradient id="steel"><stop offset="0" stop-color="#8f9b98"/><stop offset=".18" stop-color="#eef2ee"/><stop offset=".4" stop-color="#c3ccc8"/><stop offset=".72" stop-color="#7d8a87"/><stop offset=".9" stop-color="#b9c4c0"/><stop offset="1" stop-color="#66726f"/></linearGradient>
+      <linearGradient id="brass"><stop offset="0" stop-color="#9c6a1c"/><stop offset=".22" stop-color="#ffdc8a"/><stop offset=".5" stop-color="#d99a35"/><stop offset=".85" stop-color="#8f5d17"/><stop offset="1" stop-color="#b67f2b"/></linearGradient>
+    </defs>
+    <!-- banana leaf behind everything -->
+    <g transform="rotate(14 800 700)"><path d="M770-80C1130 160 1190 900 830 1500 470 960 470 200 770-80Z" fill="#1d5a41"/><path d="M790-60C850 400 850 900 828 1480" stroke="#3b8159" stroke-width="12" fill="none"/>
+      <g stroke="#174b37" stroke-width="5" fill="none"><path d="M800 60C900 60 980 130 1030 220M812 200C930 190 1020 260 1068 350M824 340C940 330 1040 400 1086 490M832 480C950 470 1050 540 1090 630M838 620C950 610 1050 680 1080 770M840 760C940 750 1030 820 1056 910M840 900C930 890 1000 950 1022 1030M838 1040C900 1030 950 1080 968 1150M800 60C720 70 660 140 630 220M812 200C700 210 620 290 590 370M824 340C700 350 600 430 570 520M832 480C700 490 600 580 568 670M838 620C710 630 610 720 580 810M840 760C730 770 640 850 616 930M838 900C750 910 680 980 660 1050"/></g></g>
+    <g transform="translate(110 0)">
+    <!-- 1 kettle water -->
+    <g stroke="#cfeaf0" stroke-width="13" stroke-linecap="round" fill="none"><path d="M668 60V196M700 40V214M732 60V196"/></g>
+    <!-- 2 upper cup, cut open: coffee bed under the plunger -->
+    <path d="M540 250H860V262L842 520H558L540 262Z" fill="url(#steel)"/><path d="M566 268H834L819 500H581Z" fill="#0c2a22"/>
+    <path d="M572 330H828L819 500H581Z" fill="#8c4a1c"/><path d="M575 392H825L819 500H581Z" fill="#3b1b0d"/>
+    <g transform="translate(588 402)" fill="#6d3a1c"><g data-scatter="120 224 88 4 .6 1.5"><circle r="3.4"/></g></g>
+    <rect x="574" y="374" width="252" height="16" rx="8" fill="#dfe6e2"/><rect x="692" y="296" width="16" height="84" fill="#dfe6e2"/><circle cx="700" cy="292" r="19" fill="#dfe6e2"/>
+    <rect x="530" y="240" width="340" height="22" rx="11" fill="#eef2ee"/>
+    <g fill="#0c2a22"><circle cx="600" cy="511" r="5"/><circle cx="640" cy="511" r="5"/><circle cx="680" cy="511" r="5"/><circle cx="720" cy="511" r="5"/><circle cx="760" cy="511" r="5"/><circle cx="800" cy="511" r="5"/></g>
+    <!-- 3 drops, lower cup, decoction -->
+    <g fill="#8c4a1c"><path d="M640 540c14 22 18 30 18 40a18 18 0 0 1-36 0c0-10 4-18 18-40Z"/><path d="M700 566c14 22 18 30 18 40a18 18 0 0 1-36 0c0-10 4-18 18-40Z"/><path d="M760 546c14 22 18 30 18 40a18 18 0 0 1-36 0c0-10 4-18 18-40Z"/></g>
+    <path d="M546 650H854L836 884H564Z" fill="url(#steel)"/><path d="M570 662H830L814 866H586Z" fill="#0c2a22"/><path d="M576 742H824L814 866H586Z" fill="#241007"/><ellipse cx="700" cy="742" rx="124" ry="13" fill="#5a2a12"/>
+    <rect x="536" y="640" width="328" height="20" rx="10" fill="#eef2ee"/>
+    <!-- 4 tumbler and davara -->
+    <path d="M556 1196C566 1290 834 1290 844 1196Z" fill="url(#brass)"/><ellipse cx="700" cy="1196" rx="160" ry="26" fill="#ffdc8a"/><ellipse cx="700" cy="1198" rx="138" ry="19" fill="#8f5d17"/>
+    <path d="M610 990H790L768 1206C740 1218 660 1218 632 1206Z" fill="url(#brass)"/>
+    <path d="M604 984C594 940 640 930 652 944 664 916 716 912 728 936 752 916 802 936 796 984 790 1006 610 1006 604 984Z" fill="#fbf3df"/>
+    <g fill="#e4cda4"><circle cx="646" cy="968" r="9"/><circle cx="690" cy="950" r="7"/><circle cx="742" cy="962" r="11"/><circle cx="714" cy="978" r="6"/><circle cx="772" cy="976" r="6"/></g>
+    </g>
+    <!-- leaders -->
+    <g stroke="#f3b23c" stroke-width="3" fill="none"><path d="M330 462H706"/><path d="M340 800H700"/><path d="M290 1010H706"/></g>
+    <g fill="#f3b23c"><circle cx="710" cy="462" r="9"/><circle cx="704" cy="800" r="9"/><circle cx="716" cy="1010" r="9"/></g>
+  </svg>
+  <h1>കാപ്പി</h1>
+  <p class="sub">Filter coffee is made by gravity.</p>
+  <div class="step" style="top:440px"><b>Fill and press</b>Three spoons of coffee powder, pressed flat. Pour water just off the boil.</div>
+  <div class="step" style="top:778px"><b>Leave it alone</b>It drips for about 20 minutes. What gathers below is the decoction: dark and strong.</div>
+  <div class="step" style="top:988px"><b>Wake it up</b>One part decoction, three parts hot milk, sugar. Pour it from height, cup to cup, until it froths.</div>
+  <p class="note">A common home method for two cups. Change it to your taste.</p>
+</main>
+</body>
+</html>

@@ -7,6 +7,7 @@ import fnmatch
 import hashlib
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -27,6 +28,7 @@ EXCLUSIONS = {
 }
 
 SKILL_MANIFEST_NAME = ".agent_skills_skills_manifest.json"
+STAGING_PREFIX = ".agent_skills_tmp_"
 
 
 def file_hash(path: Path) -> str:
@@ -62,6 +64,25 @@ def discover_skills() -> list[Path]:
     return skills
 
 
+def frontmatter_problems(skill: Path) -> list[str]:
+    """Check the frontmatter limits every platform enforces (WRITING_GUIDE.md, hard constraints)."""
+    match = re.match(r"---\n(.*?)\n---\n", (skill / "SKILL.md").read_text(encoding="utf-8"), re.S)
+    if not match:
+        return ["SKILL.md has no frontmatter"]
+    fields = dict(re.findall(r"^(name|description):[ \t]*(.*)$", match[1], re.M))
+    name, description = (fields.get(k, "").strip().strip("\"'") for k in ("name", "description"))
+    problems = []
+    if name != skill.name:
+        problems.append(f"name is '{name}', but the folder is '{skill.name}'")
+    if not re.fullmatch(r"[a-z0-9-]{1,64}", name) or "anthropic" in name or "claude" in name:
+        problems.append("name must be 1-64 characters of a-z 0-9 - without 'anthropic' or 'claude'")
+    if not 1 <= len(description) <= 1024:
+        problems.append(f"description is {len(description)} characters; the limit is 1-1024, on one line")
+    if re.search(r"</?[A-Za-z]", description):
+        problems.append("description contains an XML tag")
+    return problems
+
+
 def read_skill_manifest(dest_dir: Path) -> set[str]:
     """Return skill folders this sync previously installed, or an empty set."""
     manifest = dest_dir / SKILL_MANIFEST_NAME
@@ -90,6 +111,28 @@ def prune_stale_skills(dest_dir: Path, keep: set[str], dry_run: bool = False) ->
         for name in stale:
             shutil.rmtree(dest_dir / name)
     return stale
+
+
+def skill_files(folder: Path) -> dict[Path, str]:
+    """Map each synced file, relative to the skill folder, to its checksum."""
+    return {
+        rel: file_hash(f)
+        for f in folder.rglob("*")
+        if f.is_file() and not is_excluded(rel := f.relative_to(folder))
+    }
+
+
+def install_skill(src: Path, dest: Path) -> None:
+    """Copy beside the old version first, so a failed copy never leaves the skill missing."""
+    staged = dest.with_name(STAGING_PREFIX + dest.name)
+    shutil.rmtree(staged, ignore_errors=True)
+    try:
+        shutil.copytree(src, staged, ignore=shutil.ignore_patterns(*EXCLUSIONS))
+        if dest.exists():
+            shutil.rmtree(dest)
+        staged.rename(dest)
+    finally:
+        shutil.rmtree(staged, ignore_errors=True)
 
 
 def verify_skills(
@@ -124,16 +167,7 @@ def verify_skills(
             failures.append(f"{name}: missing in destination")
             continue
 
-        src_files = {
-            f.relative_to(src): file_hash(f)
-            for f in src.rglob("*")
-            if f.is_file() and not is_excluded(f)
-        }
-        dest_files = {
-            f.relative_to(dest): file_hash(f)
-            for f in dest.rglob("*")
-            if f.is_file() and not is_excluded(f)
-        }
+        src_files, dest_files = skill_files(src), skill_files(dest)
 
         missing = set(src_files.keys()) - set(dest_files.keys())
         extra = set(dest_files.keys()) - set(src_files.keys())
@@ -171,15 +205,18 @@ def sync_skills(
     dry_run: bool = False,
     verify: bool = False,
     skills_filter: list[str] | None = None,
+    adopt: bool = False,
 ) -> int:
-    """Sync skills to *dest_dir*.
+    """Sync skills to *dest_dir*, copying only those that changed.
 
     When *skills_filter* is given (a list of flattened skill names), only those
     skills are synced.  Unknown names produce an error and exit non-zero before
-    touching the filesystem.  Stale-skill pruning and manifest rewrite are
-    suppressed in filtered mode so the manifest always reflects the full owned set.
+    touching the filesystem.  Stale-skill pruning is suppressed in filtered mode,
+    and the manifest only gains the skills that were installed.
+
+    A folder with the name of one of our skills that this sync did not install
+    belongs to the user: it is left alone unless *adopt* is given.
     """
-    dest_dir.mkdir(parents=True, exist_ok=True)
     all_skills = discover_skills()
     all_names = {s.name for s in all_skills}
 
@@ -195,6 +232,13 @@ def sync_skills(
         skills = all_skills
         filtered = False
 
+    broken = {s.name: p for s in skills if (p := frontmatter_problems(s))}
+    if broken:
+        for name, problems in broken.items():
+            print(f"✗ {name}: {'; '.join(problems)}")
+        print("Nothing was synced. Fix the SKILL.md frontmatter first.")
+        return 1
+
     filter_label = f" (filter: {', '.join(skills_filter)})" if filtered else ""
     print(f"🔄 Syncing {target_name} skills{filter_label}...")
     print(f"  Source:      {REPO_ROOT}")
@@ -203,20 +247,37 @@ def sync_skills(
     if dry_run:
         print("🔍 DRY RUN MODE (no files will be modified)\n")
 
-    synced, skipped = 0, 0
+    if not dry_run:
+        dest_dir.mkdir(parents=True, exist_ok=True)
+    owned = read_skill_manifest(dest_dir)
+    installed: set[str] = set()
+    synced, unchanged, skipped = 0, 0, 0
     for src in skills:
         name = src.name
         dest = dest_dir / name
-        if dry_run:
-            print(f"→ Would sync: {name}")
-            synced += 1
-            continue
-
         try:
-            if dest.exists():
-                shutil.rmtree(dest)
-            shutil.copytree(src, dest, ignore=shutil.ignore_patterns(*EXCLUSIONS))
-            print(f"✓ {name}")
+            new = skill_files(src)
+            old = skill_files(dest) if dest.is_dir() else None
+            if new == old:
+                print(f"= {name} (unchanged)")
+                installed.add(name)
+                unchanged += 1
+                continue
+            if old is not None and name not in owned and not adopt:
+                print(f"✗ {name}: {dest} was not installed by this sync and differs, so it is left alone. "
+                      "Move it away, or replace it with --adopt.")
+                skipped += 1
+                continue
+            if old is None:
+                what = f"new, {len(new)} files"
+            else:
+                added, removed = len(new.keys() - old.keys()), len(old.keys() - new.keys())
+                edited = sum(new[f] != old[f] for f in new.keys() & old.keys())
+                what = f"{edited} changed, {added} added, {removed} removed"
+            if not dry_run:
+                install_skill(src, dest)
+            print(f"{'→ Would sync:' if dry_run else '✓'} {name} ({what})")
+            installed.add(name)
             synced += 1
         except Exception as e:
             print(f"✗ {name}: {e}")
@@ -227,13 +288,17 @@ def sync_skills(
             action = "Would remove" if dry_run else "🗑  Removed"
             print(f"→ {action} (no longer synced): {stale}")
 
-    if not dry_run and not skipped and not filtered:
-        write_skill_manifest(dest_dir, all_names)
+    if not dry_run and installed:
+        # Everything recorded here was installed by us, so a partial or failed run may add names but never drops one.
+        write_skill_manifest(dest_dir, installed | (owned if filtered or skipped else set()))
 
-    mode_str = "🔍 DRY RUN: No files were modified" if dry_run else "✅ Sync complete!"
-    print(f"\n{mode_str}\n  Synced:  {synced} skills\n  Skipped: {skipped} skills\n")
+    if dry_run:
+        mode_str = "🔍 DRY RUN: No files were modified"
+    else:
+        mode_str = "⚠ Finished, but some skills were skipped (see above)" if skipped else "✅ Sync complete!"
+    print(f"\n{mode_str}\n  {'Would sync' if dry_run else 'Synced'}: {synced} skills\n  Unchanged: {unchanged} skills\n  Skipped: {skipped} skills\n")
     print(f"📍 {target_name} skills: {dest_dir}")
-    installed_count = len(list(dest_dir.glob("*")))
+    installed_count = sum((dest_dir / name).is_dir() for name in all_names)
     total_count = len(all_skills)
     print(f"   Installed: {installed_count}/{total_count} skills")
 
@@ -254,8 +319,12 @@ def parse_args(description: str) -> argparse.Namespace:
         default="",
         metavar="NAMES",
         help="Comma-separated skill names to sync (default: all). "
-             "Unknown names are an error. Pruning and manifest rewrite are "
-             "suppressed when this flag is used.",
+             "Unknown names are an error. Nothing is pruned when this flag is used.",
+    )
+    parser.add_argument(
+        "--adopt",
+        action="store_true",
+        help="Replace a same-named skill folder that this sync did not install",
     )
     return parser.parse_args()
 

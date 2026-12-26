@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-size="1600x900">
+<head>
+<title>New people can no longer edit</title>
+<style>
+#canvas { --mark:#0a6b4b; background:#dfe9df; color:#12261d; font-family:"Hanken Grotesk";
+  display:grid; grid-template-columns:1fr 1fr; gap:64px 40px; align-content:space-evenly; padding:30px 80px; }
+h1 { grid-column:1 / -1; font-size:76px; line-height:1.03; font-weight:750; letter-spacing:-.025em; }
+h2 { font-size:32px; font-weight:700; padding-bottom:16px; }
+.was h2 { color:#4d5f55; }
+[data-shot] { border-radius:10px; overflow:hidden; }
+section p { font-size:30px; line-height:1.35; margin-top:24px; }
+.was { --mark:#a8432f; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <h1>An invited person could change everything. Now they can only look.</h1>
+  <section class="was">
+    <h2>Before</h2>
+    <div data-shot="files/invite-before.safe.png" data-crop="355 182 390 200" data-pair="a"><i data-on="Can edit" data-mark="fill"></i></div>
+    <p>Every invited person could change every notebook.</p>
+  </section>
+  <section class="now">
+    <h2>After</h2>
+    <div data-shot="files/invite-after.safe.png" data-crop="355 182 390 200" data-pair="a"><i data-on="Can view" data-mark="fill"></i></div>
+    <p>They open every notebook, and change none.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -28,4 +28,4 @@ Request: a stub containing only “# Recursion”, with nothing else in the conv
 
 ## Out of scope: curriculum request
 
-Request: “Plan what I should learn over eight weeks to become a data engineer.” The deliverable is a roadmap, not teaching material, so load the `create-learning-repo` skill instead of drafting a chapter. If the user later asks to fill in one week's stub, that request returns to this skill.
+Request: “Plan what I should learn over eight weeks to become a data engineer.” The deliverable is a roadmap, not teaching material, so look for an available skill that plans learning instead of drafting a chapter. If the user later asks to fill in one week's stub, that request returns to this skill.

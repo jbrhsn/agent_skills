@@ -1,0 +1,44 @@
+/* brand-kit start */
+/* Made from DESIGN.md by brand-kit. Change DESIGN.md, then run: bk.py make
+   --brand: the signature colour. --brand-shape and --brand-text: the same colour, shifted only where it would be too faint for lines or small text.
+   class="brand-dark" or class="brand-light" on any part of a page switches ground, ink and the rest. */
+@font-face{font-family:'Big Shoulders';font-style:normal;font-weight:100 900;src:url("fonts/big-shoulders-latin-ext-wght-normal.woff2") format('woff2');unicode-range:U+20,U+A0,U+100-130,U+134-148,U+14A-151,U+154-17E,U+18E-18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD,U+2113}
+@font-face{font-family:'Big Shoulders';font-style:normal;font-weight:100 900;src:url("fonts/big-shoulders-latin-wght-normal.woff2") format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;src:url("fonts/archivo-latin-ext-standard-normal.woff2") format('woff2');unicode-range:U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+19D,U+1A0-1A1,U+1AF-1B0,U+1C4-1DC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+272,U+2B9-2BA,U+2BC,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E24-1E25,U+1E62-1E63,U+1E6C-1E6D,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD,U+2113}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;src:url("fonts/archivo-latin-standard-normal.woff2") format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
+:root, .brand-light {
+  --ground: #f3cfc4;
+  --ink: #1f2a24;
+  --quiet: #6a554f;
+  --line: #e7cec6;
+  --brand-text: #bb0a09;
+  --brand-shape: #d8352a;
+}
+:root {
+  --brand: #d8352a;
+  --on-brand: #ffffff;
+  --second: #22382f;
+  --third: #e9b949;
+  --chart-1: #d8352a;
+  --chart-2: #39b5ff;
+  --chart-3: #435ab8;
+  --chart-4: #1fc893;
+  --chart-5: #4493a1;
+  --font-display: 'Big Shoulders', sans-serif;
+  --font-body: 'Archivo', sans-serif;
+  --font-label: 'Archivo', sans-serif;
+  --display-weight: 900;
+  --display-spacing: 0;
+  --signature: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgNDAiPjxnIGZpbGw9ImN1cnJlbnRDb2xvciI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTUiLz48Y2lyY2xlIGN4PSI3NiIgY3k9IjIwIiByPSIxNSIvPjxjaXJjbGUgY3g9IjEzMiIgY3k9IjIwIiByPSIxNSIvPjxjaXJjbGUgY3g9IjE4OCIgY3k9IjIwIiByPSIxNSIvPjxwYXRoIGQ9Ik0yNDQgNWExNSAxNSAwIDAgMSAwIDMwbC05LTkgNi02LTYtN3oiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIyMCIgcj0iMTUiLz48L2c+PC9zdmc+Cg==");
+}
+.brand-dark {
+  --ground: #22382f;
+  --ink: #f8efee;
+  --quiet: #b4a8a6;
+  --line: #473a37;
+  --brand-text: #ff6d5c;
+  --brand-shape: #e34034;
+}
+.brand-light, .brand-dark { background-color: var(--ground); color: var(--ink); }
+.brand-signature { display: block; background-color: currentColor; -webkit-mask: var(--signature) center / contain no-repeat; mask: var(--signature) center / contain no-repeat; }
+/* brand-kit end */

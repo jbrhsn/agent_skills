@@ -20,7 +20,7 @@ Two complementary skills for building software with coding agents. Use either al
 | [spec-plan](spec-plan/README.md) | Turning an idea or change into a PRD, UI/UX doc with mockups, technical SPEC and UI-first phased plan, then executing it unit by unit | `docs/PRD.md`, `docs/uiux.md`, `docs/wireframes.html`, `docs/SPEC.md`, `docs/plan/` with dependency-mapped units and test cases; a repo layout with code under `development/` |
 | [lean-code](lean-code/README.md) | Writing, simplifying, scaffolding, refactoring or reviewing code in Python, TypeScript/Node, React, Solidity or Rust | The smallest correct diff; simplified code with a net line count; a scaffolded repo with CI, hooks and Docker; a severity-ordered review |
 
-The skills reference each other by name only. spec-plan uses lean-code's stack defaults, scaffold (into `development/`) and verify commands when lean-code is installed, and otherwise falls back to asking the user about the stack.
+Each skill works alone, and neither names the other in what the agent reads. spec-plan tells the agent to look for an available skill that writes and scaffolds code; with lean-code installed, it uses lean-code's stack defaults and scaffold (into `development/`). Without one, it falls back to its own stack defaults and the framework's official starter.
 
 ## Installation
 

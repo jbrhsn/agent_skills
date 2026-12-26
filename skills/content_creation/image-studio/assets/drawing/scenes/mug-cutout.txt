@@ -1,0 +1,4 @@
+place: cutout
+size: 1200x1200
+light: studio
+object: mug, terracotta

@@ -1,0 +1,6 @@
+place: desk
+light: evening
+object: lamp, teal, left
+object: books, navy, center
+object: mug, cream, on books
+wall: #4d5a68

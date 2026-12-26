@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-size="square" data-steps="focus">
+<head>
+<meta charset="utf-8">
+<title>What keeps a pressure cooker safe?</title>
+<style>
+  #canvas { background: #B8321F; color: #FFF1DF; font-family: "Bitter" }
+  h1 { position: absolute; left: 60px; top: 48px; width: 560px; font-size: 74px; font-weight: 850; line-height: 1 }
+  svg { position: absolute; inset: 0 }
+  .c { position: absolute; width: 270px; font-size: 29px; line-height: 1.22; font-weight: 500 } .c b { display: block; font-size: 38px; font-weight: 800; color: #FFD36B }
+  [data-callout] { color: #FFF1DF }
+  .up { fill: none; stroke: #FFD36B; color: #FFD36B; stroke-width: 9; stroke-linecap: round }
+  [data-caption] { position: absolute; left: 60px; right: 60px; bottom: 34px; font-size: 33px; font-weight: 700 }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <h1>What keeps a pressure cooker safe?</h1>
+  <svg viewBox="0 0 1080 1080" width="1080" height="1080">
+    <g data-is="pot" data-ok="overlap"><path d="M300 560V850q0 50 50 50h330q50 0 50 -50V560" fill="#7E1D10" stroke="#EDE6DC" stroke-width="20"/><path d="M300 640h-120q-34 0 -34 34t34 34h120z" fill="#1B1210"/><path d="M730 640h70q34 0 34 34t-34 34h-70z" fill="#1B1210"/></g>
+    <g data-is="water"><path d="M312 760q34 -16 68 0t68 0t68 0t68 0t68 0t66 0V846q0 42 -42 42H354q-42 0 -42 -42z" fill="#3FA7C9"/><text x="515" y="872" text-anchor="middle" fill="#0B2B36" font-size="32" font-weight="800" font-family="Bitter">Water</text><g fill="#BFE7F2"><circle cx="380" cy="840" r="10"/><circle cx="430" cy="800" r="14"/><circle cx="600" cy="850" r="11"/><circle cx="640" cy="806" r="9"/></g></g>
+    <g data-is="steam"><g fill="none" stroke="#FFF1DF" stroke-width="10" stroke-linecap="round" opacity=".9"><path d="M380 730q-22 -26 0 -52t0 -52"/><path d="M450 730q-22 -26 0 -52t0 -52"/><path d="M686 730q-22 -26 0 -52t0 -52"/></g><text x="606" y="690" text-anchor="middle" fill="#FFF1DF" font-size="32" font-weight="800" font-family="Bitter">Steam</text></g>
+    <g data-is="lid" data-ok="overlap"><path d="M276 556q0 -110 239 -110t239 110z" fill="#D9D0C4" stroke="#1B1210" stroke-width="6"/><path d="M322 530q30 -50 150 -60" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+    <g data-is="ring"><rect x="284" y="556" width="462" height="22" rx="11" fill="#1B1210"/></g>
+    <g data-is="vent"><rect x="500" y="396" width="30" height="156" fill="#8C8378" stroke="#1B1210" stroke-width="5"/><rect x="510" y="396" width="10" height="156" fill="#FFF1DF"/></g>
+    <g data-is="whistle"><path d="M468 340h94v56h-94zM484 306h62v34h-62zM498 284h34v22h-34z" fill="#FFD36B" stroke="#1B1210" stroke-width="6" stroke-linejoin="round"/></g>
+    <g data-is="plug"><rect x="622" y="440" width="48" height="36" rx="6" fill="#4CC38A" stroke="#1B1210" stroke-width="6" transform="rotate(16 646 458)"/></g>
+    <g data-is="heat"><g fill="#FFB52E"><path d="M375 974q-26 -26 0 -58q26 32 0 58zM445 974q-26 -26 0 -58q26 32 0 58zM585 974q-26 -26 0 -58q26 32 0 58zM655 974q-26 -26 0 -58q26 32 0 58z"/></g></g>
+    <path data-line="heat > water" class="up" data-ok="through ends" d="M515 984V922"/>
+    <path data-line="steam > vent" class="up" data-ok="through ends" d="M515 720V584"/>
+    <path data-line="vent > whistle" class="up" data-ok="through ends" d="M596 408V330"/>
+  </svg>
+  <div class="c" data-callout="whistle" style="left:760px;top:70px"><b>Weight</b>The steam lifts it and escapes. That is the whistle.</div>
+  <div class="c" data-callout="plug" style="left:790px;top:330px"><b>Safety plug</b>Gives way if the pipe is blocked.</div>
+  <div class="c" data-callout="ring" data-tip="2% 50%" style="left:44px;top:470px;width:200px"><b>Rubber ring</b>Seals the lid.</div>
+  <div class="c" data-callout="vent" data-tip="50% 12%" style="left:60px;top:330px;width:240px"><b>Steam pipe</b></div>
+  <p data-caption></p>
+</main>
+</body>
+</html>

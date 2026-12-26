@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-size="share">
+<head>
+<meta charset="utf-8">
+<title>SQL joins: who survives?</title>
+<!--
+Idea in one line: no circles. A joined row is a blue half clipped to a red half; a missing half is a hole you can see. The result rows are the picture.
+Page plan: 1: title 64-190; the two tables with their real links 215-480; four joins, code left and result right, 520-1290.
+           2: three recipes that people look up, each with its result; bottom band with the two surprises.
+-->
+<style>
+  .page { --sun:#ffc21f; --ink:#17130c; --b:#1747c9; --r:#d42a1e; background:var(--sun); color:var(--ink); font-family:Archivo; font-weight:550; padding:52px 64px; font-size:28px }
+  h1 { font-size:100px; font-stretch:68%; font-weight:850; line-height:.88; letter-spacing:-.015em }
+  h2 { font-size:44px; font-stretch:72%; font-weight:850; line-height:1 }
+  .half { display:flex; align-items:center; height:40px; padding:0 14px; color:#fff; font-size:27px; font-weight:700; font-stretch:88%; white-space:nowrap }
+  .b { background:var(--b); border-radius:9px 0 0 9px } .r { background:var(--r); border-radius:0 9px 9px 0 }
+  .no { background:repeating-linear-gradient(135deg,#17130c1c 0 5px,#0000 5px 11px); box-shadow:inset 0 0 0 3px var(--ink); color:var(--ink) }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:4px } .stack { display:grid; gap:6px }
+  code { font-weight:600 }
+  /* page 1 */
+  #p1 { display:grid; grid-template-rows:auto auto 1fr; gap:26px }
+  .top { display:flex; justify-content:space-between; align-items:end } .top p { width:330px; line-height:1.22 }
+  .tables { display:grid; grid-template-columns:232px 1fr 262px; background:var(--ink); color:#fff; padding:16px 32px 20px; border-radius:18px }
+  .tables p { font-size:26px; margin-bottom:4px } .tables .b,.tables .r { border-radius:9px }
+  .tables .stack { gap:6px; align-content:start } #tl { position:relative; text-align:center; color:var(--sun) }
+  #tl code { position:absolute; left:0; right:0; bottom:4px; font-size:24px; white-space:nowrap }
+  .joins { display:grid; align-content:space-between }
+  .join { display:grid; grid-template-columns:1fr 440px; gap:36px; border-top:5px solid var(--ink); padding-top:12px } .join .stack { align-content:start; gap:5px }
+  .join code { font-size:42px; font-weight:800; display:block; line-height:1.1; margin-bottom:6px }
+  /* page 2 */
+  #p2 { display:grid; align-content:space-between }
+  .rec { display:grid; grid-template-columns:1fr 330px; gap:14px 40px; border-top:5px solid var(--ink); padding-top:18px } .rec h2 { grid-column:1/-1 }
+  pre { font-size:27px; line-height:1.42; font-weight:600; white-space:pre } dl { display:grid; grid-template-columns:auto 1fr; gap:6px 28px; margin-top:12px } dd { font-weight:800 } code, pre { font-size:26px }
+  u { text-decoration-thickness:4px; text-underline-offset:6px; text-decoration-color:var(--r) }
+  .rec p { margin-top:10px }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 44px; background:var(--ink); color:#fff; margin:0 -64px -52px; padding:34px 64px 42px }
+  .two h2 { color:var(--sun); margin-bottom:10px; font-size:38px }
+</style>
+</head>
+<body>
+<main id="sheet">
+<section class="page" id="p1">
+  <div class="top"><h1>SQL joins:<br>who survives?</h1><p>A joined row is a customer clipped to an order. When one is missing, you get a hole: NULL.</p></div>
+
+  <div class="tables">
+    <div><p>customers (left)</p><div class="stack"><div class="half b" id="c1">1 &nbsp;Asha</div><div class="half b">2 &nbsp;Binu</div><div class="half b">3 &nbsp;Carol</div></div></div>
+    <div id="tl"><code>ON o.customer_id = c.id</code></div>
+    <div><p>orders (right)</p><div class="stack"><div class="half r" id="o1">101 &nbsp;for customer 1</div><div class="half r" id="o2">102 &nbsp;for customer 1</div><div class="half r">103 &nbsp;for customer 4</div></div></div>
+    <i data-link="#c1 #o1" data-head="none" data-curve="straight" data-gap="0" style="color:#ffc21f;stroke-width:6"></i>
+    <i data-link="#c1 #o2" data-head="none" data-gap="0" data-curve="straight" style="color:#ffc21f;stroke-width:6"></i>
+  </div>
+
+  <div class="joins" data-ok="plain">
+    <div class="join"><div><code>INNER JOIN</code><p>Only the matches. 2 rows. Writing <code style="display:inline;font-size:26px">JOIN</code> alone means the same.</p></div>
+      <div class="stack"><div class="row"><div class="half b">Asha</div><div class="half r">101</div></div><div class="row"><div class="half b">Asha</div><div class="half r">102</div></div></div></div>
+    <div class="join"><div><code>LEFT JOIN</code><p>Every customer stays, with or without an order. 4 rows.</p></div>
+      <div class="stack"><div class="row"><div class="half b">Asha</div><div class="half r">101</div></div><div class="row"><div class="half b">Asha</div><div class="half r">102</div></div><div class="row"><div class="half b">Binu</div><div class="half r no">NULL</div></div><div class="row"><div class="half b">Carol</div><div class="half r no">NULL</div></div></div></div>
+    <div class="join"><div><code>RIGHT JOIN</code><p>Every order stays, with or without a customer. 3 rows.</p></div>
+      <div class="stack"><div class="row"><div class="half b">Asha</div><div class="half r">101</div></div><div class="row"><div class="half b">Asha</div><div class="half r">102</div></div><div class="row"><div class="half b no">NULL</div><div class="half r">103</div></div></div></div>
+    <div class="join"><div><code>FULL JOIN</code><p>Nobody is dropped. 5 rows. MySQL does not have it: put <code style="display:inline;font-size:26px">UNION</code> between a left and a right join.</p></div>
+      <div class="stack"><div class="row"><div class="half b">Asha</div><div class="half r">101</div></div><div class="row"><div class="half b">Asha</div><div class="half r">102</div></div><div class="row"><div class="half b">Binu</div><div class="half r no">NULL</div></div><div class="row"><div class="half b">Carol</div><div class="half r no">NULL</div></div><div class="row"><div class="half b no">NULL</div><div class="half r">103</div></div></div></div>
+  </div>
+</section>
+
+<section class="page" id="p2">
+  <h1 style="font-size:84px">Three you will look up</h1>
+  <div class="rec"><h2>Who never ordered?</h2>
+    <pre>FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.id
+<u>WHERE o.id IS NULL</u></pre>
+    <div><div class="stack"><div class="row"><div class="half b">Binu</div><div class="half r no">NULL</div></div><div class="row"><div class="half b">Carol</div><div class="half r no">NULL</div></div></div><p>Keep the holes, drop the rest.</p></div></div>
+
+  <div class="rec"><h2>How many orders each, zeros included?</h2>
+    <div><pre>SELECT c.name, <u>COUNT(o.id)</u>
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.id
+GROUP BY c.id, c.name</pre></div>
+    <div><div class="stack"><div class="row"><div class="half b">Asha</div><div class="half r">2</div></div><div class="row"><div class="half b">Binu</div><div class="half r">0</div></div><div class="row"><div class="half b">Carol</div><div class="half r">0</div></div></div><p><code>COUNT(*)</code> says 1 for Binu. It counts the hole.</p></div></div>
+
+  <div class="rec"><h2>Why did my LEFT JOIN lose rows?</h2>
+    <div><p style="margin:0">A filter on the right table in WHERE throws the NULL rows away. Put it in ON.</p><dl><dt><code>WHERE o.id > 101</code></dt><dd>1 row</dd><dt><code><u>AND o.id > 101</u></code></dt><dd>3 rows, all customers</dd></dl></div>
+    <div class="stack" style="align-content:start"><div class="row"><div class="half b">Asha</div><div class="half r">102</div></div><div class="row"><div class="half b">Binu</div><div class="half r no">NULL</div></div><div class="row"><div class="half b">Carol</div><div class="half r no">NULL</div></div></div></div>
+
+  <div class="two"><div><h2>Why is Asha there twice?</h2><p>A join writes one row for each match. She has 2 orders, so she gets 2 rows.</p></div>
+    <div><h2>Every possible pair?</h2><p><code>CROSS JOIN</code>, without ON.<br>3 × 3 = 9 rows. It grows fast.</p></div></div>
+</section>
+</main>
+</body>
+</html>

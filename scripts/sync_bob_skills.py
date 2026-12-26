@@ -8,5 +8,5 @@ if __name__ == "__main__":
     args = parse_args("Sync IBM Bob skills to ~/.bob/skills")
     dest = get_dest("BOB_SKILLS", ".bob/skills")
     sf = [s.strip() for s in args.skills.split(",") if s.strip()] if args.skills else None
-    sys.exit(sync_skills("IBM Bob", dest, args.dry_run, args.verify, skills_filter=sf))
+    sys.exit(sync_skills("IBM Bob", dest, args.dry_run, args.verify, skills_filter=sf, adopt=args.adopt))
 

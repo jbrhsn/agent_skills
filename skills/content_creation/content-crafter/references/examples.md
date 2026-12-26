@@ -2,7 +2,7 @@
 
 Seventeen runs that show how the workflow branches. The topics are illustrative; learn the branch, not the wording.
 
-Contents: 1 Normal run · 2 Thin draft · 3 No draft, no voice profile · 4 X format choice · 5 Audience and goal missing · 6 Images without a count · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review · 14 Story check, a how-to with a moment · 15 Story check, none · 16 Only a topic · 17 One half missing, plus a correction
+Contents: 1 Normal run · 2 Thin draft · 3 No draft, no voice profile · 4 X format choice · 5 Audience and goal missing · 6 A picture asked for as well · 7 Idea mining, short notes · 8 Idea mining, a series · 9 Writing from a scaffold · 10 Brainstorming, no notes · 11 LinkedIn tie-break · 12 Virality review · 13 Rewrite from a review · 14 Story check, a how-to with a moment · 15 Story check, none · 16 Only a topic · 17 One half missing, plus a correction
 
 ## 1. Normal run: LinkedIn, nested draft, existing output
 
@@ -76,15 +76,20 @@ No request triggers a format question. The final message states the number of po
 
 Once answered, the run continues at step 6. The answers steer the hook and ending only; they add no facts about the author.
 
-## 6. Images requested without a count
+## 6. A picture asked for as well
 
-**Request:** "Turn `draft.md` into a Medium article, with images."
+**Request:** "Turn `draft.md` into a Medium article, with a cover image."
 
 **State:** `draft.md` is a teacher on replacing weekly quizzes with one-minute exit tickets: failing grades fell from 11 to 4 students in one term, with a story about a student who finally asked for help. It names other secondary-school teachers as readers and says they should try one exit ticket next week. `voice.md` is filled.
 
-**Branches taken:** Step 3 sees images mentioned with no number, so it reads only the "Image count" table in `references/images.md` and asks: "How many images? (a) 1 cover (recommended), (b) cover + 1 inline, (c) cover + 2 inline, (d) None, (e) Other (tell me)". Audience, goal, and the gap check pass, so that is the only question. The user picks (b). In `references/medium.md`, the draft is a change to the teacher's practice, not a designed experiment, and no news peg, analogy, dataset in tension, walkthrough, list, correction, paradox, or contrarian claim fits, so the archetype is claim, proof, takeaway (the last row). The agreed goal is to try one exit ticket next week, which is neither a reply nor a save, so the default Authority game stands.
+**Branches taken:** Audience, goal, and the gap check pass, so nothing is asked. In `references/medium.md`, the draft is a change to the teacher's practice, not a designed experiment, and no news peg, analogy, dataset in tension, walkthrough, list, correction, paradox, or contrarian claim fits, so the archetype is claim, proof, takeaway (the last row). The agreed goal is to try one exit ticket next week, which is neither a reply nor a save, so the default Authority game stands. The cover is outside this skill, so it waits until the article is saved.
 
-**Result:** Writes `medium_article.md`, then reads `references/medium-publishing.md` and writes `medium_notes.md`: the topic is Other, so the first choice is to self-publish; the paywall default applies; the story settings, visual plan, and one follow-up from the student story are filled from the draft. Then step 10 writes `image_prompts.md` in the same folder with two prompts from the finished article: a 16:9 cover showing a single paper slip on an empty desk (a metaphor for "one minute is enough"), and an inline 3:2 illustration after the subhead about the student who asked for help, with no face detail. No on-image numbers, since the 11-to-4 change is clearer in the text. The final message names both Medium files, the publication pick, the paywall decision, and `image_prompts.md`. Had the request been "with a cover image", the count is 1 and nothing is asked. Had it not mentioned images, no question and no `image_prompts.md`, only the final-message offer line.
+**Result:** Writes `medium_article.md`, then reads `references/medium-publishing.md` and writes `medium_notes.md`: the topic is Other, so the first choice is to self-publish; the paywall default applies; the story settings, visual plan, and one follow-up from the student story are filled from the draft. Then step 10 writes the brief from the finished article: the claim is "one minute is enough", what must be seen is a single paper slip on an empty desk, no words, placed as the cover. The 11-to-4 change was rejected for the cover, because it is clearer in the text.
+
+- A skill that makes pictures is available: the agent goes on with it, giving it the article and the brief, and the final message names both Medium files and the cover.
+- None is available: the final message holds the brief and one line saying that no available skill makes pictures.
+
+Had the request not mentioned a picture, there would be no brief; the visual plan in `medium_notes.md` is enough.
 
 ## 7. Idea mining: short notes
 
@@ -156,13 +161,13 @@ Once answered, the run continues at step 6. The answers steer the hook and endin
 
 ## 14. Story check: a how-to with a moment in it
 
-**Request:** "Turn `draft.md` into a Medium article with a cover image."
+**Request:** "Turn `draft.md` into a Medium article."
 
 **State:** `draft.md` is a school librarian's guide to choosing books with reluctant readers: five steps, with results from one term. Halfway down: "One boy returned the same book three times unread before I asked him about it." A filled `voice.md` exists.
 
 **Branches taken:** The reader wants the method, so the story can't be the Spine. But without the boy, "ask before you recommend" is a tip anyone could write, so it passes the removal test: Touch. The draft has the event and not the moment, so one gap-check question is "What did he say when you asked?" The author answers: "He said, 'I like carrying it.'" `references/storytelling.md` is read with `references/medium.md`. "He looked down, embarrassed" was rejected, because the author never said it.
 
-**Result:** The article opens on the third return and his line, states the method by paragraph 4, keeps the five steps as they were, and closes on him, using what the draft says he borrowed next. The cover shows a book with an uncracked spine beside a return slip stamped three times. The final message says "Story: opens and closes on the boy; the steps stay a guide".
+**Result:** The article opens on the third return and his line, states the method by paragraph 4, keeps the five steps as they were, and closes on him, using what the draft says he borrowed next. The visual plan in the notes suggests a cover with the same moment: a book with an uncracked spine beside a return slip stamped three times. The final message says "Story: opens and closes on the boy; the steps stay a guide".
 
 ## 15. Story check: none
 

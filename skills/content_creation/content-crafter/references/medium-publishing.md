@@ -186,7 +186,7 @@ Medium sets these under the story's settings, separately from the display headli
 ## Visual plan
 
 - <after which subhead, what the figure shows, from the draft's data or the author's own screenshots, photos, or charts; with alt text and a caption that says something>
-- <cover: the author's own image, or a stylised AI illustration from image_prompts.md; never a photoreal AI image of people or events>
+- <cover: the author's own image, or a stylised illustration; never a photoreal AI image of people or events>
 
 ## Before you submit
 

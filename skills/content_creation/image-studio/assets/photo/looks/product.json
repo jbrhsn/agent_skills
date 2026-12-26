@@ -1,0 +1,11 @@
+{
+  "about": "Exact and clean, colours kept true.",
+  "for": "products, shops, screens, packaging",
+  "avoid": "mood",
+  "steps": [
+    {"op": "tone", "contrast": 10, "shadows": 14, "highlights": -16, "whites": 14},
+    {"op": "clarity", "value": 12},
+    {"op": "texture", "value": 14}
+  ],
+  "finish": {"sharpen": 50}
+}

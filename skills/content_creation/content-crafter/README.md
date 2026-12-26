@@ -4,7 +4,7 @@
   <img src="../../../assets/readme/hero-content-crafter.svg" alt="One draft, three platforms: LinkedIn, Medium and X" width="100%">
 </p>
 
-Turns your draft, or just a topic and your answers to a few questions, into a LinkedIn post, a Medium article, or a set of X posts in your own voice, written next to the draft. It also rates a finished post's virality and rewrites it from that review, and mines rough notes into post ideas before you have a draft. Everything about videos, from script to thumbnail, is in the [video-studio](../video-studio/README.md) skill.
+Turns your draft, or just a topic and your answers to a few questions, into a LinkedIn post, a Medium article, or a set of X posts in your own voice, written next to the draft. It also rates a finished post's virality and rewrites it from that review, and mines rough notes into post ideas before you have a draft. It writes and does nothing else, and it needs no other skill. If you also ask for a picture or a video, it finishes the piece, then the agent looks for an installed skill that makes them; in this repo those are [image-studio](../image-studio/README.md) and [video-studio](../video-studio/README.md).
 
 The skill's stance: the piece stays yours. It keeps your sentences where they work, rewrites only what fails a named rule, and never invents a fact, number, quote, or story. When there is nothing of you in the source, or the draft is thin, it asks you instead of filling the gap.
 
@@ -22,7 +22,7 @@ Your answers go at the end of your draft, word for word, and the piece is writte
 
 Every piece gets a story check. **Spine** means a change is the point, so the whole piece is told as a story. **Touch** means one real moment opens or proves an informational piece. **None** means a story would only delay the reader, as in a checklist. The final message says which it used; ask for more or less.
 
-For Spine and Touch it uses `references/storytelling.md`: slow down for one moment, show it through a detail, keep a question open, and return to the opening at the end. If your draft has the event but not the moment, it asks what you saw or did. It never makes up a scene, a quote, or a feeling. Image prompts, mining questions, and virality fixes use the same idea.
+For Spine and Touch it uses `references/storytelling.md`: slow down for one moment, show it through a detail, keep a question open, and return to the opening at the end. If your draft has the event but not the moment, it asks what you saw or did. It never makes up a scene, a quote, or a feeling. Mining questions and virality fixes use the same idea.
 
 ## How it works
 
@@ -35,7 +35,7 @@ For Spine and Touch it uses `references/storytelling.md`: slow down for one mome
 3. Makes sure it knows the reader and what they should do afterwards, offering suggestions built from your draft if not.
 4. Interviews you if the source has no experience or opinion of yours (see above). Otherwise it runs a gap check and asks up to 5 short questions if the draft lacks a clear point, concrete specifics, or a real story with some conflict. All questions go out in one message.
 5. Loads only the target platform's reference, writes the piece, runs the quality checks, and saves it. For LinkedIn and X, a small script also checks line and hook length.
-6. If you asked for images, writes `image_prompts.md` from the finished post.
+6. If you asked for pictures, writes a short brief for each from the finished post and passes it to a skill that makes pictures, or gives it to you if there is none.
 
 Everything it writes goes in the draft's folder; an existing file is never overwritten (`_v2`, `_v3` copies instead). `voice.md` always lives in the content home. Caveats, gaps, and the paragraphs worth rewriting in your own words come in the chat message, not the file.
 
@@ -73,14 +73,14 @@ The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: t
 | `references/author-interview.md` | Interview questions, and the rules for adding to a draft |
 | `references/storytelling.md` | Story craft for every format, loaded when the story check calls for it |
 | `references/quality-control.md` | Checks run before saving a post |
-| `references/images.md`, `virality.md`, `idea-mining.md`, `idea-prompts.md` | Loaded only for images, review, or mining |
+| `references/virality.md`, `idea-mining.md`, `idea-prompts.md` | Loaded only for review or mining |
 | `references/examples.md` | Seventeen worked runs |
 | `assets/` | Templates for `voice.md` and idea scaffolds |
 | `scripts/check_output.py` | Line, paragraph, hook, and X post lengths; scaffold length |
 
 ## Example requests
 
-> Adapt `draft.md` for LinkedIn with 2 images.
+> Adapt `draft.md` for LinkedIn.
 
 > Turn `notes/launch-retro.md` into a Medium article.
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-size="portrait">
+<head>
+<meta charset="utf-8">
+<title>Where can an online order go?</title>
+<style>
+  #canvas { background: #F4F4EF; color: #111; font-family: "Big Shoulders" }
+  h1 { position: absolute; left: 60px; top: 44px; font-size: 128px; line-height: .86; font-weight: 900; text-transform: uppercase }
+  .stop { position: absolute; width: 62px; height: 62px; border: 13px solid #111; background: #fff; border-radius: 50% }
+  .big { width: 86px; height: 86px; border-width: 17px }
+  .name { position: absolute; font-size: 57px; font-weight: 800; line-height: 1 }
+  [data-link] { stroke-width: 20; color: #0057D9; --say: #111 } .back { color: #D40028 } .stopline { color: #7A7A74 }
+  .dg-say { font-family: "Hanken Grotesk"; font-size: 32px; font-weight: 600; max-width: 7em }
+  .key { position: absolute; left: 60px; bottom: 44px; font: 600 30px "Hanken Grotesk"; display: flex; gap: 44px } .key b { display: inline-block; width: 54px; height: 16px; margin-right: 14px; vertical-align: 4px }
+</style>
+</head>
+<body>
+<main id="canvas" data-curve="elbow">
+  <h1>Where can an<br>online order go?</h1>
+  <div class="stop big" data-is="placed" style="left:272px;top:317px"></div><p class="name" style="right:825px;top:331px">Placed</p>
+  <div class="stop" data-is="paid" style="left:284px;top:559px"></div><p class="name" style="right:825px;top:561px">Paid</p>
+  <div class="stop" data-is="packed" style="left:284px;top:724px"></div><p class="name" style="right:825px;top:726px">Packed</p>
+  <div class="stop" data-is="shipped" style="left:284px;top:889px"></div><p class="name" style="right:825px;top:891px">Shipped</p>
+  <div class="stop big" data-is="delivered" style="left:272px;top:1097px"></div><p class="name" style="right:825px;top:1111px">Delivered</p>
+  <div class="stop" data-is="cancelled" style="left:739px;top:329px"></div><p class="name" style="left:828px;top:331px">Cancelled</p>
+  <div class="stop big" data-is="refunded" style="left:727px;top:547px"></div><p class="name" style="left:828px;top:561px">Refunded</p>
+  <div class="stop" data-is="returned" style="left:739px;top:889px"></div><p class="name" style="left:828px;top:891px">Returned</p>
+  <i data-link="placed > paid" data-say="payment works"></i>
+  <i data-link="paid > packed"></i>
+  <i data-link="packed > shipped"></i>
+  <i data-link="shipped > delivered"></i>
+  <i data-link="placed > cancelled" data-say="payment fails" class="stopline" data-dash="2 34"></i>
+  <i data-link="paid > refunded" data-say="you cancel in time" class="back"></i>
+  <i data-link="shipped > returned" data-say="nobody at home" class="back"></i>
+  <i data-link="delivered > returned" data-say="sent back" class="back" data-to="bottom"></i>
+  <i data-link="returned > refunded" class="back"></i>
+  <p class="key"><span><b style="background:#0057D9"></b>goes well</span><span><b style="background:#E4002B"></b>order undone</span><span><b style="background:radial-gradient(circle,#7A7A74 8px,#0000 9px) 0 0/27px 16px"></b>ends there</span></p>
+</main>
+</body>
+</html>

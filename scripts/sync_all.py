@@ -53,6 +53,8 @@ def run_sync(script_name: str, args: argparse.Namespace) -> int:
         cmd.append("--verify")
     if args.skills and script_name in SKILLS_AWARE:
         cmd += ["--skills", args.skills]
+    if args.adopt and script_name in SKILLS_AWARE:
+        cmd.append("--adopt")
     print(f"\n{'=' * 79}\nRunning: {script_name}\n{'=' * 79}\n", flush=True)
     return subprocess.run(cmd, cwd=SCRIPTS_DIR.parent).returncode
 
@@ -69,8 +71,9 @@ def main() -> int:
         metavar="NAMES",
         help="Comma-separated skill names to sync (default: all). "
              "Passed only to skill-sync scripts; agent and plugin scripts are unaffected. "
-             "Unknown names are an error. Pruning and manifest rewrite are suppressed.",
+             "Unknown names are an error. Nothing is pruned.",
     )
+    parser.add_argument("--adopt", action="store_true", help="Replace same-named skill folders that this sync did not install")
     group = parser.add_mutually_exclusive_group()
     for target in TARGETS:
         group.add_argument(f"--{target}-only", action="store_true", help=f"Sync only to {target.title()}")

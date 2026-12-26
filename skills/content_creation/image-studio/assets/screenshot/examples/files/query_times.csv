@@ -1,0 +1,9 @@
+Query,Rows read,Before (s),After (s),Files read before,Files read after
+Daily sales,48210332,41.2,3.1,1840,96
+Top customers,48210332,38.7,29.4,1840,1312
+Refunds by city,2210940,9.8,2.2,410,58
+Stock on hand,880120,4.1,3.9,64,61
+Late deliveries,12904411,22.6,2.7,980,44
+Monthly summary,48210332,66.3,12.8,1840,402
+New customers,3120077,7.4,1.9,120,31
+Returns rate,2210940,11.5,2.4,410,60

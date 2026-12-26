@@ -5,13 +5,13 @@ Everything the user pastes into YouTube, in one file: `youtube_seo.md` in the vi
 1. **Read what the video really says:** `production/final.srt` if the film is done, else `youtube_script.md` or a transcript. A title is judged by whether the video keeps it.
 2. **Write `youtube_seo.md`** in the layout below, in the language of the viewers. Follow the user's own upload template if they have one. An earlier file is never written over: save `youtube_seo_v2.md`. If they want only titles or only a description, give that.
 3. **Check it:** `uv run SKILL/scripts/check_script.py VIDEO/youtube_seo.md` finds chapters YouTube would ignore and a description that is too long.
-4. **Hand over:** the path, your pick with its reason, and what is still an estimate. Say that scores compare titles and predict nothing. Then offer the thumbnail flow, which reads the picked title and the concepts from this file.
+4. **Hand over:** the path, your pick with its reason, and what is still an estimate. Say that scores compare titles and predict nothing. If the video has no thumbnail and you have a skill that makes thumbnails, offer it and give it this file and the video's folder; otherwise the brief in this file is for whoever makes it.
 
-Contents: Titles · Thumbnail concepts · Description, chapters, tags · Upload settings · Layout
+Contents: Titles · Thumbnail brief · Description, chapters, tags · Upload settings · Layout
 
 ## Titles
 
-Title and thumbnail are one pitch, so design them together. A good title leaves a specific gap: too vague and nobody knows why to care, too complete and there is no reason to click.
+Title and thumbnail are one pitch, so leave the picture something to do. A good title leaves a specific gap: too vague and nobody knows why to care, too complete and there is no reason to click.
 
 | Too vague | Too complete | Specific gap |
 |---|---|---|
@@ -34,9 +34,17 @@ The score compares titles with each other on traits that tend to earn clicks and
 
 An example, for a Short that shows why an average salary misleads: "Nobody Here Earns the Average Salary" scores Gap 2, Stakes 1, Fit 1, Payoff 2, Glance 2: 8. "Mean vs Median Explained" scores 0, 0, 2, 2, 2: 6. It is clear and searchable but gives no reason to click, so its words go in the description instead.
 
-## Thumbnail concepts
+## Thumbnail brief
 
-Title and picture are one pitch, so note two or three concepts beside the titles; the thumbnail flow lays them out and makes them. "Finding a concept" in `references/thumbnail_concepts.md` says where good ones come from. They differ in idea, not in colour, and carry at most 4 words that add to the title: the title says "This SQL Query Doubled Our Revenue", the picture says "$750?" beside a small "$350". If the thumbnails exist already, write down which title each goes with instead.
+This skill does not make the thumbnail, but it knows the film. Write down what whoever makes it cannot know, in about five lines, and no layouts or colours of your own:
+
+- **The title says / the picture must add:** which half of the pitch the title leaves open. The title says "This SQL Query Doubled Our Revenue"; the picture has to show that the doubling is false.
+- **Moments:** two or three times in the film that show it, best first, with what is seen there (`2:14, the two totals side by side`).
+- **True numbers and names** the picture may use, as the film says them.
+- **Never show:** what stays private in the film, and the twist if the title keeps it.
+- **Look:** the path of the film's `storyboard/storyboard.md`, whose settings hold its colours and typefaces.
+
+If the thumbnails exist already, write down which title each goes with instead.
 
 ## Description, chapters, tags
 
@@ -71,11 +79,13 @@ Scores compare these titles on traits that tend to earn clicks. They don't predi
 
 **Pick:** <title>, because <reason>. **Test against:** <title>, to learn <what>.
 
-## Thumbnail concepts
+## Thumbnail brief
 
-### A. <name> (recommended)
-
-<subject and position; text; colours; feeling; which titles it pairs with>
+- **The title says / the picture must add:** <...>
+- **Moments:** <time, what is seen>
+- **Numbers and names it may use:** <...>
+- **Never show:** <...>
+- **Look:** <path of the storyboard>
 
 ## Description
 

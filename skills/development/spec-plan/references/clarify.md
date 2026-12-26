@@ -8,7 +8,7 @@ Contents: 1 Rules · 2 Round procedure · 3 Question bank · 4 Recording answers
 - **Blocking** = the answer changes scope, architecture, data model, cost, security posture or timeline. Ask blocking questions first; everything else can be a recorded assumption the user can correct later.
 - Up to **5 questions per round**. Use the agent's multiple-choice question tool when one exists; otherwise a numbered list.
 - Every question offers concrete options with a recommended default and a one-line trade-off, so "go with your recommendation" is a valid answer.
-- Never ask about things the user already decided, or that the `lean-code` skill (if installed) already decides (lint tools, package managers, folder layout).
+- Never ask about things the user already decided, or that an available skill for writing code already decides (lint tools, package managers, folder layout).
 - One topic per question. No compound "and/or" questions.
 - If the user says "you decide": decide, state the decision and why in one line, and record it as a decision (`D-###` in SPEC) or assumption (PRD §11).
 

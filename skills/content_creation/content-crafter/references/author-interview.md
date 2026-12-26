@@ -54,7 +54,7 @@ What makes a question work:
 
 ## The message
 
-One message, with everything else you need (platform, voice, image count) in it. The interview replaces the gap-check and story questions; never send both sets. Put a missing audience and goal in one line they can correct, instead of two more option questions.
+One message, with everything else you need (platform, voice) in it. The interview replaces the gap-check and story questions; never send both sets. Put a missing audience and goal in one line they can correct, instead of two more option questions.
 
 Say that rough is fine, dictating is fine, and any question can be skipped. Open questions are the ones people skip, so say how little is enough.
 

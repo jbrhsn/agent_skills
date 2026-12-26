@@ -1,0 +1,17 @@
+question: What keeps a pressure cooker safe?
+whistle = Weight
+vent = Steam pipe
+plug = Safety plug
+ring = Rubber ring
+lid = Lid
+steam = Steam
+water = Water
+thing: pot
+heat = Flame
+heat > water : boils it
+steam > vent : pushes up
+vent > whistle : lifts it
+
+step 1: water, steam, heat, ring, lid "Steam cannot get out past the rubber ring, so pressure builds."
+step 2: whistle, vent "At the set pressure the steam lifts the weight and escapes."
+step 3: plug "If the pipe is blocked, the plug gives way first."

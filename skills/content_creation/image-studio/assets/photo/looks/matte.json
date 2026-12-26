@@ -1,0 +1,11 @@
+{
+  "about": "Faded blacks and calm colour, like a printed magazine.",
+  "for": "fashion, lifestyle, a feed that must hold together",
+  "avoid": "landscapes that need depth",
+  "steps": [
+    {"op": "curve", "points": [[0, 0.085], [0.2, 0.215], [0.5, 0.51], [0.8, 0.8], [1, 0.955]]},
+    {"op": "color", "saturation": -16},
+    {"op": "grade", "shadows": ["#3e4a5c", 14], "highlights": ["#f3dcc2", 8]}
+  ],
+  "finish": {"grain": 16}
+}

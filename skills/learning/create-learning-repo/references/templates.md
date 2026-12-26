@@ -105,7 +105,7 @@ The only bespoke template: one writing prompt, then a full brief whose levels li
 
 Optional brief lines are omitted when absent. Missing `completion_check` is accepted for older plans but warned about; provide one for new plans. `In this chapter:` appears only when the plan has a `tiers` entry for that rung.
 
-Repositories generated before this layout have one `## {Rung}` section per tier, each with a `Scope here:` line and a writing prompt. The `author-chapter` skill treats those sections as part of the brief and moves any learner note in them to `My notes`; `--update` does not rewrite existing chapters.
+Repositories generated before this layout have one `## {Rung}` section per tier, each with a `Scope here:` line and a writing prompt. Whoever writes the chapter treats those sections as part of the brief and moves any learner note in them to `My notes`; `--update` does not rewrite existing chapters.
 
 ## The five slot files
 

@@ -1,0 +1,5 @@
+light: sunset, from right, misty
+back: mountains, tall, snowy
+middle: lake, calm
+front: pine trees, left, 5
+quiet: right

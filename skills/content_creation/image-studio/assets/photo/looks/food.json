@@ -1,0 +1,12 @@
+{
+  "about": "Fresh and appetising: warm middle, clean whites, glossy.",
+  "for": "food, drinks, bakeries, fruit",
+  "avoid": "people",
+  "steps": [
+    {"op": "tone", "contrast": 12, "shadows": 22, "highlights": -14, "whites": 16},
+    {"op": "white_balance", "temp": 5},
+    {"op": "hsl", "red": [4, 14, 2], "orange": [0, 10, 4], "yellow": [-4, 8, 4], "green": [6, 8, 4], "blue": [0, -30, 0]},
+    {"op": "clarity", "value": 12},
+    {"op": "texture", "value": 18}
+  ]
+}

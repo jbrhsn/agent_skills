@@ -1,0 +1,29 @@
+{
+ "source": "https://raw.githubusercontent.com/google/fonts",
+ "revision": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+ "licence": "SIL Open Font License 1.1; paths that start with apache/: Apache 2.0",
+ "fonts": [
+  {"name": "Anton", "files": [{"path": "ofl/anton/Anton-Regular.ttf", "size": 170812, "sha": "4d65707db9d8663ccfa99cd28cd3a4e0025be178", "weight": 400}]},
+  {"name": "Bebas Neue", "files": [{"path": "ofl/bebasneue/BebasNeue-Regular.ttf", "size": 61400, "sha": "c328c6e08b20a20a1de47d823e007ee73812a438", "weight": 400}]},
+  {"name": "Archivo", "files": [{"path": "ofl/archivo/Archivo[wdth,wght].ttf", "size": 658596, "sha": "cc64253d36665a5ca0d6719cdf1e32b3de453b51"}]},
+  {"name": "Big Shoulders", "files": [{"path": "ofl/bigshoulders/BigShoulders[opsz,wght].ttf", "size": 320800, "sha": "e26f6dd3335e84ed94227519d08256d526c01124"}]},
+  {"name": "Inter", "files": [{"path": "ofl/inter/Inter[opsz,wght].ttf", "size": 876576, "sha": "047c92f6e2212473dc436020afed689527076d44"}]},
+  {"name": "Bricolage Grotesque", "files": [{"path": "ofl/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf", "size": 408496, "sha": "9a4ca271ff84357bb8f8830ce71b85ea3571f731"}]},
+  {"name": "Space Grotesk", "files": [{"path": "ofl/spacegrotesk/SpaceGrotesk[wght].ttf", "size": 136676, "sha": "a1b2e6c26093066510a31147e7aec9abdc8d6c5e"}]},
+  {"name": "Unbounded", "files": [{"path": "ofl/unbounded/Unbounded[wght].ttf", "size": 778272, "sha": "e3c064ddfa3acdd3af2e0f06cd2f2288cc4fcae3"}]},
+  {"name": "Fredoka", "files": [{"path": "ofl/fredoka/Fredoka[wdth,wght].ttf", "size": 159184, "sha": "349b6ecef8a358ede29b7bf74a08196be5d71b25"}]},
+  {"name": "Playfair Display", "files": [{"path": "ofl/playfairdisplay/PlayfairDisplay[wght].ttf", "size": 300724, "sha": "7a09eb71f10622fd083134ac9ed46f59b21bee18"}]},
+  {"name": "Instrument Serif", "files": [{"path": "ofl/instrumentserif/InstrumentSerif-Regular.ttf", "size": 70012, "sha": "36fac00ef9b7d523236df6536cb09c712bb2c7e4", "weight": 400}]},
+  {"name": "Gloock", "files": [{"path": "ofl/gloock/Gloock-Regular.ttf", "size": 98096, "sha": "38b454cafbc8ad6af68a78133d7b505885850b78", "weight": 400}]},
+  {"name": "Caveat", "files": [{"path": "ofl/caveat/Caveat[wght].ttf", "size": 403648, "sha": "f84acf2ce2d1b3329b194749530dbaec047e6df6"}]},
+  {"name": "JetBrains Mono", "files": [{"path": "ofl/jetbrainsmono/JetBrainsMono[wght].ttf", "size": 187208, "sha": "aa310be8b717fe3774f9444dd89d5f4101cc6d10"}]},
+  {"name": "Baloo Chettan 2", "files": [{"path": "ofl/baloochettan2/BalooChettan2[wght].ttf", "size": 339860, "sha": "4b483cc0701374d652a85df9f4af392ad42dde27"}]},
+  {"name": "Anek Malayalam", "files": [{"path": "ofl/anekmalayalam/AnekMalayalam[wdth,wght].ttf", "size": 668244, "sha": "1e1538f80afa3852805704081ba8a773e4ff976f"}]},
+  {"name": "Anek Tamil", "files": [{"path": "ofl/anektamil/AnekTamil[wdth,wght].ttf", "size": 899668, "sha": "8d73854797655a9083250ade3758ce05f2b42d5b"}]},
+  {"name": "Anek Devanagari", "files": [{"path": "ofl/anekdevanagari/AnekDevanagari[wdth,wght].ttf", "size": 2190532, "sha": "a40c71aa064fbc91a7f4ad86d801b5bb14d42979"}]},
+  {"name": "Montserrat", "files": [{"path": "ofl/montserrat/Montserrat[wght].ttf", "size": 744936, "sha": "c97aca18592834d8706549c279cb8d5ac5d85f69"}]},
+  {"name": "Poppins", "files": [{"path": "ofl/poppins/Poppins-Bold.ttf", "size": 155996, "sha": "1982f38ab21303459aa1155265052ca599fa58d1", "weight": 700}, {"path": "ofl/poppins/Poppins-Black.ttf", "size": 153440, "sha": "6612e5228fcdeabd840f4ca17de889ca447e22f4", "weight": 900}]},
+  {"name": "Bangers", "files": [{"path": "ofl/bangers/Bangers-Regular.ttf", "size": 93148, "sha": "9b0f8c1f1b45e7bb4971b7d6a8604f9aacacdd32"}]},
+  {"name": "Permanent Marker", "files": [{"path": "apache/permanentmarker/PermanentMarker-Regular.ttf", "size": 74632, "sha": "3218fc5b3d395c3a3fc207fdf17a27bb32af3242"}]}
+ ]
+}

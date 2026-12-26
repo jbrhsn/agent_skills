@@ -4,7 +4,7 @@
   <img src="../../../assets/readme/hero-video-studio.svg" alt="From an idea to a finished film, made on your computer" width="100%">
 </p>
 
-Makes videos and their sound on your own computer. It covers the whole way from "what should I make a video about?" to the finished film, its titles and its thumbnail, and every step also works alone. Everything about video lives in this skill; written posts and articles belong to [content-crafter](../content-crafter/README.md).
+Makes videos and their sound on your own computer. It covers the whole way from "what should I make a video about?" to the finished film and its upload text, and every step also works alone. It stands on its own: it draws simple pictures, finds free ones and makes sounds itself. Where another installed skill can do better, such as a painted backdrop or the thumbnail, the agent is told to look for one and use it. In this repo that is [image-studio](../image-studio/README.md) for still pictures and [content-crafter](../content-crafter/README.md) for written posts.
 
 The skill's stance: you decide, and nothing slow runs before you said yes to what it is made from. It never claims that something sounds good, because it cannot hear; it asks you to listen. It never makes up your numbers, results or stories, and never promises views.
 
@@ -28,8 +28,7 @@ The skill's stance: you decide, and nothing slow runs before you said yes to wha
 | render | the clips and the finished film, with subtitles |
 | edit | your raw footage cut, cleaned and turned into a film |
 | shorts | upright clips from a long video |
-| publish | rated titles, description, chapters, tags, upload settings |
-| thumbnail | three thumbnails to choose from |
+| publish | rated titles, description, chapters, tags, upload settings, a brief for the thumbnail |
 
 Everything for one video lies in one folder. In a new conversation, say which folder it is; the agent asks the skill where the video stands and goes on there.
 
@@ -53,7 +52,6 @@ The script and publish flows need nothing. The others download their tools once,
 | voice | 0.7 GB | 0.1-0.4 GB per language |
 | transcribe, storyboard | 1.5 GB | 0.3 GB |
 | topic | 1.5 GB | 0.65 GB |
-| thumbnail | 1.5 GB, plus render | 0.4 GB, plus storyboard |
 | shorts | 1.5 GB, plus render | 0.3 GB |
 | edit | 1.8 GB, plus render | 0.7 GB |
 | own-voice | 2.5 GB | 4.8 GB, plus 0.35 GB for Malayalam |

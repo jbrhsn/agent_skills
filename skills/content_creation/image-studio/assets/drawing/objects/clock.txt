@@ -1,0 +1,13 @@
+about: round desk clock, time, deadline
+main: gloss
+spin gloss: 0 -1.8, 8.6 -1.8, 9.2 -1, 9.2 2, 8.7 2.4, 8.2 2, 8.1 1.2, 0 1.2; round .15; at 0 10.6 0; turn -90 0 0
+spin paper: 0 0, 8.2 0, 8.2 1.3, 0 1.3; at 0 10.6 0; turn -90 0 0; color #f4f1ea
+box rubber: .55 4.6 .25 at 1.7 11.9 -1.5; turn 0 0 -55; round .1
+box rubber: .4 6.6 .25 at -1.6 13.2 -1.7; turn 0 0 26; round .1
+ball gold: 1 1 .6 at 0 10.6 -1.8
+box rubber: .5 1.5 .2 at 0 17.3 -1.4; round .05
+box rubber: .5 1.5 .2 at 0 3.9 -1.4; round .05
+box rubber: 1.5 .5 .2 at 6.7 10.6 -1.4; round .05
+box rubber: 1.5 .5 .2 at -6.7 10.6 -1.4; round .05
+tube gloss: -5 3.4 0 .7, -6.6 .7 0 .6
+tube gloss: 5 3.4 0 .7, 6.6 .7 0 .6

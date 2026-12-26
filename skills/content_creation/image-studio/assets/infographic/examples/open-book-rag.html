@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-size="1080x1350">
+<head>
+<meta charset="utf-8">
+<title>RAG is an open-book exam</title>
+<style>
+  /* An answer sheet on a desk. The flow is what a student does: read, fetch, copy out, cite. */
+  #canvas { --pen:#c8102e; background:#e9e2d2; color:#1b2a5a; font-family:'Hanken Grotesk'; font-size:27px; line-height:1.3; }
+  .art { position:absolute; inset:0; }
+  h1 { position:absolute; left:60px; top:44px; width:900px; font-size:116px; line-height:.88; font-weight:800; letter-spacing:-.035em; }
+  .sheet { position:absolute; background:#fffef9; box-shadow:0 3px 0 #cdc4ae, 0 16px 34px rgba(60,45,10,.18); }
+  #q { left:60px; top:300px; width:430px; padding:26px 30px 28px; transform:rotate(-1.4deg); }
+  #q p { font-size:36px; line-height:1.15; font-weight:700; }
+  small { display:block; font-size:23px; line-height:1.3; }
+  .shelf { overflow:visible; position:absolute; left:560px; top:300px; width:460px; }
+  .page { width:178px; height:226px; padding:16px 16px; font-size:22px; line-height:1.15; font-weight:700; top:664px; }
+  .page em { position:absolute; right:16px; bottom:8px; font:700 58px/1 Caveat; color:var(--pen); }
+  .page i { display:block; height:7px; background:#c9cfe0; margin-top:11px; }
+  .page mark { display:block; height:17px; background:#ffd84d; margin-top:11px; }
+  #ans { left:60px; top:956px; width:960px; height:250px; padding:10px 30px 0 124px; background:linear-gradient(90deg,transparent 98px,#e98b98 98px,#e98b98 101px,transparent 101px),repeating-linear-gradient(#fffef9 0 60px,#bcd3ea 60px 62px); }
+  #ans p { font:600 54px/62px Caveat; color:#1b2a5a; }
+  .pen { position:absolute; font:700 41px/.95 Caveat; color:var(--pen); }
+  sup { font-size:.62em; line-height:0; color:var(--pen); font-weight:700; }
+  .foot { position:absolute; left:60px; top:1236px; width:960px; font-size:28px; line-height:1.3; }
+  .foot b { font-weight:800; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <h1>RAG is an <span style="white-space:nowrap">open-book</span> exam.</h1>
+
+  <div class="sheet" id="q"><small>Question 1</small><p>How many days do I have to return a lamp?</p></div>
+
+  <svg class="shelf" id="shelf" viewBox="0 0 460 250" role="img" aria-label="A shelf of books, three of them pulled forward">
+    <rect y="226" width="460" height="18" fill="#6b4a2b"/>
+    <g fill="#8fa0c8"><rect x="8" y="50" width="34" height="176"/><rect x="46" y="72" width="24" height="154"/><rect x="74" y="36" width="40" height="190"/><rect x="164" y="64" width="28" height="162"/><rect x="196" y="44" width="34" height="182"/><rect x="284" y="58" width="30" height="168"/><rect x="318" y="76" width="22" height="150"/><rect x="392" y="40" width="36" height="186"/><rect x="432" y="68" width="24" height="158"/></g>
+    <g fill="#6d80b3"><rect x="74" y="60" width="40" height="12"/><rect x="196" y="70" width="34" height="8"/><rect x="392" y="66" width="36" height="14"/><rect x="8" y="188" width="34" height="8"/><rect x="284" y="184" width="30" height="12"/></g>
+    <g fill="#c8102e"><rect x="120" y="66" width="38" height="184"/><rect x="236" y="54" width="42" height="196"/><rect x="346" y="70" width="38" height="180"/></g>
+    <g fill="#fffef9"><rect x="128" y="92" width="22" height="44"/><rect x="244" y="82" width="26" height="48"/><rect x="354" y="98" width="22" height="44"/></g>
+    <g stroke="#c8102e" stroke-width="5" fill="none" stroke-dasharray="1 12" stroke-linecap="round"><path d="M139 262C120 310 30 310 2 350M257 262C250 300 200 310 193 358M365 262C366 300 384 310 386 350"/></g>
+  </svg>
+
+  <div class="sheet page" id="p1" style="left:470px;transform:rotate(-3deg)">Returns policy<i></i><mark></mark><i></i><i style="width:60%"></i><em>1</em></div>
+  <div class="sheet page" id="p2" style="left:662px;top:676px;transform:rotate(1.5deg)">Lamps and lighting<i></i><mark></mark><i style="width:70%"></i><em>2</em></div>
+  <div class="sheet page" id="p3" style="left:852px;transform:rotate(3deg)">Sale terms<i></i><i></i><mark></mark><i style="width:50%"></i><em>3</em></div>
+
+  <div class="sheet" id="ans"><p>You have 30 days,<sup>1</sup> as long as the lamp is unused and in its box.<sup>2</sup> Sale lamps cannot be returned.<sup>3</sup></p></div>
+
+  <p class="pen" style="left:60px;top:520px;width:380px">1. Search your own documents for pages that match the question.</p>
+  <p class="pen" style="left:60px;top:726px;width:360px">2. Give only those few pages to the model.</p>
+  <p class="pen" style="left:184px;top:1159px;width:800px">3. The answer says which page it came from.</p>
+  <i data-link="#q #shelf" data-from="right" data-to="left" style="color:var(--pen);stroke-width:6px"></i>
+  <b id="top" style="position:absolute;left:749px;top:950px;width:4px;height:4px"></b>
+  <i data-link="#p2 #top" data-from="bottom" data-to="top" data-curve="straight" style="color:var(--pen);stroke-width:6px"></i>
+
+  <p class="foot"><b>Closed book:</b> it answers from memory, and can be sure and wrong. <br><b>Open book:</b> it answers from your pages, and you can check them.</p>
+</main>
+</body>
+</html>

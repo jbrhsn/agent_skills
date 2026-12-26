@@ -1,0 +1,11 @@
+about: cardboard box, package, delivery, parcel, shipping
+main: matte
+box matte: 26 18 20 at 0 9 0; round .35; color #b58a5a
+box matte: 26.1 .3 9.9 at 0 18.1 -5; round .1; color #bd9363
+box matte: 26.1 .3 9.9 at 0 18.1 5; round .1; color #bd9363
+box plastic: 26.3 .1 4.4 at 0 18.32 0; round .04; color #d9c39a
+box plastic: .1 5 4.4 at -13.05 15.8 0; round .04; color #d9c39a
+box plastic: .1 5 4.4 at 13.05 15.8 0; round .04; color #d9c39a
+box paper: 9 5.5 .12 at 5.5 6 -10.02; round .05
+box rubber: 6.4 .5 .1 at 5.5 7 -10.1; round .04
+box rubber: 4.4 .5 .1 at 4.5 5.4 -10.1; round .04

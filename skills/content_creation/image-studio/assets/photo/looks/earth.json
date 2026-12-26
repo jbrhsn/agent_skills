@@ -1,0 +1,12 @@
+{
+  "about": "Terracotta, sand and olive; blues step back.",
+  "for": "interiors, crafts, boho, coffee, deserts, brown clothes",
+  "avoid": "seas and skies that carry the photo",
+  "steps": [
+    {"op": "white_balance", "temp": 10},
+    {"op": "tone", "contrast": 6, "highlights": -20, "blacks": 12},
+    {"op": "hsl", "blue": [-14, -52, 2], "aqua": [-10, -46, 0], "green": [-30, -34, -4], "yellow": [-16, -14, 0], "red": [10, -4, 0], "orange": [-2, 8, -2], "magenta": [14, -30, 0]},
+    {"op": "grade", "shadows": ["#4a3428", 16], "highlights": ["#f0d9b8", 14]}
+  ],
+  "finish": {"grain": 12}
+}

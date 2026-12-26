@@ -1,0 +1,11 @@
+about: microphone, podcast, recording, audio, voice
+main: metal
+spin metal: 0 0, 2.4 0, 2.6 .5, 2.6 3.6, 2.5 5.8, 1.6 7.4, 0 7.9; smooth; round .2; at 0 19 0
+spin dark: 0 0, 2.68 0, 2.72 .1, 2.68 .2, 0 .2; round .05; at 0 19.9 0; row 5 0 .78 0
+spin gold: 0 0, 2.75 0, 2.75 .5, 0 .5; round .1; at 0 18.7 0
+spin dark: 0 0, 2 0, 2.6 .8, 2.6 7, 0 7; round .3; at 0 11.8 0
+tube dark: -3.8 16.4 0 .4, -3.8 11 0 .4, -2 8.8 0 .4, 0 8.6 0 .4, 2 8.8 0 .4, 3.8 11 0 .4, 3.8 16.4 0 .4
+tube dark: -3.8 16 0 .35, -2.4 16 0 .35
+tube dark: 3.8 16 0 .35, 2.4 16 0 .35
+tube metal: 0 .8 0 .55, 0 8.6 0 .55
+spin dark: 0 0, 6 0, 6.2 .4, 5.8 1.1, 1.4 1.5, 0 1.5; round .15

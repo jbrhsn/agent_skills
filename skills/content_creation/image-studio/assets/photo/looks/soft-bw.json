@@ -1,0 +1,11 @@
+{
+  "about": "Black and white with a long, gentle range and a warm paper tone.",
+  "for": "portraits, couples, newborns, quiet moments",
+  "avoid": "photos that only work through colour",
+  "steps": [
+    {"op": "bw", "red": 16, "orange": 18, "yellow": 8, "blue": -10},
+    {"op": "tone", "contrast": 6, "shadows": 14, "blacks": 10, "mids": 10},
+    {"op": "grade", "shadows": ["#3a3027", 10], "highlights": ["#f5ead8", 8]}
+  ],
+  "finish": {"grain": 14}
+}

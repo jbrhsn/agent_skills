@@ -50,13 +50,7 @@
       "packages": ["transformers==4.57.3", "torch==2.16.0", "numpy==2.5.5", "scipy==1.18.1", "pillow==12.3.0", "onnxruntime==1.32.0"],
       "imports": ["torch", "transformers", "numpy", "scipy", "PIL", "onnxruntime"],
       "tools": ["ffmpeg"],
-      "models": ["whisper-base", "yunet"]},
-    "thumbnail": {"download": "about 1.5 GB of tools and 0.4 GB of models, plus what storyboard and render need",
-      "with": ["storyboard", "render"],
-      "packages": ["transformers==4.57.3", "torch==2.16.0", "numpy==2.5.5", "scipy==1.18.1", "pillow==12.3.0", "einops==0.8.2"],
-      "imports": ["torch", "transformers", "numpy", "scipy", "PIL", "einops"],
-      "tools": ["ffmpeg"],
-      "models": ["ben2"]}
+      "models": ["whisper-base", "yunet"]}
   },
   "npm": {"folder": "hyperframes", "packages": ["hyperframes@0.10.63", "gsap@3.15.1", "@ffprobe-installer/ffprobe@2.1.2", "@fontsource-variable/nunito@5.3.1", "@fontsource-variable/inter@5.3.2", "@fontsource-variable/montserrat@5.3.1", "@fontsource-variable/oswald@5.3.1", "@fontsource-variable/playfair-display@5.3.1", "@fontsource-variable/source-serif-4@5.3.2", "@fontsource-variable/jetbrains-mono@5.3.1", "@fontsource-variable/caveat@5.3.1", "@fontsource/patrick-hand@5.3.1", "@fontsource/bebas-neue@5.3.1", "@fontsource-variable/noto-sans-malayalam@5.3.1", "@fontsource-variable/noto-sans-tamil@5.3.1", "@fontsource-variable/noto-sans-devanagari@5.3.2"], "chrome": "159.0.8154.112"},
   "models": [

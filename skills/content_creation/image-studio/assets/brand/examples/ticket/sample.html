@@ -1,0 +1,21 @@
+<!doctype html><html lang="en" data-size="1200x1200"><head><meta charset="utf-8"><title>Night Bus: ticket</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+body{margin:0;width:1200px;height:1200px;overflow:hidden;position:relative;background:var(--second);color:var(--ink);font-family:var(--font-body)}
+.paper{position:absolute;inset:0}
+.no{position:absolute;left:58px;top:-40px;font:var(--display-weight) 850px/1 var(--font-display);letter-spacing:-.045em;color:var(--brand);mix-blend-mode:multiply}
+h1{position:absolute;left:78px;bottom:228px;margin:0;font:var(--display-weight) 128px/.88 var(--font-display);text-transform:uppercase;width:800px}
+.serial{position:absolute;right:42px;top:600px;transform-origin:100% 0;transform:rotate(-90deg) translateY(-56px);font:var(--display-weight) 60px/1 var(--font-display);letter-spacing:.12em;white-space:nowrap}
+.fare{position:absolute;left:80px;top:46px;right:220px;display:flex;justify-content:space-between;font:600 31px/1 var(--font-body);border-bottom:5px solid;padding-bottom:16px}
+.holes{position:absolute;left:74px;top:1010px;width:560px;height:70px;color:var(--second)}
+</style></head><body>
+<svg class="paper" viewBox="0 0 1200 1200"><defs><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".012 .4" numOctaves="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .2  0 0 0 0 .15  0 0 0 .35 -.12"/></filter></defs>
+<path id="p" fill="var(--ground)" d="M0 0H1200V1128l-22 9-31-13-28 17-40-11-24 15-44-16-31 12-35-15-29 18-47-12-26 9-41-14-30 20-38-15-42 11-33-9-27 15-49-17-36 14-31-8-40 16-28-19-45 12-34-9-31 15-42-16-29 13-37-9-28 12-44-15-36 14-27-11-45 9-30-12z"/>
+<rect width="1200" height="1090" filter="url(#g)"/>
+<path d="M1036 0V1124" stroke="var(--second)" stroke-width="7" stroke-dasharray="1 24" stroke-linecap="round"/></svg>
+<div class="fare" data-ok="overlap"><span>Single</span><span>Night fare</span><span>Keep until the end</span></div>
+<div class="no" data-ok="overlap">47</div>
+<h1>The last 47 leaves at 23:52</h1>
+<span class="brand-signature holes"></span>
+<div class="serial">Nº 0052317</div>
+</body></html>

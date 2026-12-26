@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-size="a4">
+<head>
+<meta charset="utf-8">
+<title>Kitchen measures on one jug</title>
+<!--
+Idea in one line: the jug is the table. Every measure sits at its true height in the soup, so you see that 1/3 cup is more than 1/4 before you read it. Mint enamel and tomato soup.
+Scale: 2.36 px for 1 mL, zero at y 620 inside .jug. A4, made to hang on a fridge.
+Page plan: title 40-125; jug and its rows 150-800; lower band 830-1122 with weights left, oven and notes right.
+-->
+<style>
+  .page { --mint:#bfe5d2; --leaf:#0b3b2e; --soup:#e2432a; background:var(--mint); color:var(--leaf); font-family:"Bricolage Grotesque"; font-weight:500; font-size:15.5px; padding:36px 44px }
+  h1 { font-size:62px; font-weight:800; line-height:.9; letter-spacing:-.02em } h2 { font-size:23px; font-weight:800; line-height:1.05; margin-bottom:10px }
+  .jug { position:absolute; left:44px; top:128px; width:706px; height:650px } .jug svg { position:absolute; inset:0 }
+  .m, .hd { position:absolute; left:294px; right:0; white-space:nowrap; height:30px; display:grid; grid-template-columns:98px 70px 120px 1fr; align-items:end; line-height:1.1 }
+  .m { font-size:16.5px } .m b { font-size:25px; font-weight:800; line-height:1 } .m em { font-style:normal; font-weight:700; color:#a52410 } .hd { font-size:14px; font-weight:700 }
+  .low { position:absolute; inset:812px 0 0; background:var(--leaf); color:#fff; padding:26px 44px; display:grid; grid-template-columns:336px 1fr; gap:40px }
+  li { display:flex; align-items:center; gap:10px; height:29px } li span { width:64px } li i { height:17px; background:var(--soup); border-radius:0 5px 5px 0 } li b { font-size:17px }
+  .oven { display:grid; grid-template-columns:repeat(4,1fr); gap:4px 0; margin-bottom:8px } .oven b { font-size:21px; line-height:1; font-weight:800 } .oven span { color:#ffc9bd; font-size:21px; font-weight:700 }
+  .notes { display:grid; gap:7px; margin-top:16px } .notes b { color:var(--mint) }
+</style>
+</head>
+<body>
+<main id="sheet">
+<section class="page">
+  <h1>One jug, every measure</h1>
+  <div class="jug">
+    <svg viewBox="0 0 706 650" width="706" height="650">
+      <defs><clipPath id="in"><path d="M28 14H244V594Q244 620 218 620H54Q28 620 28 594Z"/></clipPath></defs>
+            <path d="M4 6Q20 10 20 34V596Q20 630 54 630H218Q252 630 252 596V14Q252 4 242 4H4Z" fill="#fff"/>
+      <g clip-path="url(#in)"><rect x="28" y="0" width="216" height="630" fill="#e6f5ee"/><path data-wave="28 244 54 5 2 630" fill="#e2432a"/>
+        <ellipse cx="90" cy="120" rx="26" ry="9" fill="#f47a55"/><ellipse cx="190" cy="250" rx="18" ry="7" fill="#f47a55"/><ellipse cx="80" cy="370" rx="20" ry="7" fill="#f47a55"/><path d="M160 88q22-20 40 0q-18 20-40 0z" fill="#2f8f4e"/><path d="M52 210q18-18 34 0q-16 17-34 0z" fill="#2f8f4e"/></g>
+      <g fill="none" stroke="#0b3b2e" stroke-width="2.5"><path d="M36 54H250L290 54H702"/><path d="M36 195H250L290 195H702"/><path d="M36 242H250L290 242H702"/><path d="M36 337H250L290 337H702"/><path d="M36 431H250L290 431H702"/><path d="M36 478H250L290 478H702"/><path d="M36 585H250L290 575H702"/><path d="M36 608H250L290 614H702"/></g>
+    </svg>
+    <div class="hd" style="top:-14px"><span>Measure</span><span></span><span>Same as</span><span>Half of it</span></div>
+    <div class="m" style="top:23px"><b>1 cup</b><span>240 mL</span><span>16 tbsp</span><em>1/2 cup</em></div>
+    <div class="m" style="top:164px"><b>3/4 cup</b><span>180 mL</span><span>12 tbsp</span><em>6 tbsp</em></div>
+    <div class="m" style="top:211px"><b>2/3 cup</b><span>160 mL</span><span>10 tbsp + 2 tsp</span><em>1/3 cup</em></div>
+    <div class="m" style="top:306px"><b>1/2 cup</b><span>120 mL</span><span>8 tbsp</span><em>1/4 cup</em></div>
+    <div class="m" style="top:400px"><b>1/3 cup</b><span>80 mL</span><span>5 tbsp + 1 tsp</span><em>2 tbsp + 2 tsp</em></div>
+    <div class="m" style="top:447px"><b>1/4 cup</b><span>60 mL</span><span>4 tbsp</span><em>2 tbsp</em></div>
+    <div class="m" style="top:544px"><b>1 tbsp</b><span>15 mL</span><span>3 tsp</span><em>1 1/2 tsp</em></div>
+    <div class="m" style="top:583px"><b>1 tsp</b><span>5 mL</span><span></span><em>1/2 tsp</em></div>
+  </div>
+  <div class="low">
+    <div><h2>One cup weighs</h2><ul><li><span>Oats</span><i style="width:55px"></i><b>89 g</b></li><li><span>Flour</span><i style="width:74px"></i><b>120 g</b></li><li><span>Sugar</span><i style="width:123px"></i><b>198 g</b></li><li><span>Dry rice</span><i style="width:123px"></i><b>198 g</b></li><li><span>Butter</span><i style="width:141px"></i><b>227 g</b></li><li><span>Honey</span><i style="width:208px"></i><b>336 g</b></li></ul></div>
+    <div><h2>Oven</h2>
+      <div class="oven"><b>160 °C</b><b>180 °C</b><b>200 °C</b><b>220 °C</b><span>325 °F</span><span>350 °F</span><span>400 °F</span><span>425 °F</span></div>
+      <p>Rounded, as recipes do. Exact: °C × 9 ÷ 5 + 32</p>
+      <div class="notes"><p><b>Fan oven?</b> Set it about 20 °C lower.</p><p><b>Half an egg?</b> Beat it, use 25 g.</p><p><b>Australian recipe?</b> Its cup is 250 mL and its tablespoon is 20 mL. This sheet uses the US cup.</p></div></div>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -76,7 +76,7 @@ If the moment isn't there and the author doesn't supply it, drop a level (Spine 
 | LinkedIn | One moment, one turn, one lesson, laid over the archetype's skeleton. The scene is the hook or line 2 | A two-line moment as the hook or the proof |
 | Medium | Opening scene, a new complication per section, callback at the end. Subheads still state the claims, so suspense sits in how and why, not in what the piece says | Opening scene and callback; the middle stays an explainer |
 | X | One post is one moment and its turn, with the turn last. No setup | The hook, or one line of proof |
-| Image | The instant just before or after the turn, with one clue (`images.md`) | Same, if the picture carries the claim |
+| Image | The instant just before or after the turn, with one clue; suggest it, don't make it | Same, if the picture carries the claim |
 
 ## One moment, four formats
 

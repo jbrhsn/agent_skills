@@ -11,7 +11,7 @@ Spend effort proportional to the change. For a small feature, only the touched a
 1. **Stack and commands:** manifests (`pyproject.toml`, `package.json`, `foundry.toml`, `Cargo.toml`, `go.mod`, Dockerfiles, CI workflows). Note how to install, run, test, lint, deploy. Run the test suite once to learn the baseline (record failures; don't fix them unasked).
 2. **Structure:** top-level folders, entry points, how features are organized, where config and secrets come from.
 3. **Domain:** main entities/models, API routes, background jobs, contracts. Grep for the nouns in the user's idea.
-4. **Conventions:** naming, error handling, test style, patterns already used for similar features. New units must follow them (existing conventions win over `lean-code` defaults).
+4. **Conventions:** naming, error handling, test style, patterns already used for similar features. New units must follow them (existing conventions win over the defaults of any coding skill).
 5. **Constraints and risks:** fragile or untested areas, outdated dependencies, TODO/FIXME hot spots, missing CI checks.
 6. **Existing docs:** README, ADRs, AGENTS.md/CLAUDE.md, existing specs. Reuse, don't duplicate.
 

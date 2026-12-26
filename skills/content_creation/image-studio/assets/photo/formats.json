@@ -1,0 +1,15 @@
+{
+  "instagram": {"size": [1080, 1350], "note": "4:5, the feed default; the profile grid trims it to 3:4 by about 3 % on each side"},
+  "instagram-tall": {"size": [1080, 1440], "note": "3:4, fills the profile grid tile; post it from the app, because scheduling tools may still refuse it"},
+  "story": {"size": [1080, 1920], "note": "9:16 for Stories, Reels covers, TikTok and WhatsApp Status; buttons cover the top 14 % and bottom 20 %"},
+  "square": {"size": [1080, 1080], "note": "1:1, works everywhere, and for product tiles"},
+  "wide": {"size": [1080, 566], "note": "1.91:1, Instagram landscape and link previews; small in a phone feed"},
+  "linkedin": {"size": [1080, 1350], "note": "4:5, takes the most room in the feed"},
+  "facebook": {"size": [1080, 1350], "note": "4:5 feed photo"},
+  "x": {"size": [1600, 900], "note": "16:9, shown without a crop in the timeline"},
+  "pinterest": {"size": [1000, 1500], "note": "2:3 pin"},
+  "thumbnail": {"size": [1280, 720], "note": "16:9 for YouTube"},
+  "avatar": {"size": [800, 800], "note": "1:1, shown as a circle, so keep the corners empty"},
+  "web": {"long_edge": 2048, "note": "the whole frame, for a website or chat"},
+  "full": {"long_edge": 4096, "note": "the whole frame, large, for print or an archive"}
+}

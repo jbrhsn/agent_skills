@@ -1,0 +1,14 @@
+question: Which database should I start with?
+start = What do you need most?
+start > vector : find by meaning
+start > column : add up millions of rows
+start > lookup : one key, very fast
+start > everyday : save and change records
+everyday = Who writes to it?
+everyday > sqlite : one app on one machine
+everyday > postgres : many users at once
+vector = pgvector
+column = DuckDB
+lookup = Redis
+sqlite = SQLite
+postgres = PostgreSQL

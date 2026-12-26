@@ -16,7 +16,8 @@ from common import get_dest
 
 def sync_plugins(dest_dir: Path, selected: list[dict], dry_run: bool = False) -> int:
     files = plug.runtime_files(selected)
-    dest_dir.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        dest_dir.mkdir(parents=True, exist_ok=True)
 
     print("🔄 Syncing OpenCode plugins...")
     print(f"  Source:      {plug.PLUGINS_DIR}\n  Destination: {dest_dir}")

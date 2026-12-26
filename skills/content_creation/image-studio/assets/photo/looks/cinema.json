@@ -1,0 +1,12 @@
+{
+  "about": "Wide-screen film: soft highlights, cool dark tones, quiet colour.",
+  "for": "stories, travel, a person small in a large place",
+  "avoid": "product photos",
+  "steps": [
+    {"op": "curve", "points": [[0, 0.028], [0.2, 0.165], [0.46, 0.44], [0.8, 0.79], [1, 0.94]]},
+    {"op": "color", "saturation": -12, "vibrance": 8},
+    {"op": "grade", "shadows": ["#16384a", 24], "highlights": ["#f2d7ae", 14]},
+    {"op": "glow", "value": 10}
+  ],
+  "finish": {"vignette": 14, "grain": 16}
+}

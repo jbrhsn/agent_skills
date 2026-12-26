@@ -1,6 +1,6 @@
 # From a scaffolded stub to a blog-style chapter
 
-Read this before drafting a complete chapter. It is an original, constructed example of the target shape: a `create-learning-repo` stub whose brief and levels become one conversational article that climbs from first contact to expert judgment, with examples, analogies, and short stories carrying every idea. Take its moves. Do not reuse its topic, people, stories, headings, or sentences.
+Read this before drafting a complete chapter. It is an original, constructed example of the target shape: a scaffolded stub whose brief and levels become one conversational article that climbs from first contact to expert judgment, with examples, analogies, and short stories carrying every idea. Take its moves. Do not reuse its topic, people, stories, headings, or sentences.
 
 ## Contents
 

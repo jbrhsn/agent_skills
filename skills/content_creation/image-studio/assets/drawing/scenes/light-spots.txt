@@ -1,0 +1,3 @@
+pattern: spots
+colors: navy, amber, orange, teal
+quiet: left

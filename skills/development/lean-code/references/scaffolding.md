@@ -12,7 +12,7 @@ Confirm with the user (ask; don't guess):
 - **dapp:** web front end `vite`, `next` or `none`.
 - **rust:** `--kind api` (axum service) or `--kind cli` (clap tool). The toolchain pin defaults to the installed `rustc` major.minor (`--rust` overrides it).
 - Opt-outs: Docker, CI, git hooks are on by default (`--no-docker`, `--no-ci`, `--no-hooks`).
-- Where: `--dir` (default: current directory). The target folder must not exist or must be empty. Repos planned with the `spec-plan` skill keep code under `development/`, so pass `--dir development` there.
+- Where: `--dir` (default: current directory). The target folder must not exist or must be empty. Some repos keep their plan in `docs/` and all code under `development/`; pass `--dir development` there.
 
 Run with `--dry-run` first if the user wants to see the plan.
 

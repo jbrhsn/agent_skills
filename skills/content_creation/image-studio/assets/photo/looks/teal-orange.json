@@ -1,0 +1,12 @@
+{
+  "about": "The film poster palette: cool shadows, warm skin.",
+  "for": "people in a city, travel, cars, action",
+  "avoid": "food, and photos that are mostly skin",
+  "steps": [
+    {"op": "tone", "contrast": 20, "highlights": -14},
+    {"op": "grade", "shadows": ["#0f5f6b", 34], "mids": ["#2b7f86", 8], "highlights": ["#ffb37a", 20]},
+    {"op": "hsl", "blue": [-12, -6, -4], "aqua": [4, 4, 0], "green": [14, -30, -4], "orange": [0, 6, 2]},
+    {"op": "color", "vibrance": 10}
+  ],
+  "finish": {"vignette": 12, "grain": 10}
+}

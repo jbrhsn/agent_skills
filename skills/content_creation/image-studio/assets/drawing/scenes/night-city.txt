@@ -1,0 +1,5 @@
+light: night
+back: city
+middle: lake, calm
+sky: few clouds
+quiet: top

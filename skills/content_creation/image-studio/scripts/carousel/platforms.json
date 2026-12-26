@@ -1,0 +1,4 @@
+{
+ "instagram": {"name": "Instagram", "most": 20, "usual": 10, "text": "instagram caption", "text_most": 2200, "first_line": 100, "profile_grid": true},
+ "linkedin": {"name": "LinkedIn", "most": 300, "usual": 12, "text": "linkedin post", "text_most": 3000, "first_line": 140, "title": "linkedin title", "title_most": 58, "pdf": "carousel.pdf", "pdf_most_mb": 100}
+}

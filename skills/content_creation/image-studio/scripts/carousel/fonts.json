@@ -1,0 +1,15 @@
+{
+ "caveat": {"url": "https://registry.npmjs.org/@fontsource-variable/caveat/-/caveat-5.3.1.tgz", "integrity": "sha512-8fgFbsdZ9haWtTiHyBpojgjfTp+fKiy6zJYS7dLCFS9eY5gm+qbmBk/+u4V0OhfXHR3mokwuyOq5NLqG88rVHA=="},
+ "inter": {"url": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz", "integrity": "sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A=="},
+ "jetbrains-mono": {"url": "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.1.tgz", "integrity": "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg=="},
+ "montserrat": {"url": "https://registry.npmjs.org/@fontsource-variable/montserrat/-/montserrat-5.3.1.tgz", "integrity": "sha512-KlgXE1upHkZ4oVuzjI1RgIvHweICnltgti0Z5UA+Yq9bUuHb/1KL9NSeQlqNWLFNmvyfoeffak00DBmW1XfQRg=="},
+ "noto-sans-devanagari": {"url": "https://registry.npmjs.org/@fontsource-variable/noto-sans-devanagari/-/noto-sans-devanagari-5.3.2.tgz", "integrity": "sha512-ofAB91kO8Nxt/FbV7GPXBN/KLSC9Gi49/b13jbLMmhYeSxxK+LyAVfiYigFtm0WE0VwAuAv5UMYK5dYxvhjWCQ=="},
+ "noto-sans-malayalam": {"url": "https://registry.npmjs.org/@fontsource-variable/noto-sans-malayalam/-/noto-sans-malayalam-5.3.1.tgz", "integrity": "sha512-y9PyFrpualuL3NRYykRio1Nw2BA8EMssuUJVcYQ5wj6wMrTJVWjncj0dxHcXCDl+PNQyl4iXllG3v56RUhIinQ=="},
+ "noto-sans-tamil": {"url": "https://registry.npmjs.org/@fontsource-variable/noto-sans-tamil/-/noto-sans-tamil-5.3.1.tgz", "integrity": "sha512-IShW2ZlFrjBB8vKvfre6Y/kQigbTJDy8r5xVb5UNIhzcH1DqSlBmzjvhoPB/ORcisVeDk6hdUGBsyypqnUsftg=="},
+ "nunito": {"url": "https://registry.npmjs.org/@fontsource-variable/nunito/-/nunito-5.3.1.tgz", "integrity": "sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ=="},
+ "oswald": {"url": "https://registry.npmjs.org/@fontsource-variable/oswald/-/oswald-5.3.1.tgz", "integrity": "sha512-UDeUPQDpMDP9V1PKDAcbP7YOtdy/9Uu3Zardqx9ZOXsqEnlM2zPO0eMyN9M/OTJEGb8M4vkNGyWA63SigYvHhA=="},
+ "playfair-display": {"url": "https://registry.npmjs.org/@fontsource-variable/playfair-display/-/playfair-display-5.3.1.tgz", "integrity": "sha512-mdMgIReoDsChVlJ+HMEVLtSV0TdeMA0mCQxmMuBZhPQvJ2Cz92swOUx7L+f7tgZBj+iJF51auwTsAoItvL+ehw=="},
+ "source-serif-4": {"url": "https://registry.npmjs.org/@fontsource-variable/source-serif-4/-/source-serif-4-5.3.2.tgz", "integrity": "sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg=="},
+ "bebas-neue": {"url": "https://registry.npmjs.org/@fontsource/bebas-neue/-/bebas-neue-5.3.1.tgz", "integrity": "sha512-HGNIidfZwrosUnhuajVMR76AsXsvCXqIAs4/dHcNri/kWXmKBKu08304SgqAIx3FVhLAimwpioSsBgNQGEFC8w=="},
+ "patrick-hand": {"url": "https://registry.npmjs.org/@fontsource/patrick-hand/-/patrick-hand-5.3.1.tgz", "integrity": "sha512-09gcMbAZtSC6L2zNQbG8gzk/F/899zlTAHTaKZk0J3YepQf0q1XLgWlWztijKfXyg/wTOG2psBgsMd+aPMAkAw=="}
+}

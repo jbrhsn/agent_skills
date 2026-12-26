@@ -142,7 +142,8 @@ def install(dest: Path, files: dict[str, str], dry_run: bool = False) -> tuple[i
     Shared by every sync script that installs a composed/translated agent set
     (OpenCode, Claude Code, ...). Returns (synced, skipped).
     """
-    dest.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        dest.mkdir(parents=True, exist_ok=True)
     synced, skipped = 0, 0
     for filename, content in sorted(files.items()):
         if dry_run:

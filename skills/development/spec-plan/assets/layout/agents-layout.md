@@ -5,7 +5,7 @@
 |---|---|
 | `__DOCS__/` | Planning and documentation only: PRD, UI/UX, mockups, SPEC, development plan |
 | `development/` | All source code, tests, and app config, one folder per app (`web/`, `api/`, `contracts/`) |
-| `learnings/` | Optional: the learning track for this project, made with the `create-learning-repo` skill |
+| `learnings/` | Optional: the learning track for this project |
 | `content-creation/` | Optional: posts and articles about the project, one folder per post, plus `voice.md` |
 
 - New source files go under `development/<app>/`, never at the root or in `__DOCS__/`. Planning and notes never go in `development/`.

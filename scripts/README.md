@@ -58,7 +58,15 @@ uv run scripts/sync_all.py                                    # Omit --plugins t
 - `--verify` — after syncing, verify SHA-256 checksums and file parity for every canonical skill across all platforms, verify agent files, and run `opencode debug agent` on OpenCode agents to assert resolved permissions match composition. Unmanaged skills in shared destinations are left alone and do not fail verification.
 
 **Selective skill sync flag:**
-- `--skills <name[,name…]>` — comma-separated list of flattened skill names (e.g. `author-chapter,create-learning-repo`). Only those skills are synced; unknown names are an error. Stale-skill pruning and manifest rewrite are suppressed — the manifest always reflects the full owned set. Combine freely with any `--*-only` flag to target one or more platforms. Agent and plugin syncs are unaffected.
+- `--skills <name[,name…]>` — comma-separated list of flattened skill names (e.g. `author-chapter,create-learning-repo`). Only those skills are synced; unknown names are an error. Nothing is pruned, and the manifest gains the skills that were installed. Combine freely with any `--*-only` flag to target one or more platforms. Agent and plugin syncs are unaffected.
+
+**Replacing a skill you installed by hand:**
+- `--adopt` — a folder in the destination that has the name of one of our skills, but is not in the manifest and differs from ours, belongs to you. The sync skips it, says so and exits with an error. With `--adopt` it is replaced and managed from then on.
+
+**What a skill sync does:**
+- Checks the frontmatter of the skills first (`name` matches the folder, `description` within 1,024 characters, no XML tags) and writes nothing if one is wrong, because platforms may reject such a skill.
+- Compares checksums and copies only skills that changed. `--dry-run` shows the same comparison per skill (`unchanged`, `new`, or the number of files changed, added and removed) and creates nothing.
+- Copies to a temporary folder beside the old version and swaps them at the end, so a failed copy leaves the installed skill as it was.
 
 ### `sync_opencode_skills.py`
 Syncs skills to OpenCode global config (`~/.config/opencode/skills`).
@@ -217,9 +225,9 @@ Sources: [OpenCode agents](https://opencode.ai/docs/agents/), [OpenCode plugins]
 
 ### Skills
 
-All 8 skills from the repository are discovered from `skills/**/SKILL.md` and synced to OpenCode, Bob, Antigravity, Claude Code, and Codex/ChatGPT:
+All 9 skills from the repository are discovered from `skills/**/SKILL.md` and synced to OpenCode, Bob, Antigravity, Claude Code, and Codex/ChatGPT:
 - **2 Agent Session Management**: end-session, init-session
-- **2 Content Creation**: content-crafter, video-studio
+- **3 Content Creation**: content-crafter, image-studio, video-studio
 - **2 Development**: lean-code, spec-plan
 - **2 Learning**: author-chapter, create-learning-repo
 
@@ -252,7 +260,7 @@ Never copied into a destination: `.venv/`, `__pycache__/`, `*.pyc`, `.pytest_cac
 
 ## Skill rename and removal safety
 
-Each skills destination receives `.agent_skills_skills_manifest.json`, which records only folders previously installed by this repository's skill sync. On a later sync, folders in that manifest that no longer exist in the canonical source are pruned. This keeps renamed and removed skills aligned while preserving manually installed skill folders and other shared configuration. A first sync creates the manifest; it does not infer ownership of unrelated existing folders. Verification checks every canonical skill and reports stale manifest-owned folders, while allowing unmanaged skill folders in these shared destinations.
+Each skills destination receives `.agent_skills_skills_manifest.json`, which records only folders previously installed by this repository's skill sync. On a later sync, folders in that manifest that no longer exist in the canonical source are pruned. This keeps renamed and removed skills aligned while preserving manually installed skill folders and other shared configuration. A first sync creates the manifest; it does not infer ownership of existing folders, and one with the name of our skill is left alone unless it is identical or you pass `--adopt`. Verification checks every canonical skill and reports stale manifest-owned folders, while allowing unmanaged skill folders in these shared destinations.
 
 Skill names flatten at the destination, so the sync rejects duplicate folder names across categories before writing. `--dry-run` reports planned stale-folder removal without changing a destination.
 
@@ -278,6 +286,7 @@ Every script supports `--dry-run`.
    ls ~/.claude/skills/ && ls ~/.claude/agents/
    ls ~/.agents/skills/
    ```
+   or let the sync check every file: `uv run scripts/sync_all.py --verify`
 
 ## Environment Setup
 
@@ -315,6 +324,9 @@ ls ~/.config/opencode/plugins/
 opencode debug agent researcher   # look for tools.web_search_tool
 ```
 `@opencode-ai/plugin` must be resolvable from `~/.config/opencode/package.json`.
+
+### "was not installed by this sync and differs"
+The destination holds a skill with the same name that you or another tool put there. Move it away if you want to keep it, or run the sync again with `--adopt` to replace it.
 
 ### Destination Directory Doesn't Exist
 Scripts automatically create destination directories if they don't exist. If you get permission errors, ensure you have write access to `~/.config/`, `~/.bob/`, `~/.gemini/`, `~/.claude/`, and `~/.agents/`.

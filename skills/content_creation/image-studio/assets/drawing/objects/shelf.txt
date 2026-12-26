@@ -1,0 +1,22 @@
+about: bookshelf, bookcase, library, knowledge
+main: wood
+box wood: 66 2.2 19 at 0 1.1 0; round .2
+box wood: 66 2.2 19 at 0 31.1 0; round .2
+box wood: 66 2.2 19 at 0 61.1 0; round .2
+box wood: 2.2 62 19 at -33 31 0; round .2
+box wood: 2.2 62 19 at 33 31 0; round .2
+box wood: 64 60 .8 at 0 31 9; color #5a4030
+box fabric: 3.2 21 15 at -26.4 42.7 0; round .3; color #7a2f2a
+box fabric: 2.4 19 15 at -23.4 41.7 0; round .3; color #2f4a63
+box fabric: 3.8 23 15 at -20.2 43.7 0; round .3; color #c79a4a
+box fabric: 2.6 20 15 at -16.8 42.2 0; round .3; color #4f6b52
+box fabric: 3 22 15 at -13.9 43.2 0; round .3; color #e0d6bf
+box fabric: 2.2 18.5 15 at -11.1 41.5 0; round .3; color #8a4a35
+box fabric: 3.6 20 15 at 9.8 12.2 0; round .3; color #33475a
+box fabric: 2.6 22 15 at 13.1 13.2 0; round .3; color #b5623f
+box fabric: 3 19 15 at 16.0 11.7 0; round .3; color #d9cdb4
+box fabric: 2.4 21 15 at 18.8 12.7 0; round .3; color #5a6b4f
+box fabric: 3.4 23 15 at 21.9 13.7 0; round .3; color #6a3b4a
+spin terracotta: 0 0, 3.6 0, 4.8 7, 4.4 7.4, 0 6.6; round .2; at 14 32.2 0
+ball leaf: 11 10 11 at 14 43 0; rough 2.4; grain .3
+spin gloss: 0 0, 4 0, 5.2 4, 3 9, 1.8 12, 2.4 14, 2 14, 0 13; smooth; at -16 2.2 0; color #d8d2c4

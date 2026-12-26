@@ -28,7 +28,7 @@ Contents: 1 Section guide · 2 Choosing the stack · 3 Diagrams · 4 Decisions �
 ## 2. Choosing the stack
 
 - If the user mandated a stack, record it and move on.
-- If the `lean-code` skill is installed, use its defaults (Python: uv/FastAPI; TypeScript: Node LTS, pnpm, Hono; React: Vite or Next.js; Solidity: Foundry; Rust: Cargo with axum or clap) and its scaffold commands for Phase 1 (with `--dir development`). Don't restate its coding rules; reference them.
+- Check whether an available skill writes and scaffolds code for this stack. If so, use its defaults and its scaffold commands for Phase 1 (target folder `development/`), and refer to its coding rules instead of restating them. If not, take these defaults unless the user has a preference: Python: uv/FastAPI; TypeScript: Node LTS, pnpm, Hono; React: Vite or Next.js; Solidity: Foundry; Rust: Cargo with axum or clap.
 - Pick a styling approach that expresses the `uiux.md` §7 tokens directly (CSS variables, or a Tailwind theme built from them), so the built UI matches the approved mockups instead of drifting toward a library's default look.
 - Otherwise choose mainstream, well-maintained options and ask the user about any choice that is costly to reverse: database, auth provider, hosting, LLM provider, chain, monorepo vs separate repos.
 - Prefer fewer moving parts: one deployable, one database, managed services over self-hosted until NFRs demand otherwise.
@@ -51,7 +51,7 @@ Record every decision made during clarification or design, including agent-chose
 
 This section is the project's standing instructions for coding agents. Keep it short and concrete:
 
-- Coding rules: "Follow the `lean-code` skill" or 5-10 project-specific rules.
+- Coding rules: 5-10 project-specific rules. If an available coding skill covers the general ones, write "General rules: follow the installed coding skill" and list only what is special here.
 - Commands: setup, run, test, lint, type-check, full verify (one line each, copy-pasteable).
 - Definition of done for any unit: tests for its ACs pass, verify green, unit status and docs updated, one commit per unit that names its ID (`U07: ...`).
 - Boundaries: code goes under `development/<app>/` and planning under `docs/` (when the repo uses that layout); files or areas agents must not modify, secrets handling, when to stop and ask (new dependency with cost, schema change outside the unit, failing test they didn't cause).

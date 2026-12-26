@@ -1,0 +1,10 @@
+{
+  "about": "Neutral, bright and crisp; the light of the photo, only better.",
+  "for": "almost everything, and brands that want to look honest",
+  "avoid": "photos that live from darkness",
+  "steps": [
+    {"op": "tone", "contrast": 14, "shadows": 16, "highlights": -12, "whites": 10},
+    {"op": "clarity", "value": 8},
+    {"op": "color", "vibrance": 14}
+  ]
+}

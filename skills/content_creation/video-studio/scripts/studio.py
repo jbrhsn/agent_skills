@@ -28,8 +28,6 @@ def stands(v):
         out.append(("render", ["produce.py", "next", "--dir", v / "production"]))
     elif (v / "storyboard").is_dir():
         out.append(("storyboard", ["storyboard.py", "next", "--dir", v / "storyboard"]))
-    if (v / "thumbnail").is_dir():
-        out.append(("thumbnail", ["thumb.py", "next", "--dir", v]))
     if (v / "shorts" / "_work" / "source.json").is_file():
         out.append(("shorts", ["shorts.py", "next", "--dir", v / "shorts"]))
     return out
@@ -52,7 +50,7 @@ def show_next(v):
         print(f"{v}\n- no flow of this skill was begun here" + (f"; files: {', '.join(files[:12])}" if files else "") + ("; raw/ is there, which is for the flow edit" if (v / "raw").is_dir() else "")
               + "\n\nNEXT  choose the flow in SKILL.md, section 1, by what the user wants")
         return
-    lines, silent = {}, []
+    silent = []
     for flow, cmd in found:
         r = neighbour(*cmd, quiet=True)
         text = (r.stdout + r.stderr).strip()
@@ -63,9 +61,8 @@ def show_next(v):
         print(f"== {flow} (guide: flows/{flow}.md)\n{text}\n")
         if re.search(r"step 6|[Cc]lips:", text) and flow == "edit":
             print("guide for the clips and the film: flows/render.md\n")
-        lines[flow] = text
-    if (v / "production" / "final.mp4").is_file() and "thumbnail" not in lines:
-        print("The film is finished and has no thumbnail; offer one (flows/thumbnail.md).")
+    if (v / "production" / "final.mp4").is_file() and not (v / "thumbnail").is_dir():
+        print("The film is finished and has no thumbnail. This skill does not make one: if you have a skill that does, offer it.")
     if len(found) > 1:
         print("Several flows were used here. Go on with the one the user asks about; otherwise with the last one whose NEXT is not finished.")
     if silent:

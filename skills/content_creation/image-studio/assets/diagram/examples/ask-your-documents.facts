@@ -1,0 +1,17 @@
+question: How does an AI answer from your own documents?
+# made once, before anyone asks
+documents > pieces : cut up
+pieces > index : by meaning
+# every time someone asks
+question > index : looks for
+index > model : 3 best pieces
+question > model : the question too
+model > answer : writes
+documents = Your documents
+model = Language model
+
+step 1: documents, pieces "Your documents are cut into short pieces."
+step 2: index "Each piece is filed by what it means."
+step 3: question, question > index "A question comes in, and the index looks for close meanings."
+step 4: model, index > model, question > model "The model gets the question and the three best pieces."
+step 5: answer "It writes an answer from those pieces and names the page."

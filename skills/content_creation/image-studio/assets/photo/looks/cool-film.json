@@ -1,0 +1,12 @@
+{
+  "about": "Cool film with green shadows and clean skin.",
+  "for": "streets, rain, architecture, night trains",
+  "avoid": "food, golden light",
+  "steps": [
+    {"op": "curve", "points": [[0, 0.03], [0.2, 0.18], [0.46, 0.46], [0.8, 0.83], [1, 0.975]], "channel": "rgb"},
+    {"op": "white_balance", "temp": -9},
+    {"op": "hsl", "green": [14, -18, -2], "yellow": [-6, -18, 0], "blue": [-14, -8, 2], "orange": [0, -4, 4]},
+    {"op": "grade", "shadows": ["#1e5a58", 20], "highlights": ["#e9f0dc", 10]}
+  ],
+  "finish": {"grain": 22}
+}

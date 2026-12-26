@@ -1,0 +1,5 @@
+about: smartphone on a stand, mobile
+main: dark
+box dark: 7.4 15.6 .8 at 0 8.6 0; turn 12 0 0; round .38
+box screen: 6.9 15 .1 at 0 8.6 -.4; turn 12 0 0; round .04
+box wood: 9 2 7 at 0 1 0; round .4

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-size="1080x1350">
+<head>
+<title>One query is still slow</title>
+<style>
+#canvas { --mark:#0f3d91; background:#f2f3f5; color:#17191d; font-family:Bitter;
+  display:flex; flex-direction:column; padding:72px 64px 62px; }
+h1 { font-size:84px; line-height:1.02; font-weight:750; letter-spacing:-.02em; }
+.sub { font-size:34px; line-height:1.35; margin:26px 0 40px; }
+.sc-table { font-size:34px; }
+.sc-table th { font-size:28px; font-weight:600; border-bottom:4px solid #17191d; }
+.sc-table td { border-bottom:1px solid #b9bdc6; padding:.52em .4em; }
+.sc-barred { width:42%; --bar:#b7bdca; }
+.sc-lit { font-weight:800; color:#0f3d91; } .sc-lit .sc-barred { --bar:#9db8ee; }
+.sc-dim { opacity:1; }
+.end { margin-top:auto; font-size:38px; line-height:1.3; font-weight:600; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <h1>Top customers still takes 29 seconds</h1>
+  <p class="sub">Seconds per query, before and after the change</p>
+  <div data-table="files/query_times.csv" data-cols="Query,Before (s),After (s)" data-sort="After (s) down" data-bar="After (s)" data-lit="Top customers"></div>
+  <p class="end">It still opens 1,312 of 1,840 files. The other seven finish in under 13 seconds.</p>
+</main>
+</body>
+</html>

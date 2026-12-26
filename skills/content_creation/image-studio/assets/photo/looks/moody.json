@@ -1,0 +1,13 @@
+{
+  "about": "Dark, quiet and rich, with muted greens and one warm accent.",
+  "for": "forests, rain, cafes, coffee, autumn, men in coats",
+  "avoid": "children parties, clinics, bright products",
+  "steps": [
+    {"op": "exposure", "ev": -0.32},
+    {"op": "tone", "contrast": 16, "highlights": -28, "shadows": 6, "blacks": 6},
+    {"op": "hsl", "green": [10, -42, -14], "yellow": [-10, -26, -8], "blue": [-6, -26, -8], "orange": [-2, 4, 2]},
+    {"op": "grade", "shadows": ["#1f3a3f", 18], "highlights": ["#e8c9a0", 12]},
+    {"op": "clarity", "value": 10}
+  ],
+  "finish": {"vignette": 22, "grain": 14}
+}

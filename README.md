@@ -8,7 +8,7 @@
 
 Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Google Antigravity, and IBM Bob. One repo is the source of truth; sync scripts push it to every platform.
 
-**8 skills** · **3 base agents** · **1 opt-in plugin**
+**9 skills** · **3 base agents** · **1 opt-in plugin**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6D45EE.svg)](./LICENSE)
 
@@ -61,12 +61,15 @@ Plan a build as spec-driven docs, then write the code lean. lean-code covers Pyt
 
 ### [Content Creation](./skills/content_creation/)
 
-content-crafter turns a draft into a LinkedIn post, a Medium article, or X posts, rates a post's virality, and mines rough notes for ideas. video-studio does everything for video: topic, script, voice, storyboard, film, Shorts, titles, and thumbnail.
+Each skill owns one area. content-crafter writes: a LinkedIn post, a Medium article, or X posts from your draft, plus virality reviews and idea mining. image-studio makes every still picture, from logos, thumbnails and carousels to diagrams and edited photos. video-studio makes films: topic, script, voice, storyboard, film, Shorts, titles and description.
 
 <p align="center">
   <a href="./skills/content_creation/content-crafter/README.md"><img src="./assets/readme/card-content-crafter.svg" alt="content-crafter: Adapts your draft for LinkedIn, Medium or X, in your own voice." width="49%"></a>
-  <a href="./skills/content_creation/video-studio/README.md"><img src="./assets/readme/card-video-studio.svg" alt="video-studio: Makes videos on your computer, from idea and script to film, Shorts and thumbnail." width="49%"></a>
+  <a href="./skills/content_creation/image-studio/README.md"><img src="./assets/readme/card-image-studio.svg" alt="image-studio: Makes and edits still pictures: logos, thumbnails, carousels, diagrams, photos and more." width="49%"></a>
+  <a href="./skills/content_creation/video-studio/README.md"><img src="./assets/readme/card-video-studio.svg" alt="video-studio: Makes videos on your computer, from idea and script to film, Shorts and upload text." width="49%"></a>
 </p>
+
+Every skill works alone. When a job needs something outside its area, the skill tells the agent to look for an installed skill that does it, and what to do if there is none, so the skills add up without depending on each other.
 
 ---
 
@@ -108,7 +111,7 @@ Requires [`uv`](https://docs.astral.sh/uv/) — the scripts carry PEP 723 header
 
 ```bash
 uv run scripts/sync_all.py                     # everything, to all five platforms
-uv run scripts/sync_all.py --dry-run           # preview, write nothing
+uv run scripts/sync_all.py --dry-run           # preview: new, changed and unchanged skills, writes nothing
 uv run scripts/sync_all.py --opencode-only     # one platform (flags are mutually exclusive)
 
 uv run scripts/sync_all.py --list-plugins                       # what's available
@@ -136,7 +139,7 @@ OPENCODE_SKILLS=/custom/path uv run scripts/sync_opencode_skills.py
 
 Bob gets skills only — its custom-agent config format isn't publicly documented enough to target confidently. Per-script details: [`scripts/README.md`](./scripts/README.md).
 
-> These are **shared** config directories, not ours alone. Syncing only ever replaces individual skill folders, and agent/plugin pruning is scoped to a `.agent_skills_manifest.json` recording what this tooling wrote. `~/.gemini/config/AGENTS.md` is the one full-overwrite exception — edit it in this repo, not in place.
+> These are **shared** config directories, not ours alone. Syncing only ever replaces individual skill folders, skips those that did not change, and leaves a same-named skill it did not install alone unless you pass `--adopt`. Agent/plugin pruning is scoped to a `.agent_skills_manifest.json` recording what this tooling wrote. `~/.gemini/config/AGENTS.md` is the one full-overwrite exception — edit it in this repo, not in place.
 
 ### Install manually
 
@@ -178,6 +181,7 @@ The workflow phases and constraints are platform-agnostic — only the loading m
 skills/{category}/{skill-name}/
 ├── SKILL.md        ← agent-facing prompt, YAML frontmatter + body
 ├── README.md       ← human guide: triggers, workflow, limitations
+├── flows/          ← optional: one guide per job, for skills that cover several
 ├── references/     ← optional: guides, checklists, rubrics the skill loads on demand
 ├── assets/         ← optional: templates the skill writes from
 └── scripts/        ← optional: programs the skill runs
@@ -185,7 +189,7 @@ skills/{category}/{skill-name}/
 
 Banners and diagrams used by the READMEs live in [`assets/readme/`](./assets/readme/), outside the skill folders so they never sync.
 
-Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install. `video-studio` is the exception: its setup downloads pinned tools and models into `assets/tools/` and `assets/models/` at the root of the repo you use it in, and asks before it does.
+Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install. `image-studio` and `video-studio` are the exceptions: their setup downloads pinned tools and models into `assets/tools/` and `assets/models/` at the root of the repo you use them in, shares them between the two, and tells you the size first.
 
 > **Skills improve through real use.** Each one is written to get above-average results from small models, then revised from feedback gathered in real sessions.
 

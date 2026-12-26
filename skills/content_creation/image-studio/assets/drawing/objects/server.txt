@@ -1,0 +1,14 @@
+about: server, server rack, data center, database, hosting, cloud
+main: dark
+box dark: 30 47 28 at 0 24.5 0; round .6
+cut box: 26.6 43 4 at 0 24.5 -14; round .1
+box plastic: 26 7.6 6 at 0 7.4 -9.6; round .3; row 5 0 8.5 0
+box dark: 13 .5 .3 at -4.5 9 -12.7; row 5 0 8.5 0
+box dark: 13 .5 .3 at -4.5 7.4 -12.7; row 5 0 8.5 0
+box dark: 13 .5 .3 at -4.5 5.8 -12.7; row 5 0 8.5 0
+ball light: 1 1 .7 at 10.6 7.4 -12.7; row 5 0 8.5 0; color #35e07a
+ball light: 1 1 .7 at 8.2 7.4 -12.7; row 5 0 8.5 0; color #3aa0ff
+box rubber: 4 1 4 at -11 .5 -10
+box rubber: 4 1 4 at 11 .5 -10
+box rubber: 4 1 4 at -11 .5 10
+box rubber: 4 1 4 at 11 .5 10

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-size="share">
+<head>
+<meta charset="utf-8">
+<title>Precision and recall with one net</title>
+<!--
+Idea in one line: a classifier is a fishing net. Every count in every formula can be pointed at in the pond: 6 fish and 2 boots in the net, 4 fish and 8 boots outside.
+Page plan: title 44-140; pond 170-700 over the full width, net circle centre 400,430 radius 232; formulas 730-1310, one row each: question, formula, numbers, result.
+-->
+<style>
+  .page { --sea:#53c7c4; --deep:#052f38; --fish:#ff6a13; background:#eefaf7; color:var(--deep); font-family:Archivo; font-weight:550; font-size:28px }
+  .pond { position:absolute; inset:0 0 auto; height:668px; background:var(--sea) } .pond svg { position:absolute; inset:0 }
+  h1 { position:absolute; left:60px; top:40px; font-size:86px; font-stretch:112%; font-weight:850; line-height:.9; letter-spacing:-.03em }
+  .tag { position:absolute; line-height:1.1; font-weight:700; background:var(--deep); color:#fff; padding:7px 14px }
+  .forms { position:absolute; inset:668px 0 0; padding:16px 60px 40px; display:grid; align-content:space-between }
+  .f { display:grid; grid-template-columns:350px 1fr auto; gap:0 24px; align-items:start; border-bottom:4px solid var(--deep); padding-bottom:26px } .f:last-child { border:0; padding:0 }
+  h2 { font-size:40px; font-stretch:112%; font-weight:850; line-height:1 } .f p { line-height:1.14; margin-top:2px } .f .u { grid-column:2/-1; margin:0 } .f > div:first-child { grid-row:span 2 }
+  code { display:block; font-size:26px; font-weight:700; line-height:1.4; white-space:nowrap } .n { font-weight:500 }
+  strong { font-size:66px; font-weight:850; font-stretch:85%; line-height:.95; color:#b93f00 }
+</style>
+</head>
+<body>
+<main id="sheet">
+<section class="page">
+  <div class="pond">
+    <svg viewBox="0 30 1080 668" width="1080" height="668">
+      <defs>
+        <g id="fish"><path d="M-46 0C-26-30 14-32 36-4L62-24Q56 0 62 24L36 4C14 32-26 30-46 0Z" fill="#ff6a13"/><path d="M-12-22Q0 0-12 22" fill="none" stroke="#fff" stroke-width="8"/><path d="M14-20Q24 0 14 20" fill="none" stroke="#fff" stroke-width="6"/><circle cx="-30" cy="-5" r="5" fill="#052f38"/></g>
+        <g id="boot"><path d="M-22-36H12V4Q16 12 34 14Q44 18 42 32H-22Z" fill="#6b3f22"/><path d="M-26-40H16V-26H-26Z" fill="#8f5a34"/><path d="M-24 30H44V40H-24Z" fill="#2f1b0e"/></g>
+        <pattern id="mesh" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H34M0 0V34" stroke="#fff" stroke-width="3" fill="none" opacity=".75"/></pattern>
+      </defs>
+      <path data-wave="0 1080 180 8 9 712" fill="#38b3b4"/>
+      <path d="M610 332L1080 150" stroke="#7a4a24" stroke-width="20"/><path d="M610 332L1080 150" stroke="#a9713f" stroke-width="7" transform="translate(-2 -5)"/>
+      <circle cx="400" cy="430" r="232" fill="#8be0da"/>
+      <use href="#fish" transform="translate(262 350) scale(1 1)"/><use href="#fish" transform="translate(400 300) scale(-1 1)"/><use href="#fish" transform="translate(530 372) scale(1 1)"/><use href="#fish" transform="translate(300 470) scale(-1 1)"/><use href="#fish" transform="translate(452 455) scale(1 1)"/><use href="#fish" transform="translate(392 560) scale(1 1)"/><use href="#fish" transform="translate(760 330) scale(1 1)"/><use href="#fish" transform="translate(930 440) scale(-1 1)"/><use href="#fish" transform="translate(730 590) scale(1 1)"/><use href="#fish" transform="translate(960 640) scale(-1 1)"/><use href="#boot" transform="translate(540 480) rotate(12)"/><use href="#boot" transform="translate(272 565) rotate(-14)"/><use href="#boot" transform="translate(90 300) rotate(-10)"/><use href="#boot" transform="translate(880 290) rotate(14)"/><use href="#boot" transform="translate(1010 330) rotate(-18)"/><use href="#boot" transform="translate(690 430) rotate(8)"/><use href="#boot" transform="translate(1000 555) rotate(20)"/><use href="#boot" transform="translate(850 645) rotate(-8)"/><use href="#boot" transform="translate(80 480) rotate(12)"/><use href="#boot" transform="translate(110 640) rotate(-6)"/>
+      <circle cx="400" cy="430" r="232" fill="url(#mesh)"/><circle cx="400" cy="430" r="232" fill="none" stroke="#fff" stroke-width="14"/>
+    </svg>
+    <h1>One net, four scores</h1>
+    <span class="tag" style="left:206px;top:584px" data-ok="cover">In the net: 6 fish (TP), 2 boots (FP)</span>
+    <span class="tag" style="left:706px;top:436px;background:#fff;color:var(--deep)" data-ok="cover">Got away: 4 fish (FN)<br>Left out: 8 boots (TN)</span>
+  </div>
+  <div class="forms"><div class="f"><div><h2>Precision</h2><p>Of what I caught, how much was fish?</p></div><div><code>TP / (TP + FP)</code><code class="n">6 / (6 + 2)</code></div><strong>75%</strong><p class="u"><b>Use it when</b> a false alarm costs a lot</p></div><div class="f"><div><h2>Recall</h2><p>Of all the fish, how many did I catch?</p></div><div><code>TP / (TP + FN)</code><code class="n">6 / (6 + 4)</code></div><strong>60%</strong><p class="u"><b>Use it when</b> a miss costs a lot</p></div><div class="f"><div><h2>F1 score</h2><p>One number that is low when either is low</p></div><div><code>2TP / (2TP + FP + FN)</code><code class="n">12 / (12 + 2 + 4)</code></div><strong>67%</strong><p class="u"><b>Use it when</b> you need one score for both</p></div><div class="f"><div><h2>Accuracy</h2><p>Of all things, how many did I sort right?</p></div><div><code>(TP + TN) / all</code><code class="n">(6 + 8) / 20</code></div><strong>70%</strong><p class="u"><b>Use it when</b> fish and boots are about equal</p></div></div>
+</section>
+</main>
+</body>
+</html>

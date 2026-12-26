@@ -19,7 +19,7 @@ The one firm rule is truth. Results, stories, numbers and quotes come from the u
 
 ## Steps
 
-1. **Read the source:** the file the user names, else `topic.md` or a draft in the video's folder. In an idea scaffold made by the content-crafter skill, only the text under `## Your draft` is the user's; what stands above it is direction.
+1. **Read the source:** the file the user names, else `topic.md` or a draft in the video's folder. In an idea scaffold, a draft with a `## Your draft` heading, only the text under `## Your draft` is the user's; what stands above it is direction.
 2. **Look for the author.** Does the source hold something they did, and something they believe? If either is missing, or a true moment needs telling, read `references/script_author.md`. Ask before the setup message, because directions built from their answers are ones no other channel can offer. If they would rather go without, or said to just write it, carry on from general knowledge and list the claims to check.
 3. **Read the author's `voice.md`,** in `content-creation/` at the root of the repo or else at the root itself. If it is missing or still says `TEMPLATE`, ask for a paragraph that sounds like them. If they want neither, write in a plain spoken voice.
 4. **Send the setup message** below, unless the request already settles it or says to just write.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-size="1920x1080">
+<head>
+<meta charset="utf-8">
+<title>On Pluto you could jump over a giraffe</title>
+<style>
+  /* 100 px = 1 m, ground at y 980. Height = 0.5 m x 9.8 / gravity. */
+  #canvas { background:#cfe0d6; color:#17120f; font-family:Archivo; font-size:30px; line-height:1.25; }
+  .art { position:absolute; inset:0; }
+  h1 { position:absolute; left:80px; top:66px; width:1130px; font-size:122px; line-height:.9; font-weight:900; font-stretch:112%; letter-spacing:-.03em; }
+  .lead { position:absolute; left:84px; top:470px; width:620px; font-size:32px; font-weight:500; }
+  text { font-family:Archivo; fill:#17120f; }
+  .m { font-size:46px; font-weight:900; font-stretch:80%; text-anchor:middle; }
+  .big { font-size:170px; text-anchor:end; font-stretch:100%; letter-spacing:-.03em; }
+  .w { font-size:32px; font-weight:700; text-anchor:middle; fill:#fff; }
+  .src { font-size:21px; fill:#ffe5d8; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <svg class="art" viewBox="0 0 1920 1080">
+    <defs>
+      <!-- jumper, 1.7 m tall, feet at 0,0 -->
+      <g id="j" fill="none" stroke="#17120f" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="-158" r="20" fill="#17120f" stroke="none"/>
+        <path d="M2-112-6-66" stroke-width="33"/><path d="M0-112-38-136-50-174M6-112 46-134 62-170"/>
+        <path d="M-10-60-36-34-24-4M0-60 28-40 14-8"/>
+      </g>
+    </defs>
+    <rect y="980" width="1920" height="100" fill="#b83d22"/><rect y="979" width="1920" height="9" fill="#fff"/>
+    <!-- giraffe, 5.5 m -->
+    <g transform="translate(1440 980)">
+      <g stroke="#d98a1f" stroke-linecap="round" fill="none"><path d="M-66-210-72-8M-34-200-30-8M52-214 48-8M82-214 92-8" stroke-width="22"/><path d="M66-262 128-480" stroke-width="44"/><path d="M-84-250-104-150" stroke-width="8"/></g>
+      <path fill="#d98a1f" d="M-92-262C-60-300 40-306 98-290 112-250 104-206 84-196 20-176-60-176-84-200Z"/>
+      <path fill="#d98a1f" d="M104-506C120-540 150-538 164-522L206-486C208-474 196-468 184-472L136-470Z"/><path d="M128-526 124-549M144-530 144-550" stroke="#7a4310" stroke-width="8" stroke-linecap="round"/><circle cx="152" cy="-506" r="5" fill="#17120f"/>
+      <g fill="#7a4310"><path d="M-66-258-34-270-26-238-56-228ZM-14-274 20-276 22-246-8-240ZM36-272 68-268 62-238 40-242ZM-44-218-12-226-8-200-38-198ZM8-226 40-226 40-202 12-202ZM74-298 92-304 96-280 80-276ZM86-352 106-356 108-330 90-328ZM98-404 118-408 118-382 102-380ZM112-450 130-452 130-430 114-428Z"/></g>
+      <text class="m" x="36" y="-568" style="font-size:34px">Giraffe, 5.5 m</text>
+    </g>
+    <g stroke="#17120f" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round">
+      <path d="M770 976V852M1010 976V680M1760 976V286"/></g>
+    <use href="#j" x="130" y="959"/><use href="#j" x="340" y="935"/><use href="#j" x="550" y="930"/><use href="#j" x="770" y="848"/><use href="#j" x="1010" y="674"/><use href="#j" x="1760" y="280"/>
+    <g fill="#17120f" opacity=".22"><ellipse cx="130" cy="984" rx="48" ry="7"/><ellipse cx="340" cy="984" rx="45" ry="7"/><ellipse cx="550" cy="984" rx="44" ry="7"/><ellipse cx="770" cy="984" rx="38" ry="6"/><ellipse cx="1010" cy="984" rx="30" ry="6"/><ellipse cx="1760" cy="984" rx="22" ry="5"/></g>
+    <text class="m" x="130" y="754">21 cm</text><text class="m" x="340" y="730">45 cm</text><text class="m" x="550" y="725">50 cm</text><text class="m" x="770" y="642">1.3 m</text><text class="m" x="1010" y="468">3.1 m</text>
+    <text class="m big" x="1660" y="236">7 m</text>
+    <text class="w" x="130" y="1026">Jupiter</text><text class="w" x="340" y="1026">Neptune</text><text class="w" x="550" y="1026">Earth</text><text class="w" x="770" y="1026">Mars</text><text class="w" x="1010" y="1026">Moon</text><text class="w" x="1760" y="1026">Pluto</text>
+    <text class="src" x="1110" y="1019">Gravity: NASA planetary fact sheet. No spacesuit, no air.<tspan x="1110" dy="29">Jupiter and Neptune have no ground, so pretend.</tspan></text>
+  </svg>
+  <h1>On Pluto you could jump<br>over a giraffe.</h1>
+  <p class="lead">Take a jump that lifts your feet 50 cm on Earth. The same push on other worlds goes this high.</p>
+</main>
+</body>
+</html>

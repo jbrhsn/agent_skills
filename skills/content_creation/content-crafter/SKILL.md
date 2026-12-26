@@ -1,17 +1,19 @@
 ---
 name: content-crafter
-description: Turns a draft (draft.md by default) or just a topic into a LinkedIn post, Medium article, or set of X posts in the author's voice, interviewing them when it lacks their experience. Also writes AI image prompts for posts, rates a post's virality and rewrites it from that review, and mines rough notes or brainstorming answers into post ideas. Use when asked to write, rewrite, or adapt content for LinkedIn, Medium, or X; to make a post or article read like a story; to rate or improve a post's virality, shareability, or reach; or to mine notes or brainstorm for post ideas. Not for anything about a video, such as its script, title, description, or thumbnail (use video-studio), product or feature ideas (use spec-plan), teaching chapters (use author-chapter), or learning roadmaps (use create-learning-repo).
+description: Turns a draft (draft.md by default) or just a topic into a LinkedIn post, Medium article, or set of X posts in the author's voice, interviewing them when it lacks their experience. Also rates a post's virality and rewrites it from that review, and mines rough notes or brainstorming answers into post ideas. Use when asked to write, rewrite, or adapt content for LinkedIn, Medium, or X; to make a post or article read like a story; to rate or improve a post's virality, shareability, or reach; or to mine notes or brainstorm for post ideas. Not for making pictures, carousels, or image prompts, anything about a video such as its script, title, or description, product or feature ideas, teaching chapters, or learning roadmaps.
 ---
 
 # Content Crafter
 
 ## Outcome
 
-A piece the author would publish under their own name without rewriting it: `linkedin_post.md`, `medium_article.md` with `medium_notes.md` (the author's publishing guide), or `x_posts.md` (2-5 distinct posts by default, each with posting notes), saved in the draft folder and written in the voice `voice.md` defines. When the request mentions images, also `image_prompts.md`. The final chat message names any gap the draft could not fill.
+A piece the author would publish under their own name without rewriting it: `linkedin_post.md`, `medium_article.md` with `medium_notes.md` (the author's publishing guide), or `x_posts.md` (2-5 distinct posts by default, each with posting notes), saved in the draft folder and written in the voice `voice.md` defines. The final chat message names any gap the draft could not fill.
 
 The same skill mines notes into post ideas, and rates a finished post's virality and then rewrites it on request (see "Modes").
 
-**Out of scope:** video, other platforms (Substack, newsletters, blogs, Threads, Bluesky), and proofreading. Everything about a video, from the idea and script to the title and thumbnail, belongs to the video-studio skill, also when it starts from a draft or post made here. For another platform, say this skill supports only LinkedIn, Medium, and X, and help with ordinary writing if the user still wants it. Proofread without this skill.
+**Out of scope:** making pictures (images, carousels, diagrams, image prompts), anything about a video, other platforms (Substack, newsletters, blogs, Threads, Bluesky), and proofreading. This skill still says which picture would serve a post, because that is part of the writing. For another platform, say this skill supports only LinkedIn, Medium, and X, and help with ordinary writing if the user still wants it. Proofread without this skill.
+
+**Work that belongs elsewhere.** This skill is complete for written posts. When the user also wants something outside it, such as a picture for the post or a video from the same draft, finish and save the piece first. Then look through the skills you have for one that does that work, by what it does, and go on with it, giving it the path of the saved piece. If there is none, say so in one line and hand over what you know (for a picture, the brief in step 10). Never start such work unasked.
 
 ## What a good piece looks like
 
@@ -43,7 +45,7 @@ These protect the author's name and work. Everything else in this skill is a def
 
 ## Story check
 
-Run this on everything the skill writes, including images. Ask what a story would do for this reader, then pick a level:
+Run this on everything the skill writes. Ask what a story would do for this reader, then pick a level:
 
 | Level | When | Example |
 |---|---|---|
@@ -59,9 +61,9 @@ Run this on everything the skill writes, including images. Ask what a story woul
 ## File locations
 
 - **Project root:** the root of the current Git repository, or the working directory outside one.
-- **Content home:** `<project root>/content-creation/` when that folder exists, else the project root. Repos laid out by the `spec-plan` skill keep docs, code, and content in separate top-level folders, and the author's writing belongs with the content, not beside the code.
+- **Content home:** `<project root>/content-creation/` when that folder exists, else the project root. Some repos keep docs, code, and content in separate top-level folders, and the author's writing belongs with the content, not beside the code.
 - **Draft folder:** the directory holding the source draft, however deep. For `posts/2026/launch/draft.md` it is `posts/2026/launch/`.
-- Everything this skill writes goes in the draft folder: the output, its `_v` copies, `image_prompts.md`, and `notes.md`.
+- Everything this skill writes goes in the draft folder: the output, its `_v` copies, and `notes.md`.
 - `voice.md` is the one exception: it always lives in the content home, so it survives across drafts. Never look for it in, or copy it into, the draft folder. If `content-creation/` exists but `voice.md` is only at the project root (an older layout), read it from there and suggest moving it; never copy it.
 
 ## Inputs
@@ -71,7 +73,6 @@ Run this on everything the skill writes, including images. Ask what a story woul
 - **Target platform:** LinkedIn, Medium, or X (required).
 - **Audience and goal:** who the piece is for (a role in a situation) and what that reader should think, do, or save afterwards. From the request, else the draft; step 4 asks for what is missing.
 - Optional: length and other constraints.
-- **Images**, only when the request mentions images, pictures, visuals, a cover, or image prompts: how many (step 3 asks if missing) and the image model (FLUX or Stable Diffusion get an extra prompt version).
 
 ## Idea scaffolds
 
@@ -95,7 +96,7 @@ A draft without that heading is an ordinary draft.
 | Medium   | `medium_article.md` and `medium_notes.md` | `references/medium.md`, then `references/medium-publishing.md` at step 9 |
 | X        | `x_posts.md`       | `references/x.md`        |
 
-Image prompts go in `image_prompts.md` (`references/images.md`). A virality review goes in `<post stem>_virality.md` beside the post, and its rewrite in the post's next `_v` copy (`references/virality.md`).
+A virality review goes in `<post stem>_virality.md` beside the post, and its rewrite in the post's next `_v` copy (`references/virality.md`).
 
 If a file this skill writes already exists in the draft folder, save `<name>_v2.md` (then `_v3`) and say so. Medium's two files share one suffix, the lowest free for both, so they stay paired: `medium_article_v2.md` with `medium_notes_v2.md`.
 
@@ -111,20 +112,20 @@ Steps 1-5 may each need a question. Ask them all in one message, then wait; step
 
 1. **Source draft.** The file the user named, else `draft.md` in the content home. If the request gives a topic and neither exists, or `draft.md` is plainly about something else, carry on with only a topic: the interview at step 5 supplies the draft. If there is no topic either, ask what the piece is about. If it has a `## Your draft` heading, apply "Idea scaffolds". Read it in full.
 2. **Voice.** Read `voice.md` from the content home in full. If it is missing, copy `assets/voice.template.md` there, say you created it, and ask the user to fill it in. If its title still contains `TEMPLATE`, it is unfilled: ask the user to fill it in and remove `TEMPLATE`. Don't write without a filled voice profile; the piece would come out in a generic voice.
-3. **Platform and images.** If the user named no platform, ask. If they mentioned images without a number, ask how many, offering the options from the "Image count" table in `references/images.md` (read only that table now). Ask nothing about images they did not mention. Non-interactive: use the recommended count and say so.
+3. **Platform.** If the user named none, ask.
 4. **Audience and goal.** Audience is known when the request or draft names a specific reader group: a role, a type of team, or a situation ("data teams weighing a cluster upgrade"). "Everyone" and "professionals" don't count. Goal is known when either states what the reader should think, do, or save, or the draft closes with explicit advice to a named reader. For each that is missing, offer your top 3 suggestions, best first and marked "(recommended)", plus "Other (tell me)", built only from what the draft says. Treat the answers as direction, not new facts about the author. When step 5 calls for the full interview, replace these option questions with one stated assumption the user can correct.
 5. **Author and gap check.** First look for the author in the source: an experience of theirs, and a point of view. If either is missing, read `references/author-interview.md` and follow it: the full interview (about 5 short questions and 2-3 open ones) when both are missing or there is only a topic, else a question or two for the missing one. Then read `references/core-principles.md` and apply its "Gap check" to the draft. If the draft is thin, ask up to 5 short, specific questions rather than writing around the gap. Test every condition: a story where everything went to plan is thin even with good numbers, so ask what went wrong or nearly did. The full interview replaces these questions, so fold any gap into it. Append the answers to the draft, with any correction or research ("Adding to the draft" in `references/author-interview.md`), then re-read the file and write from it alone. Also run the "Story check"; if it needs a moment the draft lacks, ask for it in the same set.
 6. **Load the platform file**, and only that one: the other two would pull the piece toward the wrong platform. For LinkedIn, once its Step 1 picks the archetype, read only that archetype's section of `references/linkedin-archetypes.md`, plus its "Niche notes" when `voice.md` places the author in data, AI, or Web3.
 7. **Write** from `core-principles.md`, the platform file, `voice.md`, the audience and goal, and `references/storytelling.md` for Spine or Touch. Start from the draft's own sentences and rewrite only what fails a named rule (core-principles section 9). On LinkedIn, lay a draft paragraph out as Step 6 of `linkedin.md` describes rather than pasting it as one line. On X, `references/x.md` sets the post count and the note block under each post, and its hook length wins over core-principles.
 8. **Check.** Open `references/quality-control.md` and run its checks against the file's text, not from memory: remembered checklists drift, and the hard gates are where drift costs the author. On X, check every post. Fix failures. A check that can't pass without new material goes in the final message.
 9. **Save** the output in the draft folder. For LinkedIn and X, run `uv run <skill-dir>/scripts/check_output.py <output file>` and fix what it reports (LinkedIn: split lines, don't rewrite; X: shorten the hook or post; ignore the length report when the user asked for a long post or article); without uv, check lengths by eye. For Medium, read `references/medium-publishing.md` in full and write `medium_notes.md` from the finished article.
-10. **Images**, only if requested with a count of 1 or more. Read `references/images.md` in full, write the prompts from the finished post, run its pre-save checklist, and save `image_prompts.md`: the requested number of prompts, or for X one per post if there are fewer posts than that.
+10. **Pictures**, only if the request asks for them. Write a brief for each from the finished piece, not the draft: the one claim it carries, what must be seen, the exact words and numbers it may show (from the piece only), where it goes, and any proof the author already has, such as a screenshot. Each picture carries a different claim. Then do as "Work that belongs elsewhere" says.
 
 Write only the requested platform. When several are requested, write and check each one on its own.
 
 ## Final message
 
-Review and idea mining use the final message their reference sets. After writing a post, give these lines in order, short, dropping any with nothing to report except the last:
+Review and idea mining use the final message their reference sets. After writing a post, give these lines in order, short, dropping any with nothing to report:
 
 1. **Saved:** the output path, relative to the project root, and in one short line how story was used and why ("Story: opens on the failed restore; the rest stays a how-to"), so the author can ask for more or less. If you added to the draft, name the file and what was added ("Added your answers and one correction to `draft.md`").
 2. **Gaps:** a piece that reads as general because the author skipped the interview, facts corrected against the draft, unsupported claims, factual gaps, and any mismatch between the draft's topic and the expertise in `voice.md`.
@@ -134,4 +135,4 @@ Review and idea mining use the final message their reference sets. After writing
    - LinkedIn: every item in "Final-message items" of `references/linkedin.md`. The first is the archetype and its signal, then the caveat that archetype's section gives after "Final message:", if any, in your own words.
    - Medium: the path of `medium_notes.md`, its first-choice publication, and its paywall decision, in one line.
    - X: the number of posts and the angle of each, or "The draft supports only one angle".
-6. **Images:** if `image_prompts.md` was written, its path, any image better built in a chart or diagram tool, and for X any shortfall against the requested count. Otherwise end with exactly: "Want AI image prompts for this post? Ask with the number of images."
+6. **Pictures**, only if the user asked for them: the files another skill made, or the briefs and one line that no available skill makes pictures.

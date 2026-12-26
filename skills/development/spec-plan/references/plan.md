@@ -31,7 +31,7 @@ Build the frontend first against mock data and mock functions, then the backend.
 
 Default sequence (adapt; skip what doesn't apply):
 
-1. **UI foundation**: frontend scaffold in `development/web` (when the `lean-code` skill is installed, load it and run its scaffold with `--dir development`), root CI, design tokens from uiux.md §7, app shell and navigation, the mock layer (§2.1) with a "Demo data" badge, preview deploy. Exit: the shell with sample data is live at a shareable URL.
+1. **UI foundation**: frontend scaffold in `development/web` (check whether an available skill scaffolds projects for this stack; if so, use it with `development/` as the target folder, else use the framework's official starter), root CI, design tokens from uiux.md §7, app shell and navigation, the mock layer (§2.1) with a "Demo data" badge, preview deploy. Exit: the shell with sample data is live at a shareable URL.
 2. **Core screens on mocks**: the primary flow's screens, fully interactive against mock functions, with every state from uiux.md (the mock can simulate slow and failing calls). Exit: the client can be walked through the whole primary flow on the preview URL.
 3. **Backend foundation**: API scaffold in `development/api`, database and migrations, auth, its CI job. Exit: the API's health check runs on staging.
 4. **Make it real**: one unit per feature that builds its endpoints and data, then switches that feature's service from the mock adapter to the HTTP one. Exit: the primary flow works end to end on staging with real data.

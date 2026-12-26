@@ -1,0 +1,13 @@
+{
+  "about": "The last hour of sun: warm light, soft glow.",
+  "for": "people outdoors, travel, fields and streets with some sun",
+  "avoid": "white products, food on white, flat grey days",
+  "steps": [
+    {"op": "white_balance", "temp": 22, "tint": 3},
+    {"op": "tone", "contrast": 8, "shadows": 14, "highlights": -14},
+    {"op": "grade", "shadows": ["#4a5a78", 10], "highlights": ["#ffbf69", 26]},
+    {"op": "hsl", "green": [-14, -12, 0]},
+    {"op": "glow", "value": 16}
+  ],
+  "finish": {"vignette": 10}
+}

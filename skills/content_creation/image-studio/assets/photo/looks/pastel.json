@@ -1,0 +1,11 @@
+{
+  "about": "Candy colours, light and flat.",
+  "for": "fashion, sweets, pools, architecture in sun, summer",
+  "avoid": "dark or dramatic photos",
+  "steps": [
+    {"op": "exposure", "ev": 0.3},
+    {"op": "tone", "contrast": -16, "mids": 34, "shadows": 26, "blacks": 30, "highlights": -10},
+    {"op": "hsl", "blue": [-14, -10, 20], "aqua": [0, 0, 16], "green": [16, -22, 18], "yellow": [-6, -14, 12], "red": [-8, -14, 14], "orange": [-2, -10, 10]},
+    {"op": "grade", "shadows": ["#8f86c9", 16], "highlights": ["#ffd9e3", 14]}
+  ]
+}

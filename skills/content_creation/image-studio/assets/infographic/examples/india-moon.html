@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-size="1080x1920">
+<head>
+<meta charset="utf-8">
+<title>The long way to the Moon</title>
+<style>
+  /* Matchbox-label poster. The rocket's trail is a true time scale: 1975 at the bottom, 2023 at the top. */
+  #canvas { --red:#d8261c; --ink:#15202b; --yel:#ffc62b; --cream:#fff1d0; background:var(--red); color:var(--cream); font-family:'Big Shoulders'; font-size:36px; line-height:1.12; font-weight:600; }
+  .art { position:absolute; inset:0; }
+  h1 { position:absolute; left:84px; top:84px; width:660px; font-size:156px; line-height:.88; font-weight:900; text-transform:uppercase; color:var(--yel); }
+  .trail { position:absolute; left:640px; top:700px; width:0; height:1050px; }
+  .ev { width:470px; transform:translate(-560px,-50%); text-align:right; }
+  .ev.r { transform:translate(90px,-50%); text-align:left; width:286px; }
+  .ev b { display:block; font-size:70px; line-height:.92; font-weight:900; color:var(--yel); }
+  .gap { width:300px; transform:translate(90px,-50%); font-size:42px; line-height:1.12; font-weight:800; }
+  .gap b { font-size:150px; line-height:.8; margin-bottom:14px; font-weight:900; display:block; }
+  .src { position:absolute; left:84px; bottom:72px; width:900px; font-size:24px; font-weight:500; line-height:1.25; }
+</style>
+</head>
+<body>
+<main id="canvas">
+  <svg class="art" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs><clipPath id="in"><rect x="40" y="40" width="1000" height="1840" rx="26"/></clipPath></defs>
+    <g clip-path="url(#in)">
+      <g transform="translate(1010 250)"><g data-ring="40 300" fill="#c41c13"><path d="M-26 0 0-1900 26 0Z" transform="scale(1.6 1)"/></g></g>
+      <!-- Moon -->
+      <circle cx="1010" cy="250" r="330" fill="#fff1d0"/>
+      <g fill="#e3cb98"><circle cx="820" cy="150" r="44"/><circle cx="930" cy="330" r="66"/><circle cx="960" cy="110" r="28"/><circle cx="800" cy="330" r="24"/><circle cx="880" cy="470" r="30"/></g>
+      <!-- hills and the bicycle-era launch site -->
+      <path data-wave="0 1080 1800 34 2 1920" fill="#15202b"/>
+    </g>
+    <!-- trail -->
+    <path d="M622 1750 630 740H650L658 1750Z" fill="#fff1d0"/>
+    <g fill="#fff1d0"><circle cx="604" cy="1764" r="34"/><circle cx="676" cy="1764" r="38"/><circle cx="640" cy="1746" r="32"/><circle cx="560" cy="1786" r="26"/></g>
+    <!-- lander arriving -->
+    <g transform="translate(640 672)"><path d="M-14 36 0 92 14 36Z" fill="#ffc62b"/><g stroke="#15202b" stroke-width="9" stroke-linecap="round"><path d="M-36 18-66 60M36 18 66 60M-80 60H-52M52 60H80"/></g><path d="M-48-28H48L38 30H-38Z" fill="#fff1d0" stroke="#15202b" stroke-width="7"/><path d="M-30-60H30V-28H-30Z" fill="#15202b"/><path d="M-20-12H20V14H-20Z" fill="#d8261c"/><path d="M0-60V-92" stroke="#15202b" stroke-width="6"/><circle cy="-96" r="9" fill="#15202b"/></g>
+    <rect x="52" y="52" width="976" height="1816" rx="20" fill="none" stroke="#ffc62b" stroke-width="7"/>
+  </svg>
+
+  <h1>The long<br>way to<br>the Moon</h1>
+
+  <div class="trail" data-scale="2023.64 1975.3" data-dir="y">
+    <svg data-at="1975.3" width="1" height="1" style="overflow:visible"><circle r="17" fill="#15202b"/></svg>
+    <svg data-at="1980.55" width="1" height="1" style="overflow:visible"><circle r="17" fill="#15202b"/></svg>
+    <svg data-at="2008.81" width="1" height="1" style="overflow:visible"><circle r="17" fill="#15202b"/></svg>
+    <svg data-at="2014.73" width="1" height="1" style="overflow:visible"><circle r="17" fill="#15202b"/></svg>
+    <svg data-at="2019.68" width="1" height="1" style="overflow:visible"><circle r="17" fill="#d8261c" stroke="#15202b" stroke-width="7"/></svg>
+    <div class="ev" data-at="2022.6"><b>2023</b>Chandrayaan-3 lands near the Moon’s south pole, a world first.</div>
+    <div class="ev r" data-at="2019.0"><b>2019</b>Chandrayaan-2’s lander crashes.</div>
+    <div class="ev" data-at="2014.1"><b>2014</b>Mars orbit, at the first attempt.</div>
+    <div class="ev r" data-at="2008.6"><b>2008</b>Chandrayaan-1 circles the Moon.</div>
+    <div class="gap" data-at="1994.6"><b>28</b>years around Earth, building bigger rockets</div>
+    <div class="ev" data-at="1981.4"><b>1980</b>SLV-3, India’s own rocket, puts Rohini in orbit.</div>
+    <div class="ev r" data-at="1978.2"><b>1975</b>Aryabhata, India’s first satellite, rides a Soviet rocket.</div>
+  </div>
+  <p class="src">The trail is to scale: every year has the same length. Dates: ISRO launch list and mission pages.</p>
+</main>
+</body>
+</html>

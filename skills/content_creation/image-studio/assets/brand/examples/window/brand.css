@@ -1,0 +1,46 @@
+/* brand-kit start */
+/* Made from DESIGN.md by brand-kit. Change DESIGN.md, then run: bk.py make
+   --brand: the signature colour. --brand-shape and --brand-text: the same colour, shifted only where it would be too faint for lines or small text.
+   class="brand-dark" or class="brand-light" on any part of a page switches ground, ink and the rest. */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url("fonts/instrument-serif-latin-400-normal.woff2") format('woff2');unicode-range:U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AD-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200F, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2028-202F, U+2039-203A, U+20AC, U+2122, U+2212}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url("fonts/instrument-serif-latin-ext-400-normal.woff2") format('woff2');unicode-range:U+0100-0107, U+010A-0113, U+0116-011B, U+011E-0123, U+0126-0127, U+012A-012B, U+012E-0130, U+0132-0133, U+0136-0137, U+0139-013E, U+0141-0148, U+014A-014D, U+0150-0151, U+0154-015B, U+015E-0161, U+0164-0165, U+016A-017E, U+01CD-01CE, U+0218-021B, U+0237, U+02C7, U+02DD, U+0304, U+0308, U+0329, U+1E14-1E17, U+1E50-1E53, U+1E7A-1E7B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;src:url("fonts/hanken-grotesk-latin-ext-wght-normal.woff2") format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+19D,U+1A0-1A1,U+1AF-1B0,U+1CD-1D4,U+1E6-1E7,U+1EA-1EB,U+1FA-1FF,U+218-21B,U+232-233,U+237,U+259,U+272,U+2C7,U+2DD,U+2F5-2F6,U+300-301,U+303-304,U+308-309,U+323,U+1E20-1E21,U+1E44-1E45,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20AB,U+20B1,U+20B3-20B4,U+20B8,U+20BD}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;src:url("fonts/hanken-grotesk-latin-wght-normal.woff2") format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Hanken Grotesk';font-style:italic;font-weight:100 900;src:url("fonts/hanken-grotesk-latin-ext-wght-italic.woff2") format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+19D,U+1A0-1A1,U+1AF-1B0,U+1CD-1D4,U+1E6-1E7,U+1EA-1EB,U+1FA-1FF,U+218-21B,U+232-233,U+237,U+259,U+272,U+2C7,U+2DD,U+2F5-2F6,U+300-301,U+303-304,U+308-309,U+323,U+1E20-1E21,U+1E44-1E45,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20AB,U+20B1,U+20B3-20B4,U+20B8,U+20BD}
+@font-face{font-family:'Hanken Grotesk';font-style:italic;font-weight:100 900;src:url("fonts/hanken-grotesk-latin-wght-italic.woff2") format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+:root, .brand-light {
+  --ground: #e3ece6;
+  --ink: #141a16;
+  --quiet: #555d58;
+  --line: #ced7d1;
+  --brand-text: #0b784e;
+  --brand-shape: #159663;
+}
+:root {
+  --brand: #46d394;
+  --on-brand: #03130b;
+  --second: #f0704a;
+  --third: #f3dfb0;
+  --chart-1: #46d394;
+  --chart-2: #536ccc;
+  --chart-3: #7f770a;
+  --chart-4: #2e8383;
+  --chart-5: #7384b7;
+  --font-display: 'Instrument Serif', serif;
+  --font-body: 'Hanken Grotesk', sans-serif;
+  --font-label: 'Hanken Grotesk', sans-serif;
+  --display-weight: 400;
+  --display-spacing: 0;
+  --signature: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCAzMjAiPjxwYXRoIGQ9Ik0zNCA0QzM0IDYwIDIyIDgwIDIyIDEzMHMxNiA2MCAxNCAxMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zNiAyMzZjMTAgMTggMjAgMzQgMjAgNTBhMjAgMjAgMCAwIDEtNDAgMGMwLTE2IDEwLTMyIDIwLTUweiIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9zdmc+Cg==");
+}
+.brand-dark {
+  --ground: #0d2629;
+  --ink: #edf4ef;
+  --quiet: #a3aea8;
+  --line: #35403a;
+  --brand-text: #46d394;
+  --brand-shape: #46d394;
+}
+.brand-light, .brand-dark { background-color: var(--ground); color: var(--ink); }
+.brand-signature { display: block; background-color: currentColor; -webkit-mask: var(--signature) center / contain no-repeat; mask: var(--signature) center / contain no-repeat; }
+/* brand-kit end */

@@ -1,0 +1,9 @@
+about: vase with dry stems, pottery, decoration
+main: matte
+spin matte: 0 0, 4 0, 6.4 4, 7.4 9, 6.6 14, 4 18, 2.7 20.5, 2.9 23, 3.6 24.5, 3.2 24.7, 2.4 23, 2.2 20, 0 18; smooth; round .1
+tube wood: 0 19 0 .16, 2 32 1 .13, 7 44 2 .09
+tube wood: 0 19 0 .16, -1 33 -1 .13, -4 47 0 .09
+tube wood: 0 19 0 .16, .6 30 2 .13, 1 41 5 .09
+ball paper: 2.2 7 2.2 at 7.6 46.5 2.2; turn 0 0 -18; rough .5; grain 1; color #d9b98a
+ball paper: 2.2 7.5 2.2 at -4.6 49.5 0; turn 0 0 10; rough .5; grain 1; color #d9b98a
+ball paper: 2 6.5 2 at 1.2 43 5.6; turn 8 0 0; rough .5; grain 1; color #cfa978
