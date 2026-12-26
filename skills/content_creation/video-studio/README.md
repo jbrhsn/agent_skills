@@ -32,18 +32,24 @@ The skill's stance: you decide, and nothing slow runs before you said yes to wha
 
 Everything for one video lies in one folder. In a new conversation, say which folder it is; the agent asks the skill where the video stands and goes on there.
 
-## What it downloads, and where
+## External dependencies
 
-The script and publish flows need nothing. The others download their tools once, after telling you the size. Everything goes into the root of the repo you work in, never into the skill's folder:
+The script and publish flows need nothing. The others download their tools once, after telling you the size. Everything goes into the root of the repo you work in, never into the skill's folder or a global install:
 
-| Folder | Holds |
-|---|---|
-| `assets/tools/` | uv, Python, ffmpeg, Node, headless Chrome, download cache |
-| `assets/models/` | speech, voice and picture models |
-| `assets/voices/` | your cloned voices |
-| `assets/kits/` | looks you saved from finished films |
+| Folder | Holds | Comes from |
+|---|---|---|
+| `assets/tools/` | uv, Python, Python packages, ffmpeg, Node, HyperFrames, fonts, headless Chrome, download cache | astral.sh, GitHub, PyPI, PyTorch, npm, Google |
+| `assets/models/` | speech, voice and picture models | Hugging Face |
+| `assets/voices/` | your cloned voices | made here |
+| `assets/kits/` | looks you saved from finished films | made here |
 
-`assets/tools/` and `assets/models/` keep themselves out of Git. If a complete copy of a model is already in your Hugging Face cache, it is copied instead of downloaded. Outside a Git repo, the nearest project folder is used.
+**How it works.** The agent runs a check that changes nothing, tells you what is missing and how big it is, then installs only what the flow needs. A stopped model download goes on where it stopped.
+
+**Git.** Setup writes a `.gitignore` into each folder it creates under `assets/tools/` and `assets/models/`, so nothing in them is committed; `assets/voices/` gets one too, because recordings are personal. Your repo's own `.gitignore` is not changed.
+
+**Removing it.** Delete `assets/tools/` and `assets/models/`; the next setup fetches them again. Other skills in the repo may share them. Keep `assets/voices/` and `assets/kits/`, which cannot be downloaded again.
+
+**What can lie outside the repo.** If a complete copy of a model is already in your Hugging Face cache, it is copied instead of downloaded. The AI sound engine uses an earlier copy in `~/.cache` where it is. A Hugging Face login, needed only for the Malayalam voices, is saved by their own tool in your home folder. Outside a Git repo, the nearest project folder is used.
 
 | Flow | Tools | Models |
 |---|---|---|

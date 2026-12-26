@@ -35,6 +35,7 @@ if ($Check -and (-not (Test-Path $Uv) -or -not (Test-Path $Py))) {
 if (Test-Path $Uv) { Write-Host "[ok]      uv" }
 else {
   New-Item -ItemType Directory -Force -Path (Join-Path $Tools "uv") | Out-Null
+  Set-Content -Path (Join-Path $Tools "uv/.gitignore") -Value "*" -Encoding ascii
   Write-Host "[install] uv -> assets/tools/uv"
   $env:UV_UNMANAGED_INSTALL = Join-Path $Tools "uv"
   $tmp = Join-Path ([IO.Path]::GetTempPath()) "uv-install.ps1"

@@ -40,5 +40,5 @@ uv run scripts/sync_all.py --dry-run
 uv run scripts/sync_all.py
 ```
 
-The skills operate directly in the user's workspace. `image-studio` and `video-studio` download their tools and models into `assets/` at the root of that repo and share them; their READMEs list the sizes. Bundled reference guides and templates resolve relative to the skill directory; the author's voice profile, `voice.md`, lives in `content-creation/` when the project has that folder, else in the project root.
+The skills operate directly in the user's workspace. `image-studio` and `video-studio` download their tools and models into `assets/tools/` and `assets/models/` at the root of that repo, share them, and keep them out of Git with a `.gitignore` in each folder; "External dependencies" in their READMEs lists what, from where and how big. `content-crafter` downloads nothing. Bundled reference guides and templates resolve relative to the skill directory; the author's voice profile, `voice.md`, lives in `content-creation/` when the project has that folder, else in the project root.
 

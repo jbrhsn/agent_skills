@@ -32,6 +32,17 @@ The script wraps the official generators (`uv init`, `pnpm create vite`, `create
 
 Requirements: git; `uv` (python-ai); Node.js 24+ and pnpm (node-api, react, dapp web); Foundry (dapp); rustup with Rust 1.100+ (rust; older Cargo ignores the dependency cooldown).
 
+**What is downloaded, and where it goes.** Dependencies are declared in the project's manifest and installed where its package manager expects them, because the project's own tools, CI and Docker look there:
+
+| Stack | Folder in the project | In Git |
+|---|---|---|
+| python-ai | `.venv/` | ignored |
+| node-api, react, dapp web | `node_modules/` | ignored |
+| dapp contracts | `contracts/lib/` | committed as submodule references, which is how Foundry pins them |
+| rust | `target/` for builds; crate sources stay in Cargo's own `~/.cargo` | ignored |
+
+Lockfiles are committed. Package managers also keep their usual shared cache in the home folder. Add a package with `uv add`, `pnpm add`, `forge install` or `cargo add`, never with a global install. In an existing repo, check that `.gitignore` covers the folder before the first install. If a toolchain is missing, tell the user and let them install it.
+
 ## 3. What each stack produces
 
 All stacks: README with run commands, `.gitignore` with `.env`, `.env.example`, git hooks (prek), `.github/workflows/ci.yml` + `dependabot.yml` (7-day cooldown), multi-stage non-root Dockerfile with health check.

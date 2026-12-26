@@ -23,6 +23,24 @@ Rules, references and scaffolds for writing the least code that is correct, type
 
 Stacks: `python-ai` (FastAPI service with an LLM adapter class), `node-api` (Hono + zod), `react` (`--flavor vite|next`), `dapp` (Foundry contracts plus an optional wagmi/viem web app), `rust` (`--kind api`: axum on tokio; `--kind cli`: clap; both with pedantic clippy, a pinned toolchain, a 24 h crate cooldown and cargo-deny in CI). Every stack ships CI, Dependabot with a cooldown, prek git hooks and a non-root multi-stage Dockerfile (not for a Rust CLI, which ships as a binary), each skippable with `--no-ci`, `--no-hooks`, `--no-docker`.
 
+## External dependencies
+
+Writing, simplifying and reviewing code downloads nothing by itself. Two scripts can:
+
+- **`scaffold.py`** downloads the official generator and the packages of the stack you confirmed, from PyPI, npm, crates.io or GitHub. `--dry-run` shows the commands first.
+- **`verify.py`** runs your project's own checks, and `uv`, `cargo` or `forge` may fetch declared packages that are missing.
+
+These packages belong to your project, so they go where its tools expect them and not into `assets/tools/`:
+
+| Stack | Folder in the project | In Git |
+|---|---|---|
+| `python-ai` | `.venv/` | ignored |
+| `node-api`, `react`, `dapp` web | `node_modules/` | ignored |
+| `dapp` contracts | `contracts/lib/` | committed as submodule references, which is how Foundry pins them |
+| `rust` | `target/` | ignored |
+
+The scaffold writes the `.gitignore` entries. `uv`, `pnpm` and Cargo also keep their normal shared caches in your home folder. The toolchains (`uv`, Node with `pnpm`, Foundry, Rust) are yours to install; the skill never installs them.
+
 ## References
 
 | Reference | Use |

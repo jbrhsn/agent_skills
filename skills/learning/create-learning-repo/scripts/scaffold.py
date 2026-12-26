@@ -1,11 +1,12 @@
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["pyyaml"]
+# dependencies = []
 # ///
 """Scaffold a goal-based learning repository from a plan file.
 
 Usage:
-    uv run --python /path/to/repo/.venv/bin/python python scaffold.py plan.json [--out ./repo] [--dry-run] [--update | --force]
+    uv run scaffold.py plan.json [--out ./repo] [--dry-run] [--update | --force]
+    uv run --cache-dir assets/tools/cache --with pyyaml scaffold.py plan.yaml ...     # only a YAML plan needs a package
 
 Every chapter gets the selected files (learning, examples, practice by default).
 The profile decides the tier ladder and activity labels. Creates stubs only: the brief tells
@@ -156,7 +157,7 @@ def load_plan(path):
         try:
             import yaml
         except ImportError:
-            die("PyYAML not installed. Install it in the target project's .venv, then run this script through uv run with that interpreter.")
+            die("a YAML plan needs PyYAML. From the project root run: uv run --cache-dir assets/tools/cache --with pyyaml <this script> <plan.yaml> ..., or write the plan as JSON, which needs nothing.")
         return yaml.safe_load(raw)
     return json.loads(raw)
 

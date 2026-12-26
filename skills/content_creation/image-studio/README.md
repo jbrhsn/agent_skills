@@ -37,9 +37,23 @@ The pictures lie in a subfolder of your project named after the product. In a ne
 
 It needs no other skill. If something else is being made, such as a film that needs a backdrop or a post that needs a cover, the agent can use this skill on the way: it takes size, colours and style from that work and puts the file where it is needed.
 
-## What it needs, and where it goes
+## External dependencies
 
-Python 3.9 or newer. Everything else is downloaded once, after telling you the size, into `assets/tools/` and `assets/models/` at the root of the repo you work in, never into the skill's folder. Both folders are shared with other skills that use the same tools.
+You need Python 3.9 or newer. Everything else is downloaded once, after telling you the size, into the root of the repo you work in, never into the skill's folder or a global install:
+
+| Folder | Holds | Comes from |
+|---|---|---|
+| `assets/tools/` | `uv`, Python 3.12, Python packages, `ffmpeg`, download cache | PyPI, GitHub |
+| `assets/tools/chrome/` | headless Chrome | Google's Chrome for Testing |
+| `assets/tools/fonts/`, `assets/tools/fontsource/` | typefaces | Google Fonts on GitHub, npm |
+| `assets/tools/photo-studio/`, `assets/tools/screenshot-code-studio/` | separate Python packages for these two flows | PyPI |
+| `assets/models/` | ISNet and BEN2 (cut-outs), YuNet (faces), Whisper base (speech in a video) | GitHub, Hugging Face |
+
+**How it works.** The agent runs a check that changes nothing, tells you what is missing and how big it is, then installs only what the flow needs. Later runs find it there. A `uv`, Chrome, Edge, Chromium or Brave you already have may be used instead of a download.
+
+**Git.** Setup writes a `.gitignore` into each of these folders, so nothing in them is committed. Your repo's own `.gitignore` is not changed.
+
+**Removing it.** Delete `assets/tools/` and `assets/models/`; the next setup fetches them again. Other skills in the repo may share them.
 
 | Flow | Download |
 |---|---|

@@ -12,7 +12,7 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6D45EE.svg)](./LICENSE)
 
-[Skills](#skills) · [Agents](#agents) · [Plugins](#plugins) · [Getting started](#getting-started) · [Layout](#layout)
+[Skills](#skills) · [Agents](#agents) · [Plugins](#plugins) · [External dependencies](#external-dependencies) · [Getting started](#getting-started) · [Layout](#layout)
 
 </div>
 
@@ -98,6 +98,29 @@ Optional, OpenCode-only, opt-in per sync. A plugin ships a runtime tool **plus**
 | [`search-internet`](./plugins/search-internet/) | `web_search_tool` (Tavily → Firecrawl → self-hosted fallback) and a `researcher` subagent that keeps raw results out of the orchestrator's context |
 
 Base agents are never edited by a plugin — overlays are merged in memory at sync time. See [`plugins/README.md`](./plugins/README.md).
+
+---
+
+## External dependencies
+
+Syncing installs only the skill files. Some skills download tools or models later, when you first use them in a project:
+
+| Skill | What it downloads | Where it goes | In Git |
+|---|---|---|---|
+| [`video-studio`](./skills/content_creation/video-studio/README.md#external-dependencies) | `uv`, Python, `ffmpeg`, Node, headless Chrome, fonts; speech, voice and picture models. 0.2 GB to about 8 GB, depending on the flow | `assets/tools/`, `assets/models/` | ignored |
+| [`image-studio`](./skills/content_creation/image-studio/README.md#external-dependencies) | `uv`, Python, headless Chrome, fonts; models for cut-outs, faces and speech. Nothing to about 2.3 GB, depending on the flow | `assets/tools/`, `assets/models/` | ignored |
+| [`lean-code`](./skills/development/lean-code/README.md#external-dependencies) | The packages of a project it scaffolds or checks | The project's own `.venv/`, `node_modules/`, `target/` or `contracts/lib/` | ignored, except `contracts/lib/` (submodule references) |
+| [`create-learning-repo`](./skills/learning/create-learning-repo/README.md#external-dependencies) | Nothing for a JSON plan; PyYAML for a YAML plan | `assets/tools/cache/` | ignored |
+| `content-crafter`, `spec-plan`, `author-chapter`, `init-session`, `end-session` | Nothing | | |
+
+How it works:
+
+- **In your project, not on your system.** The `assets/` paths are at the root of the repo you are working in, not in this repo or the skill's folder. Each project gets its own copy, and skills in the same project share it.
+- **Only what is needed.** The two studio skills check first, tell you the size, and install only what the flow you asked for needs.
+- **Kept out of Git.** Every download folder gets its own `.gitignore` that ignores everything in it, so your project's main `.gitignore` stays as it is.
+- **Easy to remove.** Delete `assets/tools/` and `assets/models/`; they are fetched again when a skill needs them.
+
+Skills with helper scripts run them through [`uv`](https://docs.astral.sh/uv/), which you install yourself; the studio skills bring their own. `uv` may fetch a Python version if you have none that fits. The [`search-internet`](./plugins/search-internet/) plugin downloads nothing, but sends searches to the service you set up.
 
 ---
 
@@ -189,7 +212,7 @@ skills/{category}/{skill-name}/
 
 Banners and diagrams used by the READMEs live in [`assets/readme/`](./assets/readme/), outside the skill folders so they never sync.
 
-Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install. `image-studio` and `video-studio` are the exceptions: their setup downloads pinned tools and models into `assets/tools/` and `assets/models/` at the root of the repo you use them in, shares them between the two, and tells you the size first.
+Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install. The exceptions are listed under [External dependencies](#external-dependencies).
 
 > **Skills improve through real use.** Each one is written to get above-average results from small models, then revised from feedback gathered in real sessions.
 

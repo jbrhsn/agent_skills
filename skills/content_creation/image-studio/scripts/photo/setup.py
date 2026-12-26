@@ -126,7 +126,7 @@ def install_libraries(root):
     target = folder / wheel["filename"]
     if not target.exists():
         fetch(wheel["url"], target, wheel["digests"]["sha256"])
-    run([py, target / "pip", "install", "--quiet", "--only-binary", ":all:", *PACKAGES])
+    run([py, target / "pip", "install", "--quiet", "--no-cache-dir", "--only-binary", ":all:", *PACKAGES])
 
 
 def main():

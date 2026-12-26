@@ -12,6 +12,7 @@ Everything else in this guide is a default.
 - **No dependency on another skill.** Never name another skill in what the agent reads, and never use its path or files. Describe the capability instead (see "Standing alone, working together"). The one exception is a pair that shares a file, `init-session` and `end-session`.
 - **Paths are relative to the skill root, with forward slashes.**
 - **No secrets and no hidden side effects.** Keep `allowed-tools` narrow.
+- **Downloads stay in the user's project.** Tools, packages and models a skill needs go into `assets/tools/` or `assets/models/` at the root of the user's repo, caches included, and each folder gets a `.gitignore` containing `*`. The skill tells the user the size first. Packages of a project the skill builds go where that project's package manager puts them. List every download under "External dependencies" in the skill's README and in the root README.
 - **Honesty:** never tell the model to invent results, sources, or the user's experiences, or to overwrite the user's work silently.
 
 ## What goes in a skill

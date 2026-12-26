@@ -66,6 +66,8 @@ python3 SKILL/scripts/studio.py next PROJECT                         # work begu
 
 If something is missing, tell the user the size, then add `--install`. On Windows use `python` for `python3`.
 
+**Where downloads go.** Setup puts every tool, package, font and model into `assets/tools/` or `assets/models/` of the user's repo and gives each folder a `.gitignore` that keeps it out of Git. Let setup do it: do not install with `brew`, a global `pip` or `npm`, or into this skill's folder, because the user should be able to see, share and delete everything in one place. Never commit these folders, and do not remove their `.gitignore` files.
+
 **After a new conversation, or a long one that was summarized: run `next`, then read the guide it names again,** even if you know it from before. Do not explore the folder instead.
 
 Each piece has its own subfolder in the project, named after its product (`logo/`, `carousel/`, `infographic/`), and `brand/` lies beside them. Everything on the way is in `_work/`.

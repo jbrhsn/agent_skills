@@ -54,6 +54,8 @@ powershell -ExecutionPolicy Bypass -File SKILL\scripts\setup.ps1 --check --for s
 
 It looks only at what that flow needs, with the flows it builds on. If something is missing, tell the user the size it prints, then run it without `--check`, in the background; it goes on where it stopped. If network access is blocked, ask the user to approve the command.
 
+**Where downloads go.** Setup puts every tool, package, font and model into `assets/tools/` or `assets/models/` of the user's repo and gives each folder a `.gitignore` that keeps it out of Git. Let setup do it: do not install with `brew`, a global `pip` or `npm`, or into this skill's folder, because the user should be able to see, share and delete everything in one place. Never commit these folders, and do not remove their `.gitignore` files.
+
 Every other command starts with the Python that setup put into the repo, `assets/tools/venv/bin/python`. On Windows that is `assets\tools\venv\Scripts\python.exe`.
 
 **Work begun before, a new conversation, or after a long one was summarized:**

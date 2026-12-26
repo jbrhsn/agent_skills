@@ -237,7 +237,7 @@ def scan(a):
             hits.setdefault(v["id"], {**v, "from": []}).update(channel=v["channel"] or h.rsplit("/", 1)[1].lstrip("@"), home=v["home"] or h)
     if not hits:
         die("nothing could be read" + (", the last scan is kept. " if known["videos"] else ". ") + "; ".join(trouble) +
-            ". Is there internet? If YouTube changed its pages: assets/tools/uv/uv pip install -U yt-dlp --python assets/tools/venv/bin/python")
+            ". Is there internet? If YouTube changed its pages: assets/tools/uv/uv pip install --cache-dir assets/tools/cache -U yt-dlp --python assets/tools/venv/bin/python")
     for v in hits.values():
         v["age"] = None if v["stamp"] is None else max(0, (now - v["stamp"]) / DAY)
     watched = [v for v in hits.values() if v["views"] >= least]

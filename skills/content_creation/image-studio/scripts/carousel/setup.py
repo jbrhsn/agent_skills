@@ -86,7 +86,7 @@ def install_uv(tools):
     print("[install] uv -> assets/tools/uv", flush=True)
     keep_out_of_git(uv.parent)
     with tempfile.TemporaryDirectory() as tmp:
-        if subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--target", tmp, f"uv=={UV}"]).returncode:
+        if subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-cache-dir", "--disable-pip-version-check", "--target", tmp, f"uv=={UV}"]).returncode:
             die("uv could not be installed with pip; see the message above. It can also be put at " + str(uv) + " by hand")
         shutil.copy2(next(Path(tmp).glob("**/bin/" + uv.name)), uv)
     return uv

@@ -120,9 +120,9 @@ def install_libraries(root, small):
     target = folder / wheel["filename"]
     if not target.exists():
         fetch(wheel["url"], target, wheel["digests"]["sha256"])
-    run([py, target / "pip", "install", "--quiet", "--only-binary", ":all:", *(SMALL if small else FULL)])
+    run([py, target / "pip", "install", "--quiet", "--no-cache-dir", "--only-binary", ":all:", *(SMALL if small else FULL)])
     if not small:   # without its own list, which would add a second, larger image library
-        run([py, target / "pip", "install", "--quiet", "--only-binary", ":all:", "--no-deps", READER])
+        run([py, target / "pip", "install", "--quiet", "--no-cache-dir", "--only-binary", ":all:", "--no-deps", READER])
 
 
 def main(argv=None):

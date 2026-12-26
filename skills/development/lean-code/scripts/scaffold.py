@@ -244,7 +244,7 @@ def python_ai(p: Project, args: argparse.Namespace) -> None:
     tools = p.render((ASSETS / "python-ai/pyproject-tools.toml").read_text())
     entry = f'= "{p.values["__PKG__"]}.main:run"'
     p.edit("pyproject.toml", lambda t: re.sub(r'= "[\w.]+:main"', entry, t).rstrip("\n") + "\n\n" + tools)
-    p.edit(".gitignore", lambda t: ensure_line(t, ".env"))
+    p.edit(".gitignore", lambda t: ensure_line(ensure_line(t, ".venv"), ".env"))  # `--vcs none` writes no .gitignore
     p.copy_extras("python-ai")
     p.run("uv", "run", "ruff", "format")
     p.run("uv", "run", "ruff", "check", "--fix")

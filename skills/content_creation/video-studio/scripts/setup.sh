@@ -45,6 +45,7 @@ if [ -x "$UV" ]; then
   echo "[ok]      uv ($("$UV" --version))"
 else
   mkdir -p "$TOOLS/uv"
+  [ -f "$TOOLS/uv/.gitignore" ] || echo '*' > "$TOOLS/uv/.gitignore"
   echo "[install] uv -> assets/tools/uv"
   TMP="$(mktemp)"
   curl -fsSL "https://astral.sh/uv/$UV_VERSION/install.sh" -o "$TMP" 2>/dev/null ||

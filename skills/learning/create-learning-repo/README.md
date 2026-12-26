@@ -16,7 +16,7 @@ Designs or reviews a learning path, organizes a syllabus, or creates a repositor
   <img src="../../../assets/readme/diagram-create-learning-repo.svg" alt="Goal, plan.json, scaffold.py, repository" width="100%">
 </p>
 
-`scripts/scaffold.py` turns `plan.json` (preferred) or `plan.yaml` into sections → modules → chapters, plus `README.md`, a linked `PLAN.md` roadmap, and `progress.md`. It runs with `uv run` (its inline header pulls in `pyyaml` for YAML plans). It rejects invalid plans and dependency order with field-level errors, and warns about missing depth or completion checks.
+`scripts/scaffold.py` turns `plan.json` (preferred) or `plan.yaml` into sections → modules → chapters, plus `README.md`, a linked `PLAN.md` roadmap, and `progress.md`. It runs with `uv run`. It rejects invalid plans and dependency order with field-level errors, and warns about missing depth or completion checks.
 
 | Mode | Behaviour |
 |---|---|
@@ -26,6 +26,12 @@ Designs or reviews a learning path, organizes a syllabus, or creates a repositor
 | `--force` | Overwrites every file, including learner work |
 
 No mode deletes files. `PLAN.md` is generated, so edit the plan file and rerun with `--update` instead of editing `PLAN.md` by hand. A successful run doesn't prove the plan is educationally complete; the agent still reviews coverage, scope, and effort.
+
+## External dependencies
+
+With `plan.json`, the default, nothing is downloaded. Only a `plan.yaml` needs one package, PyYAML from PyPI, and the agent tells you first. It goes into `assets/tools/cache/` at the root of the project you run it from, and `uv` puts a `.gitignore` in that folder so it stays out of Git. Delete the folder at any time; it is fetched again when needed.
+
+The helper needs [`uv`](https://docs.astral.sh/uv/) on your computer. Without it, the agent creates the files directly.
 
 ## References
 

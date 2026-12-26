@@ -58,6 +58,10 @@ def setup(accepted):
     if not shutil.which("git"):
         sys.exit("error: git is required for ai-setup")
     keep_out_of_git(HOME)
+    tools = ROOT / "assets" / "tools"          # uv would otherwise keep its downloads and Python in the user's home folder
+    for d in ("cache", "python"):
+        keep_out_of_git(tools / d)
+    env = {**os.environ, "UV_CACHE_DIR": str(tools / "cache"), "UV_PYTHON_INSTALL_DIR": str(tools / "python"), "UV_PYTHON_PREFERENCE": "only-managed"}
     SRC.mkdir(parents=True, exist_ok=True)
     if not (SRC / ".git").exists():
         _run(["git", "init", "-q", SRC])
@@ -66,12 +70,12 @@ def setup(accepted):
     uv = uv_path(ROOT) if uv_path(ROOT).is_file() else shutil.which("uv")
     if uv:
         if not PY.exists():
-            _run([uv, "venv", "-q", "--python", "3.11", APP / ".venv"])
-        _run([uv, "pip", "install", "-q", "--python", PY, "-r", APP / "requirements.txt"])
+            _run([uv, "venv", "-q", "--python", "3.11", APP / ".venv"], env=env)
+        _run([uv, "pip", "install", "-q", "--python", PY, "-r", APP / "requirements.txt"], env=env)
     else:
         if not PY.exists():
             _run([sys.executable, "-m", "venv", APP / ".venv"])
-        _run([PY, "-m", "pip", "install", "-q", "-r", APP / "requirements.txt"])
+        _run([PY, "-m", "pip", "install", "-q", "--no-cache-dir", "-r", APP / "requirements.txt"])
     READY.touch()
     print("AI engine installed. The first sound downloads the model (about 1.2 GB); later ones are offline.")
 
@@ -87,6 +91,7 @@ def generate(prompt, seconds, seed, negative=None, guidance=1.0, source=None, st
         models = ROOT / "assets" / "models" / "huggingface"
         keep_out_of_git(models)
         env["HF_HUB_CACHE"] = str(models)
+        env["HF_XET_CACHE"] = str(models / "xet")
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / "out.wav"
         cmd = [PY, APP / "scripts" / "sa3_tflite.py", "--prompt", prompt, "--dit", "sm-sfx", "--decoder", "same-s",

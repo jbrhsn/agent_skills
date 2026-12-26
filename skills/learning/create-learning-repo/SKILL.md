@@ -61,6 +61,8 @@ uv run <skill-dir>/scripts/scaffold.py <plan.json> --out <learning-repo> --dry-r
 
 Fix any `invalid plan` or `invalid dependencies` errors in the plan file (each one names the field) and rerun. Fill in missing `completion_check` and `goal_check` values; other warnings can stand if they are deliberate. Then run the same command without `--dry-run`.
 
+A JSON plan needs no package. Only a `plan.yaml` needs PyYAML: tell the user, then run from the project root with `uv run --cache-dir assets/tools/cache --with pyyaml <skill-dir>/scripts/scaffold.py ...`. The download then stays in the project's `assets/tools/cache/`, which `uv` keeps out of Git with its own `.gitignore`. Don't install it globally.
+
 For an existing repository whose plan changed, use `--update`. It creates new chapters, regenerates `README.md` and `PLAN.md`, merges `progress.md` (keeping statuses, tiers, and ticked boxes), and refreshes navigation in existing chapter files without touching learner content. Fix files listed under "needs manual update" with targeted edits. **Never use `--force` on a repository that has learner work:** it overwrites everything. No mode deletes chapters removed from the plan, so report those to the user.
 
 If uv isn't available, create the files directly from [templates.md](references/templates.md), or use [bash-fallback.md](references/bash-fallback.md).

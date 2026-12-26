@@ -278,7 +278,7 @@ def fetch(root, link):
             raise ValueError("no public video there: deleted, private or mistyped")
     except Exception as e:
         return None, [], f"The link could not be read ({str(e).splitlines()[0][:200]}). Go on with what the user gave; if it is a YouTube link, " \
-                         "updating may help: assets/tools/uv/uv pip install -U yt-dlp --python assets/tools/venv/bin/python"
+                         "updating may help: assets/tools/uv/uv pip install --cache-dir assets/tools/cache -U yt-dlp --python assets/tools/venv/bin/python"
     try:
         return info, online.channel(root, info), None
     except Exception as e:
