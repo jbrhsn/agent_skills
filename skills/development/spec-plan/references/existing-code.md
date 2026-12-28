@@ -33,16 +33,16 @@ Spend effort proportional to the change. For a small feature, only the touched a
 
 ## 4. Existing docs/ folder
 
-Many repos already have `docs/` for other documentation. The skill only adds `docs/PRD.md`, `docs/uiux.md`, `docs/wireframes.html`, `docs/SPEC.md` and `docs/plan/`. If any of those already exist:
+Many repos already have `docs/` for other documentation. The skill only adds `docs/PRD.md`, `docs/uiux.md`, `docs/wireframes.html`, `docs/SPEC.md` and `docs/plan/`, plus `docs/learning.md` and `docs/content-creation.md` when the user wants them. If any of those already exist:
 - If it is a previous run of this skill: update it (follow `execute-and-change.md`); don't recreate.
 - If it is unrelated content with the same name: ask the user where the new docs should go (e.g. `docs/specs/<feature>/`) and pass `--docs <path>` to both scripts.
 
 ## 5. Offering the repository layout
 
-New repos get the layout without asking: `docs/` for planning, `development/<app>/` for code, and optional `learnings/` and `content-creation/` (`init_docs.py --layout`). An existing repo gets it offered once, after mapping, as its own decision, because moving code is never free.
+New repos get the layout without asking: `docs/` for planning, and `development/<app>/` for code (`init_docs.py --layout`). An existing repo gets it offered once, after mapping, as its own decision, because moving code is never free.
 
 - **Show the cost.** Name the folders that would move into `development/` and everything keyed to their paths: imports and path aliases, CI workflows, Dockerfiles and build contexts, deploy config, scripts, docs links.
 - **Recommend from what you found.** A young repo with one app and little CI is cheap to move. A production service whose deploy pipelines, infrastructure code or other repos point at its paths usually isn't; recommend keeping its layout and putting only the planning in `docs/`.
 - **If the user accepts,** the move is the first unit of phase 1 and nothing else: `git mv` only (history follows the files), path updates, and the full check green before and after. Never mix the move with feature work: a broken build would have two possible causes. Run `init_docs.py --layout` after the move unit is done.
 - **If the user declines,** use `docs/` for planning, keep the real paths in units, and add only the plan pointer to `AGENTS.md`. Don't run `--layout`, whose rules would then contradict the repo. Record the choice as a decision.
-- `content-creation/` and `learnings/` add folders without moving anything, so they can be added either way.
+- A repo that already has a `learnings/` or `content-creation/` folder keeps it; don't move or delete it. New learning and content plans are single files in `docs/` (`tracks.md`).

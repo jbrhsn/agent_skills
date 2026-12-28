@@ -63,7 +63,7 @@ Contents: 1 Rules · 2 Round procedure · 3 Question bank · 4 Recording answers
 - Deadline or milestones? Who builds it (solo, team, agents only)? Who reviews?
 - Hosting/deploy target and environments (staging, production)? Where should the mock-data preview live?
 - Must it fit an existing stack, repo or cloud account?
-- Does the project come with a learning track (`learnings/`) or posts about building it (`content-creation/`)?
+- Do they want a learning plan (what to learn for each phase) or a content plan (what to publish about the build)? Ask only yes or no here; platforms, numbers and current skills are asked once the plan exists (`tracks.md`).
 
 **AI features (only if the product uses LLMs)**
 - Which tasks does the model perform? What happens when it is wrong?
@@ -81,6 +81,7 @@ Contents: 1 Rules · 2 Round procedure · 3 Question bank · 4 Recording answers
 | A screen, flow or visual-style answer | `uiux.md`: screens §4-§6, style §7 (the user's own words under Direction) |
 | A technical choice | SPEC: Decisions table `D-###` |
 | A "you decide" | Decision or assumption, marked as agent-chosen |
+| Wants a learning or content plan | Nowhere in the committed docs; remember it for step 8 |
 | Still unknown, not blocking | PRD Open questions `Q-###` with the default being assumed |
 | Still unknown and blocking | Don't move past PRD approval; ask again or narrow the scope |
 

@@ -68,7 +68,7 @@ A unit is the smallest piece of work that is **independently testable and mergea
 - Delivers at least one AC or screen, or is an **enabler** (scaffold, CI, schema) that later units depend on.
 - IDs are global across phases: `U01`, `U02`, … (three digits beyond 99). Never renumber; a removed unit gets status `dropped`.
 
-Statuses: `todo`, `in-progress`, `blocked` (add the reason on the Status line), `done`, `dropped`.
+Statuses: `todo`, `in-progress`, `blocked` (add the reason on the Status line, such as `blocked: needs U12`; set it back to `todo` when the reason is gone, because only `todo` units are offered as ready), `done`, `dropped`.
 
 ## 4. Dependencies
 

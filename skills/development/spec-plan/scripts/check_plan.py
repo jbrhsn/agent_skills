@@ -13,8 +13,9 @@ Errors: duplicate IDs, missing unit fields, invalid status, unknown or later-pha
 cycles, units without tests, uncovered Must/Should requirements, requirements without acceptance
 criteria, tests citing criteria that don't exist, units covering unknown screens (SCR-## from
 uiux.md), status contradictions. Exit code 1 on errors.
-Warnings include screens no unit covers, screens missing from wireframes.html, and mockups that
-load files from the network.
+Warnings include screens no unit covers, screens missing from wireframes.html, mockups that
+load files from the network, blocked units whose named units are all done, and learning.md or
+content-creation.md citing missing or dropped units or not being ignored by Git.
 """
 
 from __future__ import annotations
@@ -50,6 +51,7 @@ FONT_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}  # a fallback font st
 PHASE_FILE = re.compile(r"^phase-(\d+)")
 STATUS_START, STATUS_END = "<!-- plan-status:start -->", "<!-- plan-status:end -->"
 MAX_STEPS = 8
+PERSONAL_PLANS = ("learning.md", "content-creation.md")  # optional, written for the user, kept out of Git
 
 
 @dataclass
@@ -260,6 +262,11 @@ def check_units(
                     report.error(u.file, u.line, f"{u.id}: test cites unknown requirement {rid}")
                 elif ac and rid in reqs and ac not in reqs[rid].acs:
                     report.error(u.file, u.line, f"{u.id}: test cites {rid}/{ac}, which is not in the PRD")
+        if u.status == "blocked":
+            reason = u.fields["Status"]
+            waits = [units.get(d) for d in UNIT_REF.findall(reason)]
+            if waits and "Q-" not in reason and all(w is not None and w.status == "done" for w in waits):
+                report.warn(u.file, u.line, f"{u.id}: blocked, but the units it names are done; set it to todo if nothing else blocks it")
         if not u.has_verify:
             report.warn(u.file, u.line, f"{u.id}: no command under **Verify**")
         if u.steps > MAX_STEPS:
@@ -333,6 +340,21 @@ def check_screens(units: dict[str, Unit], screens: dict[str, int], uiux: Path, r
         if host not in FONT_HOSTS:
             line = html.count("\n", 0, m.start()) + 1
             report.warn(mockups, line, f"loads {url} from the network; inline it so the file works offline")
+
+
+def check_personal_plans(docs: Path, units: dict[str, Unit], report: Report) -> None:
+    for path in (docs / name for name in PERSONAL_PLANS):
+        if not path.exists():
+            continue
+        placeholders(path, report)
+        for n, line in unfenced(path.read_text().splitlines()):
+            for uid in dict.fromkeys(UNIT_REF.findall(line)):
+                if uid not in units:
+                    report.warn(path, n, f"cites unknown unit {uid}")
+                elif not units[uid].active:
+                    report.warn(path, n, f"cites dropped unit {uid}")
+        if (report.root / ".git").exists() and not gitignored(report.root, path):
+            report.warn(path, None, "personal plan is not ignored by Git; add it to .gitignore (and untrack it if tracked)")
 
 
 # ---------------------------------------------------------------- output
@@ -442,6 +464,7 @@ def main() -> None:
     check_coverage(units, reqs, prd, report)
     if uiux.exists():
         check_screens(units, screens, uiux, report)
+    check_personal_plans(docs, units, report)
     for path in [prd, uiux, docs / "wireframes.html", docs / "SPEC.md", *files]:
         if path.exists():
             placeholders(path, report)
