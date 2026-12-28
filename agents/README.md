@@ -42,15 +42,15 @@ Neither ever reports "done" without an executor having actually checked. An exec
 | **OpenCode** | All three, verbatim, plus any plugin overlays → `~/.config/opencode/agents/` |
 | **Claude Code** | `executor.md` only, translated to Claude Code's subagent schema → `~/.claude/agents/`. `orchestrator`/`ask` are `mode: primary`, and Claude Code's own top-level session is that equivalent, governed by `CLAUDE.md` |
 | **Antigravity** | [`ANTIGRAVITY_AGENTS.md`](./ANTIGRAVITY_AGENTS.md) — a separate hand-authored source, *not* a translation of the three above. Antigravity has one global instructions file per workspace, so it carries the same execution/verification standards as standing rules → `~/.gemini/config/AGENTS.md` |
-| **IBM Bob** | Not synced — Bob's agents are custom modes in one shared `custom_modes.yaml` the sync would have to merge into |
 | **Codex / ChatGPT** | Not synced — its subagents use TOML config layers rather than this Markdown agent schema, and repository guidance is discovered from `AGENTS.md`. Skills only |
+| **Cursor**, **Cline** (opt-in) | Not synced. Skills only |
 
 ## Install
 
 ```bash
 uv run scripts/sync_opencode_agents.py             # → ~/.config/opencode/agents/
 uv run scripts/sync_opencode_agents.py --dry-run   # preview
-uv run scripts/sync_all.py                         # all platforms, agents + skills
+uv run scripts/sync_all.py                         # the four primary platforms, agents + skills
 ```
 
 Set `OPENCODE_AGENTS` to target somewhere else (e.g. a per-project `.opencode/agents/`). `README.md` is never synced. See [`scripts/README.md`](../scripts/README.md).

@@ -1,49 +1,58 @@
 # Sync Scripts
 
 <p align="center">
-  <img src="../assets/readme/hero-scripts.svg" alt="Edit once, install everywhere: one command syncs to five platforms" width="100%">
+  <img src="../assets/readme/hero-scripts.svg" alt="Edit once, install everywhere: one command syncs to four platforms, plus Cursor and Cline on request" width="100%">
 </p>
 
-Automated scripts to sync skills, agents, and plugins from this repository to global OpenCode, IBM Bob, Antigravity, Claude Code, and Codex/ChatGPT configurations.
+Automated scripts to sync skills, agents, and plugins from this repository to global OpenCode, Antigravity, Claude Code, and Codex/ChatGPT configurations, and on request to Cursor and Cline.
 
 **Jump to:** [Scripts](#scripts) · [Platform standards](#platform-standards) · [What gets synced](#what-gets-synced) · [Typical workflow](#typical-workflow) · [Troubleshooting](#troubleshooting) · [Maintenance](#maintenance)
 
 <p align="center">
-  <img src="../assets/readme/diagram-sync.svg" alt="skills, agents and plugins flow through sync_all.py to OpenCode, Claude Code, Antigravity, Codex/ChatGPT and IBM Bob" width="100%">
+  <img src="../assets/readme/diagram-sync.svg" alt="skills, agents and plugins flow through sync_all.py to OpenCode, Claude Code, Antigravity and Codex/ChatGPT, and on request to Cursor and Cline" width="100%">
 </p>
 
 ## Scripts
 
 ### `sync_all.py` (Recommended)
-Syncs everything to all five platforms in one command, running the per-platform scripts in order:
+Syncs everything to the four primary platforms in one command, running the per-platform scripts in order. Cursor and Cline are opt-in:
 
-| Target | Scripts run |
-|---|---|
-| `opencode` | `sync_opencode_skills.py`, `sync_opencode_plugins.py`, `sync_opencode_agents.py` |
-| `bob` | `sync_bob_skills.py` |
-| `antigravity` | `sync_antigravity_skills.py`, `sync_antigravity_agents.py` |
-| `claude` | `sync_claude_skills.py`, `sync_claude_agents.py` |
-| `codex` | `sync_codex_skills.py` |
+| Target | Scripts run | By default |
+|---|---|---|
+| `opencode` | `sync_opencode_skills.py`, `sync_opencode_plugins.py`, `sync_opencode_agents.py` | yes |
+| `antigravity` | `sync_antigravity_skills.py`, `sync_antigravity_agents.py` | yes |
+| `claude` | `sync_claude_skills.py`, `sync_claude_agents.py` | yes |
+| `codex` | `sync_codex_skills.py` | yes |
+| `cursor` | `sync_cursor_skills.py` | opt-in |
+| `cline` | `sync_cline_skills.py` | opt-in |
 
 Plugins run before agents on the OpenCode side: `--verify` inspects resolved tools, which needs the runtime already installed.
 
-The five `--*-only` flags are mutually exclusive. With none of them passed, all five targets sync.
+With no platform flag, the four primary targets sync. `--platforms a,b` syncs exactly the targets you name, `--platforms all` syncs all six, and each `--*-only` flag is shorthand for one; these can't be combined with each other.
 
 Run everything with **`uv run`** — the scripts carry PEP 723 headers declaring `pyyaml`.
 
 **Usage:**
 ```bash
-uv run scripts/sync_all.py                     # Sync to all five targets
+uv run scripts/sync_all.py                     # Sync to the four primary targets
 uv run scripts/sync_all.py --dry-run           # Preview before syncing
 uv run scripts/sync_all.py --opencode-only     # Skills + agents + plugins
 uv run scripts/sync_all.py --claude-only       # Skills + the executor subagent
 uv run scripts/sync_all.py --antigravity-only  # Skills + AGENTS.md
-uv run scripts/sync_all.py --bob-only          # Skills
 uv run scripts/sync_all.py --codex-only        # Skills
+uv run scripts/sync_all.py --cursor-only       # Skills (opt-in platform)
+uv run scripts/sync_all.py --cline-only        # Skills (opt-in platform)
+
+# Several platforms, or one kind of content
+uv run scripts/sync_all.py --platforms claude,codex                              # two platforms
+uv run scripts/sync_all.py --platforms all                                       # all six platforms
+uv run scripts/sync_all.py --only skills                                         # all skills, no agents or plugins
+uv run scripts/sync_all.py --only agents                                         # agents (and plugins), no skills
+uv run scripts/sync_all.py --only skills --skills lean-code --platforms claude,codex
 
 # Selective skill sync — push only named skills, to all or selected platforms
-uv run scripts/sync_all.py --skills author-chapter                               # one skill → all platforms
-uv run scripts/sync_all.py --skills author-chapter,create-learning-repo          # two skills → all platforms
+uv run scripts/sync_all.py --skills author-chapter                               # one skill → primary platforms
+uv run scripts/sync_all.py --skills author-chapter,create-learning-repo          # two skills → primary platforms
 uv run scripts/sync_all.py --skills author-chapter --antigravity-only            # one skill → one platform
 uv run scripts/sync_all.py --skills author-chapter --dry-run                     # preview filter
 
@@ -52,13 +61,16 @@ uv run scripts/sync_all.py --plugins search-internet --verify # Install a plugin
 uv run scripts/sync_all.py                                    # Omit --plugins to uninstall
 ```
 
+**Content flag:**
+- `--only skills|agents` — `skills` leaves agents and plugins exactly as installed. `agents` syncs agents and OpenCode plugins, which stay together so a plugin is never installed without its overlays; as always, omitting `--plugins` uninstalls them.
+
 **Plugin flags:**
 - `--plugins <a,b>` — install these plugins' runtime files *and* agent overlays (OpenCode only). Omitting the flag uninstalls: previously-synced plugin files are pruned.
 - `--list-plugins` — print available plugins and exit.
-- `--verify` — after syncing, verify SHA-256 checksums and file parity for every canonical skill across all platforms, verify agent files, and run `opencode debug agent` on OpenCode agents to assert resolved permissions match composition. Unmanaged skills in shared destinations are left alone and do not fail verification.
+- `--verify` — after syncing, verify SHA-256 checksums and file parity for every canonical skill on each synced platform, verify agent files, and run `opencode debug agent` on OpenCode agents to assert resolved permissions match composition. Unmanaged skills in shared destinations are left alone and do not fail verification.
 
 **Selective skill sync flag:**
-- `--skills <name[,name…]>` — comma-separated list of flattened skill names (e.g. `author-chapter,create-learning-repo`). Only those skills are synced; unknown names are an error. Nothing is pruned, and the manifest gains the skills that were installed. Combine freely with any `--*-only` flag to target one or more platforms. Agent and plugin syncs are unaffected.
+- `--skills <name[,name…]>` — comma-separated list of flattened skill names (e.g. `author-chapter,create-learning-repo`). Only those skills are synced; unknown names are an error. Nothing is pruned, and the manifest gains the skills that were installed. Combine with `--platforms` or a `--*-only` flag to choose platforms. Agent and plugin syncs still run unless you add `--only skills`.
 
 **Replacing a skill you installed by hand:**
 - `--adopt` — a folder in the destination that has the name of one of our skills, but is not in the manifest and differs from ours, belongs to you. The sync skips it, says so and exits with an error. With `--adopt` it is replaced and managed from then on.
@@ -134,21 +146,34 @@ Not a sync script — the composition engine imported by the two above. Handles 
 ### `common.py`
 Shared helpers: destination resolution with env-var overrides, skill auto-discovery, the generic skill-copy routine, and exclusion patterns.
 
-### `sync_bob_skills.py`
-Syncs skills to IBM Bob global config (`~/.bob/skills`).
+### `sync_cursor_skills.py`
+Syncs skills to Cursor's global folder (`~/.cursor/skills`). Opt-in: `sync_all.py` runs it only when you choose Cursor.
 
 **Usage:**
 ```bash
-uv run scripts/sync_bob_skills.py                            # Sync
-uv run scripts/sync_bob_skills.py --dry-run                  # Preview
-uv run scripts/sync_bob_skills.py --skills author-chapter  # One skill only
+uv run scripts/sync_cursor_skills.py                            # Sync
+uv run scripts/sync_cursor_skills.py --dry-run                  # Preview
+uv run scripts/sync_cursor_skills.py --skills author-chapter  # One skill only
 ```
 
 **Environment variables:**
-- `BOB_SKILLS` — Override destination (default: `~/.bob/skills`)
+- `CURSOR_SKILLS` — Override destination (default: `~/.cursor/skills`)
+
+### `sync_cline_skills.py`
+Syncs skills to Cline's global folder (`~/.cline/skills`). Opt-in: `sync_all.py` runs it only when you choose Cline.
+
+**Usage:**
+```bash
+uv run scripts/sync_cline_skills.py                            # Sync
+uv run scripts/sync_cline_skills.py --dry-run                  # Preview
+uv run scripts/sync_cline_skills.py --skills author-chapter  # One skill only
+```
+
+**Environment variables:**
+- `CLINE_SKILLS` — Override destination (default: `~/.cline/skills`)
 
 ### `sync_antigravity_skills.py`
-Syncs skills to the Antigravity (Google Antigravity IDE) global config (`~/.gemini/config/skills`). Antigravity uses the same directory-of-skill-folders standard as OpenCode and Bob, so every discovered canonical skill folder is copied verbatim.
+Syncs skills to the Antigravity (Google Antigravity IDE) global config (`~/.gemini/config/skills`). Antigravity uses the same directory-of-skill-folders standard as OpenCode, so every discovered canonical skill folder is copied verbatim.
 
 **Usage:**
 ```bash
@@ -209,7 +234,8 @@ Checked against each platform's official docs on 2026-12-18. Skills use the shar
 | Claude Code | `~/.claude/skills/` ✓ | `~/.claude/agents/*.md`, `name` and `description` required ✓ | own plugin format, not synced | `~/.claude/CLAUDE.md`, not synced |
 | Codex / ChatGPT | `~/.agents/skills/` ✓ | `~/.codex/agents/*.toml`, not synced | not synced | `~/.codex/AGENTS.md`, not synced |
 | Antigravity | `~/.gemini/config/skills/` ✓ (App and CLI) | `~/.gemini/config/agents/*.md`, not synced | `~/.gemini/config/plugins/`, not synced | `~/.gemini/config/AGENTS.md` ✓ (App and CLI; the IDE reads `~/.gemini/AGENTS.md`) |
-| IBM Bob | `~/.bob/skills/` ✓ | custom modes in `~/.bob/settings/custom_modes.yaml`, not synced | none | not synced |
+| Cursor (opt-in) | `~/.cursor/skills/` ✓ | not synced | not synced | not synced |
+| Cline (opt-in) | `~/.cline/skills/` ✓ | not synced | not synced | not synced |
 
 ✓ marks what this repo syncs. Notes:
 
@@ -217,15 +243,15 @@ Checked against each platform's official docs on 2026-12-18. Skills use the shar
 - OpenCode V2 does not run V1 plugins. `search-internet` uses the V1 plugin API, so it needs porting before you upgrade to OpenCode 2.
 - `~/.agents/skills/` is also read by OpenCode and Antigravity, at lower priority than their own folders. The copies are identical, so this only matters if one platform is synced with an older version.
 - Codex agents (TOML) and Antigravity subagents (Markdown with `name`, `description`, `tools`, `model`) are documented targets that `executor` could be translated to. Like the Claude Code translation, neither can carry the per-command bash gates; Codex agents inherit the parent's sandbox and approval policy.
-- Bob's custom modes live in one shared YAML file, so writing them would mean merging into a user's file rather than owning our own; it stays out of scope.
+- Cursor also reads `~/.claude/skills/` and `~/.agents/skills/`, so it may list a skill twice once its own folder is synced. Its own folder is the only one that syncs to Cursor's Cloud Agents. Cursor and Cline were added on 2026-12-28; the Cursor paths come from search excerpts, because its docs page could not be opened.
 
-Sources: [OpenCode agents](https://opencode.ai/docs/agents/), [OpenCode plugins](https://opencode.ai/docs/plugins/), [OpenCode V1 migration](https://opencode.ai/docs/migrate-v1/), [Claude Code subagents](https://code.claude.com/docs/en/sub-agents), [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Antigravity customization discovery](https://antigravity.google/docs/customization-discovery/), [Antigravity subagents](https://antigravity.google/docs/subagents/), [Bob skills](https://bob.ibm.com/docs/ide/features/skills), [Bob custom modes](https://bob.ibm.com/docs/ide/configuration/custom-modes).
+Sources: [OpenCode agents](https://opencode.ai/docs/agents/), [OpenCode plugins](https://opencode.ai/docs/plugins/), [OpenCode V1 migration](https://opencode.ai/docs/migrate-v1/), [Claude Code subagents](https://code.claude.com/docs/en/sub-agents), [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Antigravity customization discovery](https://antigravity.google/docs/customization-discovery/), [Antigravity subagents](https://antigravity.google/docs/subagents/), [Cursor skills](https://cursor.com/docs/skills), [Cline skills](https://docs.cline.bot/customization/skills).
 
 ## What Gets Synced
 
 ### Skills
 
-All 9 skills from the repository are discovered from `skills/**/SKILL.md` and synced to OpenCode, Bob, Antigravity, Claude Code, and Codex/ChatGPT:
+All 9 skills from the repository are discovered from `skills/**/SKILL.md` and synced to OpenCode, Antigravity, Claude Code, and Codex/ChatGPT, and on request to Cursor and Cline:
 - **2 Agent Session Management**: end-session, init-session
 - **3 Content Creation**: content-crafter, image-studio, video-studio
 - **2 Development**: lean-code, spec-plan
@@ -242,7 +268,7 @@ Plus, when a plugin is selected, that plugin's net-new agents and its overlays m
 
 **Antigravity** — one global file, `agents/ANTIGRAVITY_AGENTS.md`, synced verbatim → `~/.gemini/config/AGENTS.md`.
 
-**IBM Bob** — not synced. Bob's agents are custom modes in one shared `custom_modes.yaml`, which this sync would have to merge into rather than own; only skills sync there.
+**Codex/ChatGPT, Cursor, Cline** — not synced; only skills sync there.
 
 ### Plugins (OpenCode only, opt-in)
 
@@ -281,10 +307,10 @@ Every script supports `--dry-run`.
    ```bash
    ls ~/.config/opencode/skills/
    ls ~/.config/opencode/agents/
-   ls ~/.bob/skills/
    ls ~/.gemini/config/skills/ && cat ~/.gemini/config/AGENTS.md
    ls ~/.claude/skills/ && ls ~/.claude/agents/
    ls ~/.agents/skills/
+   ls ~/.cursor/skills/ ~/.cline/skills/   # if you sync them
    ```
    or let the sync check every file: `uv run scripts/sync_all.py --verify`
 
@@ -298,12 +324,13 @@ After syncing, content is available in:
 - OpenCode skills: `~/.config/opencode/skills/`
 - OpenCode agents: `~/.config/opencode/agents/`
 - OpenCode plugins: `~/.config/opencode/plugins/`
-- IBM Bob skills: `~/.bob/skills/`
 - Antigravity skills: `~/.gemini/config/skills/`
 - Antigravity global agent instructions: `~/.gemini/config/AGENTS.md`
 - Claude Code skills: `~/.claude/skills/`
 - Claude Code agents: `~/.claude/agents/`
 - Codex / ChatGPT skills: `~/.agents/skills/`
+- Cursor skills (opt-in): `~/.cursor/skills/`
+- Cline skills (opt-in): `~/.cline/skills/`
 
 ## Troubleshooting
 
@@ -329,7 +356,7 @@ opencode debug agent researcher   # look for tools.web_search_tool
 The destination holds a skill with the same name that you or another tool put there. Move it away if you want to keep it, or run the sync again with `--adopt` to replace it.
 
 ### Destination Directory Doesn't Exist
-Scripts automatically create destination directories if they don't exist. If you get permission errors, ensure you have write access to `~/.config/`, `~/.bob/`, `~/.gemini/`, `~/.claude/`, and `~/.agents/`.
+Scripts automatically create destination directories if they don't exist. If you get permission errors, ensure you have write access to `~/.config/`, `~/.gemini/`, `~/.claude/`, `~/.agents/`, and, if you sync them, `~/.cursor/` and `~/.cline/`.
 
 ### Shared Parent Directories Caution
 `~/.gemini/config/` and `~/.claude/` are **not** skills-only directories — they hold configs, history, and state used by other tooling. Sync scripts therefore only ever remove *individual* destination skill folders immediately before re-copying each skill. Never add a "clean" step that deletes the whole `~/.gemini/config/skills/` or `~/.claude/skills/` parent tree indiscriminately.
@@ -344,12 +371,13 @@ Use environment variables to sync to custom locations:
 OPENCODE_SKILLS=/custom/path uv run scripts/sync_opencode_skills.py
 OPENCODE_AGENTS=/custom/path uv run scripts/sync_opencode_agents.py
 OPENCODE_PLUGINS=/custom/path uv run scripts/sync_opencode_plugins.py
-BOB_SKILLS=/custom/path uv run scripts/sync_bob_skills.py
 ANTIGRAVITY_SKILLS=/custom/path uv run scripts/sync_antigravity_skills.py
 ANTIGRAVITY_AGENTS=/custom/path/AGENTS.md uv run scripts/sync_antigravity_agents.py
 CLAUDE_SKILLS=/custom/path uv run scripts/sync_claude_skills.py
 CLAUDE_AGENTS=/custom/path uv run scripts/sync_claude_agents.py
 CODEX_SKILLS=/custom/path uv run scripts/sync_codex_skills.py
+CURSOR_SKILLS=/custom/path uv run scripts/sync_cursor_skills.py
+CLINE_SKILLS=/custom/path uv run scripts/sync_cline_skills.py
 ```
 
 ## Maintenance

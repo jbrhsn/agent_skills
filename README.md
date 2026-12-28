@@ -6,7 +6,7 @@
 
 **Skills, agents, and plugins for AI coding agents, tested in real sessions and ready to install.**
 
-Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Google Antigravity, and IBM Bob. One repo is the source of truth; sync scripts push it to every platform.
+Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, and Google Antigravity, with Cursor and Cline as opt-in targets. One repo is the source of truth; sync scripts push it to each platform.
 
 **9 skills** · **3 base agents** · **1 opt-in plugin**
 
@@ -22,7 +22,7 @@ Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, Goog
 
 | Layer | What it is | Where it syncs |
 |---|---|---|
-| **Skills** | Prompt playbooks the agent loads on demand ([`skills/`](./skills/)) | All five platforms |
+| **Skills** | Prompt playbooks the agent loads on demand ([`skills/`](./skills/)) | All four primary platforms; Cursor and Cline opt-in |
 | **Agents** | Per-mode agent definitions with permission models ([`agents/`](./agents/)) | OpenCode, Claude Code, Antigravity |
 | **Plugins** | Runtime tools bundled with the agent overlays that govern them ([`plugins/`](./plugins/)) | OpenCode only, opt-in |
 
@@ -127,15 +127,18 @@ Skills with helper scripts run them through [`uv`](https://docs.astral.sh/uv/), 
 ## Getting started
 
 <p align="center">
-  <img src="./assets/readme/diagram-sync.svg" alt="skills, agents and plugins flow through sync_all.py to OpenCode, Claude Code, Antigravity, Codex/ChatGPT and IBM Bob" width="100%">
+  <img src="./assets/readme/diagram-sync.svg" alt="skills, agents and plugins flow through sync_all.py to OpenCode, Claude Code, Antigravity and Codex/ChatGPT, and on request to Cursor and Cline" width="100%">
 </p>
 
 Requires [`uv`](https://docs.astral.sh/uv/) — the scripts carry PEP 723 headers and resolve their own dependencies. A bare `python3` invocation fails on `ModuleNotFoundError: yaml`.
 
 ```bash
-uv run scripts/sync_all.py                     # everything, to all five platforms
+uv run scripts/sync_all.py                     # everything, to the four primary platforms
 uv run scripts/sync_all.py --dry-run           # preview: new, changed and unchanged skills, writes nothing
-uv run scripts/sync_all.py --opencode-only     # one platform (flags are mutually exclusive)
+uv run scripts/sync_all.py --opencode-only     # one platform
+uv run scripts/sync_all.py --platforms cursor,cline   # only the platforms you name; Cursor and Cline are opt-in
+uv run scripts/sync_all.py --platforms all     # all six platforms
+uv run scripts/sync_all.py --only skills       # skills only; agents and plugins stay as installed
 
 uv run scripts/sync_all.py --list-plugins                       # what's available
 uv run scripts/sync_all.py --plugins search-internet --verify   # install a plugin + assert resolved config
@@ -154,24 +157,26 @@ uv run scripts/sync_all.py                                      # omit --plugins
 | Codex / ChatGPT skills | `~/.agents/skills/` | `CODEX_SKILLS` |
 | Antigravity skills | `~/.gemini/config/skills/` | `ANTIGRAVITY_SKILLS` |
 | Antigravity agent rules | `~/.gemini/config/AGENTS.md` | `ANTIGRAVITY_AGENTS` |
-| IBM Bob skills | `~/.bob/skills/` | `BOB_SKILLS` |
+| Cursor skills (opt-in) | `~/.cursor/skills/` | `CURSOR_SKILLS` |
+| Cline skills (opt-in) | `~/.cline/skills/` | `CLINE_SKILLS` |
 
 ```bash
 OPENCODE_SKILLS=/custom/path uv run scripts/sync_opencode_skills.py
 ```
 
-Bob gets skills only — its custom-agent config format isn't publicly documented enough to target confidently. Per-script details: [`scripts/README.md`](./scripts/README.md).
+Codex, Cursor, and Cline get skills only. Per-script details: [`scripts/README.md`](./scripts/README.md).
 
 > These are **shared** config directories, not ours alone. Syncing only ever replaces individual skill folders, skips those that did not change, and leaves a same-named skill it did not install alone unless you pass `--adopt`. Agent/plugin pruning is scoped to a `.agent_skills_manifest.json` recording what this tooling wrote. `~/.gemini/config/AGENTS.md` is the one full-overwrite exception — edit it in this repo, not in place.
 
 ### Install manually
 
-Any skill folder works as-is in any of the five platforms — same `SKILL.md` layout everywhere.
+Any skill folder works as-is in any of the six platforms — same `SKILL.md` layout everywhere.
 
 ```bash
 cp -r skills/learning/author-chapter ~/.config/opencode/skills/   # or ~/.claude/skills/,
                                                                  # ~/.agents/skills/,
-                                                                 # ~/.gemini/config/skills/, ~/.bob/skills/
+                                                                 # ~/.gemini/config/skills/,
+                                                                 # ~/.cursor/skills/, ~/.cline/skills/
 cp -r skills/learning/author-chapter .opencode/skills/            # per-project (OpenCode)
 ```
 
@@ -186,11 +191,10 @@ cp agents/orchestrator_mode_agents/orchestrator.md \
 
 ### Other harnesses
 
-Skills load natively on OpenCode, Claude Code, Codex/ChatGPT, Antigravity, and Bob. Elsewhere:
+Skills load natively on OpenCode, Claude Code, Codex/ChatGPT, Antigravity, Cursor, and Cline. Elsewhere:
 
 | Platform | How to load a skill |
 |---|---|
-| **Cursor** | Add as `.cursor/rules/<skill-name>.mdc`, type `Agent Requested` |
 | **GitHub Copilot** | Append to `.github/copilot-instructions.md` |
 | **ChatGPT / Claude (web)** | Paste `SKILL.md` as your opening message |
 

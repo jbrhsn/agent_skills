@@ -32,14 +32,15 @@ uv run scripts/sync_all.py --dry-run   # preview; run after any sync-affecting c
 uv run scripts/sync_all.py --verify    # sync and check SHA-256 parity
 ```
 
-Single-platform flags: `--opencode-only`, `--claude-only`, `--codex-only`, `--bob-only`, `--antigravity-only`. To sync named skills only: `--skills a,b`.
+By default the four primary platforms sync: OpenCode, Claude Code, Codex, and Antigravity. Cursor and Cline are opt-in. `--platforms claude,cursor` syncs exactly the platforms named, `--platforms all` syncs all six, and `--<platform>-only` (such as `--claude-only`) is shorthand for one. To sync named skills: `--skills a,b`. To leave agents and plugins alone: `--only skills` (or `--only agents` to leave skills alone).
 
 | Platform | Gets |
 |---|---|
 | OpenCode | Skills, all 3 agents composed with plugin overlays, and plugins |
 | Claude Code | Skills, plus `executor` translated into a subagent |
 | Antigravity | Skills, plus `ANTIGRAVITY_AGENTS.md` copied to `~/.gemini/config/AGENTS.md` |
-| IBM Bob, Codex/ChatGPT | Skills only |
+| Codex/ChatGPT | Skills only |
+| Cursor, Cline (opt-in) | Skills only |
 
 ## Safety
 
