@@ -10,7 +10,7 @@ The skill's stance: the piece stays yours. It keeps your sentences where they wo
 
 ## Author interview
 
-A piece written from a topic alone says what everyone else has said. So before writing, the skill looks for two things in your source: an experience of yours and an opinion of yours. If both are missing, it asks about 5 quick questions and 2-3 open ones in one message. If one is missing, it asks only for that. If both are there, it doesn't ask.
+Before writing, the skill looks for two things in your source: an experience of yours and an opinion of yours. If both are missing, it asks about 5 quick questions and 2-3 open ones in one message. If one is missing, it asks only for that. If both are there, it doesn't ask.
 
 Your answers go at the end of your draft, word for word, and the piece is written from that file. Corrected facts and sourced research can be added there too, each under its own heading. Nothing you wrote is changed. With only a topic, it creates `draft.md` for you. You can skip any question; skip them all and a draft still gives a shorter, more general post, but a topic alone gives none.
 
@@ -45,13 +45,13 @@ Everything it writes goes in the draft's folder; an existing file is never overw
 - **Medium** (`medium_article.md` plus `medium_notes.md`): one of twelve archetypes sets the shape and headline. The notes file is your publishing guide: which publication to submit to, paywall, SEO settings, tags, and a pre-submit checklist.
 - **X** (`x_posts.md`): 2-5 posts by default, one per distinct angle in your draft, each in a code block for clean copying, with a note on evidence to attach and a warm-up step. Ask explicitly for a single post, a 280-character post, a long post, or an X article. No threads.
 
-The platform rules come from November 2026 teardowns of top posts and publication guidelines, kept in `references/`.
+The rules for each platform are in `references/`.
 
-**Tracking LinkedIn posts.** Note the goal and archetype before posting, then at 24 hours and 7 days record impressions, reactions, comments, reposts, saves, profile views, follower change, and messages. Engagement ratio is (reactions + comments) ÷ followers; in the small-account sample, 5% was good and 15% a breakout. Every 10 posts, keep the top 3 archetype and hook combinations and drop the bottom 3. Judge offers and showcases by messages and profile views, not comments.
+**Tracking LinkedIn posts.** Note the goal and archetype before posting, then at 24 hours and 7 days record impressions, reactions, comments, reposts, saves, profile views, follower change, and messages. Engagement ratio is (reactions + comments) ÷ followers. Every 10 posts, keep the top 3 archetype and hook combinations and drop the bottom 3. Judge offers and showcases by messages and profile views, not comments.
 
 ## Virality review
 
-Ask "How shareable is `linkedin_post.md`?" and it writes `linkedin_post_virality.md` beside the post: 10 components rated against the platform's research, a score out of 10 with a band, and up to 8 improvements. Each improvement is marked **Ready** (uses only your words and numbers) or **Needs you** (asks for a fact rather than inventing it). It measures what the post has, not a forecast of views. "Rewrite the post from the review" applies the fixes and saves the next `_v` copy; "make it more viral" does both in one go.
+Ask "How shareable is `linkedin_post.md`?" and it writes `linkedin_post_virality.md` beside the post: 10 components rated against the platform's rules, a score out of 10 with a band, and up to 8 improvements. Each improvement is marked **Ready** (uses only your words and numbers) or **Needs you** (asks for a fact rather than inventing it). It measures what the post has, not a forecast of views. "Rewrite the post from the review" applies the fixes and saves the next `_v` copy; "make it more viral" does both in one go.
 
 ## Idea mining
 
@@ -61,7 +61,7 @@ Point it at rough notes and a target folder, and it creates one folder per idea,
 
 `voice.md` belongs to your project, not the skill, so syncs never overwrite it. The skill ships only the blank template.
 
-The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: they don't fool current detectors and can flag genuine text. No method guarantees a detector pass. What protects you: write the draft yourself in a tool with version history, rewrite flagged sections by hand rather than through a humanizer, check full-length text with the tool your client uses, fact-check before publishing, and agree in writing what AI help is allowed.
+The skill avoids phrasing readers recognise as AI, and uses no tricks to evade AI detectors. If AI use matters to your client: write the draft yourself in a tool with version history, rewrite flagged sections by hand rather than through a humanizer, check full-length text with the tool your client uses, fact-check before publishing, and agree in writing what AI help is allowed.
 
 ## Files
 
@@ -69,7 +69,7 @@ The skill avoids phrasing readers recognise as AI, but uses no evasion tricks: t
 |---|---|
 | `SKILL.md` | Agent-facing outcome, firm rules, and workflow |
 | `references/core-principles.md` | Shared writing principles and the gap check |
-| `references/linkedin.md`, `linkedin-archetypes.md`, `medium.md`, `medium-publishing.md`, `x.md` | Platform research, loaded one platform at a time |
+| `references/linkedin.md`, `linkedin-archetypes.md`, `medium.md`, `medium-publishing.md`, `x.md` | Platform rules, loaded one platform at a time |
 | `references/author-interview.md` | Interview questions, and the rules for adding to a draft |
 | `references/storytelling.md` | Story craft for every format, loaded when the story check calls for it |
 | `references/quality-control.md` | Checks run before saving a post |

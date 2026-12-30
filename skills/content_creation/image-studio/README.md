@@ -73,7 +73,6 @@ The photo and screenshot flows need Python 3.12 or `uv` for their installation; 
 - **It does not draw people.** It uses your photos, or the prompt flow describes a scene for an image generator you use yourself.
 - **Logos:** nobody checks them against registered trade marks; do that before business use.
 - **Private details in screenshots:** mails, phone numbers, cards and keys are found by the program. Names, faces and addresses are not, so look once before you post.
-- **Models:** a small model can carry out every flow. Ideas and drawings get better with a stronger one, and a model that cannot see pictures should say so.
 
 ## Files
 

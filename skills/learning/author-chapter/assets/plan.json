@@ -1,0 +1,45 @@
+{
+ "reader": {"who": "<what the request says about this reader; if nothing: a curious 15-year-old new to the topic>", "knows": "<what need not be explained>", "minutes": "<reading time of learning.md, a number: 10 to 20>"},
+ "goal": "<what the reader can DO afterwards>",
+ "claims": [
+  {"says": "<a statement in the request, notes, brief or old chapter that could be wrong: a figure, a study, 'as I understand it...'>", "from": "<request | notes | brief | old chapter>", "verdict": "<true | wrong | contradiction | unchecked>", "instead": "<for wrong or contradiction: what the lesson says about it>", "in_lesson": "<after writing: those words, copied from learning.md; or left_out with the reason, if only the old text said it>"}
+ ],
+ "claims_none": "<only if there is no such statement: why>",
+ "covers": [
+  {"item": "<one thing the lesson must teach>", "from": "request", "in_lesson": "<after writing: some words of learning.md that teach it, copied; or left_out with the reason>"}
+ ],
+ "notes_answered": [],
+ "added": ["<a rule or fact you add that is not in the user's material; without material: [] >"],
+ "story": {"who": "<a person the reader can picture, with a name>", "opening": "<the moment in which it starts>", "goes_wrong": "<what visibly goes wrong, best of all two facts that can't both be true>", "wrong_guess": "<what the person first believes is the cause; the reader believes it too>", "real_reason": "<the ONE cause, hidden from the person at first; it is the main idea>", "ending": "<what the same person DOES differently in the same situation>"},
+ "facts": [
+  {"fact": "<one fact of the invented case, complete, with its numbers and days; no invented case: []>", "words": "<names to find it by: Ada, parcel>"}
+ ],
+ "hardest": {"step": "<the step that most explanations only claim>", "small_case": "<the same with two things and small numbers, solvable by hand>", "limit": "<where the small case or comparison stops being true>", "picture": "<the name of the visual that shows the small case>"},
+ "stages": [
+  {"question": "<what the reader wonders now>", "idea": "<the answer in one sentence>", "like": "<comparison with something familiar; only 2 or 3 in the whole module>", "guess": "<a question the reader answers before you do; at least 2 in the module>"},
+  {"question": "", "idea": "", "like": "", "guess": ""},
+  {"question": "", "idea": "", "like": "", "guess": ""}
+ ],
+ "remember": {"items": [{"word": "<one short word>", "means": "<a few words>"}, {"word": "", "means": ""}, {"word": "", "means": ""}], "picture": "<the name of the visual that shows them>", "forgotten": "<the step or condition people forget most, in words that stand in that visual>"},
+ "reader_runs": [
+  {"what": "<code or a command the reader runs; without code: []>", "code": "<one line of it, copied exactly from its code block in learning.md>", "tried": "<you ran it on a small nasty sample: what came out>"}
+ ],
+ "tables": {},
+ "cases": [
+  {"name": "<short name>", "in": "<learning.md | examples.md | practice.md>", "calc": "<a sum: 3*(2 + 1), or with a table: fee(2.5) + 1>", "then": "<optional: a table that turns the number into a word>", "answer": "<the number>", "result": "<optional: the word>", "traps": [{"forgets": "<a mistake people really make here>", "calc": "<the same sum with this mistake>"}]}
+ ],
+ "cases_none": "<only if nothing follows from numbers or rules: why>",
+ "replies": [
+  {"they_say": "<only for topics about people, else []: what the other person may answer, or silence>", "you_say": "<what the reader says then>", "reader_wrong": "<true in at least one: the other person is right>"}
+ ],
+ "examples": [
+  {"title": "<its heading in examples.md>", "new_side": "<what it shows that the lesson does not>", "goes_wrong": "<true in at least one, else leave out>"}
+ ],
+ "practice": [
+  {"title": "<its heading in practice.md>", "kind": "<decide | predict | find the mistake | make | explain | for real>", "trains": "<the rule or step it trains; the ones people forget come first>", "new": "<how the situation differs from every case in the lesson and the examples>"}
+ ],
+ "visuals": [
+  {"name": "<small-letters-with-hyphens>", "in": "<learning.md | examples.md | practice.md>", "shows": "<what the reader sees here that the text does not give>", "alt": "<what is drawn, in one or two sentences>", "title": "<short>", "<kind>": "<scene | plane | scale | sum | bars | page | talk | grid | timeline | ladder | steps: see references/pictures.md>"}
+ ],
+ "tell_the_user": ["<what the reply must say and no other field holds: something not looked up, not run, left open>"]
+}

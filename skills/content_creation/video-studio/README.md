@@ -4,7 +4,7 @@
   <img src="../../../assets/readme/hero-video-studio.svg" alt="From an idea to a finished film, made on your computer" width="100%">
 </p>
 
-Makes videos and their sound on your own computer. It covers the whole way from "what should I make a video about?" to the finished film and its upload text, and every step also works alone. It stands on its own: it draws simple pictures, finds free ones and makes sounds itself. Where another installed skill can do better, such as a painted backdrop or the thumbnail, the agent is told to look for one and use it. In this repo that is [image-studio](../image-studio/README.md) for still pictures and [content-crafter](../content-crafter/README.md) for written posts.
+Makes videos and their sound on your own computer. It covers the whole way from "what should I make a video about?" to the finished film and its upload text, and every step also works alone. It stands on its own: it draws simple pictures, finds free ones and makes sounds itself. Where another installed skill covers a part, such as a painted backdrop or the thumbnail, the agent is told to look for one and use it. In this repo that is [image-studio](../image-studio/README.md) for still pictures and [content-crafter](../content-crafter/README.md) for written posts.
 
 The skill's stance: you decide, and nothing slow runs before you said yes to what it is made from. It never claims that something sounds good, because it cannot hear; it asks you to listen. It never makes up your numbers, results or stories, and never promises views.
 
@@ -73,7 +73,6 @@ Flows share what they have in common, so the sizes do not add up.
 - **Credits:** the Malayalam, Tamil and Hindi voices and some free sounds ask for a line in your description. The skill gives you the text.
 - **The AI sound engine** has its own licence, with limits on commercial use. It asks before installing it.
 - **Computers:** macOS, Linux and Windows. Intel Macs will probably fail, because PyTorch no longer supports them. The AI sound engine is made for macOS and Linux.
-- **Models:** a small model can carry out the flows. Choosing pictures, the cut and the direction goes better with a stronger one; the render guide says where to hand over.
 
 ## Files
 

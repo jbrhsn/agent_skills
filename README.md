@@ -4,9 +4,11 @@
 
 <img src="./assets/readme/hero-root.svg" alt="Expert judgment for every agent: skills, agents and plugins that carry a stronger model's reasoning to the small one doing the work" width="100%">
 
-**Skills, agents, and plugins for AI coding agents, tested in real sessions and ready to install.**
+**Skills, agents, and plugins for AI coding agents.**
 
-Repeatable, high-quality behavior for OpenCode, Claude Code, Codex/ChatGPT, and Google Antigravity, with Cursor and Cline as opt-in targets. One repo is the source of truth; sync scripts push it to each platform.
+For OpenCode, Claude Code, Codex/ChatGPT, and Google Antigravity, with Cursor and Cline as opt-in targets. One repo is the source of truth; sync scripts push it to each platform.
+
+**The goal:** help lower-end models reach outcomes comparable to those of highly capable models, at less cost.
 
 **9 skills** · **3 base agents** · **1 opt-in plugin**
 
@@ -43,11 +45,11 @@ Load and save project context across agent sessions.
 
 ### [Learning](./skills/learning/)
 
-Scaffold a learning repository, then fill it in chapter by chapter.
+Plan a learning path or repository, then turn its briefs into illustrated lessons, chapter by chapter.
 
 <p align="center">
-  <a href="./skills/learning/create-learning-repo/README.md"><img src="./assets/readme/card-create-learning-repo.svg" alt="create-learning-repo: Turns a goal into a roadmap or a repository with chapter briefs and progress tracking." width="49%"></a>
-  <a href="./skills/learning/author-chapter/README.md"><img src="./assets/readme/card-author-chapter.svg" alt="author-chapter: Writes chapters that read like a blog post and take a learner from first contact to expert." width="49%"></a>
+  <a href="./skills/learning/create-learning-repo/README.md"><img src="./assets/readme/card-create-learning-repo.svg" alt="create-learning-repo: Turns a goal into a roadmap or a repository with chapter briefs, first tasks and progress tracking." width="49%"></a>
+  <a href="./skills/learning/author-chapter/README.md"><img src="./assets/readme/card-author-chapter.svg" alt="author-chapter: Writes lessons told as a story, with examples, practice and pictures it draws itself." width="49%"></a>
 </p>
 
 ### [Development](./skills/development/)
@@ -111,12 +113,13 @@ Syncing installs only the skill files. Some skills download tools or models late
 | [`image-studio`](./skills/content_creation/image-studio/README.md#external-dependencies) | `uv`, Python, headless Chrome, fonts; models for cut-outs, faces and speech. Nothing to about 2.3 GB, depending on the flow | `assets/tools/`, `assets/models/` | ignored |
 | [`lean-code`](./skills/development/lean-code/README.md#external-dependencies) | The packages of a project it scaffolds or checks | The project's own `.venv/`, `node_modules/`, `target/` or `contracts/lib/` | ignored, except `contracts/lib/` (submodule references) |
 | [`create-learning-repo`](./skills/learning/create-learning-repo/README.md#external-dependencies) | Nothing for a JSON plan; PyYAML for a YAML plan | `assets/tools/cache/` | ignored |
-| `content-crafter`, `spec-plan`, `author-chapter`, `init-session`, `end-session` | Nothing | | |
+| [`author-chapter`](./skills/learning/author-chapter/README.md#external-dependencies) | Headless Chrome, about 100 MB, only if no Chrome, Edge, Chromium or Brave is installed | `assets/tools/chrome/` | ignored |
+| `content-crafter`, `spec-plan`, `init-session`, `end-session` | Nothing | | |
 
 How it works:
 
 - **In your project, not on your system.** The `assets/` paths are at the root of the repo you are working in, not in this repo or the skill's folder. Each project gets its own copy, and skills in the same project share it.
-- **Only what is needed.** The two studio skills check first, tell you the size, and install only what the flow you asked for needs.
+- **Only what is needed.** The two studio skills and author-chapter check first, tell you the size, and install only what the job needs.
 - **Kept out of Git.** Every download folder gets its own `.gitignore` that ignores everything in it, so your project's main `.gitignore` stays as it is.
 - **Easy to remove.** Delete `assets/tools/` and `assets/models/`; they are fetched again when a skill needs them.
 
@@ -216,9 +219,7 @@ skills/{category}/{skill-name}/
 
 Banners and diagrams used by the READMEs live in [`assets/readme/`](./assets/readme/), outside the skill folders so they never sync.
 
-Helper scripts shipped inside skills run on **standard-library Python 3** (3.8+; the Development skills need 3.11+) through `uv run` — no packages to install. The exceptions are listed under [External dependencies](#external-dependencies).
-
-> **Skills improve through real use.** Each one is written to get above-average results from small models, then revised from feedback gathered in real sessions.
+Helper scripts shipped inside skills run on **standard-library Python 3** (3.9+; the Development skills need 3.11+) through `uv run` — no packages to install. The exceptions are listed under [External dependencies](#external-dependencies).
 
 ---
 

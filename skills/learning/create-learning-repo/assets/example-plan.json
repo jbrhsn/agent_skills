@@ -1,0 +1,131 @@
+{
+  "repo_name": "product-photos",
+  "title": "Product photos for my shop",
+  "kind": "craft",
+  "goal": "Photograph the 30 ceramic pieces of my own web shop with a phone, so that every picture meets the rules of Google Shopping and all of them look like one series.",
+  "goal_check": "All 30 pieces are online. A list with the five rules (size, fill, background, sharpness, colour) shows 30 of 30 passed, and a friend sorting printed pictures cannot tell which day each was taken.",
+  "verdict": "Yes, for clean pictures on a plain background: 14 of 16 hours are planned. Pictures with people or in rooms do not fit in.",
+  "claims_checked": [
+    {
+      "claim": "I need a full-frame camera first",
+      "finding": "Not for this goal. Google asks for at least 500 x 500 pixels from 31 January 2027 and recommends 1500 x 1500; phones deliver more. Light and a steady stand make the difference, so chapter 1 tests the phone before any money is spent.",
+      "source": "https://support.google.com/merchants/answer/6324350",
+      "checked": true
+    }
+  ],
+  "services": [
+    {"name": "Google Shopping: rules for product images", "status": "active", "finding": "Minimum size rises to 500 x 500 pixels on 31 January 2027", "source": "https://support.google.com/merchants/answer/6324350"}
+  ],
+  "level": "Uses the phone camera on automatic, has never edited a picture",
+  "weeks": 4,
+  "hours_per_week": 4,
+  "early": {"first_result": "Put three usable pictures online", "first_measure": "Judge a picture with five rules", "first_audience": "Judge a picture with five rules"},
+  "excluded": [
+    "Buying a camera: decide after chapter 1, with your own pictures as evidence",
+    "Pictures in rooms or with people: they need other light and more time; a good next step",
+    "Studio flash: window light is enough for 30 small pieces"
+  ],
+  "assumptions": ["There is a window without direct sun for some hours a day", "The pieces are smaller than 40 cm"],
+  "chapters": [
+    {
+      "name": "Put three usable pictures online",
+      "purpose": "Shows on day one what the phone can do and where it fails. Every later chapter repairs one of these faults.",
+      "leaves": "Three pictures in the shop and a list of what is wrong with them",
+      "completion_check": "Three pieces are online with a picture of at least 1500 x 1500 pixels, and you have written down at least three faults you see in them.",
+      "hours": 2,
+      "depth": "Crude on purpose: one window, one sheet of white paper, no editing except cropping.",
+      "pitfall": "Trying to make them perfect. The faults are what this chapter is for.",
+      "topics": ["Window light", {"name": "Keeping the phone still", "covers": ["a stack of books as a stand", "timer"]}, "Cropping square"],
+      "resources": [
+        {"title": "Google: rules for product images", "url": "https://support.google.com/merchants/answer/6324350", "read": "size, framing and what may not be in the picture", "minutes": 15, "checked": true}
+      ],
+      "tasks": [
+        {
+          "title": "Photograph a mug, a plate and a vase",
+          "do": "Put a white sheet over a chair next to the window, so that it runs down from the back without a fold. Lean the phone on books, use the timer, take five pictures of each piece, crop the best one square and put it online.",
+          "use": "Phone, white paper (A2 or two A3), books, three pieces from the shop",
+          "done_when": "Three pictures are online and at least 1500 x 1500 pixels.",
+          "minutes": 75
+        },
+        {
+          "title": "Write down what is wrong",
+          "do": "Look at the three pictures on a computer, next to those of a shop you admire. Write one line for each fault: where it is and what might cause it.",
+          "done_when": "At least three faults, each with a guess at the cause.",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "name": "Judge a picture with five rules",
+      "purpose": "Without a fixed measure every new picture just looks different. It comes before the improving, so that each change can be shown to help.",
+      "leaves": "A table with five yes-or-no rules, filled in for the first three pictures",
+      "completion_check": "You and a friend judge the same ten pictures separately with the table and agree on at least 45 of 50 answers.",
+      "hours": 2,
+      "builds_on": ["Put three usable pictures online"],
+      "pitfall": "Rules such as 'looks good', which two people answer differently.",
+      "topics": [{"name": "Rules that can be checked", "covers": ["size", "75 to 90% of the frame filled", "plain background", "sharp front edge", "colour like the real piece"]}],
+      "resources": [
+        {"title": "Shopify: sizes and formats of product images", "url": "https://help.shopify.com/en/manual/products/product-media/product-media-types", "read": "the part on image size", "minutes": 10, "checked": true}
+      ],
+      "tasks": [
+        {
+          "title": "Turn the faults into five rules",
+          "do": "Write five rules, each to be answered with yes or no, and say how you find out (for example: measure the piece in the picture, hold the real one beside the screen).",
+          "use": "Your list of faults and Google's framing rule",
+          "done_when": "Ten pictures judged by two people, at least 45 of 50 answers the same. Rewrite each rule you disagreed on.",
+          "minutes": 90
+        }
+      ]
+    },
+    {
+      "name": "Control the light",
+      "purpose": "Most faults of the first pictures come from light: hard shadows, grey paper, shine on the glaze.",
+      "leaves": "A marked place with a sketch: window, piece, reflector, distances",
+      "completion_check": "The same glazed piece, taken on two different days at the marked place, passes all five rules both times.",
+      "hours": 4,
+      "builds_on": ["Judge a picture with five rules"],
+      "pitfall": "Changing two things at once, so that you do not know which one helped.",
+      "topics": ["Direction of light", "White card as a reflector", "Shine on glaze", {"name": "Exposure", "covers": ["why white paper turns grey", "exposure slider"]}],
+      "tasks": [
+        {
+          "title": "One piece, eight set-ups",
+          "do": "Photograph one shiny piece eight times. Change one thing each time: side of the window, distance, with or without a white card, exposure. Judge all eight with the table.",
+          "use": "The most difficult glaze in your shop, a white card",
+          "done_when": "Eight rows in the table and one set-up chosen, with the reason in one sentence.",
+          "minutes": 120
+        },
+        {
+          "title": "Repeat it on another day",
+          "do": "Mark the places with tape, take everything down, and build it up again from your sketch on another day.",
+          "done_when": "The piece passes all five rules on both days.",
+          "minutes": 90
+        }
+      ]
+    },
+    {
+      "name": "Photograph and edit all 30 in one series",
+      "purpose": "Single good pictures become a shop only when they match, and 30 pieces need a routine.",
+      "leaves": "30 finished pictures and a one-page routine for new pieces",
+      "completion_check": "30 of 30 pictures pass the five rules, and the last ten took less than 6 minutes each including editing.",
+      "hours": 6,
+      "builds_on": ["Control the light"],
+      "pitfall": "Editing each picture by eye. Set one, then copy the settings to the others.",
+      "topics": [{"name": "Batches", "covers": ["sort by glaze", "same distance"]}, {"name": "Editing", "covers": ["white balance from the paper", "copying settings"]}],
+      "tasks": [
+        {
+          "title": "The first ten, with a clock",
+          "do": "Photograph ten pieces of similar glaze, edit one, copy its settings to the other nine, and judge all ten.",
+          "use": "The free editor of your phone",
+          "done_when": "Ten pictures pass and you know the minutes per piece.",
+          "minutes": 120
+        },
+        {
+          "title": "The other twenty",
+          "do": "Write the routine on one page, follow it for the remaining pieces, and correct the page where you had to stop.",
+          "done_when": "30 of 30 pass, and the page is right for the next piece.",
+          "minutes": 210
+        }
+      ]
+    }
+  ]
+}

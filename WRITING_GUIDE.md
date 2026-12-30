@@ -1,6 +1,8 @@
 # Writing Skills
 
-A skill lets a small model (Haiku, a small Gemini) do clearly above-average work by giving it what it lacks: an expert's judgment and the maintainer's opinions. Skills are written with a stronger model so that this reasoning ends up on the page.
+A skill lets a lower-end model reach a very good outcome, comparable to a highly capable model's, at less cost. It does so by giving the model what it lacks: an expert's judgment and the maintainer's opinions. Skills are written with a highly capable model so that this reasoning ends up on the page.
+
+Name no specific AI model for running a skill: say highly capable, average, or lower-end.
 
 **Fix the outcome, free the path.** Be definite about what the skill produces and what makes it good. Leave how to get there to the agent's reasoning, except where a step is genuinely fragile.
 
@@ -65,6 +67,10 @@ The description is the only text the agent sees when it chooses a skill. Write i
 | `assets/` | Templates copied into output, finished examples that show the level | When used |
 
 Link every reference directly from `SKILL.md`, or from the flow guide that needs it, and say when to open it. References don't send the agent on to further references it can't do without. Prefix them with their flow (`photo_light.md`), and write every path from the skill root. Long references are fine, but give them a contents list. For each script, give its usage line and its output in `SKILL.md`, and make its errors say what to do next.
+
+## The skill's README
+
+It is for people, and says three things: what the skill is about, how to use it, and how it works. That includes example requests, limits and external dependencies. No claims about quality, no test results, scores or evaluations, and no comparison of models. The same goes for the text in its banner and card.
 
 ## Development loop
 

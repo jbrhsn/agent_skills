@@ -1,132 +1,61 @@
-# Plan schema
+# Fields of the plan file
 
-`scaffold.py` reads `plan.yaml` or `plan.json`. Same shape either way. The machine-readable plan is the helper input: it carries the structure and chapter briefs. Keep it consistent with the generated `PLAN.md` summary. The requirements below apply when using this helper; a custom layout can be authored directly.
+A finished one is `assets/example-plan.json`. **F** means that the script writes nothing without it.
 
-## Contents
+## The plan
 
-- Schema
-- YAML pitfalls
-- Required vs optional
-- The cohesion fields
-- Naming produced by the script
-- Completion and effort
-- Sizing heuristics
-- Section design
-- Older plans
-
-## Schema
-
-The example is YAML for readability; `plan.json` uses the same keys and is the default.
-
-```yaml
-repo_name: python-senior-data-engineer      # slug; becomes the root folder if --out omitted
-goal: >                                     # required, one paragraph, concrete
-  Pass a senior data engineer interview loop focused on Python,
-    distributed data processing, and pipeline design.
-goal_check: Complete a timed coding exercise and defend a pipeline design against the target interview rubric.
-profile: technical                          # optional, default technical - see profiles.md
-chapter_files: [learning, examples, practice, interview] # optional; default omits interview
-tier_count: 2                               # optional, 1-4; presets default to 2
-target: Senior Data Engineer                # optional: role/exam/project
-level: rusty-professional                   # optional
-horizon: 20 days                            # optional, recorded only by the helper
-counts:                                     # optional, per-file slot counts, clamp 1-20
-  interview: 3
-  practice: 2
-excluded:                                   # optional, agreed non-goals
-  - Frontend / JavaScript
-assumptions:                                # optional, record material assumptions when useful
-  - Assumed batch over streaming focus
-
-sections:
-  - name: Python Core
-    arc: Rebuild the fluency an interviewer assumes you never lost.
-    modules:
-      - name: Data Structures
-        arc: From what the builtins are to why CPython made them that way.
-        chapters:
-          - name: Builtin Collections
-            purpose: >                      # REQUIRED
-              Interviewers open with collections because the answers reveal
-              whether you think about memory or only about syntax.
-            depth: Far enough to explain the CPython layout and benchmark a claim.
-            style: Concrete examples, with measured timings clearly distinguished from estimates.
-            serves: The coding screen's first fifteen minutes.
-            completion_check: Choose collections for an unfamiliar lookup task, implement it, and explain time and memory trade-offs.
-            effort: 1–2 hours including implementation and review # optional estimate
-            builds_on: []                   # earlier chapter names this assumes
-            enables: []                     # later chapter names, only if present in this plan
-            topics:
-              - name: Dictionaries
-                covers: [hashing, collision handling, insertion order, dict views]
-                depth: Explain the compact layout; benchmark it, don't just describe it.
-              - name: Lists and arrays
-                covers: [over-allocation, amortised append]
-              - Sets                        # bare strings still work
-            tiers:                          # optional per-rung scope, keyed by lowercase rung
-              junior: Pick the right collection for a stated requirement.
-              senior: Predict the memory cost before you measure it.
-```
-
-## YAML pitfalls
-
-YAML reads some bare words as non-text: `NULL` and `~` become null, `yes`/`no`/`on`/`off` become booleans, and `3.10` becomes the number 3.1. Quote them (`"NULL"`, `"3.10"`) or use JSON. The helper names the affected field and the coercion when this happens.
-
-## Required vs optional
-
-- **Required:** `repo_name`, `goal`, `sections`; every section `name`, module `name`, chapter `name`, chapter `topics`, and chapter **`purpose`**.
-- **Warned but not fatal:** plan `goal_check`, section `arc`, chapter `depth`, `serves`, and `completion_check`. This keeps older plans loadable. New plans should provide goal and chapter checks; resolve material warnings before delivery. `style` is optional without a warning.
-- Everything else is optional.
-
-`purpose` is required by the script. Infer a useful purpose from the goal and topics when possible; reconsider a chapter if its role remains unclear.
-
-## The cohesion fields
-
-These are what stop chapters reading as disconnected islands. Three are authored, the rest are derived for free from plan order.
-
-| Field | Written by | Appears as |
+| Field | | What goes in |
 |---|---|---|
-| `arc` (section, module) | You | A line in every chapter file below the breadcrumb |
-| `serves` | You | Frontmatter + the chapter header |
-| `builds_on` / `enables` | You | Frontmatter + the brief's *assumes / unblocks* lines |
-| `position`, `prev`, `next` | Derived from plan order | Frontmatter + nav footer links |
+| `repo_name` | F | Short name with hyphens |
+| `title` | | Readable title |
+| `goal` | F | What the learner will be able to do, one or two sentences |
+| `goal_check` | F | The final test: what is shown, how good is good enough |
+| `kind` | F | `building`, `exam`, `interview`, `craft`, `habit` or `curiosity`; the nearest one |
+| `claims_checked` | F | List of `{"claim", "finding", "source", "checked"}`: what the request takes for granted. `[]` if it claims nothing. `source` is a link, or "not checked". `checked` is true only if you opened that page |
+| `services` | F | List of `{"name", "status", "finding", "source"}`: every API, tool, package, platform or exam the plan depends on, by function. `status`: `active`, `ending`, `gone` (the script refuses) or `unchecked`. `source`: the page that shows it. `[]` for pencil and paper |
+| `early` | F | `{"first_result": chapter, "first_measure": chapter}`, exact names; may be the same chapter. For `craft` and `interview` also `"first_audience"` (F): where another person sees, hears or judges it for the first time |
+| `weeks`, `hours_per_week` | | Numbers. Leave out only if the user gave no time |
+| `verdict` | F with a time | Is the time enough? Honest, one or two sentences |
+| `session_minutes` | | Length of one sitting, if known. The script then plans by session, or by day when there are seven a week |
+| `deadline` | | A fixed date or event ("exam in 3 weeks") |
+| `decision_point` | F with a deadline | `{"after": chapter, "rule": "below 60%: move the exam"}` |
+| `practice_source` | F for an exam | Where the practice questions come from: name, link, free or paid. Or "none found", and what to look for |
+| `level` | | What they can already do |
+| `excluded` | | List of texts: what is left out, why, when to come back |
+| `assumptions` | | List of texts |
+| `research_notes` | | List of texts: what you looked up, with link and date |
+| `chapters` | F | The list of chapters. For more than about 12, `sections` instead: each has `name`, `arc` and `modules`; each module has `name`, `arc` and `chapters` |
 
-Write `builds_on` and `enables` as **exact chapter names** from elsewhere in the plan. These describe genuine dependencies; independent chapters may leave both empty.
+## A chapter
 
-The helper rejects references to missing or ambiguous chapter names, self-dependencies, `builds_on` references to later chapters, and `enables` references to earlier chapters. This also rejects cycles because dependencies must follow the reading order. Repeated chapter names are allowed when not referenced, but use distinct names when dependencies need to distinguish them. You need not repeat each relationship in both fields.
+| Field | | What goes in |
+|---|---|---|
+| `name` | F | Something one can do, different from all others |
+| `purpose` | F | Why it is here, and why at this point |
+| `leaves` | F | The piece of the learner's project that exists afterwards |
+| `completion_check` | F | What the learner does or shows, with a number or pass mark |
+| `hours` | F | A number, reading plus tasks |
+| `topics` | F | Three to six: a text, or `{"name", "covers": [...], "depth"}` |
+| `tasks` | F | At least one: `{"title", "do", "use", "done_when", "minutes"}`. `"long": true` if it needs more time in one go than a session. `"questions": 10` for the number of exam questions in it |
+| `resources` | | `{"title", "url", "read", "minutes", "checked"}`. `read` is the part to read. Without `url` for a book or manual. `checked` is true only if you opened the page. Titles differ within a chapter |
+| `pitfall` | | The mistake most people make here |
+| `depth` | | How far to go, and where to stop |
+| `builds_on` | | Exact names of earlier chapters, only real prerequisites |
 
-Order chapters in the plan the way you intend them to be read — `prev`/`next` follow plan order across module and section boundaries, so the whole repo has one reading thread.
+## Figures that belong together
 
-## Naming produced by the script
+- Minutes of `resources` and `tasks` of a chapter: at most its `hours`. With `session_minutes`, at least three quarters of them, or the days cannot be planned.
+- `hours` of all chapters: 85 to 90% of `weeks` x `hours_per_week`.
+- `minutes` of a task: everything its text says, with repetitions, review and setting up. The script adds up the minutes named in the text and compares.
+- One chapter: at most about a third of all hours.
+- No task longer than a session, unless it is `long`.
 
-- Sections: `01-python-core/`
-- Modules: `01-data-structures/` (numbering restarts inside each section)
-- Chapters: `builtin-collections/` (no number)
-- Chapter files: selected by top-level `chapter_files`, a nonempty list of unique stems including `learning`. Allowed stems: `learning`, `examples`, `practice`, `interview`, `thought_leadership`, `quizzies`. Defaults: `[learning, examples, practice]`. The helper renders in the listed canonical order, regardless of selection order.
+## What is written
 
-Names are human-readable Title Case; the script slugifies them for paths and de-duplicates collisions.
+A repository has `README.md`, `PLAN.md` with the schedule, `progress.md`, and one numbered folder per chapter with `learning.md` (why, what to read, when done) and `practice.md` (tasks with room for results). Text between `<!-- brief ... -->` or `<!-- task ... -->` marks is generated: it is refreshed with `--update` and should be changed in the plan file.
 
-## Completion and effort
+More files per chapter only on request, with `"chapter_files": ["learning", "practice", "examples", "interview", "quizzies", "thought_leadership"]`. These four are empty forms that somebody still has to fill, so say so.
 
-`goal_check` describes observable evidence that the overall goal has been reached. Each chapter's `completion_check` describes a task or explanation the learner should perform, under useful constraints, with a clear success condition. For example: “Given an unfamiliar table, write a filtered query and explain its treatment of NULL values.” These checks specify assignments; leave lessons, solutions, and personal attempts empty unless authoring is requested. Optional chapter `effort` is a human-readable estimate including study and practice, not a scheduling calculation performed by the helper.
+If the user wants another folder layout, let the script write the repository in a temporary folder and move its contents, correcting the links.
 
-`PLAN.md` renders a linked roadmap with purpose, topic coverage and depth, prerequisites, completion checks, and effort. `learning.md` includes the full brief; activity files carry purpose and completion checks and direct the author to that full brief. `progress.md` separates demonstrating the check from filling files.
-
-## Sizing heuristics
-
-| Signal | Target |
-|---|---|
-| Topics per chapter | Often 3–6; consider splitting when purposes diverge, not solely on count. |
-| Chapters per module | 2–5 |
-| Modules per section | 2–5 |
-| Sections | Often 3–7 for a broad curriculum; fewer or more may fit. |
-
-Treat these ranges as rough planning cues, not limits. Estimate effort from the actual reading, practice, prior knowledge, and depth; a chapter count alone cannot predict study time. If a deadline is unrealistic, explain the trade-off and prioritize useful progress without promising mastery.
-
-## Section design
-
-Order sections so each is usable on its own and earlier ones unblock later ones — then make that ordering explicit with `builds_on`/`enables` rather than leaving it implied by position. For interview-driven goals, a dedicated assessment section can help, while integrated practice may fit other plans better.
-
-## Older plans
-
-Plans without `chapter_files`, `tier_count`, or `counts` get the current smaller defaults. To reproduce the former technical layout, select all six files, set `tier_count: 4`, and set `counts` to `examples: 3`, `practice: 4`, `interview: 12`, `thought_leadership: 4`, and `quizzies: 10`. Plans without `goal_check` or chapter `completion_check` still load, with warnings.
+An older `plan.yaml` still works; see the message of the script. Older plans lack some fields marked F: `--update` lists them and goes on.

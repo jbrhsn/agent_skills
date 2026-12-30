@@ -1,72 +1,107 @@
 ---
 name: create-learning-repo
-description: Designs or reviews a learning roadmap, organizes a syllabus, or scaffolds a learning repository with chapter briefs and progress tracking. Use when asked to plan or structure learning, interview preparation, or exam study. Not for writing the chapter content itself or for a plain explanation of a topic.
+description: Designs or reviews a learning roadmap, organizes a syllabus, or scaffolds a learning repository with chapter briefs, first tasks, a schedule and progress tracking. Use when asked to plan or structure learning, interview preparation, or exam study, or what is wrong with a study plan. Not for writing the chapter content itself or for a plain explanation of a topic.
 ---
 
 # Create Learning Repo
 
-Turn a learning goal into a path the learner can actually follow: chapters with clear purposes, the right depth, and honest ways to check progress.
+Turn a learning goal into a path the learner can start today and finish in the time they have.
 
-## Outcome
+`<skill>` below is the folder of this file. The plan is one JSON file; a script checks it, does the arithmetic and writes the files. Your part is the thinking in it.
 
-Decide the deliverable from the request before anything else:
+## What to deliver
 
-| Request | Deliverable |
-|---|---|
-| "Plan / roadmap / syllabus for X" | A plan in chat or a plan file; no repository |
-| "Review / critique my plan" | Findings only, each with its effect and a correction; no edits |
-| "Improve my plan" | The edited plan, keeping what works |
-| "Create / scaffold a learning repo" | A plan file plus the generated repository |
-| Repository plus teaching content | The repository, then the chapters (step 7) |
-| "Explain X", with no plan wanted | Not this skill: answer directly, or, for a full chapter, check for an available skill that writes teaching material |
+| Request | Deliver | Steps |
+|---|---|---|
+| "Create / set up a learning repo" | Repository | 1 to 5 |
+| "Plan / roadmap / syllabus / study plan" | One plan file (`--plan-only`), no repository. In chat only if the user wants no file | 1 to 5 |
+| "Review my plan", "what's wrong with it?" | Findings in chat. Nothing of theirs is changed or created | Only [review.md](references/review.md) |
+| "Improve my plan" | The changed plan, keeping what works | review.md, then 2 to 5 |
+| Add or change something in a repo made before | Same repo | "Changing a repo" below |
+| "Explain X" | Not this skill: just answer | |
 
-A request to create a repository authorizes the routine file creation it implies, so there is no separate approval round unless the user asks to see the plan first. Preserve existing work and explicit scope choices. [examples.md](references/examples.md) shows representative requests and their outcomes.
+Ask only if you cannot tell what the learner wants to be able to do; then ask everything in one message. Otherwise decide, and write what you assumed into `assumptions`. "I'm curious about X" is a valid goal.
 
-## What a good plan looks like
+## 1. Look things up first
 
-- **Chapters are capabilities, not nouns.** "Filter rows and explain how NULL behaves" is a chapter; "WHERE clause" is a topic inside it.
-- **It is the smallest path to the goal:** the essential capabilities and their prerequisites, in an order where nothing is used before it is taught. Enrichment is deferred and named, not silently dropped.
-- **Every chapter has an observable completion check.** "Given an unfamiliar table, write a filtered query and explain how it treats NULL values" is a check; "understand filtering" is not. The plan also states a `goal_check` for the whole goal.
-- **It fits the time the learner has.** Estimate study plus practice per chapter. If the total exceeds the budget, cut or defer the lowest-priority chapters and say so, rather than promising mastery the time can't support.
-- **Briefs say what to cover and how deep,** not the lesson itself.
+If the request names a product, vendor, exam, certificate, version, library, law or price, open its official page before planning, even if you are sure: exams are replaced and services are switched off, and memory does not know. Ask three things: does it still exist, is this the current version, what changed?
 
-Mediocre moves to avoid: dumping a textbook's table of contents; a chapter for every topic a source mentions; "understand X" completion checks; adding every optional file and the full tier ladder by reflex; replacing the user's direction with a bigger curriculum they didn't ask for; inventing sources.
+**Do the same for whatever you choose yourself.** Everything the plan depends on and that somebody can switch off goes into `services`, by function ("X: fine-tuning"), not only by vendor, with the page that shows its status. For an API or tool this is the page of deprecations or changes: a tutorial that still explains it proves nothing. If a page refuses you, look for another official one; else the status is `unchecked`, and the reply says so. Note the rest you looked up in `research_notes`.
 
-## Workflow
+Then list every claim in the request in `claims_checked`: "you have to...", "first you need...", "X doesn't support...", an exam code, a version, a well-known figure or rule about people ("X% of...", "it takes N days"). For such a figure find the original study: what was measured, and does it say this? **A wrong claim is not an instruction.** Build the right way, and say so at the top of the reply. If it can be tried cheaply, let the first chapter try it, so that the learner sees it themselves. If the request rests on the wrong claim ("so give me mostly..."), the plan follows the facts, not the "so". A plain wish ("I prefer MySQL", "leave out theory") is not a claim: follow it.
 
-**1. Establish the goal.** Work out the desired outcome, the starting level, and any constraints (deadline, time budget, required syllabus). A broad, exploratory interest is a valid goal; a job title or deadline isn't required. If the outcome is missing and nothing in the request suggests one, ask one batched question using [interview.md](references/interview.md). Otherwise infer the gaps and record each material assumption in the plan's `assumptions`.
+## 2. Think in this order
 
-**2. Review an existing plan (only when one is supplied).** Use [gap-analysis.md](references/gap-analysis.md). For a review, report the findings and stop. For an improvement, keep what works and carry the findings into step 3.
+Each decision goes into the plan, and the script asks for it. The example in brackets is [example-plan.json](assets/example-plan.json): a potter who wants to photograph 30 pieces for a web shop. **Read that file once: it shows the format and the level.** Its topic and wording are not for you to copy.
 
-**3. Build the plan.** Organize it around capabilities and prerequisites, as described above. Pick a profile from [profiles.md](references/profiles.md). For each chapter, give its coverage, a depth boundary, what it contributes to the goal, and a completion check. Research when currency, exam formats, or role expectations need checking, or when the user asks ([research.md](references/research.md)). Without search access, record the uncertainty as an assumption.
+1. **The final test** (`goal_check`). What will the learner show at the end, and how good is good enough? Everything else is chosen backwards from this. (Not "take good product photos" but "30 of 30 pass five rules".)
+2. **What they already know** goes out. Someone who has written Python for four years needs no chapter on it; use it as a bridge instead.
+3. **The time** (`weeks`, `hours_per_week`, `verdict`). Plan 85 to 90% of it, because one chapter always overruns. If the time is too short for the goal, say it plainly in `verdict` and shrink the goal; never squeeze.
+4. **Something crude works early** (`early.first_result`), in the first quarter of the hours. Every later chapter then repairs a weakness the learner has seen. (Three poor photos online on day one, before anything about light.) The usual mistake is to put the parts in a row, so that nothing works until the last one is done.
+5. **Measure before improving** (`early.first_measure`). Whoever improves without a measure is guessing. (The five rules come before the light.)
+6. **Order.** For each chapter ask: what must the learner already be able to do, and already have, for each task? Is that in an earlier chapter? If not, move it.
+7. **One project of their own.** Each chapter leaves a piece of it (`leaves`): real documents, real data, their own week. No toy exercises that are thrown away.
+8. **Cut by name** (`excluded`), each with its reason and when it is worth coming back to. Fewer, larger chapters: 4 to 9 are enough for up to 60 hours.
+9. **What goes wrong in the real thing?** Think of the first week of real use: who misuses it, what is private, what does it cost, what breaks? What the goal needs of this belongs in.
 
-**4. Write the plan file** (for a repository): `plan.json`, following [plan-schema.md](references/plan-schema.md). Prefer JSON, because YAML reads words such as `NULL`, `yes`, and `no` as non-text. Use `plan.yaml` only if the user prefers it, and quote such words. By default each chapter gets three files (`learning`, `examples`, `practice`) and two tiers. Add others only when they serve the goal:
+Set `kind` (building, exam, interview, craft, habit, curiosity) and read its section in [goal-types.md](references/goal-types.md): it says how these nine points look there.
 
-| File | Use |
-|---|---|
-| `learning.md` | The chapter's explanation (always included) |
-| `examples.md` | Worked examples or specimens to study |
-| `practice.md` | Tasks, success criteria, and learner reflections |
-| `interview.md` | Interview, peer, or examiner questions |
-| `thought_leadership.md` | Optional writing angles and supporting evidence |
-| `quizzies.md` | Self-assessment and recall |
+## 3. Write the plan file
 
-For a different directory layout, skip the helper: create the files directly from [templates.md](references/templates.md), and keep the links and tracking consistent.
+All fields are in [plan-schema.md](references/plan-schema.md). Up to about 12 chapters use the flat `chapters` list. Save it as `plan.json` inside the repository folder (`<repo>/plan.json`; it stays there for later changes), or as `<name>.json` beside a single plan file.
 
-**5. Generate the repository.** `<skill-dir>` is this skill's installed folder. Dry-run first:
+What makes a chapter good:
+
+| Field | Weak | Strong |
+|---|---|---|
+| `name` | Lighting | Control the light |
+| `completion_check` | Understands how light affects photos | The same glazed piece, taken on two days, passes all five rules both times |
+| `tasks[].do` | Practise with different set-ups | Photograph one shiny piece eight times, change one thing each time, judge all eight |
+| `leaves` | Knowledge of lighting | A marked place with a sketch of the distances |
+| `pitfall` | Not practising enough | Changing two things at once, so you don't know which helped |
+
+- **Tasks:** each chapter has at least one that can be started the moment it is opened: what to do, with what, when it is done, how many minutes. Work the minutes out from the text: three runs of 20 minutes, each judged for 5, are 75, not 60. Reading and tasks together must not exceed the chapter's hours.
+- **Resources:** one or two per chapter, the official or best one, with the part to read. Open each before you set `"checked": true`. Never write an address from memory as if you had seen it. Nothing suitable found, or the tasks need no reading: leave it out, an empty list is fine.
+- Don't write the lessons. The brief says what to do and how far to go.
+
+## 4. Check, then write
 
 ```bash
-uv run <skill-dir>/scripts/scaffold.py <plan.json> --out <learning-repo> --dry-run
+uv run <skill>/scripts/scaffold.py <repo>/plan.json --out <repo> --dry-run
+uv run <skill>/scripts/scaffold.py <repo>/plan.json --check-links
+uv run <skill>/scripts/scaffold.py <repo>/plan.json --out <repo>
 ```
 
-Fix any `invalid plan` or `invalid dependencies` errors in the plan file (each one names the field) and rerun. Fill in missing `completion_check` and `goal_check` values; other warnings can stand if they are deliberate. Then run the same command without `--dry-run`.
+For a single plan file add `--plan-only` and give `--out <name>.md`. Without `uv`, `python3` does the same; nothing is downloaded.
 
-A JSON plan needs no package. Only a `plan.yaml` needs PyYAML: tell the user, then run from the project root with `uv run --cache-dir assets/tools/cache --with pyyaml <skill-dir>/scripts/scaffold.py ...`. The download then stays in the project's `assets/tools/cache/`, which `uv` keeps out of Git with its own `.gitignore`. Don't install it globally.
+`FIX` lines must go before anything is written. `CHECK` lines need a correction or a reason you could tell the user. Correct the plan file, never the generated files, and don't invent something only to silence a line.
 
-For an existing repository whose plan changed, use `--update`. It creates new chapters, regenerates `README.md` and `PLAN.md`, merges `progress.md` (keeping statuses, tiers, and ticked boxes), and refreshes navigation in existing chapter files without touching learner content. Fix files listed under "needs manual update" with targeted edits. **Never use `--force` on a repository that has learner work:** it overwrites everything. No mode deletes chapters removed from the plan, so report those to the user.
+Without `FIX` lines the dry run lists every task with what it uses. **Go through that list before you write:** each thing is in the learner's hands already, or an earlier task makes it. A recording, a list, a second person or a data set that no task produces is a hole. Look at the minutes there too.
 
-If uv isn't available, create the files directly from [templates.md](references/templates.md), or use [bash-fallback.md](references/bash-fallback.md).
+Then open the finished plan and the first chapter, and read them **as the learner on the first evening**:
 
-**6. Check the result.** A successful script run doesn't prove the plan is complete. Open `PLAN.md`, `progress.md`, and one representative chapter. Check that every requested capability has coverage and a completion check, that prerequisites come first, that exclusions and assumptions appear in `PLAN.md`, and that the effort fits any time budget. Fix defects in the plan file and rerun with `--update`.
+- Do I know within a minute what to do now, and have I got everything it needs?
+- Is each thing I need in chapter N taught before N? Go through them one by one.
+- Do names and figures agree everywhere (the final test, the checks, the tasks)?
+- Would passing all the checks really mean that I pass the final test?
+- Did everything the user asked for arrive, or is it named under "Left out"?
 
-**7. Continue and report.** If the request also asks for teaching content, write it now: check whether an available skill writes chapters or tutorials, and give it the path of each stub, whose brief it should follow. If there is none, write the chapters yourself from their briefs, one at a time. Report what was created or changed (with the locations of the plan file, `PLAN.md`, and `progress.md`), material assumptions, exclusions and effort trade-offs, and anything unresolved: remaining warnings, files needing manual updates, orphaned chapter folders, or blocked steps. Include a tree when it helps the user find their way around.
+Correct the plan file and run the command again with `--update`.
+
+If the user also asked for lessons: check whether an available skill writes chapters or tutorials, and give it the path of each `learning.md`, whose brief it follows. None there: write them yourself above the brief, one at a time.
+
+## 5. The reply
+
+Short, in this order, with the figures the script printed under "For the reply":
+
+1. What was wrong or outdated in the request, in one or two sentences with the source.
+2. Whether the time is enough, honestly. With a fixed date: the point at which to decide whether to move it.
+3. The path: one line per week or chapter.
+4. What to do first, and the file to open.
+5. What you assumed and left out, only what could change their mind. What you could not check.
+
+Say only what is in the files. Name nothing as checked that you did not open.
+
+## Changing a repo
+
+Change its `plan.json`, then run with `--out <repo> --update`, first with `--dry-run`. Generated text is refreshed everywhere; notes, results, ticks and written lessons stay. The script lists what it left alone because someone edited it, or because an older version made it: change those by hand, only the outdated sentence. Chapters that left the plan are kept and named; tell the user. **Never use `--force` once the learner has started: it overwrites their work.**

@@ -14,7 +14,7 @@ Turns a vague product idea, or a change to an existing codebase, into docs that 
 
 The agent maps the codebase (for an existing repo), restates and sizes the idea, and asks clarifying questions in rounds of up to five, each with a recommended answer, including the look and feel you want. It then writes the PRD, the UI/UX doc and mockups, the SPEC, and the plan, getting your approval along the way. Requirements get stable IDs (`FR-###`, `NFR-###`) with Given/When/Then acceptance criteria; screens get `SCR-##`; units (`U##`) cover requirements and screens; tests cite `FR-###/AC#`. Anything unresolved becomes a `Q-###` with an owner rather than a guess, and units that wait on it are marked `blocked`.
 
-**UI first.** When the product has a frontend and a backend, the plan builds the frontend first on mock data and mock functions, behind the interface the backend implements later. You can show a working, styled app to a client or in your portfolio from the first two phases, client feedback arrives before a backend is built around the wrong screens, and visible progress keeps you going. Backend risks that could sink the idea still get an early spike.
+**UI first.** When the product has a frontend and a backend, the plan builds the frontend first on mock data and mock functions, behind the interface the backend implements later. The first two phases give a styled app you can click through and show for feedback. Backend risks that could sink the idea still get an early spike.
 
 **Mockups.** `docs/wireframes.html` is one self-contained file, styled from your brand and taste and filled with realistic content. It opens offline in any browser, with a screen index, clickable flows, desktop and mobile frames, a switcher for empty, loading, and error states, and presenter notes you can hide.
 
@@ -36,7 +36,7 @@ After planning, the same skill executes units one at a time (`check_plan.py --ne
 | `scripts/init_docs.py` | Creates the PRD, SPEC, plan README, numbered phase files, and with `--ui` the UI/UX doc and mockup template. `--layout` sets up `development/`, the root README section, and the agent rules; `--claude-md` adds that file; `--learning-plan` and `--content-plan` add the personal plans and their `.gitignore` lines. Never overwrites your files. |
 | `scripts/check_plan.py` | Validates IDs, dependencies, requirement, acceptance-criteria and screen coverage, statuses, leftover placeholders, and that the mockups have every screen and load nothing from the network. Warns about units left blocked after their blocker is done, and personal plans that cite missing units or aren't ignored by Git. `--next` lists ready units; `--write` regenerates the status table and dependency graph. |
 
-The checker proves the plan is traceable, not that the requirements or screens are right; your approval covers that.
+The checker shows that the plan is traceable, not that the requirements or screens are right; your approval covers that.
 
 ## References
 
